@@ -387,18 +387,10 @@ struct StudioView: View {
                     ReferenceDropHelper.handleDrop(providers: providers, state: state, pinToBible: false)
                 }
 
-                // 3 pastilles d'exemples sur une seule ligne symétrique
-                if state.activeModule.supportsCharacterSheet {
-                    HStack(spacing: 6) {
-                        quickChip("Héroïne film", type: .decor, idea: "Femme 34 ans, détective de cinéma, trench-coat beige usé, cicatrice discrète à la tempe, regard déterminé, bottes en cuir noir, carnet et lampe torche.")
-                        quickChip("Guerrier JV", type: .sprite, idea: "Éclaireur médiéval fantastique 30 ans, armure de cuir sombre matelassée, cape vert forêt, arc court et carquois dans le dos.")
-                        quickChip("Expressions", type: .portrait, idea: "Jeune pilote spatiale 26 ans, combinaison technique gris ardoise à col ambre, cheveux courts bruns, 6 expressions faciales cohérentes.")
-                    }
-                } else {
-                    HStack(spacing: 6) {
-                        quickChip(L.t("quick.portrait"), type: .portrait, idea: "Portrait de face d'un noble souriant, manteau de velours prune brodé d'argent, col de fourrure et broche saphir.")
-                        quickChip(L.t("quick.object"), type: .object, idea: "Botte en cuir médiévale nordique à boucles en laiton, posée de trois-quarts, légères étincelles dorées.")
-                        quickChip(L.t("quick.decor"), type: .decor, idea: "Rue principale d'un village nordique au coucher du soleil, maisons à colombages et pont de pierre.")
+                // 3 raccourcis d'instructions contextuels (adaptés au type d'image + au module actif, ajout/retrait au clic sans écraser)
+                HStack(spacing: 6) {
+                    ForEach(contextualPromptShortcuts, id: \.title) { sc in
+                        instructionChip(sc.title, fragment: sc.fragment)
                     }
                 }
             }
@@ -621,6 +613,7 @@ struct StudioView: View {
                         .fixedSize()
                     }
 
+                    let canGenerate = !state.isGenerating && (!state.promptText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty || !state.allActiveReferences.isEmpty)
                     Button {
                         state.triggerGenerate()
                     } label: {
@@ -641,8 +634,8 @@ struct StudioView: View {
                         .background(RoundedRectangle(cornerRadius: p.rControl, style: .continuous).fill(p.accent))
                     }
                     .buttonStyle(.plain)
-                    .disabled(state.isGenerating || state.promptText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
-                    .opacity(state.isGenerating || state.promptText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty ? 0.55 : 1)
+                    .disabled(!canGenerate)
+                    .opacity(!canGenerate ? 0.55 : 1)
                 }
 
                 Text(footerEngineCaption)
@@ -1273,21 +1266,59 @@ struct StudioView: View {
             .background(Circle().fill(p.control))
     }
 
-    private func quickChip(_ title: String, type: AssetType, idea: String) -> some View {
-        Button {
-            state.assetType = type
-            state.promptText = idea
-            state.syncCustomDimensions()
+    private var contextualPromptShortcuts: [(title: String, fragment: String)] {
+        if state.activeModule.supportsCharacterSheet {
+            return [
+                (L.t("chip.sheet.1"), L.t("chip.sheet.1.val")),
+                (L.t("chip.sheet.2"), L.t("chip.sheet.2.val")),
+                (L.t("chip.sheet.3"), L.t("chip.sheet.3.val"))
+            ]
+        }
+        let k = state.assetType.rawValue
+        let modKey = "chip.mod.\(state.activeModule.id)"
+        let thirdTitle = L.t(modKey) == modKey ? L.t("chip.mod.pixel-art-90s") : L.t(modKey)
+        let thirdVal = L.t("\(modKey).val") == "\(modKey).val" ? L.t("chip.mod.pixel-art-90s.val") : L.t("\(modKey).val")
+        return [
+            (L.t("chip.\(k).1"), L.t("chip.\(k).1.val")),
+            (L.t("chip.\(k).2"), L.t("chip.\(k).2.val")),
+            (thirdTitle, thirdVal)
+        ]
+    }
+
+    private func instructionChip(_ title: String, fragment: String) -> some View {
+        let isActive = state.promptText.localizedCaseInsensitiveContains(fragment)
+        return Button {
+            togglePromptFragment(fragment)
         } label: {
-            Text(title)
-                .font(.system(size: 11))
-                .foregroundColor(p.textMuted)
+            Text(isActive ? "✓ \(title)" : "+ \(title)")
+                .font(.system(size: 11, weight: isActive ? .semibold : .medium))
+                .foregroundColor(isActive ? p.onAccent : p.textMuted)
                 .lineLimit(1)
                 .frame(maxWidth: .infinity)
                 .frame(height: 24)
-                .background(Capsule().fill(p.subCard))
+                .background(Capsule().fill(isActive ? p.accent : p.subCard))
         }
         .buttonStyle(.plain)
+        .help(fragment)
+    }
+
+    private func togglePromptFragment(_ fragment: String) {
+        let trimmed = state.promptText.trimmingCharacters(in: .whitespacesAndNewlines)
+        if let range = trimmed.range(of: fragment, options: .caseInsensitive) {
+            var updated = trimmed
+            updated.removeSubrange(range)
+            // Nettoie les virgules/espaces résiduels
+            let cleaned = updated
+                .replacingOccurrences(of: " ,", with: ",")
+                .replacingOccurrences(of: ",,", with: ",")
+                .trimmingCharacters(in: CharacterSet(charactersIn: ",; \n\t"))
+            state.promptText = cleaned
+        } else if trimmed.isEmpty {
+            state.promptText = fragment.prefix(1).uppercased() + fragment.dropFirst()
+        } else {
+            let sep = trimmed.hasSuffix(",") || trimmed.hasSuffix(".") ? " " : ", "
+            state.promptText = trimmed + sep + fragment
+        }
     }
 
     private func referenceTile(_ ref: ReferenceImage) -> some View {

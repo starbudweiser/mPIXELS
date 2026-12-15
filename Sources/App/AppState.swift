@@ -245,8 +245,9 @@ final class AppState: ObservableObject {
         for u in urls {
             let dest = projDir.appendingPathComponent("\(Int(Date().timeIntervalSince1970))_\(u.lastPathComponent)")
             try? FileManager.default.copyItem(at: u, to: dest)
-            let lbl = u.deletingPathExtension().lastPathComponent
-            let ref = ReferenceImage(id: UUID().uuidString, label: String(lbl.prefix(12)), path: dest.path, isPinnedToBible: pinToBible)
+            let rawLbl = u.deletingPathExtension().lastPathComponent
+            let lbl = rawLbl.hasPrefix("drop_") ? "Ref \(sessionReferences.count + proj.bibleReferences.count + 1)" : String(rawLbl.prefix(12))
+            let ref = ReferenceImage(id: UUID().uuidString, label: lbl, path: dest.path, isPinnedToBible: pinToBible)
             if pinToBible {
                 proj.bibleReferences.append(ref)
             } else {
@@ -272,7 +273,7 @@ final class AppState: ObservableObject {
 
     func triggerGenerate(likeVariant: VariantRecord? = nil) {
         let trimmed = promptText.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard !trimmed.isEmpty, !isGenerating else { return }
+        guard (!trimmed.isEmpty || !allActiveReferences.isEmpty), !isGenerating else { return }
         if execMode == .cloud && !pendingCloudConfirm {
             pendingCloudConfirm = true
             return
@@ -296,10 +297,14 @@ final class AppState: ObservableObject {
         }
         let parsedSeed = Int(baseSeed) ?? Int.random(in: 1000...9999)
         let overlayMod = styleOverlayModuleId.flatMap { oid in modules.first(where: { $0.id == oid }) }
+        let trimmedPrompt = promptText.trimmingCharacters(in: .whitespacesAndNewlines)
+        let effectivePrompt = trimmedPrompt.isEmpty
+            ? "Faithfully transform the provided reference image into this visual style while preserving identity and pose."
+            : trimmedPrompt
         let req = GenerationRequest(
             module: mod,
             assetType: assetType,
-            prompt: promptText,
+            prompt: effectivePrompt,
             references: refs,
             likeAssetPath: likeVariant?.masterPath ?? likeAssetPath,
             baseResolution: baseResolution,
