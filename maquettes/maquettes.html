@@ -1,0 +1,1392 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>mPIXELS — Maquettes comparatives (parcours guidé)</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--rr:16}
+body{
+  font:13px/1.42 -apple-system,"SF Pro Text",system-ui,sans-serif;
+  background:#0b0b0d;color:#eee;-webkit-font-smoothing:antialiased;
+  min-height:100vh;
+}
+
+/* ---------- Barre de contrôle hors-fenêtre (comparateur) ---------- */
+.top{padding:16px 28px 6px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.top h1{font-size:19px;font-weight:700;letter-spacing:-.01em}
+.top h1 .m{color:#e8a257}
+.top .sub{color:#98989f;font-size:12.5px}
+.tabs{display:flex;gap:8px;padding:8px 28px;flex-wrap:wrap;align-items:center}
+.tabs button{
+  background:#232327;color:#f5f5f7;border:0;padding:7px 16px;border-radius:999px;
+  font:inherit;font-weight:500;cursor:pointer;transition:background .15s,color .15s;
+}
+.tabs button:hover{background:#2c2c31}
+.tabs button.on{background:#e8a257;color:#1c1308;font-weight:600}
+.tools{display:flex;align-items:center;gap:14px;padding:4px 28px 10px;color:#98989f;flex-wrap:wrap;font-size:12.5px}
+.tools input[type=range]{width:180px;accent-color:#e8a257}
+.tools .seg{display:inline-flex;background:#232327;border-radius:999px;padding:3px;gap:2px}
+.tools .seg button{
+  border:0;background:none;color:#f5f5f7;font:inherit;font-size:12px;
+  padding:4px 13px;border-radius:999px;cursor:pointer;transition:background .15s;
+}
+.tools .seg button.on{background:#3a3a40;font-weight:600}
+.tools output{color:#f5f5f7;font-weight:600;min-width:26px;font-variant-numeric:tabular-nums}
+.legend{color:#98989f;padding:0 28px 12px;max-width:1180px;font-size:12px}
+.stage{padding:4px 28px 40px;overflow-x:auto}
+
+/* ---------- Fenêtre mPIXELS : 2 colonnes aérées + barre alignée 44 px ---------- */
+.win{
+  width:1220px;height:772px;display:grid;
+  grid-template-columns:368px 1fr;
+  grid-template-rows:44px 1fr;
+  overflow:hidden;position:relative;
+  background:var(--bg);color:var(--t);
+  border-radius:var(--rw);box-shadow:var(--sh);
+  font-size:var(--fs,13px);
+  transition:background .15s,color .15s;
+}
+.ico-svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none;display:block}
+.ico-svg.sm{width:12px;height:12px}
+.ico-svg.lg{width:16px;height:16px}
+.adv-toggle .ico-svg{transition:transform .15s ease}
+.adv-toggle.open .ico-svg{transform:rotate(90deg)}
+
+/* Barre de titre alignée sur un seul axe vertical */
+.bar{
+  grid-column:1/3;height:44px;display:flex;align-items:center;gap:12px;
+  padding:0 16px;background:var(--bar-bg);border-bottom:var(--bd-bar);
+  user-select:none;
+}
+.lights{display:inline-flex;align-items:center;gap:7px;height:26px;flex:none}
+.lights i{width:12px;height:12px;border-radius:50%;display:block}
+.lights i:nth-child(1){background:#ff5f57}
+.lights i:nth-child(2){background:#febc2e}
+.lights i:nth-child(3){background:#28c840}
+.brand{
+  font-weight:750;font-size:14px;letter-spacing:.02em;margin-left:4px;flex:none;
+  height:26px;display:inline-flex;align-items:center;line-height:1;
+}
+.brand .m{color:var(--brand-m)}
+
+/* Sélecteur de style / module — toutes les pastilles de barre à 26 px identiques */
+.engines{display:inline-flex;align-items:center;gap:6px;margin-left:8px;height:26px}
+.eng{
+  border:0;background:transparent;color:var(--t2);font:inherit;font-size:12px;font-weight:500;
+  line-height:1;height:26px;padding:0 12px;border-radius:var(--rpill);cursor:pointer;
+  display:inline-flex;align-items:center;justify-content:center;gap:5px;
+  transition:background .14s,color .14s;white-space:nowrap;
+}
+.eng:hover{background:var(--ctl-hover);color:var(--t)}
+.eng.on{background:var(--acc);color:var(--onacc);font-weight:600}
+.eng.add{color:var(--t2);background:var(--ctl)}
+.eng.add:hover{background:var(--ctl-hover);color:var(--t)}
+
+.bar-right{margin-left:auto;display:inline-flex;align-items:center;gap:6px;height:26px;font-size:12px}
+.pill-bar{
+  border:0;font-family:inherit;font-size:12px;font-weight:500;line-height:1;
+  height:26px;padding:0 12px;display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  border-radius:var(--rpill);background:var(--ctl);color:var(--t);cursor:pointer;
+  transition:background .14s;white-space:nowrap;
+}
+.pill-bar:hover{background:var(--ctl-hover)}
+.status-dot{width:7px;height:7px;border-radius:50%;background:var(--ok);flex:none}
+.icon-btn{
+  width:26px;height:26px;border:0;border-radius:var(--rpill);background:var(--ctl);
+  color:var(--t);display:inline-flex;align-items:center;justify-content:center;
+  cursor:pointer;transition:background .14s;flex:none;line-height:1;
+}
+.icon-btn:hover{background:var(--ctl-hover)}
+
+/* ---------- Colonne gauche : Guide pas-à-pas épuré ---------- */
+.side{
+  padding:var(--pad-top) var(--pad-outer) var(--pad-outer) var(--pad-outer);display:flex;flex-direction:column;
+  overflow:hidden;background:var(--side-bg);border-right:var(--bd-col);
+}
+.side-inner{
+  display:flex;flex-direction:column;gap:16px;height:100%;
+  background:var(--side-card);border:var(--bd-card);border-radius:var(--rb);
+  padding:var(--pad-side);overflow-y:auto;
+}
+.step-block{display:flex;flex-direction:column;gap:9px;flex:none}
+.step-block.step-grow{flex:1;min-height:138px}
+.step-h{
+  display:flex;align-items:center;gap:8px;
+  font-size:12.5px;font-weight:650;color:var(--t);
+}
+.step-num{
+  width:20px;height:20px;border-radius:50%;background:var(--ctl);color:var(--acc-txt);
+  font-size:11px;font-weight:700;display:inline-grid;place-items:center;flex:none;
+  font-variant-numeric:tabular-nums;
+}
+.step-opt{margin-left:auto;font-size:11.5px;font-weight:500;color:var(--t2)}
+
+.grid-2x2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.decor-ratio{display:none;flex-direction:column;gap:6px}
+.decor-ratio.show{display:flex}
+
+.pill{
+  border:0;background:var(--ctl);color:var(--t);font:inherit;font-size:12.5px;font-weight:500;
+  line-height:1;height:33px;padding:0 12px;border-radius:var(--rc);cursor:pointer;
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  transition:background .14s,color .14s;white-space:nowrap;
+}
+.pill:hover{background:var(--ctl-hover)}
+.pill.on{background:var(--acc);color:var(--onacc);font-weight:600}
+.pill.sm{height:30px;font-size:12px;padding:0 10px}
+.pill.cat-cyan.on{background:var(--p-cyan);color:var(--p-cyan-ink)}
+.pill.cat-mint.on{background:var(--p-mint);color:var(--p-mint-ink)}
+.pill.cat-lav.on{background:var(--p-lav);color:var(--p-lav-ink)}
+.pill.cat-peach.on{background:var(--p-peach);color:var(--p-peach-ink)}
+
+/* Champ d'idée simple, remplit naturellement l'espace + mode agrandi */
+.idea-box{
+  width:100%;flex:1;min-height:86px;max-height:280px;resize:vertical;
+  background:var(--field-bg);color:var(--t);border:var(--field-bd);
+  border-radius:var(--rfield);padding:10px 12px;font:inherit;font-size:12.5px;line-height:1.45;
+  outline:none;transition:min-height .15s ease;
+}
+.idea-box.expanded{min-height:200px}
+.idea-box:focus{box-shadow:0 0 0 2px var(--focus)}
+.idea-expand{
+  margin-left:auto;border:0;background:var(--ctl);color:var(--t2);
+  font:inherit;font-size:11px;font-weight:500;padding:3px 9px;border-radius:var(--rpill);
+  cursor:pointer;transition:background .14s,color .14s;
+  display:inline-flex;align-items:center;gap:5px;
+}
+.idea-expand:hover{background:var(--ctl-hover);color:var(--t)}
+.idea-expand.on{background:var(--acc);color:var(--onacc);font-weight:600}
+.quick-ideas{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.qchip{
+  border:0;background:var(--subcard);color:var(--t2);font:inherit;font-size:11px;
+  padding:4px 6px;border-radius:var(--rpill);cursor:pointer;transition:background .14s,color .14s;
+  white-space:nowrap;text-align:center;
+}
+.qchip:hover{background:var(--ctl-hover);color:var(--t)}
+
+/* Images d'inspiration */
+.refs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.ref-item{
+  background:var(--ctl);border-radius:var(--rc);padding:5px;
+  display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;
+  position:relative;transition:background .14s;
+}
+.ref-item:hover{background:var(--ctl-hover)}
+.ref-thumb{
+  width:100%;aspect-ratio:1/1;border-radius:calc(var(--rc) - 2px);
+  overflow:hidden;background:var(--media-bg);
+}
+.ref-thumb canvas{width:100%;height:100%;image-rendering:pixelated;display:block}
+.ref-lbl{font-size:10.5px;color:var(--t2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.ref-add{
+  border:1px dashed var(--border-strong);background:transparent;color:var(--t2);
+  border-radius:var(--rc);display:flex;flex-direction:column;align-items:center;
+  justify-content:center;gap:3px;cursor:pointer;font-size:11px;min-height:74px;
+  transition:background .14s,color .14s;
+}
+.ref-add:hover{background:var(--ctl);color:var(--t)}
+.ref-add b{font-size:17px;font-weight:500;line-height:1}
+
+/* Taille libre dans le tiroir avancé */
+.size-inline{
+  display:grid;grid-template-columns:1fr 18px 1fr;gap:6px;align-items:center;
+}
+.field{
+  background:var(--field-bg);color:var(--acc-txt);border:var(--field-bd);
+  border-radius:var(--rfield);height:28px;padding:0 9px;font:inherit;font-size:12px;font-weight:600;
+  font-variant-numeric:tabular-nums;width:100%;outline:none;text-align:center;
+}
+.field:focus{box-shadow:0 0 0 2px var(--focus)}
+.res-x{text-align:center;color:var(--t2);font-size:12px}
+
+/* Tiroir dépliable discret pour réglages avancés */
+.adv-toggle{
+  border:0;background:transparent;color:var(--t2);font:inherit;font-size:12px;font-weight:500;
+  display:inline-flex;align-items:center;gap:6px;cursor:pointer;padding:2px 0;align-self:flex-start;
+}
+.adv-toggle:hover{color:var(--t)}
+.adv-box{
+  display:none;flex-direction:column;gap:8px;
+  background:var(--subcard);border-radius:var(--rc);padding:11px 12px;border:var(--bd-sub);
+}
+.adv-box.open{display:flex}
+.kv-row{display:flex;justify-content:space-between;align-items:center;font-size:12px;gap:8px}
+.kv-row span:first-child{color:var(--t2)}
+.kv-val{
+  background:var(--ctl);color:var(--t);padding:3px 9px;border-radius:var(--rc-sm);
+  font-size:11.5px;font-weight:500;cursor:pointer;border:0;font-family:inherit;
+}
+.kv-val:hover{background:var(--ctl-hover)}
+
+/* Pied de la colonne : nombre + bouton Créer */
+.gen-wrap{display:flex;flex-direction:column;gap:8px;padding-top:2px;flex:none}
+.gen-row{display:grid;grid-template-columns:auto 1fr;gap:9px;align-items:center}
+.var-pick{
+  height:40px;border:0;border-radius:var(--rc);background:var(--ctl);color:var(--t);
+  padding:0 12px;font:inherit;font-size:12.5px;font-weight:600;cursor:pointer;
+  font-variant-numeric:tabular-nums;display:inline-flex;align-items:center;gap:6px;
+}
+.var-pick:hover{background:var(--ctl-hover)}
+.btn-gen{
+  height:40px;border:0;border-radius:var(--rc);
+  background:var(--btn-main);color:var(--on-btn-main);
+  font:inherit;font-size:13.5px;font-weight:650;cursor:pointer;
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  transition:filter .14s;
+}
+.btn-gen:hover{filter:brightness(1.06)}
+.gen-sub{text-align:center;font-size:11.5px;color:var(--t2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* ---------- Zone principale : Résultats guidés & choix ---------- */
+.main{
+  padding:var(--pad-top) var(--pad-outer) var(--pad-outer) 0;display:flex;flex-direction:column;gap:14px;
+  overflow:hidden;background:var(--bg);
+}
+
+/* Barre d'outils de lecture & dégradation rétro en temps réel */
+.guide-bar{
+  background:var(--card);border:var(--bd-card);border-radius:var(--rb);
+  padding:10px 16px;display:flex;align-items:center;gap:12px;
+}
+.retro-group{display:flex;align-items:center;gap:8px}
+.retro-lbl{font-size:12px;font-weight:600;color:var(--t2);white-space:nowrap}
+.retro-seg{display:inline-flex;background:var(--ctl);border-radius:var(--rpill);padding:3px;gap:2px;height:30px;align-items:center}
+.retro-seg button{
+  border:0;background:transparent;color:var(--t2);font:inherit;font-size:11.5px;font-weight:500;
+  height:24px;padding:0 11px;border-radius:var(--rpill);cursor:pointer;transition:background .14s,color .14s;
+  white-space:nowrap;display:inline-flex;align-items:center;
+}
+.retro-seg button:hover{color:var(--t)}
+.retro-seg button.on{background:var(--acc);color:var(--onacc);font-weight:600}
+
+.view-tools{margin-left:auto;display:flex;align-items:center;gap:8px}
+.zoom-seg{display:inline-flex;background:var(--ctl);border-radius:var(--rpill);padding:3px;gap:2px;height:30px;align-items:center}
+.zoom-seg button{
+  border:0;background:transparent;color:var(--t2);font:inherit;font-size:11.5px;font-weight:600;
+  height:24px;padding:0 9px;border-radius:var(--rpill);cursor:pointer;font-variant-numeric:tabular-nums;
+  display:inline-flex;align-items:center;
+}
+.zoom-seg button.on{background:var(--acc);color:var(--onacc)}
+.btn{
+  border:0;background:var(--ctl);color:var(--t);font:inherit;font-size:12px;font-weight:500;
+  height:32px;padding:0 14px;border-radius:var(--rc);cursor:pointer;
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;
+  transition:background .14s;
+}
+.btn:hover{background:var(--ctl-hover)}
+.btn.pri{background:var(--acc);color:var(--onacc);font-weight:600}
+.btn.sm{height:30px;font-size:11.5px;padding:0 12px;border-radius:var(--rpill)}
+.btn.on{background:var(--acc);color:var(--onacc);font-weight:600}
+
+/* Grande grille 2x2 des 4 propositions */
+.variants{
+  flex:1;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;
+  gap:14px;min-height:0;
+}
+.vcard{
+  background:var(--card);border:var(--bd-card);border-radius:var(--rb);
+  padding:12px;display:flex;flex-direction:column;gap:10px;cursor:pointer;
+  transition:background .14s;min-height:0;
+}
+.vcard:hover{background:var(--card-hover)}
+.vcard.sel{background:var(--card-sel)}
+.vstage{
+  flex:1;min-height:0;border-radius:calc(var(--rb) - 4px);
+  background-color:var(--media-bg);
+  background-image:
+    linear-gradient(45deg,var(--chk) 25%,transparent 25%),
+    linear-gradient(-45deg,var(--chk) 25%,transparent 25%),
+    linear-gradient(45deg,transparent 75%,var(--chk) 75%),
+    linear-gradient(-45deg,transparent 75%,var(--chk) 75%);
+  background-size:16px 16px;
+  background-position:0 0,0 8px,8px -8px,-8px 0;
+  display:grid;place-items:center;position:relative;overflow:hidden;
+}
+.vstage.grid-on::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:
+    linear-gradient(to right,rgba(255,255,255,.10) 1px,transparent 1px),
+    linear-gradient(to bottom,rgba(255,255,255,.10) 1px,transparent 1px);
+  background-size:8px 8px;
+}
+.vstage canvas,.vstage img{image-rendering:pixelated;display:block}
+.vstage.chroma{background:#22b562 !important;background-image:none !important}
+.vstage canvas.hd-can{max-height:92%;max-width:92%;width:auto;height:auto;object-fit:contain}
+.vnum{
+  position:absolute;top:10px;left:10px;font-size:11px;font-weight:700;
+  padding:3px 9px;border-radius:var(--rpill);
+  background:rgba(19,19,22,.76);color:#f5f5f7;
+}
+.vpick{
+  position:absolute;top:10px;right:10px;font-size:11px;font-weight:650;
+  padding:3px 10px;border-radius:var(--rpill);
+  background:var(--ok-pill-bg);color:var(--ok-pill-ink);
+  display:none;align-items:center;gap:5px;
+}
+.vcard.sel .vpick{display:inline-flex}
+.vfoot{
+  display:flex;align-items:center;justify-content:space-between;font-size:12px;color:var(--t2);
+  padding:0 4px;
+}
+.vfoot b{color:var(--t);font-weight:600}
+
+/* Barre d'action simple en bas pour la proposition choisie */
+.action-bar{
+  background:var(--card);border:var(--bd-card);border-radius:var(--rb);
+  padding:12px 16px;display:flex;align-items:center;gap:14px;
+}
+.sel-summary{display:flex;flex-direction:column;gap:2px;min-width:0}
+.sel-summary b{font-size:13px;font-weight:650;white-space:nowrap}
+.sel-summary span{font-size:11.5px;color:var(--t2);font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pal-inline{display:flex;gap:3px;align-items:center;margin-left:6px}
+.sw{width:12px;height:12px;border-radius:3px}
+.action-btns{margin-left:auto;display:flex;gap:8px;align-items:center}
+
+/* ---------- Assistant guidé : Audit hôte / Modèles / Cloud / MCP ---------- */
+.scrim{
+  position:absolute;inset:0;background:var(--scrim-bg);
+  display:none;align-items:center;justify-content:center;z-index:20;
+}
+.scrim.open{display:flex}
+.sheet{
+  width:650px;max-height:700px;background:var(--sheet-bg);border:var(--bd-card);
+  border-radius:var(--rsheet);box-shadow:0 16px 40px rgba(0,0,0,.38);
+  padding:16px 18px;display:flex;flex-direction:column;gap:11px;overflow:hidden;
+}
+.sheet-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.sheet-head h2{font-size:15.5px;font-weight:700}
+.sheet-sub{font-size:12px;color:var(--t2);margin-top:2px}
+.seg4{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;background:var(--sheet-sub);padding:3px;border-radius:var(--rc);border:var(--bd-sub)}
+.seg4 button{
+  border:0;background:transparent;color:var(--t2);font:inherit;font-size:12px;font-weight:500;
+  height:28px;border-radius:var(--rc-sm);cursor:pointer;transition:background .14s,color .14s;
+}
+.seg4 button:hover{color:var(--t)}
+.seg4 button.on{background:var(--acc);color:var(--onacc);font-weight:600}
+.audit-hw{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.hw-card{
+  background:var(--sheet-sub);border:var(--bd-sub);border-radius:var(--rc);
+  padding:8px 10px;display:flex;flex-direction:column;gap:1px;
+}
+.hw-card span{font-size:10px;color:var(--t2);text-transform:uppercase;letter-spacing:.04em}
+.hw-card b{font-size:12.5px;font-weight:650;font-variant-numeric:tabular-nums}
+.sheet-body{display:flex;flex-direction:column;gap:7px;overflow-y:auto}
+.mrow{
+  background:var(--sheet-sub);border:var(--bd-sub);border-radius:var(--rc);
+  padding:8px 11px;display:grid;grid-template-columns:1fr auto auto;gap:10px;align-items:center;
+}
+.mrow-title{font-weight:600;font-size:12px;display:flex;align-items:center;gap:6px}
+.mrow-sub{font-size:11px;color:var(--t2);margin-top:1px}
+.mrow-size{font-size:11px;color:var(--t2);font-variant-numeric:tabular-nums;text-align:right}
+.badge{
+  font-size:10.5px;font-weight:600;padding:2px 7px;border-radius:var(--rpill);
+  background:var(--ctl);color:var(--t2);
+}
+.badge.ok{background:var(--ok-pill-bg);color:var(--ok-pill-ink)}
+.badge.warn{background:var(--p-peach,rgba(255,159,10,.18));color:var(--p-peach-ink,#ff9f0a)}
+.mcp-box{
+  background:var(--sheet-sub);border:var(--bd-sub);border-radius:var(--rc);
+  padding:9px 11px;display:flex;flex-direction:column;gap:7px;
+}
+.mcp-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.code-line{
+  background:var(--field-bg);color:var(--acc-txt);border-radius:var(--rfield);
+  padding:7px 10px;font:11.5px/1.35 ui-monospace,SFMono-Regular,Menlo,monospace;
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+}
+.code-line code{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sheet-foot{display:flex;justify-content:flex-end;gap:8px}
+
+/* =========================================================================
+   DESIGN 1 : FLAT ROUND (mat, arrondi, palette pastel, clair sable)
+   ========================================================================= */
+[data-d=round]{
+  --rw:calc(var(--rr)*1px + 4px);
+  --rb:calc(var(--rr)*1px);
+  --rsheet:calc(var(--rr)*1px + 6px);
+  --rc:calc(var(--rr)*.6px);
+  --rc-sm:calc(var(--rr)*.45px);
+  --rfield:calc(var(--rr)*.55px);
+  --rpill:999px;
+  --pad-outer:14px;
+  --pad-top:2px;
+  --pad-side:16px;
+  --sh:0 24px 60px rgba(0,0,0,.42);
+  --bd-bar:none;--bd-col:none;
+  --bd-card:0.5px solid var(--sep);--bd-sub:none;--field-bd:none;
+  --p-cyan:#7dd3e8;--p-cyan-ink:#092c36;
+  --p-mint:#8ee6ad;--p-mint-ink:#0e331c;
+  --p-lav:#b8a9ff;--p-lav-ink:#20164d;
+  --p-peach:#f9cf87;--p-peach-ink:#422804;
+}
+[data-d=round][data-th=sombre]{
+  --bg:#131316;--bar-bg:#131316;--side-bg:#131316;
+  --side-card:#232327;--card:#1c1c1f;--card-hover:#26262b;--card-sel:#2c2c31;
+  --subcard:#1c1c1f;--ctl:#2c2c31;--ctl-hover:#38383e;--field-bg:#161619;
+  --media-bg:#0c0c0e;--chk:rgba(255,255,255,.045);
+  --sep:rgba(255,255,255,.09);--border-strong:rgba(255,255,255,.18);
+  --t:#f5f5f7;--t2:#98989f;
+  --acc:#e8a257;--onacc:#1c1308;--acc-txt:#e8a257;--focus:#e8a257;
+  --btn-main:#e8a257;--on-btn-main:#1c1308;
+  --ok:#8ee6ad;--ok-pill-bg:#8ee6ad;--ok-pill-ink:#0e331c;
+  --brand-m:#e8a257;
+  --p-cyan:#7dd3e8;--p-cyan-ink:#092c36;
+  --p-mint:#8ee6ad;--p-mint-ink:#0e331c;
+  --p-lav:#e2a8f8;--p-lav-ink:#381147;
+  --p-peach:#b8a9ff;--p-peach-ink:#20164d;
+  --sheet-bg:#1c1c1f;--sheet-sub:#232327;--scrim-bg:rgba(0,0,0,.48);
+}
+[data-d=round][data-th=clair]{
+  --bg:#ece3d0;--bar-bg:#ece3d0;--side-bg:#ece3d0;
+  --side-card:#f7f1e3;--card:#f7f1e3;--card-hover:#efe6d1;--card-sel:#e1d6bd;
+  --subcard:#efe7d3;--ctl:#e1d6bd;--ctl-hover:#d6c8a8;--field-bg:#e6dcc4;
+  --media-bg:#e0d6be;--chk:rgba(43,38,25,.06);
+  --sep:rgba(43,38,25,.13);--border-strong:rgba(43,38,25,.26);
+  --t:#2b2619;--t2:#5c533d;
+  --acc:#d98c3c;--onacc:#1c1308;--acc-txt:#9c5814;--focus:#d98c3c;
+  --btn-main:#d98c3c;--on-btn-main:#1c1308;
+  --ok:#276038;--ok-pill-bg:#8ee6ad;--ok-pill-ink:#0e331c;
+  --brand-m:#b8681c;
+  --p-cyan:#63bed6;--p-cyan-ink:#092c36;
+  --p-mint:#72cf94;--p-mint-ink:#0e331c;
+  --p-lav:#cc8ce8;--p-lav-ink:#381147;
+  --p-peach:#9f8ef2;--p-peach-ink:#1b1245;
+  --sheet-bg:#f7f1e3;--sheet-sub:#efe7d3;--scrim-bg:rgba(43,38,25,.32);
+  --sh:0 24px 60px rgba(0,0,0,.22);
+}
+
+/* =========================================================================
+   DESIGN 2 : SOCLE STANDARD (plat, dense, champs angles droits, action ambre)
+   ========================================================================= */
+[data-d=socle]{
+  --rw:8px;--rb:4px;--rsheet:8px;--rc:4px;--rc-sm:3px;--rfield:0px;--rpill:4px;
+  --fs:12.5px;--pad-outer:12px;--pad-top:12px;--pad-side:2px;
+  --sh:0 22px 54px rgba(0,0,0,.5);
+  --bd-bar:1px solid var(--sep);--bd-col:1px solid var(--sep);
+  --bd-card:1px solid var(--sep);--bd-sub:1px solid var(--sep);--field-bd:none;
+}
+[data-d=socle][data-th=sombre]{
+  --bg:#131316;--bar-bg:#232327;--side-bg:#1c1c1f;
+  --side-card:transparent;--card:#1c1c1f;--card-hover:#26262b;--card-sel:#35353a;
+  --subcard:#232327;--ctl:#2c2c31;--ctl-hover:#38383e;--field-bg:#0c0c0e;
+  --media-bg:#0c0c0e;--chk:rgba(255,255,255,.04);
+  --sep:#303035;--border-strong:#404046;
+  --t:#f5f5f7;--t2:#98989f;
+  --acc:#c97f32;--onacc:#1c1308;--acc-txt:#e8a257;--focus:#e8a257;
+  --btn-main:#e8a257;--on-btn-main:#1c1308;
+  --ok:#30d158;--ok-pill-bg:#14391f;--ok-pill-ink:#86efac;
+  --brand-m:#e8a257;
+  --p-cyan:#e8a257;--p-cyan-ink:#1c1308;--p-mint:#e8a257;--p-mint-ink:#1c1308;
+  --p-lav:#e8a257;--p-lav-ink:#1c1308;--p-peach:#e8a257;--p-peach-ink:#1c1308;
+  --sheet-bg:#1c1c1f;--sheet-sub:#232327;--scrim-bg:rgba(0,0,0,.62);
+}
+[data-d=socle][data-th=clair]{
+  --bg:#ece3d0;--bar-bg:#f7f1e3;--side-bg:#f7f1e3;
+  --side-card:transparent;--card:#f7f1e3;--card-hover:#e6dbc0;--card-sel:#dbcdae;
+  --subcard:#efe7d3;--ctl:#e1d6bd;--ctl-hover:#d8cbae;--field-bg:#e6dcc4;
+  --media-bg:#e0d6be;--chk:rgba(43,38,25,.06);
+  --sep:#d6c9ab;--border-strong:#c0b08c;
+  --t:#2b2619;--t2:#5c533d;
+  --acc:#d98c3c;--onacc:#1c1308;--acc-txt:#9c5814;--focus:#d98c3c;
+  --btn-main:#e8a257;--on-btn-main:#1c1308;
+  --ok:#276038;--ok-pill-bg:#d9e6c9;--ok-pill-ink:#1f4a2c;
+  --brand-m:#b8681c;
+  --p-cyan:#d98c3c;--p-cyan-ink:#1c1308;--p-mint:#d98c3c;--p-mint-ink:#1c1308;
+  --p-lav:#d98c3c;--p-lav-ink:#1c1308;--p-peach:#d98c3c;--p-peach-ink:#1c1308;
+  --sheet-bg:#f7f1e3;--sheet-sub:#efe7d3;--scrim-bg:rgba(43,38,25,.38);
+  --sh:0 22px 54px rgba(0,0,0,.22);
+}
+[data-d=socle] .side-inner{border:0;border-radius:0}
+[data-d=socle] .main{padding:10px}
+[data-d=socle] .btn-gen{text-transform:uppercase;letter-spacing:.04em;font-size:12px}
+
+/* =========================================================================
+   DESIGN 3 : FLAT MAT (surfaces mates macOS, filets 0,5 px, accent bleu système)
+   ========================================================================= */
+[data-d=mat]{
+  --rw:13px;--rb:12px;--rsheet:20px;--rc:8px;--rc-sm:6px;--rfield:8px;--rpill:999px;
+  --pad-outer:14px;--pad-top:2px;--pad-side:16px;
+  --sh:0 22px 54px rgba(0,0,0,.42);
+  --bd-bar:none;--bd-col:none;
+  --bd-card:0.5px solid var(--sep);--bd-sub:0.5px solid var(--sep);--field-bd:0.5px solid var(--sep);
+}
+[data-d=mat][data-th=sombre]{
+  --bg:#131316;--bar-bg:#131316;--side-bg:#131316;
+  --side-card:#232327;--card:#1c1c1f;--card-hover:#26262b;--card-sel:#2c2c31;
+  --subcard:#1c1c1f;--ctl:rgba(255,255,255,.08);--ctl-hover:rgba(255,255,255,.14);--field-bg:#18181b;
+  --media-bg:#0c0c0e;--chk:rgba(255,255,255,.045);
+  --sep:rgba(255,255,255,.09);--border-strong:rgba(255,255,255,.18);
+  --t:#f5f5f7;--t2:rgba(235,235,245,.62);
+  --acc:#e8a257;--onacc:#1c1308;--acc-txt:#e8a257;--focus:#e8a257;
+  --btn-main:#e8a257;--on-btn-main:#1c1308;
+  --ok:#30d158;--ok-pill-bg:rgba(48,209,88,.18);--ok-pill-ink:#30d158;
+  --brand-m:#e8a257;
+  --p-cyan:#e8a257;--p-cyan-ink:#1c1308;--p-mint:#e8a257;--p-mint-ink:#1c1308;
+  --p-lav:#e8a257;--p-lav-ink:#1c1308;--p-peach:#e8a257;--p-peach-ink:#1c1308;
+  --sheet-bg:#2c2c31;--sheet-sub:#232327;--scrim-bg:rgba(0,0,0,.42);
+}
+[data-d=mat][data-th=clair]{
+  --bg:#ece3d0;--bar-bg:#ece3d0;--side-bg:#ece3d0;
+  --side-card:#f7f1e3;--card:#f7f1e3;--card-hover:#efe6d1;--card-sel:#e1d6bd;
+  --subcard:#efe7d3;--ctl:rgba(43,38,25,.07);--ctl-hover:rgba(43,38,25,.12);--field-bg:#fbf7ec;
+  --media-bg:#e0d6be;--chk:rgba(43,38,25,.06);
+  --sep:rgba(43,38,25,.13);--border-strong:rgba(43,38,25,.25);
+  --t:#2b2619;--t2:#5c533d;
+  --acc:#d98c3c;--onacc:#1c1308;--acc-txt:#9c5814;--focus:#d98c3c;
+  --btn-main:#d98c3c;--on-btn-main:#1c1308;
+  --ok:#276038;--ok-pill-bg:rgba(39,96,56,.14);--ok-pill-ink:#276038;
+  --brand-m:#b8681c;
+  --p-cyan:#d98c3c;--p-cyan-ink:#1c1308;--p-mint:#d98c3c;--p-mint-ink:#1c1308;
+  --p-lav:#d98c3c;--p-lav-ink:#1c1308;--p-peach:#d98c3c;--p-peach-ink:#1c1308;
+  --sheet-bg:#fbf7ec;--sheet-sub:#efe7d3;--scrim-bg:rgba(43,38,25,.28);
+  --sh:0 22px 54px rgba(0,0,0,.2);
+}
+</style>
+</head>
+<body>
+
+<div class="top">
+  <h1><span class="m">m</span>PIXELS — Maquettes comparatives</h1>
+  <span class="sub">Approche guidée, simple et commune à tous les modules · options avancées repliées par défaut</span>
+</div>
+
+<nav class="tabs" id="tabs">
+  <button data-d="round" class="on">Flat Round</button>
+  <button data-d="socle">Socle standard</button>
+  <button data-d="mat">Flat Mat</button>
+</nav>
+
+<div class="tools" id="tools">
+  <span class="seg" id="seg">
+    <button data-th="sombre" class="on">Sombre</button>
+    <button data-th="clair">Clair sable</button>
+  </span>
+  <label class="rad" for="rr">Arrondis</label>
+  <input class="rad" type="range" id="rr" min="0" max="28" value="16">
+  <output class="rad" id="rrv">16</output>
+  <span class="seg rad" id="presets">
+    <button data-v="0">Carré</button>
+    <button data-v="8">Doux</button>
+    <button data-v="16" class="on">Rond</button>
+    <button data-v="24">Très rond</button>
+  </span>
+</div>
+
+<div class="legend" id="legend"></div>
+
+<div class="stage">
+  <div class="win" id="win" data-d="round" data-th="sombre">
+
+    <!-- Barre de titre compacte 36 px -->
+    <header class="bar">
+      <div class="lights"><i></i><i></i><i></i></div>
+      <div class="brand"><span class="m">m</span>PIXELS</div>
+      <div class="engines" id="engines">
+        <button class="eng on" data-eng="pixel">Pixel Art 90–2000</button>
+        <button class="eng" data-eng="bd">Ligne claire</button>
+        <button class="eng" data-eng="vec">Vecteur plat</button>
+        <button class="eng add" title="Ajouter un autre style / module">
+          <svg class="ico-svg sm" viewBox="0 0 16 16"><path d="M8 3.5v9M3.5 8h9"/></svg>Style
+        </button>
+      </div>
+      <div class="bar-right">
+        <button class="pill-bar">Le Seau de Rivebois <svg class="ico-svg sm" viewBox="0 0 16 16"><path d="M4.5 6.5L8 10l3.5-3.5"/></svg></button>
+        <button class="pill-bar" id="openSystem" title="Audit du Mac, modèles locaux, Cloud et connexion Agent MCP / CLI">
+          <span class="status-dot"></span><span id="backendLabel">Prêt · Local</span>
+          <svg class="ico-svg sm" viewBox="0 0 16 16"><path d="M4.5 6.5L8 10l3.5-3.5"/></svg>
+        </button>
+        <button class="icon-btn" id="openSettings" title="Réglages">
+          <svg class="ico-svg" viewBox="0 0 16 16"><path d="M2.5 5h11M2.5 11h11"/><circle cx="5.5" cy="5" r="1.7" fill="var(--ctl)"/><circle cx="10.5" cy="11" r="1.7" fill="var(--ctl)"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Colonne gauche : Guide pas-à-pas simple, commun à tous les modules -->
+    <aside class="side">
+      <div class="side-inner">
+
+        <div class="step-block">
+          <div class="step-h"><span class="step-num">1</span>Que voulez-vous créer ?</div>
+          <div class="grid-2x2" id="assetTypes">
+            <button class="pill cat-cyan" data-type="decor">Décor</button>
+            <button class="pill cat-mint" data-type="sprite">Personnage</button>
+            <button class="pill cat-lav" data-type="objet">Objet / Icône</button>
+            <button class="pill cat-peach on" data-type="portrait">Portrait</button>
+          </div>
+        </div>
+
+        <div class="step-block step-grow">
+          <div class="step-h">
+            <span class="step-num">2</span>Décrivez votre idée
+            <button class="idea-expand" id="ideaExpand" title="Agrandir ou réduire la zone de description">
+              <svg class="ico-svg sm" viewBox="0 0 16 16"><path d="M10 2.5h3.5V6M6 13.5H2.5V10M13.5 2.5L9.5 6.5M2.5 13.5l4-4"/></svg>
+              <span>Agrandir</span>
+            </button>
+          </div>
+          <textarea class="idea-box" id="ideaBox" aria-label="Décrivez votre idée">Portrait de face d'un noble souriant (barbe de trois jours, cheveux châtains), manteau de velours prune brodé d'argent, col de fourrure et broche saphir.</textarea>
+          <div class="quick-ideas">
+            <button class="qchip" data-type="portrait" data-idea="Portrait de face d'un noble souriant (barbe de trois jours, cheveux châtains), manteau de velours prune brodé d'argent, col de fourrure et broche saphir.">Portrait HD</button>
+            <button class="qchip" data-type="objet" data-idea="Botte en cuir médiévale nordique à boucles en laiton, posée de trois-quarts, légères étincelles dorées.">Botte cuir</button>
+            <button class="qchip" data-type="decor" data-idea="Rue principale d'un village nordique au coucher du soleil, maisons à colombages et pont de pierre.">Décor village</button>
+          </div>
+        </div>
+
+        <div class="step-block">
+          <div class="step-h"><span class="step-num">3</span>Images d'inspiration <span class="step-opt">Facultatif</span></div>
+          <div class="refs">
+            <div class="ref-item" title="Visage de référence">
+              <div class="ref-thumb"><img src="samples/hd_b_green.png" alt="Visage" style="width:100%;height:100%;object-fit:cover;image-rendering:pixelated"></div>
+              <span class="ref-lbl">Visage</span>
+            </div>
+            <div class="ref-item" title="Modèle de style">
+              <div class="ref-thumb"><canvas id="ref1" width="24" height="24"></canvas></div>
+              <span class="ref-lbl">Style 90s</span>
+            </div>
+            <div class="ref-item" title="Palette de couleurs">
+              <div class="ref-thumb"><canvas id="ref3" width="24" height="24"></canvas></div>
+              <span class="ref-lbl">Palette</span>
+            </div>
+            <button class="ref-add" title="Glissez une ou plusieurs images ici">
+              <svg class="ico-svg lg" viewBox="0 0 16 16"><path d="M8 3.5v9M3.5 8h9"/></svg>
+              <span>Ajouter</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="step-block">
+          <div class="step-h"><span class="step-num">4</span>Format de sortie <span class="step-opt" id="sizeLabel">1024 × 1024 px</span></div>
+          <div class="decor-ratio" id="decorRatioBox">
+            <div class="grid-2" id="decorRatio">
+              <button class="pill sm" data-ratio="4:3">Format 4/3</button>
+              <button class="pill sm on" data-ratio="16:9">Format 16/9</button>
+            </div>
+          </div>
+          <div class="decor-ratio show" id="bgModeBox">
+            <div class="grid-2" id="bgMode">
+              <button class="pill sm on" data-bg="transparent">Transparent (PNG)</button>
+              <button class="pill sm" data-bg="green">Fond vert (détourage)</button>
+            </div>
+          </div>
+          <div class="grid-3" id="resPresets">
+            <button class="pill sm" data-w="512" data-h="512">512</button>
+            <button class="pill sm on" data-w="1024" data-h="1024">1024</button>
+            <button class="pill sm" data-w="2048" data-h="2048">2048</button>
+          </div>
+        </div>
+
+        <!-- Options avancées & dimensions libres, repliées par défaut -->
+        <button class="adv-toggle" id="advToggle">
+          <svg class="ico-svg sm" viewBox="0 0 16 16"><path d="M6 3.5L10.5 8 6 12.5"/></svg>
+          <span>Options avancées (<span id="advModName">Pixel Art 90–2000</span>)</span>
+        </button>
+        <div class="adv-box" id="advBox">
+          <div class="size-inline">
+            <input class="field" id="resW" value="1024" aria-label="Largeur en pixels">
+            <span class="res-x">×</span>
+            <input class="field" id="resH" value="1024" aria-label="Hauteur en pixels">
+          </div>
+          <div class="kv-row"><span id="exL1">Base générée</span><button class="kv-val" id="kvPal">Pixel Art HD (toujours)</button></div>
+          <div class="kv-row"><span id="exL2">Couleurs filtre</span><button class="kv-val" id="kvDith">Original (128+ coul.)</button></div>
+          <div class="kv-row"><span id="exL3">Tramage rétro</span><button class="kv-val" id="kvOut">Aucun (net)</button></div>
+          <div class="kv-row"><span id="exL4">Fond export</span><button class="kv-val" id="kvBg">Transparent natif (PNG)</button></div>
+        </div>
+
+        <div class="gen-wrap">
+          <div class="gen-row">
+            <button class="var-pick" id="varCycle" title="Cliquer pour changer le nombre de propositions">
+              <span id="varLabel">4 choix</span>
+              <svg class="ico-svg sm" viewBox="0 0 16 16"><path d="M4.5 6.5L8 10l3.5-3.5"/></svg>
+            </button>
+            <button class="btn-gen" id="btnGen">Créer 4 propositions</button>
+          </div>
+          <div class="gen-sub" id="genSub">Gratuit sur votre Mac · ~45 s · calcul local</div>
+        </div>
+
+      </div>
+    </aside>
+
+    <!-- Zone principale : Grande planche de choix aérée -->
+    <main class="main">
+      <div class="guide-bar">
+        <div class="retro-group">
+          <span class="retro-lbl">Rendu rétro :</span>
+          <div class="retro-seg" id="finLevels">
+            <button data-fin="hd" class="on">Master HD</button>
+            <button data-fin="svga">SVGA 98</button>
+            <button data-fin="vga">VGA 92</button>
+            <button data-fin="oldie">8-bit</button>
+          </div>
+        </div>
+        <div class="view-tools">
+          <button class="btn sm" id="toggleGrid">Grille</button>
+          <div class="zoom-seg" id="zoomSeg">
+            <button data-z="1" class="on">Ajusté</button>
+            <button data-z="2">×2</button>
+            <button data-z="4">×4</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="variants" id="variants">
+        <article class="vcard" data-idx="0">
+          <div class="vstage">
+            <span class="vnum">Proposition A</span>
+            <span class="vpick"><svg class="ico-svg sm" viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-6.5"/></svg>Choisie</span>
+            <canvas class="hd-can" width="256" height="256"></canvas>
+            <canvas class="vcan" width="32" height="32" style="display:none"></canvas>
+          </div>
+          <div class="vfoot"><span class="vdesc"><b>Velours bleu nuit</b> · reflets froids</span><span class="vcols">Master HD</span></div>
+        </article>
+        <article class="vcard sel" data-idx="1">
+          <div class="vstage">
+            <span class="vnum">Proposition B</span>
+            <span class="vpick"><svg class="ico-svg sm" viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-6.5"/></svg>Choisie</span>
+            <canvas class="hd-can" width="256" height="256"></canvas>
+            <canvas class="vcan" width="32" height="32" style="display:none"></canvas>
+          </div>
+          <div class="vfoot"><span class="vdesc"><b>Velours prune</b> · broderie argent</span><span class="vcols">Master HD</span></div>
+        </article>
+        <article class="vcard" data-idx="2">
+          <div class="vstage">
+            <span class="vnum">Proposition C</span>
+            <span class="vpick"><svg class="ico-svg sm" viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-6.5"/></svg>Choisie</span>
+            <canvas class="hd-can" width="256" height="256"></canvas>
+            <canvas class="vcan" width="32" height="32" style="display:none"></canvas>
+          </div>
+          <div class="vfoot"><span class="vdesc"><b>Velours cramoisi</b> · lumière chaude</span><span class="vcols">Master HD</span></div>
+        </article>
+        <article class="vcard" data-idx="3">
+          <div class="vstage">
+            <span class="vnum">Proposition D</span>
+            <span class="vpick"><svg class="ico-svg sm" viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-6.5"/></svg>Choisie</span>
+            <canvas class="hd-can" width="256" height="256"></canvas>
+            <canvas class="vcan" width="32" height="32" style="display:none"></canvas>
+          </div>
+          <div class="vfoot"><span class="vdesc"><b>Ardoise royale</b> · fourrure claire</span><span class="vcols">Master HD</span></div>
+        </article>
+      </div>
+
+      <div class="action-bar">
+        <div class="sel-summary">
+          <b id="selTitle">Proposition B choisie</b>
+          <span id="selMeta">1024 × 1024 px · Master HD · PNG transparent</span>
+        </div>
+        <div class="pal-inline" id="palInline" title="Couleurs principales de cette proposition"></div>
+        <div class="action-btns">
+          <button class="btn">4 variantes comme celle-ci</button>
+          <button class="btn pri" style="height:34px;padding:0 16px">Exporter (.PNG)</button>
+        </div>
+      </div>
+    </main>
+
+    <!-- Assistant système : Audit hôte, Modèles locaux, Cloud & Agent MCP/CLI -->
+    <div class="scrim" id="scrim">
+      <div class="sheet" role="dialog" aria-label="Audit système, modèles et connexion agent">
+        <div class="sheet-head">
+          <div>
+            <h2>Moteur de création & connexion agent</h2>
+            <div class="sheet-sub">mPIXELS vérifie votre Mac pour réutiliser vos outils existants, ou vous guide pour installer ce qui manque.</div>
+          </div>
+          <button class="icon-btn" id="closeSheet" title="Fermer">
+            <svg class="ico-svg" viewBox="0 0 16 16"><path d="M4 4l8 8M12 4l-8 8"/></svg>
+          </button>
+        </div>
+
+        <div class="seg4" id="execMode">
+          <button data-m="audit" class="on">Audit du Mac</button>
+          <button data-m="local">Modèles locaux</button>
+          <button data-m="cloud">Services Cloud</button>
+          <button data-m="agent">Agent / MCP</button>
+        </div>
+
+        <div class="sheet-body" id="sheetBody"></div>
+
+        <div class="mcp-box">
+          <div class="mcp-top">
+            <div>
+              <div class="mrow-title">Pilotage par agent (MCP & CLI) <span class="badge ok">Prêt</span></div>
+              <div class="mrow-sub">Connectez mPIXELS à Claude, Antigravity ou vos scripts en un clic.</div>
+            </div>
+            <button class="btn sm">Copier config MCP</button>
+          </div>
+          <div class="code-line">
+            <code>mpixels-cli generate --module pixel-90s --size 64x64 --variants 4 --ref ref1.png</code>
+            <button class="kv-val">Copier</button>
+          </div>
+        </div>
+
+        <div class="sheet-foot">
+          <button class="btn" id="cancelSheet">Fermer</button>
+          <button class="btn pri" id="saveSheet">Appliquer</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+const win = document.getElementById('win');
+const rr = document.getElementById('rr');
+const rrv = document.getElementById('rrv');
+const leg = document.getElementById('legend');
+
+const LEGENDS = {
+  round: 'Flat Round : mat, arrondi, accent ambre. Utilisez le curseur pour régler les arrondis.',
+  socle: 'Socle standard : plat, dense, champs à angles droits, filets 1 px, accent ambre. Sombre et clair sable.',
+  mat:   'Flat Mat : surfaces mates façon macOS (modèle SOCiALS), filets fins 0,5 px, accent ambre. Sombre et clair sable.'
+};
+
+function setDesign(d) {
+  win.dataset.d = d;
+  document.querySelectorAll('#tabs button').forEach(b => b.classList.toggle('on', b.dataset.d === d));
+  document.querySelectorAll('.rad').forEach(e => e.style.display = d === 'round' ? '' : 'none');
+  leg.textContent = LEGENDS[d];
+}
+document.querySelectorAll('#tabs button').forEach(b => b.onclick = () => setDesign(b.dataset.d));
+
+function setRad(v) {
+  document.documentElement.style.setProperty('--rr', v);
+  win.style.setProperty('--rr', v);
+  rr.value = v;
+  rrv.textContent = v;
+  document.querySelectorAll('#presets button').forEach(b => b.classList.toggle('on', +b.dataset.v === +v));
+}
+rr.oninput = () => setRad(rr.value);
+document.querySelectorAll('#presets button').forEach(b => b.onclick = () => setRad(b.dataset.v));
+
+document.querySelectorAll('#seg button').forEach(b => b.onclick = () => {
+  win.dataset.th = b.dataset.th;
+  document.querySelectorAll('#seg button').forEach(x => x.classList.toggle('on', x === b));
+});
+
+/* ---------- 4 variantes pixel-art authentiques ---------- */
+const VARIANTS = [
+  { name:'A', cols:26, pal:['#1a0e14','#3b211a','#5e3528','#854d38','#ad6b4e','#d9986c','#e8b944','#fff099','#4a4e57','#7a8291','#b5c0d0','#68d8d6','#ffffff','#2d1812'] },
+  { name:'B', cols:28, pal:['#1c0f16','#4c2314','#7d3b1e','#b35a2b','#db7f3e','#f2ae63','#f7c948','#fff6b3','#524743','#85766e','#c2b5aa','#ffdf6b','#ffffff','#36170d'] },
+  { name:'C', cols:30, pal:['#191018','#3a241f','#633f32','#8f5e48','#ba8264','#e0b394','#e5b73b','#ffef9e','#a89d92','#d4cabe','#f2ece4','#84c2ff','#ffffff','#2b1a16'] },
+  { name:'D', cols:25, pal:['#141016','#302624','#52413a','#755d52','#997c6d','#bfa290','#d9a738','#f5df8c','#3b434d','#657282','#9aa9bd','#8ee6ad','#ffffff','#241b19'] }
+];
+
+function drawBoot(canvas, vIdx, scalePx) {
+  const p = VARIANTS[vIdx].pal;
+  const ctx = canvas.getContext('2d');
+  ctx.clearRect(0, 0, 32, 32);
+  const px = (x, y, c) => { ctx.fillStyle = c; ctx.fillRect(x, y, 1, 1); };
+  const rect = (x, y, w, h, c) => { ctx.fillStyle = c; ctx.fillRect(x, y, w, h); };
+
+  rect(9, 5, 10, 14, p[2]); rect(10, 6, 8, 12, p[3]); rect(11, 7, 4, 10, p[4]); rect(12, 7, 2, 8, p[5]);
+  if (vIdx === 2) { rect(8, 5, 12, 4, p[8]); rect(9, 5, 10, 3, p[9]); rect(10, 6, 6, 2, p[10]); }
+  else { rect(8, 5, 12, 3, p[1]); rect(9, 5, 10, 2, p[3]); rect(10, 5, 5, 1, p[5]); }
+  rect(9, 18, 15, 6, p[2]); rect(10, 18, 13, 5, p[3]); rect(12, 18, 9, 3, p[4]); rect(14, 19, 5, 2, p[5]);
+  rect(22, 20, 3, 4, p[2]); rect(23, 21, 2, 2, p[3]);
+  rect(8, 24, 17, 3, p[1]); rect(9, 25, 5, 2, p[8]); rect(15, 25, 10, 2, p[9]);
+  if (vIdx === 3) { rect(9, 25, 16, 2, p[9]); rect(16, 25, 8, 1, p[10]); }
+  rect(9, 11, 10, 2, p[13]); rect(15, 10, 4, 4, p[6]); rect(16, 11, 2, 2, p[7]);
+  rect(9, 16, 10, 2, p[13]); rect(15, 15, 4, 4, p[6]); rect(16, 16, 2, 2, p[7]);
+  rect(11, 14, 4, 1, p[1]); rect(17, 21, 3, 1, p[1]);
+
+  const sp = vIdx === 1 ? [[5,8],[24,7],[26,15],[6,19]]
+           : vIdx === 0 ? [[6,10],[25,11]]
+           : vIdx === 2 ? [[5,12],[24,8],[26,17]]
+           : [[6,15],[25,12]];
+  sp.forEach(([sx, sy]) => {
+    px(sx, sy, p[12]);
+    px(sx-1, sy, p[11]); px(sx+1, sy, p[11]); px(sx, sy-1, p[11]); px(sx, sy+1, p[11]);
+  });
+
+  const copy = new Uint8ClampedArray(ctx.getImageData(0, 0, 32, 32).data);
+  const has = (x, y) => x >= 0 && y >= 0 && x < 32 && y < 32 && copy[(y * 32 + x) * 4 + 3] > 0;
+  for (let y = 0; y < 32; y++) for (let x = 0; x < 32; x++) {
+    if (copy[(y * 32 + x) * 4 + 3] === 0 && (has(x+1,y)||has(x-1,y)||has(x,y+1)||has(x,y-1))) {
+      ctx.fillStyle = p[0]; ctx.fillRect(x, y, 1, 1);
+    }
+  }
+  canvas.style.width = (32 * scalePx) + 'px';
+  canvas.style.height = (32 * scalePx) + 'px';
+}
+
+const HD_VARIANTS = [
+  { name:'A', desc:'<b>Velours bleu nuit</b> · reflets froids', cols:118, pal:['#121626','#223052','#3a4e7a','#8d735b','#bfa182','#e2b695','#c58868','#6a4636'] },
+  { name:'B', desc:'<b>Velours prune</b> · broderie argent', cols:124, pal:['#1e0a1a','#421232','#682148','#96785e','#c4a484','#e5b896','#c88968','#5b3c2d'] },
+  { name:'C', desc:'<b>Velours cramoisi</b> · lumière chaude', cols:120, pal:['#260c12','#5c1822','#872630','#9c7c5e','#cca986','#eab994','#cc8b68','#5e3c2c'] },
+  { name:'D', desc:'<b>Ardoise royale</b> · fourrure claire', cols:112, pal:['#181c24','#323946','#505a6c','#998068','#cab094','#dfb596','#bf8668','#543a2e'] }
+];
+
+function drawRefs() {
+  const c1 = document.getElementById('ref1').getContext('2d');
+  c1.fillStyle='#2d4a6e'; c1.fillRect(0,0,24,12); c1.fillStyle='#e08a4b'; c1.fillRect(0,8,24,4);
+  c1.fillStyle='#4f6b3a'; c1.fillRect(0,12,24,12); c1.fillStyle='#6b4226'; c1.fillRect(4,9,10,9);
+  c1.fillStyle='#c48f3e'; c1.fillRect(3,7,12,3); c1.fillStyle='#ffd966'; c1.fillRect(7,12,3,3);
+  const c3 = document.getElementById('ref3').getContext('2d');
+  ['#1e0a1a','#421232','#682148','#96785e','#c4a484','#e5b896','#c88968','#5b3c2d',
+   '#2458a8','#4d8be0','#d9b658','#fff0a6','#3a2418','#6a4636','#22b562','#f5f5f7'].forEach((col,i)=>{
+    c3.fillStyle=col; c3.fillRect((i%4)*6,Math.floor(i/4)*6,6,6);
+  });
+}
+
+let currentZoom = 1;
+let selectedIdx = 1;
+let varN = 4;
+let previewKind = 'portrait'; // 'portrait' | 'objet' | 'decor'
+let decorRatio = '16:9';      // '4:3' | '16:9'
+let bgMode = 'transparent';   // 'transparent' | 'green'
+let retroFilter = 'hd';       // 'hd' | 'svga' | 'vga' | 'oldie'
+
+const RETRO_SPECS = {
+  hd:    { label:'Master HD',    grid:256, levels:0,  dither:0,   tag:'Master HD',        pal:'Original (128+ coul.)', dith:'Aucun (net)' },
+  svga:  { label:'SVGA 98',      grid:128, levels:12, dither:0,   tag:'SVGA 98 · filtre', pal:'64 couleurs',           dith:'Aucun (net)' },
+  vga:   { label:'VGA 92',       grid:80,  levels:7,  dither:10,  tag:'VGA 92 · filtre',  pal:'32 couleurs',           dith:'Bayer 2×2 doux' },
+  oldie: { label:'8-bit Oldie',  grid:48,  levels:4,  dither:24,  tag:'8-bit · filtre',   pal:'16 couleurs',           dith:'Bayer 4×4' }
+};
+
+/* Chargement des 4 masters HD pour appliquer la dégradation rétro en temps réel */
+const HD_IMGS = ['samples/hd_a.png','samples/hd_b.png','samples/hd_c.png','samples/hd_d.png'].map(src => {
+  const im = new Image();
+  im.src = src;
+  im.onload = () => renderAll();
+  return im;
+});
+
+const BAYER4 = [
+  [0,8,2,10],[12,4,14,6],[3,11,1,9],[15,7,13,5]
+];
+
+function drawHDWithRetro(canvas, img, filterKey) {
+  if (!img.complete || !img.naturalWidth) return;
+  const spec = RETRO_SPECS[filterKey] || RETRO_SPECS.hd;
+  const g = spec.grid;
+  const ctx = canvas.getContext('2d');
+  ctx.imageSmoothingEnabled = false;
+  ctx.clearRect(0, 0, 256, 256);
+
+  if (filterKey === 'hd') {
+    ctx.drawImage(img, 0, 0, 256, 256);
+    return;
+  }
+
+  // 1. Réduction à la grille cible (pixelation nette)
+  const off = document.createElement('canvas');
+  off.width = g; off.height = g;
+  const octx = off.getContext('2d');
+  octx.imageSmoothingEnabled = true;
+  octx.imageSmoothingQuality = 'high';
+  octx.drawImage(img, 0, 0, g, g);
+
+  // 2. Quantification + tramage Bayer ordonné (style oldie authentique)
+  const id = octx.getImageData(0, 0, g, g);
+  const d = id.data;
+  const step = 255 / Math.max(1, spec.levels - 1);
+  for (let y = 0; y < g; y++) {
+    for (let x = 0; x < g; x++) {
+      const i = (y * g + x) * 4;
+      if (d[i + 3] < 140) { d[i + 3] = 0; continue; }
+      d[i + 3] = 255;
+      const b = spec.dither ? ((BAYER4[y & 3][x & 3] / 16 - 0.5) * spec.dither) : 0;
+      for (let c = 0; c < 3; c++) {
+        const v = Math.max(0, Math.min(255, d[i + c] + b));
+        d[i + c] = Math.round(v / step) * step;
+      }
+    }
+  }
+  octx.putImageData(id, 0, 0);
+
+  // 3. Affichage agrandi sans lissage (pixels carrés nets)
+  ctx.drawImage(off, 0, 0, 256, 256);
+}
+
+function drawDecorPreview(canvas, vIdx, ratio, filterKey) {
+  const is169 = ratio === '16:9';
+  const cw = 320, ch = is169 ? 180 : 240;
+  canvas.width = cw; canvas.height = ch;
+  const ctx = canvas.getContext('2d');
+  ctx.imageSmoothingEnabled = false;
+
+  const themes = [
+    { sky:['#1b2e4d','#355882','#8a5c6c','#e29a62'], mount:'#2d3c54', grass:'#3c5933', road:'#7d634b', wood:'#5e3a24', roof:'#9c6f34', win:'#ffe380', desc:'<b>Coucher doré</b> · brume douce' },
+    { sky:['#192b4a','#2f507a','#7d4f63','#e88b4f'], mount:'#28374f', grass:'#446338', road:'#876a4f', wood:'#663d24', roof:'#b88339', win:'#ffd966', desc:'<b>Crépuscule nordique</b> · chaud' },
+    { sky:['#0f1c33','#1e3759','#33567d','#5a7fa3'], mount:'#1c2b40', grass:'#294235', road:'#5c5852', wood:'#423229', roof:'#6e5c45', win:'#ffd166', desc:'<b>Nuit bleue</b> · torches vives' },
+    { sky:['#2b4a6e','#4c79a6','#8cb5d9','#cfe3f2'], mount:'#4e6882', grass:'#587a42', road:'#9c8266', wood:'#73492c', roof:'#b88b48', win:'#fff4bd', desc:'<b>Matin clair</b> · air frais' }
+  ];
+  const t = themes[vIdx];
+
+  // Grille cible selon le filtre de dégradation
+  const scaleDiv = filterKey === 'hd' ? 2 : filterKey === 'svga' ? 3 : filterKey === 'vga' ? 4 : 6;
+  const gw = Math.round(cw / scaleDiv), gh = Math.round(ch / scaleDiv);
+  const off = document.createElement('canvas');
+  off.width = gw; off.height = gh;
+  const o = off.getContext('2d');
+
+  // Ciel en bandes pixel nettes
+  const hSky = Math.round(gh * 0.56);
+  t.sky.forEach((c, idx) => {
+    o.fillStyle = c;
+    const y0 = Math.round(hSky * idx / t.sky.length);
+    const y1 = Math.round(hSky * (idx + 1) / t.sky.length) + 1;
+    o.fillRect(0, y0, gw, y1 - y0);
+  });
+  // Montagnes au loin
+  o.fillStyle = t.mount;
+  for (let x = 0; x < gw; x++) {
+    const mh = Math.round(gh * 0.14 + Math.sin(x * 0.08 + vIdx) * gh * 0.06 + Math.cos(x * 0.19) * gh * 0.03);
+    o.fillRect(x, hSky - mh, 1, mh + 2);
+  }
+  // Prairie + chemin de terre en perspective
+  o.fillStyle = t.grass; o.fillRect(0, hSky, gw, gh - hSky);
+  o.fillStyle = t.road;
+  for (let y = hSky; y < gh; y++) {
+    const f = (y - hSky) / Math.max(1, gh - hSky);
+    const rw = Math.round(gw * (0.10 + f * 0.44));
+    o.fillRect(Math.round((gw - rw) / 2), y, rw, 1);
+  }
+  // Maison nordique gauche
+  const hx = Math.round(gw * 0.08), hw = Math.round(gw * 0.28), hh = Math.round(gh * 0.30);
+  const hy = hSky - Math.round(hh * 0.45);
+  o.fillStyle = t.wood; o.fillRect(hx, hy, hw, hh);
+  o.fillStyle = t.roof; o.fillRect(hx - 2, hy - Math.round(hh * 0.35), hw + 4, Math.round(hh * 0.38));
+  o.fillStyle = t.win;  o.fillRect(hx + Math.round(hw * 0.25), hy + Math.round(hh * 0.3), Math.max(3, Math.round(hw * 0.22)), Math.max(3, Math.round(hh * 0.28)));
+  // Maison droite
+  const hx2 = Math.round(gw * 0.68), hw2 = Math.round(gw * 0.24), hh2 = Math.round(gh * 0.25);
+  const hy2 = hSky - Math.round(hh2 * 0.4);
+  o.fillStyle = t.wood; o.fillRect(hx2, hy2, hw2, hh2);
+  o.fillStyle = t.roof; o.fillRect(hx2 - 2, hy2 - Math.round(hh2 * 0.35), hw2 + 4, Math.round(hh2 * 0.38));
+  o.fillStyle = t.win;  o.fillRect(hx2 + Math.round(hw2 * 0.4), hy2 + Math.round(hh2 * 0.3), Math.max(3, Math.round(hw2 * 0.22)), Math.max(3, Math.round(hh2 * 0.28)));
+
+  ctx.clearRect(0, 0, cw, ch);
+  ctx.drawImage(off, 0, 0, cw, ch);
+  return t.desc;
+}
+
+function updateSelectionBar() {
+  const isHD = previewKind === 'portrait';
+  const isDecor = previewKind === 'decor';
+  const v = isHD ? HD_VARIANTS[selectedIdx] : VARIANTS[selectedIdx];
+  const spec = RETRO_SPECS[retroFilter];
+  const w = document.getElementById('resW').value;
+  const h = document.getElementById('resH').value;
+  const isGreen = !isDecor && bgMode === 'green';
+  document.querySelectorAll('.vstage').forEach(s => s.classList.toggle('chroma', isGreen));
+  document.getElementById('selTitle').textContent = 'Proposition ' + v.name + ' choisie';
+  document.getElementById('selMeta').textContent =
+    w + ' × ' + h + ' px' + (isDecor ? ' (' + decorRatio + ')' : '') + ' · ' + spec.label +
+    (isDecor ? ' · plein cadre' : (isGreen ? ' · PNG fond vert' : ' · PNG transparent'));
+  document.getElementById('kvBg').textContent = isDecor ? 'Plein cadre (sans alpha)' : (isGreen ? 'Vert chroma #22B562' : 'Transparent natif (PNG)');
+  const pal = document.getElementById('palInline');
+  pal.innerHTML = '';
+  (isHD ? v.pal : v.pal.slice(1, 9)).forEach(hex => {
+    const s = document.createElement('span'); s.className = 'sw'; s.style.background = hex; pal.appendChild(s);
+  });
+}
+
+function renderAll() {
+  const isHD = previewKind === 'portrait';
+  const isDecor = previewKind === 'decor';
+  const spec = RETRO_SPECS[retroFilter];
+  document.querySelectorAll('.vcard').forEach((card, i) => {
+    const hcan = card.querySelector('.hd-can');
+    const can = card.querySelector('.vcan');
+    const desc = card.querySelector('.vdesc');
+    const cols = card.querySelector('.vcols');
+    if (isDecor) {
+      hcan.style.display = 'block';
+      can.style.display = 'none';
+      const dTxt = drawDecorPreview(hcan, i, decorRatio, retroFilter);
+      hcan.style.transform = currentZoom === 1 ? '' : 'scale(' + currentZoom + ')';
+      desc.innerHTML = dTxt;
+      cols.textContent = decorRatio + ' · ' + spec.tag;
+    } else if (isHD) {
+      hcan.width = 256; hcan.height = 256;
+      hcan.style.display = 'block';
+      can.style.display = 'none';
+      drawHDWithRetro(hcan, HD_IMGS[i], retroFilter);
+      hcan.style.transform = currentZoom === 1 ? '' : 'scale(' + currentZoom + ')';
+      desc.innerHTML = HD_VARIANTS[i].desc;
+      cols.textContent = spec.tag;
+    } else {
+      hcan.style.display = 'none';
+      can.style.display = 'block';
+      drawBoot(can, i, currentZoom === 1 ? 4 : currentZoom * 2);
+      const labels = ['<b>Cuir foncé</b> · boucle or','<b>Cuir chaud</b> · étincelles','<b>Bord fourrure</b> · laiton','<b>Cuir usé</b> · semelle fer'];
+      desc.innerHTML = labels[i];
+      cols.textContent = VARIANTS[i].cols + ' coul.';
+    }
+  });
+  updateSelectionBar();
+}
+
+document.querySelectorAll('.vcard').forEach(card => {
+  card.onclick = () => {
+    selectedIdx = +card.dataset.idx;
+    document.querySelectorAll('.vcard').forEach(c => c.classList.toggle('sel', c === card));
+    updateSelectionBar();
+  };
+});
+
+document.querySelectorAll('#zoomSeg button').forEach(b => {
+  b.onclick = () => {
+    currentZoom = +b.dataset.z;
+    document.querySelectorAll('#zoomSeg button').forEach(x => x.classList.toggle('on', x === b));
+    renderAll();
+  };
+});
+
+document.getElementById('toggleGrid').onclick = function() {
+  this.classList.toggle('on');
+  document.querySelectorAll('.vstage').forEach(s => s.classList.toggle('grid-on', this.classList.contains('on')));
+};
+
+document.querySelectorAll('#bgMode button').forEach(b => {
+  b.onclick = () => {
+    document.querySelectorAll('#bgMode button').forEach(x => x.classList.toggle('on', x === b));
+    bgMode = b.dataset.bg;
+    updateSelectionBar();
+  };
+});
+
+const ideaBox = document.getElementById('ideaBox');
+const ideaExpand = document.getElementById('ideaExpand');
+const SVG_MAX = '<svg class="ico-svg sm" viewBox="0 0 16 16"><path d="M10 2.5h3.5V6M6 13.5H2.5V10M13.5 2.5L9.5 6.5M2.5 13.5l4-4"/></svg><span>Agrandir</span>';
+const SVG_MIN = '<svg class="ico-svg sm" viewBox="0 0 16 16"><path d="M13.5 6H10V2.5M2.5 10H6v3.5M10 6l3.5-3.5M6 10l-3.5 3.5"/></svg><span>Réduire</span>';
+ideaExpand.onclick = () => {
+  ideaBox.style.height = '';
+  const exp = ideaBox.classList.toggle('expanded');
+  ideaExpand.classList.toggle('on', exp);
+  ideaExpand.innerHTML = exp ? SVG_MIN : SVG_MAX;
+};
+
+document.querySelectorAll('.qchip').forEach(c => {
+  c.onclick = () => {
+    document.getElementById('ideaBox').value = c.dataset.idea;
+    if (c.dataset.type) {
+      const btn = document.querySelector('#assetTypes button[data-type="' + c.dataset.type + '"]');
+      if (btn) btn.click();
+    }
+  };
+});
+
+function applyResolution() {
+  const activeRes = document.querySelector('#resPresets button.on');
+  const base = activeRes ? +activeRes.dataset.w : 1024;
+  const activeType = document.querySelector('#assetTypes button.on')?.dataset.type || 'portrait';
+  let w = base, h = base;
+  if (activeType === 'decor') {
+    h = decorRatio === '4:3' ? Math.round(base * 3 / 4) : Math.round(base * 9 / 16);
+  } else if (activeType === 'sprite') {
+    w = Math.round(base * 3 / 4);
+  }
+  document.getElementById('resW').value = w;
+  document.getElementById('resH').value = h;
+  document.getElementById('sizeLabel').textContent = w + ' × ' + h + ' px';
+  document.getElementById('decorRatioBox').classList.toggle('show', activeType === 'decor');
+  document.getElementById('bgModeBox').classList.toggle('show', activeType !== 'decor');
+}
+
+document.querySelectorAll('#assetTypes button').forEach(b => {
+  b.onclick = () => {
+    document.querySelectorAll('#assetTypes button').forEach(x => x.classList.toggle('on', x === b));
+    previewKind = b.dataset.type === 'objet' ? 'objet' : b.dataset.type === 'decor' ? 'decor' : 'portrait';
+    applyResolution();
+    renderAll();
+  };
+});
+
+document.querySelectorAll('#decorRatio button').forEach(b => {
+  b.onclick = () => {
+    document.querySelectorAll('#decorRatio button').forEach(x => x.classList.toggle('on', x === b));
+    decorRatio = b.dataset.ratio;
+    applyResolution();
+    renderAll();
+  };
+});
+
+document.querySelectorAll('#resPresets button').forEach(b => {
+  b.onclick = () => {
+    document.querySelectorAll('#resPresets button').forEach(x => x.classList.toggle('on', x === b));
+    applyResolution();
+    updateSelectionBar();
+  };
+});
+
+['resW','resH'].forEach(id => {
+  document.getElementById(id).oninput = () => {
+    document.getElementById('sizeLabel').textContent =
+      document.getElementById('resW').value + ' × ' + document.getElementById('resH').value + ' px';
+    updateSelectionBar();
+  };
+});
+
+document.querySelectorAll('#finLevels button').forEach(b => {
+  b.onclick = () => {
+    document.querySelectorAll('#finLevels button').forEach(x => x.classList.toggle('on', x === b));
+    retroFilter = b.dataset.fin;
+    const spec = RETRO_SPECS[retroFilter];
+    if (spec) {
+      document.getElementById('kvDith').textContent = spec.pal;
+      document.getElementById('kvOut').textContent = spec.dith;
+    }
+    renderAll();
+  };
+});
+
+const advBox = document.getElementById('advBox');
+const advToggle = document.getElementById('advToggle');
+advToggle.onclick = () => {
+  const open = advBox.classList.toggle('open');
+  advToggle.classList.toggle('open', open);
+};
+
+const VAR_STEPS = [2, 4, 6, 8];
+document.getElementById('varCycle').onclick = function() {
+  varN = VAR_STEPS[(VAR_STEPS.indexOf(varN) + 1) % VAR_STEPS.length];
+  document.getElementById('varLabel').textContent = varN + ' choix';
+  document.getElementById('btnGen').textContent = 'Créer ' + varN + ' propositions';
+  document.getElementById('genSub').textContent = 'Gratuit sur votre Mac · ~' + (varN * 11) + ' s · calcul local';
+};
+
+let currentModTitle = 'Pixel Art 90–2000';
+const MOD_ADV = {
+  pixel: { title:'Pixel Art 90–2000', rows:[['Base générée','Pixel Art HD (toujours)'],['Couleurs filtre','Original (128+ coul.)'],['Tramage rétro','Aucun (net)'],['Fond export','Transparent natif (PNG)']] },
+  bd:    { title:'Ligne claire',      rows:[['Encrage','Trait fin 2 px'],['Couleurs','Aplats mats'],['Trame BD','Légère'],['Fond export','Transparent natif (PNG)']] },
+  vec:   { title:'Vecteur plat',      rows:[['Courbes','Équilibrées'],['Teintes max','12 couleurs'],['Contour','Sans contour'],['Sortie','SVG + PNG']] }
+};
+document.querySelectorAll('#engines .eng:not(.add)').forEach(b => {
+  b.onclick = () => {
+    document.querySelectorAll('#engines .eng:not(.add)').forEach(x => x.classList.toggle('on', x === b));
+    const m = MOD_ADV[b.dataset.eng];
+    if (m) {
+      currentModTitle = m.title;
+      const sp = document.getElementById('advModName');
+      if (sp) sp.textContent = m.title;
+      [['exL1','kvPal'],['exL2','kvDith'],['exL3','kvOut'],['exL4','kvBg']].forEach(([l,v],i) => {
+        document.getElementById(l).textContent = m.rows[i][0];
+        document.getElementById(v).textContent = m.rows[i][1];
+      });
+    }
+  };
+});
+
+/* ---------- Assistant système : Audit du Mac, Modèles, Cloud, Agent ---------- */
+const scrim = document.getElementById('scrim');
+const sheetBody = document.getElementById('sheetBody');
+let currentExecMode = 'audit';
+
+const EXEC_CONTENT = {
+  audit: `
+    <div class="audit-hw">
+      <div class="hw-card"><span>Votre Mac</span><b>Apple M4 Max</b></div>
+      <div class="hw-card"><span>Mémoire</span><b>64 Go · Optimal</b></div>
+      <div class="hw-card"><span>Espace libre</span><b>420 Go</b></div>
+    </div>
+    <div class="mrow">
+      <div><div class="mrow-title">Outils locaux trouvés <span class="badge ok">Prêt</span></div>
+      <div class="mrow-sub">flux-image, Python/Pillow, calcul-lourd et ffmpeg déjà installés sur ce Mac.</div></div>
+      <div class="mrow-size">Aucune install requise</div>
+      <button class="btn sm">Détails</button>
+    </div>
+    <div class="mrow">
+      <div><div class="mrow-title">Modèles IA déjà sur le Mac <span class="badge ok">2 trouvés</span></div>
+      <div class="mrow-sub">FLUX 3 Klein et Pixel 90s LoRA réutilisés directement sans doublon.</div></div>
+      <div class="mrow-size">8,8 Go</div>
+      <button class="btn sm">Voir</button>
+    </div>
+    <div class="mrow">
+      <div><div class="mrow-title">Agents compatibles détectés <span class="badge ok">2 trouvés</span></div>
+      <div class="mrow-sub">Claude Code et Antigravity détectés — connexion MCP prête en un clic.</div></div>
+      <div class="mrow-size">MCP / CLI</div>
+      <button class="btn sm pri">Connecter</button>
+    </div>
+    <div class="mrow">
+      <div><div class="mrow-title">Détourage avancé BiRefNet <span class="badge warn">Optionnel</span></div>
+      <div class="mrow-sub">Améliore encore la découpe des fonds complexes (détourage auto déjà actif).</div></div>
+      <div class="mrow-size">920 Mo</div>
+      <button class="btn sm">Installer</button>
+    </div>
+  `,
+  local: `
+    <div class="mrow">
+      <div><div class="mrow-title">FLUX 3 Klein (recommandé) <span class="badge ok">Installé</span></div>
+      <div class="mrow-sub">Idéal pour images de référence multiples et rendu rétro net.</div></div>
+      <div class="mrow-size">8,4 Go</div>
+      <button class="btn sm pri">Actif</button>
+    </div>
+    <div class="mrow">
+      <div><div class="mrow-title">Style Pixel Art 90s (LoRA) <span class="badge ok">Installé</span></div>
+      <div class="mrow-sub">Accentue les contours propres et la lisibilité pixel.</div></div>
+      <div class="mrow-size">420 Mo</div>
+      <button class="btn sm">Activé ✓</button>
+    </div>
+    <div class="mrow">
+      <div><div class="mrow-title">Détourage BiRefNet <span class="badge">Disponible</span></div>
+      <div class="mrow-sub">Téléchargement géré directement par mPIXELS.</div></div>
+      <div class="mrow-size">920 Mo</div>
+      <button class="btn sm">Télécharger</button>
+    </div>
+  `,
+  cloud: `
+    <div class="mrow">
+      <div><div class="mrow-title">Google Gemini / Nano Banana <span class="badge ok">Prêt</span></div>
+      <div class="mrow-sub">Clé Trousseau macOS détectée · ~0,04 $ / proposition.</div></div>
+      <div class="mrow-size">Cloud</div>
+      <button class="btn sm pri">Utiliser</button>
+    </div>
+    <div class="mrow">
+      <div><div class="mrow-title">OpenAI GPT-Image <span class="badge">Clé à ajouter</span></div>
+      <div class="mrow-sub">Transparence native · ~0,06 $ / proposition.</div></div>
+      <div class="mrow-size">Cloud</div>
+      <button class="btn sm">Configurer</button>
+    </div>
+    <div class="mrow">
+      <div><div class="mrow-title">Fal.ai · FLUX Pro <span class="badge">Clé à ajouter</span></div>
+      <div class="mrow-sub">Génération rapide en parallèle sans charge sur votre Mac.</div></div>
+      <div class="mrow-size">Cloud</div>
+      <button class="btn sm">Configurer</button>
+    </div>
+  `,
+  agent: `
+    <div class="mrow">
+      <div><div class="mrow-title">Outil CLI local : flux-image <span class="badge ok">Actif</span></div>
+      <div class="mrow-sub">Exécution locale existante avec respect automatique de calcul-lourd.</div></div>
+      <div class="mrow-size">~/.local/bin</div>
+      <button class="btn sm pri">Actif</button>
+    </div>
+    <div class="mrow">
+      <div><div class="mrow-title">Agent MCP externe <span class="badge">Optionnel</span></div>
+      <div class="mrow-sub">Permet à un agent tiers de piloter mPIXELS ou d'assister la création.</div></div>
+      <div class="mrow-size">MCP</div>
+      <button class="btn sm">Configurer</button>
+    </div>
+  `
+};
+const EXEC_LABELS = { audit:'Prêt · Local', local:'Prêt · Local', cloud:'Prêt · Cloud', agent:'Prêt · Agent' };
+
+function renderExecMode(m) {
+  currentExecMode = m;
+  document.querySelectorAll('#execMode button').forEach(b => b.classList.toggle('on', b.dataset.m === m));
+  sheetBody.innerHTML = EXEC_CONTENT[m];
+}
+document.querySelectorAll('#execMode button').forEach(b => b.onclick = () => renderExecMode(b.dataset.m));
+
+const openSheet = () => { renderExecMode(currentExecMode); scrim.classList.add('open'); };
+const closeSheet = () => scrim.classList.remove('open');
+document.getElementById('openSystem').onclick = openSheet;
+document.getElementById('openSettings').onclick = openSheet;
+document.getElementById('closeSheet').onclick = closeSheet;
+document.getElementById('cancelSheet').onclick = closeSheet;
+document.getElementById('saveSheet').onclick = () => {
+  document.getElementById('backendLabel').textContent = EXEC_LABELS[currentExecMode];
+  closeSheet();
+};
+scrim.onclick = (e) => { if (e.target === scrim) closeSheet(); };
+
+renderExecMode('audit');
+drawRefs();
+renderAll();
+setDesign('round');
+</script>
+</body>
+</html>

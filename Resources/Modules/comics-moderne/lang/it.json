@@ -1,0 +1,9 @@
+{
+  "module.name": "Fumetti US moderni",
+  "module.short": "Fumetti US",
+  "module.summary": "Inchiostrazione dinamica con neri profondi, luci drammatiche e colorazione comics moderna, con filtri Inchiostro forte, Ben-Day e B/N.",
+  "filter.hd": "Master HD",
+  "filter.ink": "Inchiostro forte",
+  "filter.benday": "Retino Ben-Day",
+  "filter.bw": "Bianco e nero"
+}

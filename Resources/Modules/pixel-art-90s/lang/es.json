@@ -1,0 +1,9 @@
+{
+  "module.name": "Pixel Art 90–2000",
+  "module.short": "Pixel Art 90s",
+  "module.summary": "Generación Master HD detallada (retratos, escenarios 4:3 y 16:9, sprites, objetos) con filtros retro SVGA, VGA u 8-bit en tiempo real.",
+  "filter.hd": "Master HD",
+  "filter.svga": "SVGA 98",
+  "filter.vga": "VGA 92",
+  "filter.oldie": "8-bit"
+}

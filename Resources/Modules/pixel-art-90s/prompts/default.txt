@@ -1,0 +1,1 @@
+Crisp hi-bit 1990s-2000s PC adventure game pixel art, Master HD logical pixel grid, clean deliberate pixel clusters, selective dark outline, rich warm late-90s SVGA shading, no blurry anti-aliasing, no messy noise, anatomically expressive details. {asset_context} {background_clause} Subject: {prompt}

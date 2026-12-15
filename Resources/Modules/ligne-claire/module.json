@@ -1,0 +1,94 @@
+{
+  "schemaVersion": 1,
+  "id": "ligne-claire",
+  "version": "1.0.0",
+  "symbol": "pencil.tip",
+  "colorHex": "#7dd3e8",
+  "inkHex": "#092c36",
+  "nameKey": "module.name",
+  "shortNameKey": "module.short",
+  "summaryKey": "module.summary",
+  "assetTypes": [
+    "decor",
+    "sprite",
+    "object",
+    "portrait"
+  ],
+  "resolutions": [
+    512,
+    1024,
+    2048
+  ],
+  "decorRatios": [
+    "4:3",
+    "16:9"
+  ],
+  "backgrounds": [
+    "transparent",
+    "chroma-green"
+  ],
+  "chromaHex": "#22B562",
+  "previewOverlay": "none",
+  "compatibleBackends": [
+    "local-flux-cli",
+    "local-mlx",
+    "cloud-gemini",
+    "cloud-openai",
+    "cloud-fal",
+    "external-agent"
+  ],
+  "filters": [
+    {
+      "id": "hd",
+      "labelKey": "filter.hd",
+      "operations": []
+    },
+    {
+      "id": "ink",
+      "labelKey": "filter.ink",
+      "operations": [
+        {
+          "type": "ink_enhance",
+          "edgeStrength": 0.65,
+          "blackCrush": 0.08
+        }
+      ]
+    },
+    {
+      "id": "screen",
+      "labelKey": "filter.screen",
+      "operations": [
+        {
+          "type": "ink_enhance",
+          "edgeStrength": 0.45,
+          "blackCrush": 0.05
+        },
+        {
+          "type": "halftone_screen",
+          "dotSize": 5,
+          "opacity": 0.25
+        }
+      ]
+    },
+    {
+      "id": "paper",
+      "labelKey": "filter.paper",
+      "operations": [
+        {
+          "type": "ink_enhance",
+          "edgeStrength": 0.4,
+          "blackCrush": 0.05
+        },
+        {
+          "type": "paper_grain",
+          "texture": "newsprint",
+          "amount": 10
+        }
+      ]
+    }
+  ],
+  "exports": [
+    "png-rgba",
+    "png-chroma-green"
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "module.name": "Modern US Comics",
+  "module.short": "US Comics",
+  "module.summary": "Dynamic ink linework with bold black shadows, dramatic rim lighting and modern comic coloring, plus Strong Ink, Ben-Day and B&W filters.",
+  "filter.hd": "Master HD",
+  "filter.ink": "Strong Ink",
+  "filter.benday": "Ben-Day Dots",
+  "filter.bw": "Black & White"
+}

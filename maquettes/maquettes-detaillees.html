@@ -1,0 +1,1631 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>mPIXELS — Maquettes détaillées (Flat Round Doux · Ambre)</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--rr:8}
+body{
+  font:13px/1.42 -apple-system,"SF Pro Text",system-ui,sans-serif;
+  background:#0b0b0d;color:#eee;-webkit-font-smoothing:antialiased;
+  min-height:100vh;
+}
+
+/* ---------- Barre de navigation de la maquette ---------- */
+.top{padding:16px 28px 6px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.top h1{font-size:19px;font-weight:700;letter-spacing:-.01em}
+.top h1 .m{color:#e8a257}
+.top .sub{color:#98989f;font-size:12.5px}
+.tabs{display:flex;gap:8px;padding:8px 28px;flex-wrap:wrap;align-items:center}
+.tabs button{
+  background:#232327;color:#f5f5f7;border:0;height:32px;padding:0 15px;border-radius:999px;
+  font:inherit;font-size:12.5px;font-weight:500;cursor:pointer;transition:background .15s,color .15s;
+}
+.tabs button:hover{background:#2c2c31}
+.tabs button.on{background:#e8a257;color:#1c1308;font-weight:600}
+.tools{display:flex;align-items:center;gap:14px;padding:4px 28px 14px;color:#98989f;flex-wrap:wrap;font-size:12.5px}
+.tools input[type=range]{width:160px;accent-color:#e8a257}
+.tools .seg{display:inline-flex;background:#232327;border-radius:999px;padding:3px;gap:2px}
+.tools .seg button{
+  border:0;background:none;color:#f5f5f7;font:inherit;font-size:12px;
+  padding:4px 13px;border-radius:999px;cursor:pointer;transition:background .15s;
+}
+.tools .seg button.on{background:#3a3a40;font-weight:600}
+.tools output{color:#f5f5f7;font-weight:600;min-width:22px;font-variant-numeric:tabular-nums}
+.stage{padding:0 28px 40px;overflow-x:auto}
+
+/* ---------- Tokens Flat Round Doux (rayon réglable, défaut 8) ---------- */
+.app-host{
+  --rw:calc(var(--rr)*1px + 6px);
+  --rb:calc(var(--rr)*1px + 2px);
+  --rc:calc(var(--rr)*1px);
+  --rc-sm:calc(var(--rr)*.75px);
+  --rfield:calc(var(--rr)*.85px);
+  --rpill:999px;
+  --pad-outer:14px;
+  --pad-top:2px;
+  --pad-side:16px;
+}
+.app-host[data-th=sombre]{
+  --bg:#131316;--bar-bg:#131316;--side-bg:#131316;
+  --side-card:#232327;--card:#1c1c1f;--card-hover:#26262b;--card-sel:#2c2c31;
+  --subcard:#1c1c1f;--ctl:#2c2c31;--ctl-hover:#38383e;--field-bg:#161619;
+  --media-bg:#0c0c0e;--chk:rgba(255,255,255,.045);
+  --sep:rgba(255,255,255,.09);--border-strong:rgba(255,255,255,.18);
+  --t:#f5f5f7;--t2:#98989f;
+  --acc:#e8a257;--onacc:#1c1308;--acc-txt:#e8a257;--focus:#e8a257;
+  --ok:#8ee6ad;--ok-pill-bg:#8ee6ad;--ok-pill-ink:#0e331c;
+  --warn-pill-bg:#f9cf87;--warn-pill-ink:#422804;
+  --brand-m:#e8a257;
+  --p-cyan:#7dd3e8;--p-cyan-ink:#092c36;
+  --p-mint:#8ee6ad;--p-mint-ink:#0e331c;
+  --p-lav:#e2a8f8;--p-lav-ink:#381147;
+  --p-ind:#b8a9ff;--p-ind-ink:#20164d;
+  --sheet-bg:#1c1c1f;--sheet-sub:#232327;
+  --sh:0 24px 60px rgba(0,0,0,.44);
+}
+.app-host[data-th=clair]{
+  --bg:#ece3d0;--bar-bg:#ece3d0;--side-bg:#ece3d0;
+  --side-card:#f7f1e3;--card:#f7f1e3;--card-hover:#efe6d1;--card-sel:#e1d6bd;
+  --subcard:#efe7d3;--ctl:#e1d6bd;--ctl-hover:#d6c8a8;--field-bg:#e6dcc4;
+  --media-bg:#e0d6be;--chk:rgba(43,38,25,.06);
+  --sep:rgba(43,38,25,.13);--border-strong:rgba(43,38,25,.26);
+  --t:#2b2619;--t2:#5c533d;
+  --acc:#d98c3c;--onacc:#1c1308;--acc-txt:#9c5814;--focus:#d98c3c;
+  --ok:#276038;--ok-pill-bg:#8ee6ad;--ok-pill-ink:#0e331c;
+  --warn-pill-bg:#f9cf87;--warn-pill-ink:#422804;
+  --brand-m:#b8681c;
+  --p-cyan:#63bed6;--p-cyan-ink:#092c36;
+  --p-mint:#72cf94;--p-mint-ink:#0e331c;
+  --p-lav:#cc8ce8;--p-lav-ink:#381147;
+  --p-ind:#9f8ef2;--p-ind-ink:#1b1245;
+  --sheet-bg:#f7f1e3;--sheet-sub:#efe7d3;
+  --sh:0 24px 60px rgba(0,0,0,.22);
+}
+
+/* ---------- Utilitaires communs ---------- */
+.ico-svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none;display:block}
+.ico-svg.sm{width:12px;height:12px}
+.ico-svg.lg{width:16px;height:16px}
+.screen{display:none}
+.screen.on{display:block}
+
+/* ---------- Cadre de fenêtre principal (1220 × 772) ---------- */
+.win{
+  width:1220px;height:772px;display:grid;
+  grid-template-rows:44px 1fr;overflow:hidden;position:relative;
+  background:var(--bg);color:var(--t);
+  border-radius:var(--rw);box-shadow:var(--sh);
+  font-size:13px;transition:background .15s,color .15s;
+}
+.win.studio{grid-template-columns:368px 1fr}
+.win.full{grid-template-columns:1fr}
+
+/* Barre de titre alignée 44 px */
+.bar{
+  grid-column:1/-1;height:44px;display:flex;align-items:center;gap:12px;
+  padding:0 16px;background:var(--bar-bg);user-select:none;
+}
+.lights{display:inline-flex;align-items:center;gap:7px;height:26px;flex:none}
+.lights i{width:12px;height:12px;border-radius:50%;display:block}
+.lights i:nth-child(1){background:#ff5f57}
+.lights i:nth-child(2){background:#febc2e}
+.lights i:nth-child(3){background:#28c840}
+.brand{
+  font-weight:750;font-size:14px;letter-spacing:.02em;margin-left:4px;flex:none;
+  height:26px;display:inline-flex;align-items:center;line-height:1;
+}
+.brand .m{color:var(--brand-m)}
+.engines{display:inline-flex;align-items:center;gap:6px;margin-left:8px;height:26px}
+.eng{
+  border:0;background:transparent;color:var(--t2);font:inherit;font-size:12px;font-weight:500;
+  line-height:1;height:26px;padding:0 12px;border-radius:var(--rpill);cursor:pointer;
+  display:inline-flex;align-items:center;justify-content:center;gap:5px;
+  transition:background .14s,color .14s;white-space:nowrap;
+}
+.eng:hover{background:var(--ctl-hover);color:var(--t)}
+.eng.on{background:var(--acc);color:var(--onacc);font-weight:600}
+.eng.add{color:var(--t2);background:var(--ctl)}
+.eng.add:hover{background:var(--ctl-hover);color:var(--t)}
+
+.bar-right{margin-left:auto;display:inline-flex;align-items:center;gap:6px;height:26px}
+.pill-bar{
+  border:0;font-family:inherit;font-size:12px;font-weight:500;line-height:1;
+  height:26px;padding:0 12px;display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  border-radius:var(--rpill);background:var(--ctl);color:var(--t);cursor:pointer;
+  transition:background .14s;white-space:nowrap;
+}
+.pill-bar:hover{background:var(--ctl-hover)}
+.pill-bar.on{background:var(--acc);color:var(--onacc);font-weight:600}
+.status-dot{width:7px;height:7px;border-radius:50%;background:var(--ok);flex:none}
+.icon-btn{
+  width:26px;height:26px;border:0;border-radius:var(--rpill);background:var(--ctl);
+  color:var(--t);display:inline-flex;align-items:center;justify-content:center;
+  cursor:pointer;transition:background .14s;flex:none;line-height:1;
+}
+.icon-btn:hover{background:var(--ctl-hover)}
+.icon-btn.on{background:var(--acc);color:var(--onacc)}
+
+/* Boutons & pastilles */
+.pill{
+  border:0;background:var(--ctl);color:var(--t);font:inherit;font-size:12.5px;font-weight:500;
+  line-height:1;height:33px;padding:0 12px;border-radius:var(--rc);cursor:pointer;
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  transition:background .14s,color .14s;white-space:nowrap;
+}
+.pill:hover{background:var(--ctl-hover)}
+.pill.on{background:var(--acc);color:var(--onacc);font-weight:600}
+.pill.sm{height:30px;font-size:12px;padding:0 10px}
+.pill.cat-cyan.on{background:var(--p-cyan);color:var(--p-cyan-ink)}
+.pill.cat-mint.on{background:var(--p-mint);color:var(--p-mint-ink)}
+.pill.cat-lav.on{background:var(--p-lav);color:var(--p-lav-ink)}
+.pill.cat-ind.on{background:var(--p-ind);color:var(--p-ind-ink)}
+
+.btn{
+  border:0;background:var(--ctl);color:var(--t);font:inherit;font-size:12px;font-weight:500;
+  line-height:1;height:32px;padding:0 14px;border-radius:var(--rc);cursor:pointer;
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;
+  transition:background .14s;
+}
+.btn:hover{background:var(--ctl-hover)}
+.btn.pri{background:var(--acc);color:var(--onacc);font-weight:600}
+.btn.sm{height:30px;font-size:11.5px;padding:0 12px;border-radius:var(--rpill)}
+.btn.on{background:var(--acc);color:var(--onacc);font-weight:600}
+
+.badge{
+  font-size:11px;font-weight:600;padding:3px 9px;border-radius:var(--rpill);
+  background:var(--ctl);color:var(--t2);white-space:nowrap;display:inline-flex;align-items:center;gap:4px;line-height:1;
+}
+.badge.ok{background:var(--ok-pill-bg);color:var(--ok-pill-ink)}
+.badge.warn{background:var(--warn-pill-bg);color:var(--warn-pill-ink)}
+.badge.ind{background:var(--p-ind);color:var(--p-ind-ink)}
+
+/* ---------- Bandeau sélecteur déroulant du module actif ---------- */
+.mod-picker{position:relative;flex:none}
+.mod-banner{
+  width:100%;height:38px;padding:0 12px;border:0;border-radius:var(--rc);
+  display:flex;align-items:center;gap:9px;cursor:pointer;font:inherit;text-align:left;
+  transition:background .16s,color .16s,filter .14s;
+}
+.mod-banner:hover{filter:brightness(1.04)}
+.mod-banner-title{font-size:13.5px;font-weight:700;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mod-banner-chev{
+  margin-left:auto;width:22px;height:22px;border-radius:50%;
+  background:rgba(0,0,0,.12);display:inline-flex;align-items:center;justify-content:center;
+  flex:none;transition:transform .16s;
+}
+.mod-picker.open .mod-banner-chev{transform:rotate(180deg)}
+.mod-menu{
+  position:absolute;top:44px;left:0;right:0;z-index:40;
+  background:var(--sheet-bg);border:0.5px solid var(--border-strong);border-radius:var(--rb);
+  padding:6px;box-shadow:0 16px 36px rgba(0,0,0,.45);
+  display:none;flex-direction:column;gap:3px;
+}
+.mod-picker.open .mod-menu{display:flex}
+.mod-opt{
+  width:100%;border:0;background:transparent;color:var(--t);font:inherit;font-size:12.5px;font-weight:500;
+  padding:7px 9px;border-radius:var(--rc-sm);cursor:pointer;
+  display:flex;align-items:center;gap:9px;text-align:left;transition:background .12s;
+}
+.mod-opt:hover{background:var(--ctl)}
+.mod-opt.on{background:var(--ctl-hover);font-weight:650}
+.mod-opt-swatch{
+  width:22px;height:22px;border-radius:6px;display:inline-flex;align-items:center;justify-content:center;flex:none;
+}
+.mod-opt-check{margin-left:auto;color:var(--acc-txt)}
+.mod-menu-sep{height:1px;background:var(--sep);margin:4px 4px}
+.mod-opt.catalog{color:var(--t2);font-size:12px}
+.mod-opt.catalog:hover{color:var(--t)}
+
+/* =========================================================================
+   ÉCRAN 1 : ATELIER PRINCIPAL (Flat Round Doux)
+   ========================================================================= */
+.side{padding:var(--pad-top) var(--pad-outer) var(--pad-outer) var(--pad-outer);display:flex;flex-direction:column;overflow:visible}
+.side-inner{
+  display:flex;flex-direction:column;gap:12px;height:100%;
+  background:var(--side-card);border:0.5px solid var(--sep);border-radius:var(--rb);
+  padding:14px 15px;overflow:visible;
+}
+.step-block{display:flex;flex-direction:column;gap:8px;flex:none}
+.step-block.step-grow{flex:1;min-height:130px}
+.step-h{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:650;color:var(--t);white-space:nowrap}
+.step-num{
+  width:20px;height:20px;border-radius:50%;background:var(--ctl);color:var(--acc-txt);
+  font-size:11px;font-weight:700;display:inline-grid;place-items:center;flex:none;
+}
+.step-opt{margin-left:auto;font-size:11.5px;font-weight:500;color:var(--t2);white-space:nowrap}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+
+.idea-box{
+  width:100%;flex:1;min-height:82px;resize:vertical;
+  background:var(--field-bg);color:var(--t);border:0;
+  border-radius:var(--rfield);padding:10px 12px;font:inherit;font-size:12.5px;line-height:1.45;outline:none;
+}
+.idea-box:focus{box-shadow:0 0 0 2px var(--focus)}
+.mini-action{
+  margin-left:auto;border:0;background:var(--ctl);color:var(--t2);font:inherit;font-size:11px;font-weight:500;
+  height:22px;padding:0 9px;border-radius:var(--rpill);cursor:pointer;display:inline-flex;align-items:center;gap:5px;line-height:1;white-space:nowrap;flex:none;
+}
+.mini-action:hover{background:var(--ctl-hover);color:var(--t)}
+.quick-ideas{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.qchip{
+  border:0;background:var(--subcard);color:var(--t2);font:inherit;font-size:11px;
+  height:24px;padding:0 6px;border-radius:var(--rpill);cursor:pointer;white-space:nowrap;
+}
+.qchip:hover{background:var(--ctl-hover);color:var(--t)}
+
+.refs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.ref-item{
+  background:var(--ctl);border-radius:var(--rc);padding:5px;
+  display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;position:relative;
+}
+.ref-item:hover{background:var(--ctl-hover)}
+.ref-thumb{width:100%;aspect-ratio:1/1;border-radius:calc(var(--rc) - 2px);overflow:hidden;background:var(--media-bg)}
+.ref-thumb img,.ref-thumb canvas{width:100%;height:100%;object-fit:cover;image-rendering:pixelated;display:block}
+.ref-pin{
+  position:absolute;top:7px;right:7px;width:16px;height:16px;border-radius:50%;
+  background:rgba(19,19,22,.82);color:var(--acc);display:grid;place-items:center;
+}
+.ref-lbl{font-size:10.5px;color:var(--t2);white-space:nowrap}
+.ref-add{
+  border:1px dashed var(--border-strong);background:transparent;color:var(--t2);
+  border-radius:var(--rc);display:flex;flex-direction:column;align-items:center;
+  justify-content:center;gap:3px;cursor:pointer;font-size:11px;min-height:74px;
+}
+.ref-add:hover{background:var(--ctl);color:var(--t)}
+
+.adv-row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.adv-toggle{
+  border:0;background:transparent;color:var(--t2);font:inherit;font-size:12px;font-weight:500;
+  display:inline-flex;align-items:center;gap:6px;cursor:pointer;
+}
+.adv-toggle:hover{color:var(--t)}
+
+.gen-wrap{display:flex;flex-direction:column;gap:8px;flex:none}
+.gen-row{display:grid;grid-template-columns:auto 1fr;gap:9px;align-items:center}
+.var-pick{
+  height:40px;border:0;border-radius:var(--rc);background:var(--ctl);color:var(--t);
+  padding:0 12px;font:inherit;font-size:12.5px;font-weight:600;cursor:pointer;
+  display:inline-flex;align-items:center;gap:6px;line-height:1;
+}
+.btn-gen{
+  height:40px;border:0;border-radius:var(--rc);background:var(--acc);color:var(--onacc);
+  font:inherit;font-size:13.5px;font-weight:650;cursor:pointer;
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;line-height:1;
+}
+.btn-gen:hover{filter:brightness(1.05)}
+.gen-sub{text-align:center;font-size:11.5px;color:var(--t2);white-space:nowrap}
+
+.main{padding:var(--pad-top) var(--pad-outer) var(--pad-outer) 0;display:flex;flex-direction:column;gap:14px;overflow:hidden}
+.guide-bar{
+  background:var(--card);border:0.5px solid var(--sep);border-radius:var(--rb);
+  padding:10px 16px;display:flex;align-items:center;gap:12px;
+}
+.retro-group{display:flex;align-items:center;gap:8px}
+.retro-lbl{font-size:12px;font-weight:600;color:var(--t2);white-space:nowrap}
+.seg-pill{display:inline-flex;background:var(--ctl);border-radius:var(--rpill);padding:3px;gap:2px;height:30px;align-items:center}
+.seg-pill button{
+  border:0;background:transparent;color:var(--t2);font:inherit;font-size:11.5px;font-weight:500;
+  height:24px;padding:0 11px;border-radius:var(--rpill);cursor:pointer;white-space:nowrap;
+  display:inline-flex;align-items:center;line-height:1;
+}
+.seg-pill button.on{background:var(--acc);color:var(--onacc);font-weight:600}
+.view-tools{margin-left:auto;display:flex;align-items:center;gap:7px}
+
+.variants{flex:1;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:14px;min-height:0}
+.vcard{
+  background:var(--card);border:0.5px solid var(--sep);border-radius:var(--rb);
+  padding:12px;display:flex;flex-direction:column;gap:10px;cursor:pointer;min-height:0;
+}
+.vcard:hover{background:var(--card-hover)}
+.vcard.sel{background:var(--card-sel)}
+.vstage{
+  flex:1;min-height:0;border-radius:calc(var(--rb) - 3px);
+  background-color:var(--media-bg);
+  background-image:
+    linear-gradient(45deg,var(--chk) 25%,transparent 25%),
+    linear-gradient(-45deg,var(--chk) 25%,transparent 25%),
+    linear-gradient(45deg,transparent 75%,var(--chk) 75%),
+    linear-gradient(-45deg,transparent 75%,var(--chk) 75%);
+  background-size:16px 16px;background-position:0 0,0 8px,8px -8px,-8px 0;
+  display:grid;place-items:center;position:relative;overflow:hidden;
+}
+.vstage.on-bg{
+  background:linear-gradient(180deg,#233d5e 0%,#5f4759 42%,#c97a49 58%,#3e5a34 58%,#2f4528 100%) !important;
+}
+.vstage img{max-height:92%;max-width:92%;image-rendering:pixelated;display:block}
+#singleStage img{position:absolute;inset:20px;width:calc(100% - 40px);height:calc(100% - 40px);max-width:none;max-height:none;object-fit:contain;image-rendering:pixelated;display:block;transition:transform .16s}
+.vnum{
+  position:absolute;top:10px;left:10px;font-size:11px;font-weight:700;
+  padding:3px 9px;border-radius:var(--rpill);background:rgba(19,19,22,.76);color:#f5f5f7;line-height:1;
+}
+.vpick{
+  position:absolute;top:10px;right:10px;font-size:11px;font-weight:650;
+  padding:3px 10px;border-radius:var(--rpill);background:var(--ok-pill-bg);color:var(--ok-pill-ink);
+  display:none;align-items:center;gap:5px;line-height:1;
+}
+.vcard.sel .vpick{display:inline-flex}
+.vfoot{display:flex;align-items:center;justify-content:space-between;font-size:12px;color:var(--t2);padding:0 4px}
+.vfoot b{color:var(--t);font-weight:600}
+
+/* Vue unique plein cadre */
+.single-view{
+  flex:1;min-height:0;display:none;flex-direction:column;gap:10px;
+  background:var(--card);border:0.5px solid var(--sep);border-radius:var(--rb);padding:12px;
+}
+.single-view.on{display:flex}
+.variants.hidden{display:none}
+.single-nav{
+  position:absolute;top:50%;transform:translateY(-50%);z-index:3;
+  width:32px;height:32px;border:0;border-radius:50%;
+  background:rgba(19,19,22,.64);color:#f5f5f7;
+  display:grid;place-items:center;cursor:pointer;transition:background .14s;
+}
+.single-nav:hover{background:rgba(19,19,22,.88)}
+.single-nav.prev{left:14px}
+.single-nav.next{right:14px}
+.single-strip{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 2px}
+.single-thumbs{display:flex;align-items:center;gap:6px}
+.sthumb{
+  border:0;background:var(--ctl);color:var(--t);font:inherit;font-size:11.5px;font-weight:600;
+  height:30px;padding:3px 10px 3px 4px;border-radius:var(--rc);cursor:pointer;
+  display:inline-flex;align-items:center;gap:6px;transition:background .14s,color .14s;
+}
+.sthumb:hover{background:var(--ctl-hover)}
+.sthumb.on{background:var(--acc);color:var(--onacc)}
+.sthumb img{width:22px;height:22px;border-radius:4px;object-fit:cover;image-rendering:pixelated;display:block}
+.view-mode-seg button{padding:0 8px}
+
+.action-bar{
+  background:var(--card);border:0.5px solid var(--sep);border-radius:var(--rb);
+  padding:12px 16px;display:flex;align-items:center;gap:14px;
+}
+.sel-summary{display:flex;flex-direction:column;gap:2px;min-width:0}
+.sel-summary b{font-size:13px;font-weight:650;white-space:nowrap}
+.sel-summary span{font-size:11.5px;color:var(--t2);white-space:nowrap}
+.action-btns{margin-left:auto;display:flex;gap:8px;align-items:center}
+
+/* =========================================================================
+   ÉCRAN 2 : PREMIER LANCEMENT & AUDIT GUIDÉ DU MAC
+   ========================================================================= */
+.page-pad{padding:var(--pad-top) 28px 24px;display:flex;flex-direction:column;gap:16px;overflow:hidden}
+.welcome-hero{
+  background:var(--card);border:0.5px solid var(--sep);border-radius:var(--rb);
+  padding:20px 24px;display:flex;align-items:center;gap:20px;
+}
+.app-icon-mock{
+  width:64px;height:64px;border-radius:15px;background:#b8a9ff;flex:none;
+  display:grid;place-items:center;
+}
+.welcome-hero h2{font-size:19px;font-weight:750;letter-spacing:-.01em}
+.welcome-hero p{font-size:13px;color:var(--t2);margin-top:3px}
+.hw-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.hw-box{
+  background:var(--side-card);border:0.5px solid var(--sep);border-radius:var(--rb);
+  padding:14px 16px;display:flex;flex-direction:column;gap:4px;
+}
+.hw-box span{font-size:11px;font-weight:600;color:var(--t2);text-transform:uppercase;letter-spacing:.04em}
+.hw-box b{font-size:15px;font-weight:700;font-variant-numeric:tabular-nums}
+.hw-box small{font-size:11.5px;color:var(--ok)}
+
+.audit-cols{flex:1;display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:14px;min-height:0}
+.panel{
+  background:var(--card);border:0.5px solid var(--sep);border-radius:var(--rb);
+  padding:16px 18px;display:flex;flex-direction:column;gap:11px;overflow:hidden;min-width:0;
+}
+.panel-h{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.panel-h h3{font-size:14px;font-weight:700;white-space:nowrap}
+.item-row{
+  background:var(--side-card);border-radius:var(--rc);padding:11px 13px;
+  display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;
+}
+.item-row > div{min-width:0}
+.item-row b{font-size:12.5px;font-weight:650;display:flex;align-items:center;gap:8px;white-space:nowrap}
+.item-row p{font-size:11.5px;color:var(--t2);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.code-pill{
+  background:var(--field-bg);color:var(--acc-txt);border-radius:var(--rc);
+  padding:9px 12px;font:11.5px/1.35 ui-monospace,SFMono-Regular,Menlo,monospace;
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+}
+.code-pill code{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.page-foot{display:flex;align-items:center;justify-content:space-between;padding-top:2px}
+
+/* =========================================================================
+   ÉCRAN 3 : HISTORIQUE VISUEL & BIBLE DU PROJET
+   ========================================================================= */
+.hist-grid{flex:1;display:grid;grid-template-columns:340px minmax(0,1fr);gap:14px;min-height:0}
+.lot-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;overflow:hidden}
+.lot-card{
+  background:var(--side-card);border:0.5px solid var(--sep);border-radius:var(--rb);
+  padding:10px;display:flex;flex-direction:column;gap:8px;cursor:pointer;min-width:0;
+}
+.lot-card:hover{background:var(--card-hover)}
+.lot-thumb{
+  height:142px;border-radius:calc(var(--rb) - 3px);background:var(--media-bg);
+  background-image:
+    linear-gradient(45deg,var(--chk) 25%,transparent 25%),
+    linear-gradient(-45deg,var(--chk) 25%,transparent 25%),
+    linear-gradient(45deg,transparent 75%,var(--chk) 75%),
+    linear-gradient(-45deg,transparent 75%,var(--chk) 75%);
+  background-size:14px 14px;background-position:0 0,0 7px,7px -7px,-7px 0;
+  display:grid;place-items:center;position:relative;overflow:hidden;
+}
+.lot-thumb img{max-height:92%;image-rendering:pixelated}
+.lot-src{position:absolute;top:8px;left:8px}
+.lot-meta{display:flex;justify-content:space-between;align-items:center;font-size:11.5px;color:var(--t2)}
+.lot-meta b{color:var(--t);font-size:12.5px}
+
+/* =========================================================================
+   ÉCRAN 4 : CATALOGUE DES MODULES (+ Style)
+   ========================================================================= */
+.mod-grid{flex:1;display:grid;grid-template-columns:repeat(3,1fr);gap:14px;align-content:start}
+.mod-card{
+  background:var(--card);border:0.5px solid var(--sep);border-radius:var(--rb);
+  padding:16px 18px;display:flex;flex-direction:column;gap:10px;
+}
+.mod-head{display:flex;align-items:center;gap:12px}
+.mod-ico{
+  width:40px;height:40px;border-radius:var(--rc);display:grid;place-items:center;flex:none;
+}
+.mod-card p{font-size:12px;color:var(--t2);line-height:1.45}
+.mod-tags{display:flex;gap:6px;flex-wrap:wrap}
+.mod-foot{margin-top:auto;padding-top:6px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+
+/* =========================================================================
+   ÉCRAN 5 : RÉGLAGES (avec arrondis, présence) & FENÊTRE À PROPOS
+   ========================================================================= */
+.prefs-wrap{display:flex;gap:24px;align-items:flex-start;flex-wrap:wrap}
+.prefs-win{
+  width:720px;background:var(--bg);color:var(--t);border-radius:var(--rw);box-shadow:var(--sh);
+  overflow:hidden;border:0.5px solid var(--sep);
+}
+.prefs-tabs{
+  display:flex;align-items:center;gap:8px;padding:10px 16px;border-bottom:0.5px solid var(--sep);
+}
+.prefs-tabs .lights{margin-right:10px}
+.ptab{
+  border:0;background:transparent;color:var(--t2);font:inherit;font-size:12px;font-weight:500;
+  height:30px;padding:0 13px;border-radius:var(--rpill);cursor:pointer;display:inline-flex;align-items:center;gap:6px;
+}
+.ptab.on{background:var(--acc);color:var(--onacc);font-weight:600}
+.prefs-body{padding:18px 20px;display:flex;flex-direction:column;gap:12px;min-height:420px}
+.pref-pane{display:none;flex-direction:column;gap:12px}
+.pref-pane.on{display:flex}
+.eng-subpane{display:none;flex-direction:column;gap:12px}
+.eng-subpane.on{display:flex}
+.pref-group{
+  background:var(--card);border:0.5px solid var(--sep);border-radius:var(--rb);
+  overflow:hidden;
+}
+.pref-row{
+  padding:11px 15px;display:flex;align-items:center;justify-content:space-between;gap:12px;
+  border-bottom:0.5px solid var(--sep);
+}
+.pref-row:last-child{border-bottom:0}
+.pref-row b{font-size:12.5px;font-weight:600;display:block}
+.pref-row small{font-size:11.5px;color:var(--t2);display:block;margin-top:1px}
+.pref-col-row{
+  padding:12px 15px;display:flex;flex-direction:column;gap:7px;
+  border-bottom:0.5px solid var(--sep);
+}
+.pref-col-row:last-child{border-bottom:0}
+.pref-col-row b{font-size:12.5px;font-weight:600;display:block}
+.pref-col-row small{font-size:11.5px;color:var(--t2);display:block;margin-top:1px}
+.pref-input-row{display:flex;gap:8px;align-items:center}
+.pref-input{
+  flex:1;height:29px;border:0;border-radius:var(--rfield);background:var(--field-bg);color:var(--t);
+  padding:0 10px;font:inherit;font-size:12px;outline:none;
+}
+.pref-input.mono{font:11.5px/1.3 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--acc-txt)}
+.pref-input:focus{box-shadow:0 0 0 2px var(--focus)}
+.pref-banner{font-size:12px;color:var(--ok);font-weight:500;min-height:16px}
+.switch{
+  width:38px;height:22px;border-radius:999px;background:var(--acc);position:relative;flex:none;cursor:pointer;
+}
+.switch::after{
+  content:"";position:absolute;right:2px;top:2px;width:18px;height:18px;border-radius:50%;background:#1c1308;
+}
+
+/* Fenêtre À propos (modèle AboutWindow.swift exact : 356 px) */
+.about-win{
+  width:356px;background:var(--bg);color:var(--t);border-radius:var(--rw);box-shadow:var(--sh);
+  overflow:hidden;border:0.5px solid var(--sep);
+}
+.about-bar{
+  height:30px;background:var(--side-card);border-bottom:0.5px solid var(--sep);
+  padding:0 12px;display:flex;align-items:center;
+}
+.about-bar i{width:12px;height:12px;border-radius:50%;background:#ff5f57;display:block}
+.about-body{
+  padding:28px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:11px;
+}
+.about-icon{
+  width:84px;height:84px;border-radius:19px;background:#b8a9ff;display:grid;place-items:center;
+}
+.about-name{font-size:17px;font-weight:750;letter-spacing:.02em}
+.about-name .m{color:var(--brand-m)}
+.about-ver{font-size:12px;color:var(--t2);margin-top:-6px}
+.about-desc{font-size:12.5px;line-height:1.45;margin-top:4px}
+.about-auth{font-size:12.5px;font-weight:700}
+.about-muted{font-size:12px;color:var(--t2);line-height:1.4}
+.about-link{font-size:12px;color:var(--t);text-decoration:underline;margin-top:2px;cursor:pointer}
+</style>
+</head>
+<body>
+
+<div class="top">
+  <h1><span class="m">m</span>PIXELS — Maquettes détaillées</h1>
+  <span class="sub">Design validé : Flat Round Doux (rayon 8, réglable dans les Préférences) · Accent ambre #e8a257</span>
+</div>
+
+<nav class="tabs" id="screenTabs">
+  <button data-s="1" class="on">1. Atelier principal</button>
+  <button data-s="2">2. Premier lancement & Audit</button>
+  <button data-s="3">3. Historique & Bible projet</button>
+  <button data-s="4">4. Catalogue modules (+ Style)</button>
+  <button data-s="5">5. Réglages & À propos</button>
+</nav>
+
+<div class="tools">
+  <span class="seg" id="themeSeg">
+    <button data-th="sombre" class="on">Sombre</button>
+    <button data-th="clair">Clair sable</button>
+  </span>
+  <label for="rr">Arrondis (Préférences)</label>
+  <input type="range" id="rr" min="0" max="24" value="8">
+  <output id="rrv">8</output>
+  <span class="seg" id="rrPresets">
+    <button data-v="0">Carré</button>
+    <button data-v="8" class="on">Doux</button>
+    <button data-v="16">Rond</button>
+    <button data-v="24">Très rond</button>
+  </span>
+</div>
+
+<div class="stage">
+  <div class="app-host" id="appHost" data-th="sombre">
+
+    <!-- ==================== ÉCRAN 1 : ATELIER PRINCIPAL ==================== -->
+    <section class="screen on" data-s="1">
+      <div class="win studio">
+        <header class="bar">
+          <div class="lights"><i></i><i></i><i></i></div>
+          <div class="brand"><span class="m">m</span>PIXELS</div>
+          <div class="bar-right">
+            <button class="pill-bar" onclick="showScreen('4')">
+              <svg class="ico-svg sm" viewBox="0 0 16 16"><rect x="2.5" y="2.5" width="4.5" height="4.5" rx="1"/><rect x="9" y="2.5" width="4.5" height="4.5" rx="1"/><rect x="2.5" y="9" width="4.5" height="4.5" rx="1"/><rect x="9" y="9" width="4.5" height="4.5" rx="1"/></svg>
+              Modules
+            </button>
+            <button class="pill-bar" onclick="showScreen('3')">
+              Le Seau de Rivebois
+              <svg class="ico-svg sm" viewBox="0 0 16 16"><path d="M4.5 6.5L8 10l3.5-3.5"/></svg>
+            </button>
+            <button class="pill-bar" onclick="showScreen('3')">
+              <svg class="ico-svg sm" viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.5"/><path d="M8 5v3.2l2 1.3"/></svg>
+              Historique
+            </button>
+            <button class="pill-bar" id="topReadyPill" onclick="showScreen('2')">
+              <span class="status-dot"></span><span id="topReadyText">Prêt · Local</span>
+              <svg class="ico-svg sm" viewBox="0 0 16 16"><path d="M4.5 6.5L8 10l3.5-3.5"/></svg>
+            </button>
+            <button class="icon-btn" onclick="showScreen('5')" title="Réglages">
+              <svg class="ico-svg" viewBox="0 0 16 16"><path d="M2.5 5h11M2.5 11h11"/><circle cx="5.5" cy="5" r="1.7" fill="var(--ctl)"/><circle cx="10.5" cy="11" r="1.7" fill="var(--ctl)"/></svg>
+            </button>
+          </div>
+        </header>
+
+        <aside class="side">
+          <div class="side-inner">
+            <!-- Cartouche Bleu ardoise cliquable = sélecteur déroulant de module -->
+            <div class="mod-picker" id="modPicker">
+              <button class="mod-banner" id="modBanner" type="button" style="background:#3a4b66;color:#f5f5f7" onclick="toggleModMenu(event)">
+                <span id="modBannerIcon"></span>
+                <span class="mod-banner-title" id="modBannerTitle">Pixel Art 90–2000</span>
+                <span class="mod-banner-chev">
+                  <svg class="ico-svg sm" viewBox="0 0 16 16"><path d="M4.5 6.5L8 10l3.5-3.5"/></svg>
+                </span>
+              </button>
+              <div class="mod-menu" id="modMenu"></div>
+            </div>
+
+            <div class="step-block">
+              <div class="step-h">
+                <span class="step-num">1</span>Quoi créer ?
+                <button class="mini-action" title="Charger une recette enregistrée du projet">
+                  Recette : Portrait HD
+                  <svg class="ico-svg sm" viewBox="0 0 16 16"><path d="M4.5 6.5L8 10l3.5-3.5"/></svg>
+                </button>
+              </div>
+              <div class="grid-2" id="assetTypeGrid">
+                <button class="pill cat-cyan" data-type="decor">Décor</button>
+                <button class="pill cat-mint" data-type="sprite">Personnage</button>
+                <button class="pill cat-lav" data-type="object">Objet / Icône</button>
+                <button class="pill cat-ind on" data-type="portrait">Portrait</button>
+              </div>
+            </div>
+
+            <div class="step-block step-grow">
+              <div class="step-h">
+                <span class="step-num">2</span>Décrivez votre idée
+                <button class="mini-action">
+                  <svg class="ico-svg sm" viewBox="0 0 16 16"><path d="M10 2.5h3.5V6M6 13.5H2.5V10M13.5 2.5L9.5 6.5M2.5 13.5l4-4"/></svg>
+                  Agrandir
+                </button>
+              </div>
+              <textarea class="idea-box">Portrait de face d'un noble souriant (barbe de trois jours, cheveux châtains), manteau de velours prune brodé d'argent, col de fourrure et broche saphir.</textarea>
+              <div class="quick-ideas">
+                <button class="qchip">Portrait HD</button>
+                <button class="qchip">Botte cuir</button>
+                <button class="qchip">Décor village</button>
+              </div>
+            </div>
+
+            <div class="step-block">
+              <div class="step-h">
+                <span class="step-num">3</span>Images d'inspiration
+                <button class="mini-action" title="Reprendre l'échelle et l'éclairage d'un asset validé">Comme un asset…</button>
+              </div>
+              <div class="refs">
+                <div class="ref-item" title="Référence de ce lot">
+                  <div class="ref-thumb"><img src="samples/hd_b_green.png" alt="Visage"></div>
+                  <span class="ref-lbl">Visage</span>
+                </div>
+                <div class="ref-item" title="Épinglée dans la Bible du projet">
+                  <span class="ref-pin"><svg class="ico-svg sm" viewBox="0 0 16 16"><path d="M6 2.5h4l1 4.5-2.5 2v4.5L8 12l-.5 1.5V9L5 7z"/></svg></span>
+                  <div class="ref-thumb"><canvas class="c-style" width="24" height="24"></canvas></div>
+                  <span class="ref-lbl">Bible style</span>
+                </div>
+                <div class="ref-item" title="Palette maîtresse épinglée">
+                  <span class="ref-pin"><svg class="ico-svg sm" viewBox="0 0 16 16"><path d="M6 2.5h4l1 4.5-2.5 2v4.5L8 12l-.5 1.5V9L5 7z"/></svg></span>
+                  <div class="ref-thumb"><canvas class="c-pal" width="24" height="24"></canvas></div>
+                  <span class="ref-lbl">Palette</span>
+                </div>
+                <button class="ref-add">
+                  <svg class="ico-svg lg" viewBox="0 0 16 16"><path d="M8 3.5v9M3.5 8h9"/></svg>
+                  <span>Ajouter</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="step-block">
+              <div class="step-h"><span class="step-num">4</span>Format de sortie <span class="step-opt" id="dimLabel">1024 × 1024 px</span></div>
+              <div class="grid-2" id="bgRatioGrid">
+                <button class="pill sm on" data-opt="0">Transparent (PNG)</button>
+                <button class="pill sm" data-opt="1">Fond vert (détourage)</button>
+              </div>
+              <div class="grid-3" id="resGrid">
+                <button class="pill sm" data-res="512">512</button>
+                <button class="pill sm on" data-res="1024">1024</button>
+                <button class="pill sm" data-res="2048">2048</button>
+              </div>
+            </div>
+
+            <div class="adv-row">
+              <button class="adv-toggle">
+                <svg class="ico-svg sm" viewBox="0 0 16 16"><path d="M6 3.5L10.5 8 6 12.5"/></svg>
+                <span id="advLabel">Options avancées (Pixel Art 90–2000)</span>
+              </button>
+            </div>
+
+            <div class="gen-wrap">
+              <div class="gen-row">
+                <button class="var-pick">4 choix <svg class="ico-svg sm" viewBox="0 0 16 16"><path d="M4.5 6.5L8 10l3.5-3.5"/></svg></button>
+                <button class="btn-gen">Créer 4 propositions</button>
+              </div>
+              <div class="gen-sub" id="genSubLabel">Gratuit sur votre Mac · ~45 s · file locale libre</div>
+            </div>
+          </div>
+        </aside>
+
+        <main class="main">
+          <div class="guide-bar">
+            <div class="retro-group">
+              <span class="retro-lbl" id="filterBarLbl">Rendu rétro :</span>
+              <div class="seg-pill" id="filterSeg">
+                <button class="on">Master HD</button>
+                <button>SVGA 98</button>
+                <button>VGA 92</button>
+                <button>8-bit</button>
+              </div>
+            </div>
+            <div class="view-tools">
+              <div class="seg-pill view-mode-seg" id="viewModeSeg">
+                <button class="on" data-vm="grid" title="Vue grille 2×2">
+                  <svg class="ico-svg sm" viewBox="0 0 16 16"><rect x="2.5" y="2.5" width="4.5" height="4.5" rx="1"/><rect x="9" y="2.5" width="4.5" height="4.5" rx="1"/><rect x="2.5" y="9" width="4.5" height="4.5" rx="1"/><rect x="9" y="9" width="4.5" height="4.5" rx="1"/></svg>
+                </button>
+                <button data-vm="single" title="Vue unique">
+                  <svg class="ico-svg sm" viewBox="0 0 16 16"><rect x="2.5" y="2.5" width="11" height="11" rx="1.6"/></svg>
+                </button>
+              </div>
+              <button class="btn sm" id="ctxToggle" title="Prévisualiser posé sur un décor du projet">Sur décor</button>
+              <button class="btn sm">Grille</button>
+              <div class="seg-pill" id="zoomSeg">
+                <button class="on" data-z="1">Ajusté</button>
+                <button data-z="2">×2</button>
+                <button data-z="4">×4</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="variants" id="vGrid1">
+            <article class="vcard">
+              <div class="vstage"><span class="vnum">Proposition A</span><span class="vpick"><svg class="ico-svg sm" viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-6.5"/></svg>Choisie</span><img src="samples/hd_a.png" alt="A"></div>
+              <div class="vfoot"><span><b>Velours bleu nuit</b> · reflets froids</span><span>Master HD</span></div>
+            </article>
+            <article class="vcard sel">
+              <div class="vstage"><span class="vnum">Proposition B</span><span class="vpick"><svg class="ico-svg sm" viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-6.5"/></svg>Choisie</span><img src="samples/hd_b.png" alt="B"></div>
+              <div class="vfoot"><span><b>Velours prune</b> · broderie argent</span><span>Master HD</span></div>
+            </article>
+            <article class="vcard">
+              <div class="vstage"><span class="vnum">Proposition C</span><span class="vpick"><svg class="ico-svg sm" viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-6.5"/></svg>Choisie</span><img src="samples/hd_c.png" alt="C"></div>
+              <div class="vfoot"><span><b>Velours cramoisi</b> · lumière chaude</span><span>Master HD</span></div>
+            </article>
+            <article class="vcard">
+              <div class="vstage"><span class="vnum">Proposition D</span><span class="vpick"><svg class="ico-svg sm" viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-6.5"/></svg>Choisie</span><img src="samples/hd_d.png" alt="D"></div>
+              <div class="vfoot"><span><b>Ardoise royale</b> · fourrure claire</span><span>Master HD</span></div>
+            </article>
+          </div>
+
+          <div class="single-view" id="singleView">
+            <div class="vstage" id="singleStage" ondblclick="setViewMode('grid')">
+              <span class="vnum" id="singleNum">Proposition B</span>
+              <span class="vpick" style="display:inline-flex"><svg class="ico-svg sm" viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-6.5"/></svg>Choisie</span>
+              <button class="single-nav prev" type="button" onclick="stepVariant(-1)" title="Proposition précédente">
+                <svg class="ico-svg" viewBox="0 0 16 16"><path d="M10 3.5L5.5 8 10 12.5"/></svg>
+              </button>
+              <img id="singleImg" src="samples/hd_b.png" alt="Vue unique">
+              <button class="single-nav next" type="button" onclick="stepVariant(1)" title="Proposition suivante">
+                <svg class="ico-svg" viewBox="0 0 16 16"><path d="M6 3.5L10.5 8 6 12.5"/></svg>
+              </button>
+            </div>
+            <div class="single-strip">
+              <div class="single-thumbs" id="singleThumbs"></div>
+              <div class="vfoot" style="gap:8px;padding:0"><b id="singleDesc">Velours prune</b><span id="singleFilter">Master HD</span></div>
+            </div>
+          </div>
+
+          <div class="action-bar">
+            <div class="sel-summary">
+              <b id="selTitle">Proposition B choisie</b>
+              <span id="selMeta">1024 × 1024 px · Master HD · Transparent (PNG)</span>
+            </div>
+            <div class="action-btns">
+              <button class="btn" title="Envoyer cette proposition comme inspiration dans un autre style">Vers autre style…</button>
+              <button class="btn">4 variantes comme celle-ci</button>
+              <button class="btn pri" id="exportBtn" style="height:34px;padding:0 16px">Exporter (.PNG)</button>
+            </div>
+          </div>
+        </main>
+      </div>
+    </section>
+
+    <!-- ==================== ÉCRAN 2 : PREMIER LANCEMENT & AUDIT ==================== -->
+    <section class="screen" data-s="2">
+      <div class="win full">
+        <header class="bar">
+          <div class="lights"><i></i><i></i><i></i></div>
+          <div class="brand"><span class="m">m</span>PIXELS</div>
+          <div class="bar-right">
+            <button class="pill-bar" onclick="showScreen('1')">Retour à l'atelier</button>
+          </div>
+        </header>
+
+        <div class="page-pad">
+          <div class="welcome-hero">
+            <div class="app-icon-mock">
+              <svg width="36" height="36" viewBox="0 0 24 24" fill="none">
+                <rect x="3" y="3" width="6" height="6" rx="1.2" fill="#FFFFFF"/>
+                <rect x="11" y="3" width="6" height="6" rx="1.2" fill="#FFFFFF"/>
+                <rect x="3" y="11" width="6" height="6" rx="1.2" fill="#FFFFFF"/>
+                <rect x="11" y="11" width="10" height="10" rx="2" fill="#FFFFFF"/>
+              </svg>
+            </div>
+            <div>
+              <h2>Audit de votre Mac terminé : mPIXELS est prêt</h2>
+              <p>Vos outils et modèles existants ont été détectés automatiquement. Vous pouvez aussi télécharger des modèles locaux ou activer un service Cloud.</p>
+            </div>
+            <button class="btn" style="margin-left:auto">Relancer l'audit</button>
+          </div>
+
+          <div class="hw-grid">
+            <div class="hw-box"><span>Puce détectée</span><b>Apple M5 Max</b><small>Accélération Metal active</small></div>
+            <div class="hw-box"><span>Mémoire unifiée</span><b>64 Go</b><small>Modèles HD locaux fluides</small></div>
+            <div class="hw-box"><span>Espace disque libre</span><b>261 Go</b><small>Cache modèles suffisant</small></div>
+            <div class="hw-box"><span>File calculs lourds</span><b>calcul-lourd</b><small>1 tâche lourde à la fois</small></div>
+          </div>
+
+          <div class="audit-cols">
+            <div class="panel">
+              <div class="panel-h"><h3>Moteur de génération (Local / Cloud)</h3><span class="badge ok">Local recommandé</span></div>
+              <div class="item-row">
+                <div><b>FLUX 3 Klein · MLX <span class="badge ok">Déjà installé</span></b><p>Détecté via flux-image (~/.cache/huggingface) · réutilisé sans doublon</p></div>
+                <button class="btn sm pri">Utilisé</button>
+              </div>
+              <div class="item-row">
+                <div><b>Python 3 + Pillow + NumPy <span class="badge ok">Détecté</span></b><p>Filtres de dégradation rétro, quantification et despill local prêts</p></div>
+                <span class="badge ok">Actif</span>
+              </div>
+              <div class="item-row">
+                <div><b>Détourage avancé BiRefNet <span class="badge warn">Optionnel · 920 Mo</span></b><p>Détourage alpha sur fonds complexes (détourage chroma déjà actif)</p></div>
+                <button class="btn sm">Télécharger</button>
+              </div>
+              <div class="item-row">
+                <div><b>Services Cloud (Gemini · OpenAI · Fal) <span class="badge">Optionnel</span></b><p>Clés chiffrées dans le Trousseau macOS · estimation de coût affichée</p></div>
+                <button class="btn sm" onclick="openSettingsEngines('cloud')">Configurer</button>
+              </div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-h"><h3>Agents externes (MCP & CLI)</h3><span class="badge ok">2 agents trouvés</span></div>
+              <div class="item-row">
+                <div><b>Claude Code <span class="badge ok">Détecté</span></b><p>Configuration ~/.claude prête à déclarer le serveur MCP mPIXELS</p></div>
+                <button class="btn sm pri">Connecter MCP</button>
+              </div>
+              <div class="item-row">
+                <div><b>Antigravity <span class="badge ok">Détecté</span></b><p>Dossier ~/.gemini détecté · partage direct des assets dans l'historique</p></div>
+                <button class="btn sm pri">Connecter MCP</button>
+              </div>
+              <div class="item-row">
+                <div><b>Ligne de commande mpixels-cli <span class="badge ok">Prêt</span></b><p>Lien symbolique vers /usr/local/bin/mpixels-cli pour vos scripts</p></div>
+                <button class="btn sm">Installer CLI</button>
+              </div>
+              <div class="code-pill">
+                <code>mpixels-cli generate --module pixel-90s --preset rivebois-portrait --variants 4</code>
+                <button class="btn sm">Copier</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="page-foot">
+            <span style="font-size:12px;color:var(--t2)">Aucun téléchargement ni dépense Cloud n'est lancé sans votre accord explicite.</span>
+            <button class="btn pri" style="height:36px;padding:0 20px" onclick="showScreen('1')">Commencer avec Pixel Art 90–2000</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ÉCRAN 3 : HISTORIQUE & BIBLE PROJET ==================== -->
+    <section class="screen" data-s="3">
+      <div class="win full">
+        <header class="bar">
+          <div class="lights"><i></i><i></i><i></i></div>
+          <div class="brand"><span class="m">m</span>PIXELS</div>
+          <div class="engines">
+            <button class="eng" onclick="showScreen('1')">Atelier</button>
+            <button class="eng on">Historique & Bible</button>
+          </div>
+          <div class="bar-right">
+            <button class="pill-bar">Le Seau de Rivebois <svg class="ico-svg sm" viewBox="0 0 16 16"><path d="M4.5 6.5L8 10l3.5-3.5"/></svg></button>
+            <button class="pill-bar" onclick="showScreen('1')">Retour à l'atelier</button>
+          </div>
+        </header>
+
+        <div class="page-pad">
+          <div class="hist-grid">
+            <div class="panel">
+              <div class="panel-h"><h3>Bible du projet</h3><button class="btn sm">Nouveau projet</button></div>
+              <div class="item-row">
+                <div><b>Dossier d'export</b><p>LE SEAU DE RIVEBOIS/assets/pointclick</p></div>
+                <button class="btn sm">Choisir</button>
+              </div>
+              <div class="step-h" style="margin-top:4px">Références épinglées (auto-injectées)</div>
+              <div class="refs">
+                <div class="ref-item"><div class="ref-thumb"><canvas class="c-style" width="24" height="24"></canvas></div><span class="ref-lbl">Style 90s</span></div>
+                <div class="ref-item"><div class="ref-thumb"><canvas class="c-pal" width="24" height="24"></canvas></div><span class="ref-lbl">Palette 48</span></div>
+                <div class="ref-item"><div class="ref-thumb"><img src="samples/hd_b_green.png" alt="Ref"></div><span class="ref-lbl">Héros ref</span></div>
+                <button class="ref-add"><svg class="ico-svg lg" viewBox="0 0 16 16"><path d="M8 3.5v9M3.5 8h9"/></svg><span>Épingler</span></button>
+              </div>
+              <div class="step-h" style="margin-top:6px">Recettes enregistrées (UI + MCP)</div>
+              <div class="item-row">
+                <div><b>rivebois-portrait-hd</b><p>1024 · Transparent · Master HD</p></div>
+                <button class="btn sm pri" onclick="showScreen('1')">Charger</button>
+              </div>
+              <div class="item-row">
+                <div><b>rivebois-decor-vga</b><p>1024 · 16/9 · Filtre VGA 92</p></div>
+                <button class="btn sm">Charger</button>
+              </div>
+              <div class="item-row">
+                <div><b>rivebois-objet-inv</b><p>512 · Transparent · SVGA 98</p></div>
+                <button class="btn sm">Charger</button>
+              </div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-h">
+                <h3>Historique des lots (Masters HD conservés)</h3>
+                <div class="seg-pill">
+                  <button class="on">Tous (18)</button>
+                  <button>Favoris (6)</button>
+                  <button>Via Agent MCP (4)</button>
+                </div>
+              </div>
+              <div class="lot-grid">
+                <div class="lot-card" onclick="showScreen('1')">
+                  <div class="lot-thumb"><span class="lot-src badge ok">Retenu</span><img src="samples/hd_b.png" alt="Lot 12"></div>
+                  <div class="lot-meta"><b>Noble prune</b><span>1024 · Master HD</span></div>
+                  <div class="lot-meta"><span>Aujourd'hui 17:45</span><span>4 variantes</span></div>
+                </div>
+                <div class="lot-card" onclick="showScreen('1')">
+                  <div class="lot-thumb"><span class="lot-src badge ind">Agent MCP</span><img src="samples/hd_a.png" alt="Lot 11"></div>
+                  <div class="lot-meta"><b>Noble bleu nuit</b><span>1024 · SVGA 98</span></div>
+                  <div class="lot-meta"><span>Aujourd'hui 16:20</span><span>Via Antigravity</span></div>
+                </div>
+                <div class="lot-card" onclick="showScreen('1')">
+                  <div class="lot-thumb"><span class="lot-src badge">Lot #10</span><img src="samples/hd_c.png" alt="Lot 10"></div>
+                  <div class="lot-meta"><b>Noble cramoisi</b><span>2048 · Master HD</span></div>
+                  <div class="lot-meta"><span>Hier 22:10</span><span>4 variantes</span></div>
+                </div>
+                <div class="lot-card" onclick="showScreen('1')">
+                  <div class="lot-thumb"><span class="lot-src badge ok">Retenu</span><img src="samples/hd_d.png" alt="Lot 9"></div>
+                  <div class="lot-meta"><b>Garde ardoise</b><span>1024 · VGA 92</span></div>
+                  <div class="lot-meta"><span>Hier 19:05</span><span>4 variantes</span></div>
+                </div>
+                <div class="lot-card" onclick="showScreen('1')">
+                  <div class="lot-thumb"><span class="lot-src badge ind">Agent MCP</span><img src="samples/hd_b_green.png" alt="Lot 8"></div>
+                  <div class="lot-meta"><b>Portrait chroma</b><span>1024 · Fond vert</span></div>
+                  <div class="lot-meta"><span>Hier 15:40</span><span>Via Claude Code</span></div>
+                </div>
+                <div class="lot-card" onclick="showScreen('1')">
+                  <div class="lot-thumb"><span class="lot-src badge">Lot #7</span><img src="samples/hd_a.png" alt="Lot 7"></div>
+                  <div class="lot-meta"><b>Marchand Rivebois</b><span>512 · 8-bit</span></div>
+                  <div class="lot-meta"><span>13 déc.</span><span>6 variantes</span></div>
+                </div>
+              </div>
+              <div class="page-foot">
+                <span style="font-size:12px;color:var(--t2)">Cliquez sur un lot pour rouvrir son Master HD, changer le filtre rétro ou ré-exporter sans recalcul.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ÉCRAN 4 : CATALOGUE DES MODULES ==================== -->
+    <section class="screen" data-s="4">
+      <div class="win full">
+        <header class="bar">
+          <div class="lights"><i></i><i></i><i></i></div>
+          <div class="brand"><span class="m">m</span>PIXELS</div>
+          <div class="engines">
+            <button class="eng" onclick="showScreen('1')">Atelier</button>
+            <button class="eng on">Catalogue des modules</button>
+          </div>
+          <div class="bar-right">
+            <button class="pill-bar" onclick="showScreen('1')">Retour à l'atelier</button>
+          </div>
+        </header>
+
+        <div class="page-pad">
+          <div class="panel-h">
+            <div>
+              <h2 style="font-size:17px;font-weight:700">Modules de rendu d'assets</h2>
+              <p id="catSubtitle" style="font-size:12.5px;color:var(--t2)">Tous les modules partagent la même interface guidée en 4 étapes et se branchent sur vos moteurs locaux ou Cloud.</p>
+            </div>
+            <div style="display:flex;gap:8px;align-items:center;flex:none">
+              <button class="btn" id="copyPromptKitBtn">
+                <svg class="ico-svg sm" viewBox="0 0 16 16"><rect x="5.5" y="5.5" width="8" height="8" rx="1.2"/><path d="M10.5 5.5V3.7A1.2 1.2 0 0 0 9.3 2.5H3.7A1.2 1.2 0 0 0 2.5 3.7v5.6a1.2 1.2 0 0 0 1.2 1.2h1.8"/></svg>
+                Copier le kit prompt agent
+              </button>
+              <button class="btn">Importer un module (.mpixelsmod)</button>
+            </div>
+          </div>
+
+          <div class="mod-grid">
+            <article class="mod-card">
+              <div class="mod-head">
+                <div class="mod-ico" style="background:#e8a257;color:#1c1308">
+                  <svg class="ico-svg lg" viewBox="0 0 16 16"><rect x="2.5" y="2.5" width="4.5" height="4.5"/><rect x="9" y="2.5" width="4.5" height="4.5"/><rect x="2.5" y="9" width="4.5" height="4.5"/><rect x="9" y="9" width="4.5" height="4.5"/></svg>
+                </div>
+                <div><b>Pixel Art 90–2000</b><div style="font-size:11.5px;color:var(--t2)">v1.0.0 · pixel-art-90s</div></div>
+              </div>
+              <p>Génération Master HD fine (portraits, décors 4/3 &amp; 16/9, sprites, objets) avec dégradation rétro temps réel SVGA / VGA / 8-bit et détourage natif.</p>
+              <div class="mod-tags"><span class="badge">Master HD</span><span class="badge">SVGA 98</span><span class="badge">VGA 92</span></div>
+              <div class="mod-foot"><span style="font-size:11.5px;color:var(--ok)">Installé et actif</span><button class="btn sm pri" onclick="openModule('pixel-art-90s')">Ouvrir</button></div>
+            </article>
+
+            <article class="mod-card">
+              <div class="mod-head">
+                <div class="mod-ico" style="background:#7dd3e8;color:#092c36">
+                  <svg class="ico-svg lg" viewBox="0 0 16 16"><path d="M11.5 2.5l2 2-8 8-3 .5.5-3z"/></svg>
+                </div>
+                <div><b>Ligne claire &amp; BD</b><div style="font-size:11.5px;color:var(--t2)">v1.0.0 · ligne-claire</div></div>
+              </div>
+              <p>Encrage noir régulier, aplats mats et trames BD réglables en temps réel. Idéal pour portraits dialogue, bulles et illustrations éditoriales.</p>
+              <div class="mod-tags"><span class="badge">Original HD</span><span class="badge">Encrage fin</span><span class="badge">Trame BD</span></div>
+              <div class="mod-foot"><span style="font-size:11.5px;color:var(--ok)">Installé et actif</span><button class="btn sm pri" onclick="openModule('ligne-claire')">Ouvrir</button></div>
+            </article>
+
+            <article class="mod-card">
+              <div class="mod-head">
+                <div class="mod-ico" style="background:#8ee6ad;color:#0e331c">
+                  <svg class="ico-svg lg" viewBox="0 0 16 16"><polygon points="8,2 14,13 2,13"/></svg>
+                </div>
+                <div><b>Vecteur plat &amp; Icônes</b><div style="font-size:11.5px;color:var(--t2)">v1.0.0 · vecteur-plat</div></div>
+              </div>
+              <p>Aplats géométriques nets, réduction de teintes en direct et export SVG vectoriel natif pour interfaces, logos, badges et icônes d'applis.</p>
+              <div class="mod-tags"><span class="badge">Original HD</span><span class="badge">Aplats 12c</span><span class="badge">SVG natif</span></div>
+              <div class="mod-foot"><span style="font-size:11.5px;color:var(--ok)">Installé et actif</span><button class="btn sm pri" onclick="openModule('vecteur-plat')">Ouvrir</button></div>
+            </article>
+
+            <article class="mod-card">
+              <div class="mod-head">
+                <div class="mod-ico" style="background:#b8a9ff;color:#20164d">
+                  <svg class="ico-svg lg" viewBox="0 0 16 16"><path d="M8 2l5.5 3v6L8 14l-5.5-3V5z"/><path d="M8 8l5.5-3M8 8v6M8 8L2.5 5"/></svg>
+                </div>
+                <div><b>Isométrique 2.5D</b><div style="font-size:11.5px;color:var(--t2)">v1.0.0 · isometrique-25d</div></div>
+              </div>
+              <p>Bâtiments, tuiles et objets en vue isométrique constante (ratio 2:1) avec grille iso superposable et filtres rétro ou tactiques.</p>
+              <div class="mod-tags"><span class="badge">Master HD</span><span class="badge">Rétro iso</span><span class="badge">Grille 2:1</span></div>
+              <div class="mod-foot"><span style="font-size:11.5px;color:var(--ok)">Installé et actif</span><button class="btn sm pri" onclick="openModule('isometrique-25d')">Ouvrir</button></div>
+            </article>
+
+            <article class="mod-card">
+              <div class="mod-head">
+                <div class="mod-ico" style="background:#e2a8f8;color:#381147">
+                  <svg class="ico-svg lg" viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.5"/><path d="M5.5 9.5c1-2 4-2 5 0"/></svg>
+                </div>
+                <div><b>Peinture matte 90s</b><div style="font-size:11.5px;color:var(--t2)">v1.0.0 · peinture-matte-90s</div></div>
+              </div>
+              <p>Décors et scènes peints façon aventure PC classique, avec filtres gouache, grain de toile et étalonnage pellicule non destructifs.</p>
+              <div class="mod-tags"><span class="badge">Master HD</span><span class="badge">Gouache</span><span class="badge">Pellicule 90s</span></div>
+              <div class="mod-foot"><span style="font-size:11.5px;color:var(--ok)">Installé et actif</span><button class="btn sm pri" onclick="openModule('peinture-matte-90s')">Ouvrir</button></div>
+            </article>
+
+            <article class="mod-card">
+              <div class="mod-head">
+                <div class="mod-ico" style="background:#f79d9d;color:#4a1010">
+                  <svg class="ico-svg lg" viewBox="0 0 16 16"><path d="M9.5 2L4 9h4l-1.5 5L12 7H8l1.5-5z"/></svg>
+                </div>
+                <div><b>Comics US moderne</b><div style="font-size:11.5px;color:var(--t2)">v1.0.0 · comics-moderne</div></div>
+              </div>
+              <p>Encrage dynamique à noirs profonds, éclairages tranchés et colorisation comics moderne, avec filtres Encrage fort, Ben-Day et Noir &amp; Blanc.</p>
+              <div class="mod-tags"><span class="badge">Master HD</span><span class="badge">Encrage fort</span><span class="badge">Trame Ben-Day</span></div>
+              <div class="mod-foot"><span style="font-size:11.5px;color:var(--ok)">Installé et actif</span><button class="btn sm pri" onclick="openModule('comics-moderne')">Ouvrir</button></div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ÉCRAN 5 : RÉGLAGES & À PROPOS ==================== -->
+    <section class="screen" data-s="5">
+      <div class="prefs-wrap">
+        <!-- Fenêtre Réglages -->
+        <div class="prefs-win">
+          <div class="prefs-tabs" id="prefsTabs">
+            <div class="lights"><i></i><i></i><i></i></div>
+            <button class="ptab on" data-pt="general">Apparence &amp; Général</button>
+            <button class="ptab" data-pt="engines">Moteurs &amp; Modèles</button>
+            <button class="ptab" data-pt="mcp">Agents MCP &amp; CLI</button>
+            <button class="ptab" data-pt="updates">Mises à jour</button>
+          </div>
+
+          <div class="prefs-body">
+            <!-- Onglet 1 : Apparence & Général -->
+            <div class="pref-pane on" data-pt="general">
+              <div class="pref-group">
+                <div class="pref-row">
+                  <div><b>Thème de l'interface</b><small>Sombre neutre ou clair sable (Flat Round)</small></div>
+                  <div class="seg-pill" id="prefThemeSeg"><button data-th="sombre" class="on">Sombre</button><button data-th="clair">Clair sable</button><button data-th="sombre">Auto</button></div>
+                </div>
+                <div class="pref-row">
+                  <div><b>Rayon des arrondis</b><small>Par défaut : Doux (8 px) — s'applique en direct à toute l'interface</small></div>
+                  <div class="seg-pill" id="prefRadSeg"><button data-v="0">Carré</button><button data-v="8" class="on">Doux</button><button data-v="16">Rond</button><button data-v="24">Très rond</button></div>
+                </div>
+                <div class="pref-row">
+                  <div><b>Couleur d'accent</b><small>Ambre par défaut (#e8a257) · conservée dans les deux thèmes</small></div>
+                  <span class="badge" style="background:var(--acc);color:var(--onacc)">Ambre #e8a257</span>
+                </div>
+              </div>
+
+              <div class="pref-group">
+                <div class="pref-row">
+                  <div><b>Présence sur le Mac</b><small>Icône de barre de menus en couleur (ambre) et/ou Dock</small></div>
+                  <div class="seg-pill"><button>Barre de menus</button><button>Dock</button><button class="on">Les deux</button></div>
+                </div>
+                <div class="pref-row">
+                  <div><b>Langue de l'interface</b><small>Français, English, Español, Italiano (système par défaut)</small></div>
+                  <button class="btn sm">Système (Français)</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Onglet 2 : Moteurs & Modèles (3 modes distincts : Local / Cloud / Agent) -->
+            <div class="pref-pane" data-pt="engines">
+              <div class="pref-group">
+                <div class="pref-row">
+                  <div style="min-width:0">
+                    <b>Mode de génération actif</b>
+                    <small id="engModeDesc">Gratuit sur votre Mac (Apple Silicon), sans internet ni clé API. Respecte la file calcul-lourd.</small>
+                  </div>
+                  <div class="seg-pill" id="engModeSeg" style="flex:none">
+                    <button data-em="local" class="on">Local</button>
+                    <button data-em="cloud">Cloud</button>
+                    <button data-em="agent">Agent / CLI</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Sous-panneau LOCAL -->
+              <div class="eng-subpane on" data-em="local">
+                <div class="pref-group">
+                  <div class="pref-row">
+                    <div><b>Moteur local détecté</b><small>/Users/stephan/.local/bin/flux-image · file calcul-lourd active</small></div>
+                    <span class="badge ok">Détecté</span>
+                  </div>
+                  <div class="pref-row">
+                    <div><b>Modèles déjà en cache sur ce Mac</b><small>FLUX.2-klein-9B · FLUX.1-schnell (~/.cache/huggingface)</small></div>
+                    <span class="badge ok">2 en cache</span>
+                  </div>
+                </div>
+                <div class="pref-group">
+                  <div class="pref-row">
+                    <div><b>FLUX 3 Klein (MLX) · 8,4 Go</b><small>Génération multi-références rapide, qualité Master HD recommandée (16 Go RAM)</small></div>
+                    <span class="badge ok">Installé</span>
+                  </div>
+                  <div class="pref-row">
+                    <div><b>BiRefNet Détourage Alpha · 920 Mo</b><small>Détourage propre sur fonds complexes en complément du fond vert (4 Go RAM)</small></div>
+                    <button class="btn sm pri" onclick="setPrefBanner('Téléchargement de BiRefNet lancé via huggingface-cli...')">Télécharger</button>
+                  </div>
+                  <div class="pref-row">
+                    <div><b>SDXL Fine Style · 6,5 Go</b><small>Alternative légère pour séries rapides de 6 à 8 variantes (12 Go RAM)</small></div>
+                    <button class="btn sm pri" onclick="setPrefBanner('Téléchargement de SDXL Fine Style lancé...')">Télécharger</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Sous-panneau CLOUD -->
+              <div class="eng-subpane" data-em="cloud">
+                <div class="pref-group">
+                  <div class="pref-col-row">
+                    <div style="display:flex;align-items:center;gap:8px">
+                      <div><b>Google Gemini (Nano Banana)</b><small>~0,04 € / proposition</small></div>
+                      <span class="badge ok" style="margin-left:auto">Clé enregistrée</span>
+                      <button class="btn sm" onclick="setPrefBanner('Google Gemini : clé retirée')">Effacer</button>
+                      <button class="btn sm pri">Actif</button>
+                    </div>
+                    <div class="pref-input-row">
+                      <input class="pref-input" type="password" placeholder="Clé API (Trousseau macOS)">
+                      <button class="btn sm" onclick="setPrefBanner('Google Gemini : Clé enregistrée')">Enregistrer</button>
+                    </div>
+                  </div>
+                  <div class="pref-col-row">
+                    <div style="display:flex;align-items:center;gap:8px">
+                      <div><b>OpenAI GPT-Image</b><small>~0,08 € / proposition</small></div>
+                      <button class="btn sm" style="margin-left:auto">Utiliser</button>
+                    </div>
+                    <div class="pref-input-row">
+                      <input class="pref-input" type="password" placeholder="Clé API (Trousseau macOS)">
+                      <button class="btn sm" onclick="setPrefBanner('OpenAI GPT-Image : Clé enregistrée')">Enregistrer</button>
+                    </div>
+                  </div>
+                  <div class="pref-col-row">
+                    <div style="display:flex;align-items:center;gap:8px">
+                      <div><b>Fal.ai FLUX Pro</b><small>~0,05 € / proposition</small></div>
+                      <button class="btn sm" style="margin-left:auto">Utiliser</button>
+                    </div>
+                    <div class="pref-input-row">
+                      <input class="pref-input" type="password" placeholder="Clé API (Trousseau macOS)">
+                      <button class="btn sm" onclick="setPrefBanner('Fal.ai FLUX Pro : Clé enregistrée')">Enregistrer</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Sous-panneau AGENT / CLI -->
+              <div class="eng-subpane" data-em="agent">
+                <div class="pref-group">
+                  <div class="pref-col-row">
+                    <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+                      <b>Commande de génération CLI</b>
+                      <button class="btn sm" onclick="document.getElementById('cliCmdInput').value='flux-image &quot;{prompt}&quot; -s {width}x{height} --seed {seed} -o {out}'">Pré-remplir flux-image</button>
+                    </div>
+                    <input id="cliCmdInput" class="pref-input mono" type="text" value='flux-image "{prompt}" -s {width}x{height} --seed {seed} -o {out}'>
+                    <small>Variables disponibles : {prompt}, {width}, {height}, {seed}, {out}</small>
+                  </div>
+                </div>
+                <div class="pref-group">
+                  <div class="pref-row">
+                    <div><b>Claude Code</b><small>~/.claude.json</small></div>
+                    <button class="btn sm pri" onclick="setPrefBanner('MCP enregistré dans ~/.claude.json')">Connecter MCP</button>
+                  </div>
+                  <div class="pref-row">
+                    <div><b>Antigravity</b><small>~/.gemini/antigravity/mcp_config.json</small></div>
+                    <span class="badge ok">Connecté</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="pref-banner" id="prefBanner"></div>
+            </div>
+
+            <!-- Onglet 3 : Agents MCP & CLI -->
+            <div class="pref-pane" data-pt="mcp">
+              <div class="pref-group">
+                <div class="pref-col-row">
+                  <b>Configuration JSON du serveur MCP (stdio)</b>
+                  <pre class="pref-input mono" style="height:auto;padding:10px;white-space:pre">{
+  "mcpServers": {
+    "mpixels": {
+      "command": "/Users/stephan/.local/bin/mpixels-cli",
+      "args": ["mcp-server"]
+    }
+  }
+}</pre>
+                  <div style="display:flex;gap:8px;margin-top:4px">
+                    <button class="btn sm pri" onclick="setPrefBanner('Configuration MCP copiée dans le presse-papiers')">Copier</button>
+                    <button class="btn sm" onclick="setPrefBanner('mpixels-cli installé dans ~/.local/bin/mpixels-cli')">Installer CLI</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Onglet 4 : Mises à jour -->
+            <div class="pref-pane" data-pt="updates">
+              <div class="pref-group">
+                <div class="pref-row">
+                  <div><b>Installer les mises à jour automatiquement</b><small>Vérification quotidienne GitHub Releases · signature Developer ID</small></div>
+                  <div class="switch"></div>
+                </div>
+                <div class="pref-row">
+                  <div><b>Version actuelle : 1.0.0</b><small>mPIXELS est à jour.</small></div>
+                  <button class="btn sm pri" onclick="setPrefBanner('Vérification effectuée : mPIXELS 1.0.0 est à jour.')">Rechercher maintenant</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Fenêtre À propos (modèle AboutWindow.swift exact) -->
+        <div class="about-win">
+          <div class="about-bar"><i></i></div>
+          <div class="about-body">
+            <div class="about-icon">
+              <svg width="46" height="46" viewBox="0 0 24 24" fill="none">
+                <rect x="3" y="3" width="6" height="6" rx="1.2" fill="#FFFFFF"/>
+                <rect x="11" y="3" width="6" height="6" rx="1.2" fill="#FFFFFF" opacity=".7"/>
+                <rect x="3" y="11" width="6" height="6" rx="1.2" fill="#FFFFFF" opacity=".7"/>
+                <rect x="11" y="11" width="10" height="10" rx="2" fill="#FFFFFF"/>
+              </svg>
+            </div>
+            <div class="about-name"><span class="m">m</span>PIXELS</div>
+            <div class="about-ver">Version 1.0.0 (1)</div>
+            <div class="about-desc">Atelier modulaire de création d'assets graphiques en local, dans le cloud ou piloté par agent MCP.</div>
+            <div class="about-auth">Starbudweiser &amp; Gemini (Google)</div>
+            <div class="about-desc">Licence MIT. © 2026 Starbudweiser.</div>
+            <div class="about-muted">Fourni en l'état, sans garantie.<br>DESKTOP MAC TOOLKIT</div>
+            <a class="about-link">♥ Soutenir le projet</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+</div>
+
+<script>
+const host = document.getElementById('appHost');
+const rr = document.getElementById('rr');
+const rrv = document.getElementById('rrv');
+
+const MODULES = [
+  {
+    id: 'pixel-art-90s', name: 'Pixel Art 90–2000', short: 'Pixel Art 90–2000',
+    bg: '#e8a257', ink: '#1c1308', ext: 'PNG',
+    filters: ['Master HD', 'SVGA 98', 'VGA 92', '8-bit'],
+    icon: '<svg class="ico-svg" viewBox="0 0 16 16"><rect x="2.5" y="2.5" width="4.5" height="4.5"/><rect x="9" y="2.5" width="4.5" height="4.5"/><rect x="2.5" y="9" width="4.5" height="4.5"/><rect x="9" y="9" width="4.5" height="4.5"/></svg>'
+  },
+  {
+    id: 'ligne-claire', name: 'Ligne claire & BD', short: 'Ligne claire',
+    bg: '#7dd3e8', ink: '#092c36', ext: 'PNG',
+    filters: ['Original HD', 'Encrage fin', 'Trame BD', 'Papier journal'],
+    icon: '<svg class="ico-svg" viewBox="0 0 16 16"><path d="M11.5 2.5l2 2-8 8-3 .5.5-3z"/></svg>'
+  },
+  {
+    id: 'vecteur-plat', name: 'Vecteur plat & Icônes', short: 'Vecteur plat',
+    bg: '#8ee6ad', ink: '#0e331c', ext: 'SVG',
+    filters: ['Original HD', 'Aplats 12c', 'Aplats 6c', 'Monochrome'],
+    icon: '<svg class="ico-svg" viewBox="0 0 16 16"><polygon points="8,2 14,13 2,13"/></svg>'
+  },
+  {
+    id: 'isometrique-25d', name: 'Isométrique 2.5D', short: 'Isométrique',
+    bg: '#b8a9ff', ink: '#20164d', ext: 'PNG',
+    filters: ['Master HD', 'Rétro iso', 'Tactique', 'Iso 64 px'],
+    icon: '<svg class="ico-svg" viewBox="0 0 16 16"><path d="M8 2l5.5 3v6L8 14l-5.5-3V5z"/><path d="M8 8l5.5-3M8 8v6M8 8L2.5 5"/></svg>'
+  },
+  {
+    id: 'peinture-matte-90s', name: 'Peinture matte 90s', short: 'Peinture matte',
+    bg: '#e2a8f8', ink: '#381147', ext: 'PNG',
+    filters: ['Master HD', 'Gouache', 'Grain toile', 'Pellicule 90s'],
+    icon: '<svg class="ico-svg" viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.5"/><path d="M5.5 9.5c1-2 4-2 5 0"/></svg>'
+  },
+  {
+    id: 'comics-moderne', name: 'Comics US moderne', short: 'Comics US',
+    bg: '#f79d9d', ink: '#4a1010', ext: 'PNG',
+    filters: ['Master HD', 'Encrage fort', 'Trame Ben-Day', 'Noir & Blanc'],
+    icon: '<svg class="ico-svg" viewBox="0 0 16 16"><path d="M9.5 2L4 9h4l-1.5 5L12 7H8l1.5-5z"/></svg>'
+  }
+];
+
+let activeModId = 'pixel-art-90s';
+let activeAssetType = 'portrait';
+let activeRes = 1024;
+let activeBgOrRatio = 0;
+let activeFilterLabel = 'Master HD';
+
+function applyBannerStyle(mod) {
+  const banner = document.getElementById('modBanner');
+  const icoWrap = document.getElementById('modBannerIcon');
+  const chev = banner.querySelector('.mod-banner-chev');
+  banner.style.background = '#3a4b66';
+  banner.style.color = '#f5f5f7';
+  icoWrap.innerHTML = mod.icon;
+  if (chev) chev.style.background = 'rgba(0,0,0,.18)';
+}
+
+function renderStudioModule() {
+  const mod = MODULES.find(m => m.id === activeModId) || MODULES[0];
+
+  // 1. Cartouche coloré en haut de la colonne gauche + menu déroulant des 6 modules
+  applyBannerStyle(mod);
+  document.getElementById('modBannerTitle').textContent = mod.name;
+
+  const menu = document.getElementById('modMenu');
+  menu.innerHTML = MODULES.map(m => {
+    const isOn = m.id === mod.id;
+    const ico = m.icon.replace('class="ico-svg"', 'class="ico-svg sm"');
+    const check = isOn ? '<svg class="ico-svg sm mod-opt-check" viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-6.5"/></svg>' : '';
+    return `<button class="mod-opt${isOn ? ' on' : ''}" type="button" onclick="pickModuleFromMenu('${m.id}')">
+      <span class="mod-opt-swatch" style="background:${m.bg};color:${m.ink}">${ico}</span>
+      <span>${m.name}</span>${check}
+    </button>`;
+  }).join('') + `<div class="mod-menu-sep"></div>
+    <button class="mod-opt catalog" type="button" onclick="closeModMenu();showScreen('4')">
+      <span class="mod-opt-swatch" style="background:var(--ctl);color:var(--t)"><svg class="ico-svg sm" viewBox="0 0 16 16"><path d="M8 3.5v9M3.5 8h9"/></svg></span>
+      <span>Catalogue &amp; importer un module…</span>
+    </button>`;
+
+  // 2. Filtres temps réel propres au module
+  document.getElementById('filterBarLbl').textContent = mod.id === 'pixel-art-90s' ? 'Rendu rétro :' : 'Filtre de rendu :';
+  activeFilterLabel = mod.filters[0];
+  const fSeg = document.getElementById('filterSeg');
+  fSeg.innerHTML = mod.filters.map((lbl, idx) =>
+    `<button class="${idx === 0 ? 'on' : ''}" onclick="selectFilter(this, '${lbl.replace(/'/g,"\\'")}')">${lbl}</button>`
+  ).join('');
+
+  // 3. Options avancées & bouton Export
+  document.getElementById('advLabel').textContent = `Options avancées (${mod.name})`;
+  document.getElementById('exportBtn').textContent = `Exporter (.${mod.ext})`;
+  updateSummary();
+}
+
+function toggleModMenu(e) {
+  e.stopPropagation();
+  document.getElementById('modPicker').classList.toggle('open');
+}
+function closeModMenu() {
+  const p = document.getElementById('modPicker');
+  if (p) p.classList.remove('open');
+}
+function pickModuleFromMenu(id) {
+  activeModId = id;
+  closeModMenu();
+  renderStudioModule();
+}
+document.addEventListener('click', () => closeModMenu());
+
+function selectModule(id) {
+  activeModId = id;
+  renderStudioModule();
+}
+
+function openModule(id) {
+  activeModId = id;
+  renderStudioModule();
+  showScreen('1');
+}
+
+function selectFilter(btn, label) {
+  document.querySelectorAll('#filterSeg button').forEach(b => b.classList.toggle('on', b === btn));
+  activeFilterLabel = label;
+  document.querySelectorAll('#vGrid1 .vfoot span:last-child').forEach(s => s.textContent = label);
+  const sf = document.getElementById('singleFilter');
+  if (sf) sf.textContent = label;
+  updateSummary();
+}
+
+function updateSummary() {
+  let w = activeRes, h = activeRes, bgTxt = activeBgOrRatio === 0 ? 'Transparent (PNG)' : 'Fond vert';
+  if (activeAssetType === 'decor') {
+    if (activeBgOrRatio === 0) { h = Math.round(activeRes * 3 / 4); bgTxt = 'Format 4/3'; }
+    else { h = Math.round(activeRes * 9 / 16); bgTxt = 'Format 16/9'; }
+  }
+  const dim = `${w} × ${h} px`;
+  document.getElementById('dimLabel').textContent = dim;
+  document.getElementById('selMeta').textContent = `${dim} · ${activeFilterLabel} · ${bgTxt}`;
+}
+
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.toggle('on', s.dataset.s === id));
+  document.querySelectorAll('#screenTabs button').forEach(b => b.classList.toggle('on', b.dataset.s === id));
+}
+document.querySelectorAll('#screenTabs button').forEach(b => b.onclick = () => showScreen(b.dataset.s));
+
+function setTheme(th) {
+  host.dataset.th = th;
+  document.querySelectorAll('#themeSeg button, #prefThemeSeg button').forEach(x => {
+    if (x.dataset.th) x.classList.toggle('on', x.dataset.th === th && x.textContent !== 'Auto');
+  });
+}
+document.querySelectorAll('#themeSeg button').forEach(b => b.onclick = () => setTheme(b.dataset.th));
+document.querySelectorAll('#prefThemeSeg button').forEach(b => b.onclick = () => setTheme(b.dataset.th));
+
+function setRad(v) {
+  document.documentElement.style.setProperty('--rr', v);
+  rr.value = v; rrv.textContent = v;
+  document.querySelectorAll('#rrPresets button, #prefRadSeg button').forEach(b => b.classList.toggle('on', +b.dataset.v === +v));
+}
+rr.oninput = () => setRad(rr.value);
+document.querySelectorAll('#rrPresets button, #prefRadSeg button').forEach(b => b.onclick = () => setRad(b.dataset.v));
+
+// Types d'assets (Décor -> 4/3 ou 16/9, sinon Transparent ou Fond vert)
+document.querySelectorAll('#assetTypeGrid button').forEach(b => b.onclick = () => {
+  document.querySelectorAll('#assetTypeGrid button').forEach(x => x.classList.toggle('on', x === b));
+  activeAssetType = b.dataset.type;
+  const opts = document.querySelectorAll('#bgRatioGrid button');
+  if (activeAssetType === 'decor') {
+    opts[0].textContent = 'Format 4/3';
+    opts[1].textContent = 'Format 16/9';
+  } else {
+    opts[0].textContent = 'Transparent (PNG)';
+    opts[1].textContent = 'Fond vert (détourage)';
+  }
+  updateSummary();
+});
+
+document.querySelectorAll('#bgRatioGrid button').forEach(b => b.onclick = () => {
+  document.querySelectorAll('#bgRatioGrid button').forEach(x => x.classList.toggle('on', x === b));
+  activeBgOrRatio = +b.dataset.opt;
+  updateSummary();
+});
+
+document.querySelectorAll('#resGrid button').forEach(b => b.onclick = () => {
+  document.querySelectorAll('#resGrid button').forEach(x => x.classList.toggle('on', x === b));
+  activeRes = +b.dataset.res;
+  updateSummary();
+});
+
+// Sélection d'une proposition + Vue unique plein cadre
+const VARIANTS = [
+  { id: 'A', src: 'samples/hd_a.png', title: 'Velours bleu nuit · reflets froids' },
+  { id: 'B', src: 'samples/hd_b.png', title: 'Velours prune · broderie argent' },
+  { id: 'C', src: 'samples/hd_c.png', title: 'Velours cramoisi · lumière chaude' },
+  { id: 'D', src: 'samples/hd_d.png', title: 'Ardoise royale · fourrure claire' }
+];
+let selectedIdx = 1;
+let currentViewMode = 'grid';
+
+function syncVariantSelection() {
+  const v = VARIANTS[selectedIdx];
+  document.querySelectorAll('#vGrid1 .vcard').forEach((c, i) => c.classList.toggle('sel', i === selectedIdx));
+  document.getElementById('selTitle').textContent = `Proposition ${v.id} choisie`;
+  document.getElementById('singleNum').textContent = `Proposition ${v.id}`;
+  document.getElementById('singleImg').src = v.src;
+  document.getElementById('singleDesc').textContent = v.title;
+  document.getElementById('singleFilter').textContent = activeFilterLabel;
+  document.getElementById('singleThumbs').innerHTML = VARIANTS.map((item, i) =>
+    `<button class="sthumb${i === selectedIdx ? ' on' : ''}" type="button" onclick="pickVariant(${i})"><img src="${item.src}" alt="${item.id}">${item.id}</button>`
+  ).join('');
+}
+
+function pickVariant(idx) {
+  selectedIdx = idx;
+  syncVariantSelection();
+}
+
+function stepVariant(delta) {
+  selectedIdx = (selectedIdx + delta + VARIANTS.length) % VARIANTS.length;
+  syncVariantSelection();
+}
+
+function setViewMode(mode) {
+  currentViewMode = mode;
+  document.querySelectorAll('#viewModeSeg button').forEach(b => b.classList.toggle('on', b.dataset.vm === mode));
+  document.getElementById('vGrid1').classList.toggle('hidden', mode === 'single');
+  document.getElementById('singleView').classList.toggle('on', mode === 'single');
+  syncVariantSelection();
+}
+
+document.querySelectorAll('#viewModeSeg button').forEach(b => b.onclick = () => setViewMode(b.dataset.vm));
+
+document.querySelectorAll('#vGrid1 .vcard').forEach((card, idx) => {
+  card.onclick = () => pickVariant(idx);
+  card.ondblclick = () => { pickVariant(idx); setViewMode('single'); };
+});
+
+document.getElementById('ctxToggle').onclick = function() {
+  const on = this.classList.toggle('on');
+  document.querySelectorAll('#vGrid1 .vstage, #singleStage').forEach(s => s.classList.toggle('on-bg', on));
+};
+document.querySelectorAll('#zoomSeg button').forEach(b => b.onclick = () => {
+  const z = +b.dataset.z;
+  document.querySelectorAll('#zoomSeg button').forEach(x => x.classList.toggle('on', x === b));
+  document.querySelectorAll('#vGrid1 .vstage img, #singleStage img').forEach(img => {
+    img.style.transform = z === 1 ? '' : `scale(${z})`;
+  });
+});
+syncVariantSelection();
+
+// Bouton Copier le kit prompt agent (Écran 4)
+document.getElementById('copyPromptKitBtn').onclick = () => {
+  const sub = document.getElementById('catSubtitle');
+  sub.textContent = 'Kit prompt agent copié dans le presse-papiers';
+  sub.style.color = 'var(--ok)';
+  setTimeout(() => {
+    sub.textContent = 'Tous les modules partagent la même interface guidée en 4 étapes et se branchent sur vos moteurs locaux ou Cloud.';
+    sub.style.color = 'var(--t2)';
+  }, 3000);
+};
+
+// Onglets des Réglages (Écran 5)
+function selectPrefTab(pt) {
+  document.querySelectorAll('#prefsTabs .ptab').forEach(b => b.classList.toggle('on', b.dataset.pt === pt));
+  document.querySelectorAll('.pref-pane').forEach(p => p.classList.toggle('on', p.dataset.pt === pt));
+}
+document.querySelectorAll('#prefsTabs .ptab').forEach(b => b.onclick = () => selectPrefTab(b.dataset.pt));
+
+const ENG_DESC = {
+  local: 'Gratuit sur votre Mac (Apple Silicon), sans internet ni clé API. Respecte la file calcul-lourd.',
+  cloud: 'Génération rapide sur serveurs distants. Clés chiffrées dans le Trousseau macOS, coût confirmé avant calcul.',
+  agent: 'Délègue la génération d\'images à votre propre commande CLI ou à un agent MCP externe.'
+};
+const READY_LBL = { local: 'Prêt · Local', cloud: 'Prêt · Cloud', agent: 'Prêt · Agent' };
+const SUB_LBL = {
+  local: 'Gratuit sur votre Mac · ~45 s · file locale libre',
+  cloud: 'Cloud (Gemini) · ~12 s · coût estimé ~0,16 €',
+  agent: 'Agent CLI / MCP configuré · exécution externe'
+};
+
+function selectExecMode(em) {
+  document.querySelectorAll('#engModeSeg button').forEach(b => b.classList.toggle('on', b.dataset.em === em));
+  document.querySelectorAll('.eng-subpane').forEach(p => p.classList.toggle('on', p.dataset.em === em));
+  document.getElementById('engModeDesc').textContent = ENG_DESC[em];
+  document.getElementById('topReadyText').textContent = READY_LBL[em];
+  document.getElementById('genSubLabel').textContent = SUB_LBL[em];
+}
+document.querySelectorAll('#engModeSeg button').forEach(b => b.onclick = () => selectExecMode(b.dataset.em));
+
+function openSettingsEngines(em) {
+  showScreen('5');
+  selectPrefTab('engines');
+  selectExecMode(em);
+}
+
+function setPrefBanner(msg) {
+  const el = document.getElementById('prefBanner');
+  if (el) el.textContent = msg;
+}
+
+// Petites vignettes procédurales style & palette
+document.querySelectorAll('.c-style').forEach(c => {
+  const x = c.getContext('2d');
+  x.fillStyle='#2d4a6e'; x.fillRect(0,0,24,12); x.fillStyle='#e08a4b'; x.fillRect(0,8,24,4);
+  x.fillStyle='#4f6b3a'; x.fillRect(0,12,24,12); x.fillStyle='#6b4226'; x.fillRect(4,9,10,9);
+  x.fillStyle='#c48f3e'; x.fillRect(3,7,12,3); x.fillStyle='#ffd966'; x.fillRect(7,12,3,3);
+});
+document.querySelectorAll('.c-pal').forEach(c => {
+  const x = c.getContext('2d');
+  ['#1e0a1a','#421232','#682148','#96785e','#c4a484','#e5b896','#c88968','#5b3c2d',
+   '#2458a8','#4d8be0','#d9b658','#fff0a6','#3a2418','#6a4636','#22b562','#f5f5f7'].forEach((col,i)=>{
+    x.fillStyle=col; x.fillRect((i%4)*6,Math.floor(i/4)*6,6,6);
+  });
+});
+
+setRad(8);
+renderStudioModule();
+</script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+{
+  "module.name": "Cómics US modernos",
+  "module.short": "Cómics US",
+  "module.summary": "Entintado dinámico con negros profundos, iluminación dramática y coloración de cómic moderno, con filtros Tinta fuerte, Ben-Day y B/N.",
+  "filter.hd": "Master HD",
+  "filter.ink": "Tinta fuerte",
+  "filter.benday": "Trama Ben-Day",
+  "filter.bw": "Blanco y negro"
+}

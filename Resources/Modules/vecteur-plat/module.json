@@ -1,0 +1,84 @@
+{
+  "schemaVersion": 1,
+  "id": "vecteur-plat",
+  "version": "1.0.0",
+  "symbol": "triangle",
+  "colorHex": "#8ee6ad",
+  "inkHex": "#0e331c",
+  "nameKey": "module.name",
+  "shortNameKey": "module.short",
+  "summaryKey": "module.summary",
+  "assetTypes": [
+    "decor",
+    "sprite",
+    "object",
+    "portrait"
+  ],
+  "resolutions": [
+    512,
+    1024,
+    2048
+  ],
+  "decorRatios": [
+    "4:3",
+    "16:9"
+  ],
+  "backgrounds": [
+    "transparent",
+    "chroma-green"
+  ],
+  "chromaHex": "#22B562",
+  "previewOverlay": "pixel-grid",
+  "compatibleBackends": [
+    "local-flux-cli",
+    "local-mlx",
+    "cloud-gemini",
+    "cloud-openai",
+    "cloud-fal",
+    "external-agent"
+  ],
+  "filters": [
+    {
+      "id": "hd",
+      "labelKey": "filter.hd",
+      "operations": []
+    },
+    {
+      "id": "flat12",
+      "labelKey": "filter.flat12",
+      "operations": [
+        {
+          "type": "quantize",
+          "colors": 12,
+          "dither": "none"
+        }
+      ]
+    },
+    {
+      "id": "flat6",
+      "labelKey": "filter.flat6",
+      "operations": [
+        {
+          "type": "quantize",
+          "colors": 6,
+          "dither": "none"
+        }
+      ]
+    },
+    {
+      "id": "mono",
+      "labelKey": "filter.mono",
+      "operations": [
+        {
+          "type": "monochrome",
+          "tintHex": "#e8a257"
+        }
+      ]
+    }
+  ],
+  "exports": [
+    "svg",
+    "png-rgba",
+    "png-chroma-green"
+  ]
+}

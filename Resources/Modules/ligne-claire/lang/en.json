@@ -1,0 +1,9 @@
+{
+  "module.name": "Ligne Claire Comic",
+  "module.short": "Ligne claire",
+  "module.summary": "Uniform black ink linework, flat matte colors and real-time comic halftone or paper filters for portraits and illustrations.",
+  "filter.hd": "Original HD",
+  "filter.ink": "Fine Ink",
+  "filter.screen": "Comic Screen",
+  "filter.paper": "Newsprint"
+}

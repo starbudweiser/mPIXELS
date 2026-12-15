@@ -1,0 +1,9 @@
+{
+  "module.name": "Isométrico 2.5D",
+  "module.short": "Isométrico",
+  "module.summary": "Edificios, casillas y objetos en proyección isométrica 2:1 con rejilla superpuesta y filtros retro o tácticos.",
+  "filter.hd": "Master HD",
+  "filter.retro": "Iso retro",
+  "filter.tactic": "Táctico",
+  "filter.oldie": "Iso 64 px"
+}

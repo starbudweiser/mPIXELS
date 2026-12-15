@@ -1,0 +1,97 @@
+{
+  "schemaVersion": 1,
+  "id": "isometrique-25d",
+  "version": "1.0.0",
+  "symbol": "cube",
+  "colorHex": "#b8a9ff",
+  "inkHex": "#20164d",
+  "nameKey": "module.name",
+  "shortNameKey": "module.short",
+  "summaryKey": "module.summary",
+  "assetTypes": [
+    "decor",
+    "sprite",
+    "object",
+    "portrait"
+  ],
+  "resolutions": [
+    512,
+    1024,
+    2048
+  ],
+  "decorRatios": [
+    "4:3",
+    "16:9"
+  ],
+  "backgrounds": [
+    "transparent",
+    "chroma-green"
+  ],
+  "chromaHex": "#22B562",
+  "previewOverlay": "iso-grid",
+  "compatibleBackends": [
+    "local-flux-cli",
+    "local-mlx",
+    "cloud-gemini",
+    "cloud-openai",
+    "cloud-fal",
+    "external-agent"
+  ],
+  "filters": [
+    {
+      "id": "hd",
+      "labelKey": "filter.hd",
+      "operations": []
+    },
+    {
+      "id": "retro",
+      "labelKey": "filter.retro",
+      "operations": [
+        {
+          "type": "pixelate",
+          "targetLongEdge": 128
+        },
+        {
+          "type": "quantize",
+          "colors": 48,
+          "dither": "none"
+        }
+      ]
+    },
+    {
+      "id": "tactic",
+      "labelKey": "filter.tactic",
+      "operations": [
+        {
+          "type": "ink_enhance",
+          "edgeStrength": 0.5,
+          "blackCrush": 0.1
+        },
+        {
+          "type": "quantize",
+          "colors": 24,
+          "dither": "none"
+        }
+      ]
+    },
+    {
+      "id": "oldie",
+      "labelKey": "filter.oldie",
+      "operations": [
+        {
+          "type": "pixelate",
+          "targetLongEdge": 64
+        },
+        {
+          "type": "quantize",
+          "colors": 24,
+          "dither": "bayer2"
+        }
+      ]
+    }
+  ],
+  "exports": [
+    "png-rgba",
+    "png-chroma-green"
+  ]
+}

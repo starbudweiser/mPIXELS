@@ -1,0 +1,9 @@
+{
+  "module.name": "Isométrique 2.5D",
+  "module.short": "Isométrique",
+  "module.summary": "Bâtiments, tuiles et objets en vue isométrique constante (ratio 2:1) avec grille iso superposable et filtres rétro ou tactiques.",
+  "filter.hd": "Master HD",
+  "filter.retro": "Rétro iso",
+  "filter.tactic": "Tactique",
+  "filter.oldie": "Iso 64 px"
+}

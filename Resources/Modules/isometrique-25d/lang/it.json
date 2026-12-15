@@ -1,0 +1,9 @@
+{
+  "module.name": "Isometrico 2.5D",
+  "module.short": "Isometrico",
+  "module.summary": "Edifici, tessere e oggetti in proiezione isometrica 2:1 con griglia sovrapponibile e filtri retro o tattici.",
+  "filter.hd": "Master HD",
+  "filter.retro": "Iso retro",
+  "filter.tactic": "Tattico",
+  "filter.oldie": "Iso 64 px"
+}

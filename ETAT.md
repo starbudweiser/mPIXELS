@@ -1,0 +1,40 @@
+# État du développement de mPIXELS
+
+Suivi étape par étape de la réalisation de **mPIXELS** (macOS SwiftUI/AppKit, Flat Round Doux, accent ambre `#e8a257`, 6 plugins `.mpixelsmod`, `mpixels-cli` + serveur MCP, 4 langues).
+
+## Plan et avancement
+
+- [x] **0. Maquettes & Documentation**
+  - [x] Maquettes comparatives (`maquettes/maquettes.html`) — design validé : **Flat Round Doux** (rayon `8`, réglable `0–24`, ambre `#e8a257`).
+  - [x] Maquettes détaillées 5 écrans (`maquettes/maquettes-detaillees.html`).
+  - [x] Architecture (`ARCHITECTURE.md`), documentation complète (`docs/DOCUMENTATION.md`, `docs/GUIDE_PLUGINS.md`) et 2 PDF illustrés (`docs/pdf/`).
+- [x] **1. Les 6 plugins `.mpixelsmod` réels & worker de traitement**
+  - [x] `Resources/Modules/pixel-art-90s/` (Master HD, SVGA 98, VGA 92, 8-bit)
+  - [x] `Resources/Modules/ligne-claire/` (Original HD, Encrage fin, Trame BD, Papier journal)
+  - [x] `Resources/Modules/vecteur-plat/` (Original HD, Aplats 12c, Aplats 6c, Monochrome + export SVG)
+  - [x] `Resources/Modules/isometrique-25d/` (Master HD, Rétro iso, Aplat tactique + grille iso 2:1)
+  - [x] `Resources/Modules/peinture-matte-90s/` (Master HD, Gouache, Grain toile, Pellicule 90s)
+  - [x] `Resources/Modules/comics-moderne/` (Master HD, Encrage fort, Trame Ben-Day, Noir & Blanc)
+  - [x] `Resources/worker/pixel_worker.py` (toutes primitives de filtres, détourage + despill, export PNG/SVG)
+- [x] **2. Cœur partagé `Sources/Core/` + `mpixels-cli` & Serveur MCP**
+  - [x] `Paths.swift`, `L10n.swift` (`Resources/Lang/{fr,en,es,it}.json` — 161 clés × 4 langues)
+  - [x] `ModuleRegistry.swift` (chargeur/validateur `.mpixelsmod` + import + passerelle inter-modules)
+  - [x] `HostAuditor.swift` (matériel, outils locaux, caches IA, Claude Code & Antigravity, connexion MCP 1 clic)
+  - [x] `Keychain.swift` + `Backends.swift` (Local `flux-image`/`calcul-lourd`, Cloud Gemini/OpenAI/Fal, Agent CLI)
+  - [x] `ProjectStore.swift` (projets, Bible épinglée, recettes, historique Masters HD, sync MCP)
+  - [x] `PostProcess.swift` (appel `pixel_worker.py` + extraction palette)
+  - [x] `Sources/CLI/main.swift` (`mpixels-cli` + serveur MCP JSON-RPC stdio)
+- [x] **3. Interface macOS SwiftUI / AppKit (`Sources/App/`)**
+  - [x] `Theme.swift` (Flat Round Doux rayon dynamique `0–24`, ambre `#e8a257` / `#d98c3c`, Sombre/Clair sable/Auto, lettre `m` colorée)
+  - [x] `Presence.swift` (icône barre de menus couleur ambre + `socleShow` + triple choix Barre/Dock/Les deux)
+  - [x] `AboutWindow.swift` (`Starbudweiser & Gemini (Google)`, `♥ Soutenir le projet`) & `Updater.swift`
+  - [x] Vues fidèles à la maquette : `StudioView`, `AuditView`, `HistoryBibleView`, `CatalogView`, `SettingsSheetView`
+  - [x] Mode discret `--silent` et `--capture <png>` vérifié sur vraie fenêtre (Sombre + Clair sable)
+- [x] **4. Icônes, scripts de build & tests**
+  - [x] Icône plate fond ambre `#e8a257` + motif blanc `#FFFFFF` → `assets/AppIcon.icns` + icône dossier bleu nuit (`assets/FolderIcon.png`)
+  - [x] `build_app.sh` (`mPIXELS.app` + `mPIXELS Dev.app` isolé), `release.sh`, `.github/FUNDING.yml`, `README.md`, `LICENSE`
+  - [x] Tests automatisés (`tests/run_tests.sh`) : 4 langues, 6 plugins, worker filtres + SVG, CLI + serveur MCP
+- [x] **5. Essai `.dev`, contrôle visuel et installation locale**
+  - [x] Compilation zéro warning + tests passants + contrôle visuel sur `mPIXELS Dev.app`
+  - [x] Installation locale dans `~/Applications/Applications Personnelles/mPIXELS.app`
+  - [ ] Notarisation & push GitHub (en attente de validation utilisateur)

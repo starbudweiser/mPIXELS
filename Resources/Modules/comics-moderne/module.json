@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "id": "comics-moderne",
+  "version": "1.0.0",
+  "symbol": "bolt.fill",
+  "colorHex": "#f79d9d",
+  "inkHex": "#4a1010",
+  "nameKey": "module.name",
+  "shortNameKey": "module.short",
+  "summaryKey": "module.summary",
+  "assetTypes": [
+    "decor",
+    "sprite",
+    "object",
+    "portrait"
+  ],
+  "resolutions": [
+    512,
+    1024,
+    2048
+  ],
+  "decorRatios": [
+    "4:3",
+    "16:9"
+  ],
+  "backgrounds": [
+    "transparent",
+    "chroma-green"
+  ],
+  "chromaHex": "#22B562",
+  "previewOverlay": "none",
+  "compatibleBackends": [
+    "local-flux-cli",
+    "local-mlx",
+    "cloud-gemini",
+    "cloud-openai",
+    "cloud-fal",
+    "external-agent"
+  ],
+  "filters": [
+    {
+      "id": "hd",
+      "labelKey": "filter.hd",
+      "operations": []
+    },
+    {
+      "id": "ink",
+      "labelKey": "filter.ink",
+      "operations": [
+        {
+          "type": "ink_enhance",
+          "edgeStrength": 0.72,
+          "blackCrush": 0.26
+        }
+      ]
+    },
+    {
+      "id": "benday",
+      "labelKey": "filter.benday",
+      "operations": [
+        {
+          "type": "ink_enhance",
+          "edgeStrength": 0.48,
+          "blackCrush": 0.18
+        },
+        {
+          "type": "halftone_screen",
+          "dotSize": 6,
+          "opacity": 0.3,
+          "style": "benday"
+        }
+      ]
+    },
+    {
+      "id": "bw",
+      "labelKey": "filter.bw",
+      "operations": [
+        {
+          "type": "bw_comic_ink",
+          "contrast": 1.38
+        }
+      ]
+    }
+  ],
+  "exports": [
+    "png-rgba",
+    "png-chroma-green"
+  ]
+}

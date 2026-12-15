@@ -1,0 +1,9 @@
+{
+  "module.name": "Pittura matte anni 90",
+  "module.short": "Pittura matte",
+  "module.summary": "Scenari e scene dipinte stile avventura PC classica, con filtri tempera, grana tela e pellicola anni 90.",
+  "filter.hd": "Master HD",
+  "filter.gouache": "Tempera",
+  "filter.canvas": "Grana tela",
+  "filter.film90s": "Pellicola 90"
+}

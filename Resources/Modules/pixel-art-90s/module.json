@@ -1,0 +1,97 @@
+{
+  "schemaVersion": 1,
+  "id": "pixel-art-90s",
+  "version": "1.0.0",
+  "symbol": "square.grid.2x2",
+  "colorHex": "#e8a257",
+  "inkHex": "#1c1308",
+  "nameKey": "module.name",
+  "shortNameKey": "module.short",
+  "summaryKey": "module.summary",
+  "assetTypes": [
+    "decor",
+    "sprite",
+    "object",
+    "portrait"
+  ],
+  "resolutions": [
+    512,
+    1024,
+    2048
+  ],
+  "decorRatios": [
+    "4:3",
+    "16:9"
+  ],
+  "backgrounds": [
+    "transparent",
+    "chroma-green"
+  ],
+  "chromaHex": "#22B562",
+  "previewOverlay": "pixel-grid",
+  "compatibleBackends": [
+    "local-flux-cli",
+    "local-mlx",
+    "cloud-gemini",
+    "cloud-openai",
+    "cloud-fal",
+    "external-agent"
+  ],
+  "filters": [
+    {
+      "id": "hd",
+      "labelKey": "filter.hd",
+      "operations": []
+    },
+    {
+      "id": "svga",
+      "labelKey": "filter.svga",
+      "operations": [
+        {
+          "type": "pixelate",
+          "targetLongEdge": 128
+        },
+        {
+          "type": "quantize",
+          "colors": 64,
+          "dither": "none"
+        }
+      ]
+    },
+    {
+      "id": "vga",
+      "labelKey": "filter.vga",
+      "operations": [
+        {
+          "type": "pixelate",
+          "targetLongEdge": 80
+        },
+        {
+          "type": "quantize",
+          "colors": 32,
+          "dither": "bayer2"
+        }
+      ]
+    },
+    {
+      "id": "oldie",
+      "labelKey": "filter.oldie",
+      "operations": [
+        {
+          "type": "pixelate",
+          "targetLongEdge": 48
+        },
+        {
+          "type": "quantize",
+          "colors": 16,
+          "dither": "bayer4"
+        }
+      ]
+    }
+  ],
+  "exports": [
+    "png-rgba",
+    "png-indexed",
+    "png-chroma-green"
+  ]
+}

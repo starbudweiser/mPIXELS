@@ -1,0 +1,9 @@
+{
+  "module.name": "Pintura mate 90s",
+  "module.short": "Pintura mate",
+  "module.summary": "Escenarios y escenas pintados al estilo aventura PC clásica, con filtros gouache, grano de lienzo y película 90s.",
+  "filter.hd": "Master HD",
+  "filter.gouache": "Gouache",
+  "filter.canvas": "Lienzo",
+  "filter.film90s": "Película 90s"
+}

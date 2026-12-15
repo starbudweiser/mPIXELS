@@ -1,0 +1,51 @@
+# mPIXELS
+
+Modular macOS studio for creating graphic assets locally, in the cloud, or via MCP agents. Part of the **DESKTOP MAC TOOLKIT**.
+
+## About
+
+- **Authors:** Starbudweiser & Gemini (Google)
+- **License:** MIT. © 2026 Starbudweiser.
+- **Disclaimer:** Provided as is, without warranty.
+- **In-app info:** Available from the menu bar under *About mPIXELS*.
+
+## Included Render Plugins (`.mpixelsmod`)
+
+1. **Pixel Art 90–2000** (`pixel-art-90s`): Master HD generation with real-time SVGA 98, VGA 92, and 8-bit retro filters, native PNG transparency (chroma despill) or `#22B562` green screen, 4:3 and 16:9 scene ratios.
+2. **Ligne claire & BD** (`ligne-claire`): Uniform black ink linework, flat matte shading, real-time comic halftone and newsprint filters.
+3. **Vecteur plat & Icônes** (`vecteur-plat`): Flat geometric fills, live color simplification, and native `.SVG` vector export.
+4. **Isométrique 2.5D** (`isometrique-25d`): 2:1 orthographic projection with overlay isometric grid and retro/tactical filters.
+5. **Peinture matte 90s** (`peinture-matte-90s`): Classic PC adventure hand-painted look with gouache, canvas grain, and 90s film filters.
+6. **Comics US moderne** (`comics-moderne`): Dynamic ink linework with bold shadows, Ben-Day halftone, and high-contrast B&W ink filters.
+
+## Key Capabilities
+
+- **4-step guided workflow** shared by every plugin (`512`, `1024`, `2048` resolutions, expandable prompt, project style Bible, named presets, visual Master HD history, 2×2 comparison grid and full-frame single view).
+- **Host Audit** on first launch: detects Apple Silicon hardware, local tools (`flux-image`, `calcul-lourd`, Python/Pillow), cached AI models, and compatible MCP agents (Claude Code, Antigravity).
+- **Separated Local / Cloud / Agent engine settings**: run locally for free with Apple Silicon models, connect Cloud providers (Gemini, OpenAI, Fal.ai) with macOS Keychain storage and upfront cost estimates, or wire a custom CLI / MCP agent.
+- **MCP Server & CLI (`mpixels-cli`)** for direct agent and script automation, synchronized live with the app history.
+- **Flat Round Soft UI**: adjustable corner radius (`0–24 px`), amber accent (`#e8a257`), Dark and Sand Light themes, color menu bar icon / Dock / Both, four languages (French, English, Spanish, Italian).
+
+## Documentation
+
+- [Documentation complète (Markdown)](docs/DOCUMENTATION.md)
+- [Guide des plugins `.mpixelsmod`](docs/GUIDE_PLUGINS.md)
+- [Kit de prompting pour créer un plugin avec un agent IA](docs/KIT_PROMPTING_PLUGIN.md)
+- [Architecture](ARCHITECTURE.md)
+- [Documentation complète (PDF illustré)](docs/pdf/mPIXELS_Documentation_Complete.pdf)
+- [Philosophie Plugins (PDF illustré)](docs/pdf/mPIXELS_Philosophie_Plugins.pdf)
+- [Kit de prompting Plugin (PDF)](docs/pdf/mPIXELS_Kit_Prompting_Plugin.pdf)
+
+## Build
+
+```zsh
+# Development build (isolated bundle ID fr.stephan.mpixels.dev and clean data folder)
+DEV=1 ./build_app.sh
+
+# Local build and installation into ~/Applications/Applications Personnelles
+./build_app.sh
+```
+
+## Support / Soutenir
+
+If this project is useful to you, you can support ongoing development on [GitHub Sponsors](https://github.com/sponsors/starbudweiser).

@@ -1,0 +1,1 @@
+Modern American comic book illustration (contemporary Marvel/Image/DC graphic novel style), dynamic variable-weight black ink linework, bold spotted black shadows, fine cross-hatching, dramatic rim lighting, vivid modern digital comic coloring, crisp high-definition master finish. {asset_context} {background_clause} Subject: {prompt}

@@ -1,0 +1,1 @@
+Strict 2:1 orthographic isometric 2.5D game art asset, consistent top-left warm directional lighting, sharp architectural edges, clean diorama silhouette, high-definition painted game prop or building. {asset_context} {background_clause} Subject: {prompt}

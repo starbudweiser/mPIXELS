@@ -1,0 +1,1 @@
+Modern crisp flat vector illustration, clean geometric shapes, solid color fills, minimalist readable silhouette, high contrast, no photographic texture, no drop shadow, icon and UI design quality. {asset_context} {background_clause} Subject: {prompt}

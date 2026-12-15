@@ -1,0 +1,9 @@
+{
+  "module.name": "Isometric 2.5D",
+  "module.short": "Isometric",
+  "module.summary": "Buildings, tiles and props in strict 2:1 isometric projection with overlay grid and retro or tactical filters.",
+  "filter.hd": "Master HD",
+  "filter.retro": "Retro Iso",
+  "filter.tactic": "Tactical",
+  "filter.oldie": "64px Iso"
+}

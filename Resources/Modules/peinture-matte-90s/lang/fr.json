@@ -1,0 +1,9 @@
+{
+  "module.name": "Peinture matte 90s",
+  "module.short": "Peinture matte",
+  "module.summary": "Décors et scènes peints façon aventure PC classique, avec filtres gouache, grain de toile et étalonnage pellicule.",
+  "filter.hd": "Master HD",
+  "filter.gouache": "Gouache",
+  "filter.canvas": "Grain toile",
+  "filter.film90s": "Pellicule 90s"
+}

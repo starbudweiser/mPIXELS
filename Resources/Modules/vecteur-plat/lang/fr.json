@@ -1,0 +1,9 @@
+{
+  "module.name": "Vecteur plat & Icônes",
+  "module.short": "Vecteur plat",
+  "module.summary": "Aplats géométriques nets, réduction de teintes en direct et export SVG vectoriel natif pour interfaces, logos et badges.",
+  "filter.hd": "Original HD",
+  "filter.flat12": "Aplats 12c",
+  "filter.flat6": "Aplats 6c",
+  "filter.mono": "Monochrome"
+}

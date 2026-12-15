@@ -1,0 +1,1 @@
+Hand-painted 1990s classic PC adventure game matte painting, rich gouache and watercolor brushwork, warm atmospheric lighting, storybook depth, expressive painterly textures, high-definition master finish. {asset_context} {background_clause} Subject: {prompt}

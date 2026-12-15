@@ -1,0 +1,9 @@
+{
+  "module.name": "90s Matte Painting",
+  "module.short": "Matte Paint",
+  "module.summary": "Hand-painted classic PC adventure scenes and portraits with non-destructive gouache, canvas grain and 90s film filters.",
+  "filter.hd": "Master HD",
+  "filter.gouache": "Gouache",
+  "filter.canvas": "Canvas Grain",
+  "filter.film90s": "90s Film"
+}

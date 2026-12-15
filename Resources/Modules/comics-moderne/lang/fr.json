@@ -1,0 +1,9 @@
+{
+  "module.name": "Comics US moderne",
+  "module.short": "Comics US",
+  "module.summary": "Encrage dynamique à noirs profonds, éclairages tranchés et colorisation comics moderne, avec filtres Encrage fort, Ben-Day et Noir & Blanc.",
+  "filter.hd": "Master HD",
+  "filter.ink": "Encrage fort",
+  "filter.benday": "Trame Ben-Day",
+  "filter.bw": "Noir & Blanc"
+}
