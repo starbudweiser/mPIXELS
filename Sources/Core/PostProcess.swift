@@ -19,7 +19,7 @@ public enum PostProcess {
 
         let p = Process()
         p.executableURL = URL(fileURLWithPath: py)
-        p.arguments = [
+        var args = [
             Paths.workerScript.path,
             "process",
             "--in", sourcePath,
@@ -30,6 +30,10 @@ public enum PostProcess {
             "--bg", background.rawValue,
             "--format", format
         ]
+        if background == .transparent, let biref = HostAuditor.findBiRefNetModelPath() {
+            args.append(contentsOf: ["--birefnet", biref])
+        }
+        p.arguments = args
         let errPipe = Pipe()
         p.standardOutput = Pipe()
         p.standardError = errPipe

@@ -141,6 +141,7 @@ struct StudioView: View {
     let p: ThemePalette
     @State private var newRecipeName: String = ""
     @State private var showSaveRecipeAlert: Bool = false
+    @State private var isDroppingRef: Bool = CommandLine.arguments.contains("--drop-preview")
 
     var body: some View {
         HStack(spacing: 14) {
@@ -382,6 +383,9 @@ struct StudioView: View {
                     }
                 }
                 .frame(minHeight: state.promptExpanded ? 190 : 84, maxHeight: state.promptExpanded ? 240 : .infinity)
+                .onDrop(of: [.fileURL, .image], isTargeted: $isDroppingRef) { providers in
+                    ReferenceDropHelper.handleDrop(providers: providers, state: state, pinToBible: false)
+                }
 
                 // 3 pastilles d'exemples sur une seule ligne symétrique
                 if state.activeModule.supportsCharacterSheet {
@@ -433,7 +437,7 @@ struct StudioView: View {
                 }
 
                 LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 8), count: 4), spacing: 8) {
-                    ForEach(state.allActiveReferences.prefix(3)) { ref in
+                    ForEach(state.allActiveReferences.prefix(7)) { ref in
                         referenceTile(ref)
                     }
                     Button {
@@ -648,12 +652,23 @@ struct StudioView: View {
                     .frame(maxWidth: .infinity)
             }
         }
+        // Effet MAiLS : pendant un dépôt, le contenu s'efface fortement derrière l'invitation
+        .opacity(isDroppingRef ? 0.18 : 1)
+        .animation(.easeOut(duration: 0.15), value: isDroppingRef)
         .padding(16)
         .background(
             RoundedRectangle(cornerRadius: p.rCard, style: .continuous)
                 .fill(p.sideCard)
                 .overlay(RoundedRectangle(cornerRadius: p.rCard, style: .continuous).strokeBorder(p.sep, lineWidth: 0.5))
         )
+        .overlay {
+            if isDroppingRef {
+                ReferenceDropOverlay(label: L.t("step3.drop"), symbol: "photo.badge.plus", p: p)
+            }
+        }
+        .onDrop(of: [.fileURL, .image], isTargeted: $isDroppingRef) { providers in
+            ReferenceDropHelper.handleDrop(providers: providers, state: state, pinToBible: false)
+        }
     }
 
     // MARK: Colonne droite — Filtres live + Planche 2x2 + Export
@@ -1412,5 +1427,92 @@ struct OverlayGridView: View {
             ctx.stroke(path, with: .color(Color.white.opacity(0.14)), lineWidth: 0.75)
         }
         .allowsHitTesting(false)
+    }
+}
+
+// MARK: - Glisser-déposer d'images de référence (effet visuel MAiLS)
+
+struct ReferenceDropOverlay: View {
+    let label: String
+    let symbol: String
+    let p: ThemePalette
+
+    var body: some View {
+        let shape = RoundedRectangle(cornerRadius: p.rCard, style: .continuous)
+        shape
+            .strokeBorder(p.accent, style: StrokeStyle(lineWidth: 2, dash: [7, 5]))
+            .overlay {
+                Label(label, systemImage: symbol)
+                    .font(.system(size: 13, weight: .semibold))
+                    .foregroundColor(p.text)
+                    .padding(.horizontal, 16)
+                    .frame(height: 38)
+                    .background(
+                        RoundedRectangle(cornerRadius: p.rControl, style: .continuous)
+                            .fill(p.control)
+                    )
+            }
+            .allowsHitTesting(false)
+    }
+}
+
+enum ReferenceDropHelper {
+    private static let allowedExtensions: Set<String> = [
+        "png", "jpg", "jpeg", "webp", "tiff", "tif", "heic", "heif", "gif", "bmp"
+    ]
+
+    static func handleDrop(providers: [NSItemProvider], state: AppState, pinToBible: Bool) -> Bool {
+        var acceptedAny = false
+        let group = DispatchGroup()
+        let lock = NSLock()
+        var collected: [URL] = []
+
+        for provider in providers {
+            if provider.hasItemConformingToTypeIdentifier(UTType.fileURL.identifier) {
+                acceptedAny = true
+                group.enter()
+                provider.loadItem(forTypeIdentifier: UTType.fileURL.identifier, options: nil) { item, _ in
+                    defer { group.leave() }
+                    var resolved: URL?
+                    if let u = item as? URL {
+                        resolved = u
+                    } else if let ns = item as? NSURL {
+                        resolved = ns as URL
+                    } else if let data = item as? Data {
+                        resolved = URL(dataRepresentation: data, relativeTo: nil)
+                    }
+                    guard let url = resolved, url.isFileURL else { return }
+                    let ext = url.pathExtension.lowercased()
+                    guard allowedExtensions.contains(ext) else { return }
+                    lock.lock(); collected.append(url); lock.unlock()
+                }
+            } else if provider.canLoadObject(ofClass: NSImage.self) {
+                acceptedAny = true
+                group.enter()
+                _ = provider.loadObject(ofClass: NSImage.self) { obj, _ in
+                    defer { group.leave() }
+                    guard let img = obj as? NSImage,
+                          let tiff = img.tiffRepresentation,
+                          let rep = NSBitmapImageRep(data: tiff),
+                          let png = rep.representation(using: .png, properties: [:]) else { return }
+                    let tmp = FileManager.default.temporaryDirectory
+                        .appendingPathComponent("drop_\(Int(Date().timeIntervalSince1970))_\(UUID().uuidString.prefix(6)).png")
+                    if (try? png.write(to: tmp)) != nil {
+                        lock.lock(); collected.append(tmp); lock.unlock()
+                    }
+                }
+            }
+        }
+
+        if acceptedAny {
+            group.notify(queue: .main) {
+                guard !collected.isEmpty else { return }
+                Task { @MainActor in
+                    state.addReferenceFiles(collected, pinToBible: pinToBible)
+                    state.flashStatus(pinToBible ? L.t("sheet.pinned_bible") : L.t("step3.drop.added", collected.count))
+                }
+            }
+        }
+        return acceptedAny
     }
 }

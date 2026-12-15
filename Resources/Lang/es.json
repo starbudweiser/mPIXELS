@@ -179,6 +179,9 @@
   "eng.local.incache": "En caché",
   "eng.local.downloading": "Descargando...",
   "eng.local.installed": "Instalado",
+  "eng.local.complete": "Completo",
+  "eng.local.complete.title": "Todos los modelos indispensables ya están presentes",
+  "eng.local.complete.sub": "No se requiere ninguna descarga adicional",
   "eng.cloud.delete": "Borrar",
   "eng.cloud.cost": "~%.2f € / propuesta",
   "eng.agent.cmd": "Comando CLI de generación",
@@ -200,5 +203,8 @@
   "sheet.pin_bible": "Fijar en la Biblia",
   "sheet.pinned_bible": "Ficha fijada en la Biblia del proyecto",
   "action.export_pdf": "Exportar (.PDF)",
-  "action.export_folder": "Carpeta vistas"
+  "action.export_folder": "Carpeta vistas",
+  "step3.drop": "Suelta como imagen de referencia",
+  "step3.drop.added": "%d imagen(es) de referencia añadida(s)",
+  "hist.drop_bible": "Suelta para fijar en la Biblia"
 }

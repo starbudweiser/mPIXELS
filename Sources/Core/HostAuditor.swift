@@ -7,6 +7,8 @@ public enum HostAuditor {
         let freeDiskGB = freeSpaceGB(at: URL(fileURLWithPath: NSHomeDirectory()))
 
         let flux = which("flux-image")
+        let fibo = which("fibo-image")
+        let birefnet = findBiRefNetModelPath()
         let calculLourd = which("calcul-lourd")
         let py = which("python3")
         let ffmpeg = which("ffmpeg")
@@ -25,7 +27,11 @@ public enum HostAuditor {
             .first { FileManager.default.isExecutableFile(atPath: $0) }
 
         let installedLocal = (try? FileManager.default.contentsOfDirectory(atPath: Paths.localModelsDir.path))?
-            .filter { !$0.hasPrefix(".") } ?? []
+            .filter { name in
+                guard !name.hasPrefix(".") else { return false }
+                let marker = Paths.localModelsDir.appendingPathComponent(name).appendingPathComponent(".complete")
+                return FileManager.default.fileExists(atPath: marker.path)
+            } ?? []
 
         let configuredCloud = CloudProvider.allCases.filter { Keychain.hasKey(for: $0) }.map { $0.rawValue }
 
@@ -35,6 +41,8 @@ public enum HostAuditor {
             freeDiskGB: freeDiskGB,
             hasMetal: true,
             fluxImagePath: flux,
+            fiboImagePath: fibo,
+            birefnetModelPath: birefnet,
             calculLourdPath: calculLourd,
             python3Path: py,
             hasPillowAndNumpy: hasPil,
@@ -104,6 +112,24 @@ public enum HostAuditor {
         return configURL.path
     }
 
+    /// Réutilise ~/Modèles IA/BiRefNet/model_fp16.onnx s'il existe déjà sur ce Mac, sinon le modèle téléchargé par mPIXELS.
+    public static func findBiRefNetModelPath() -> String? {
+        let home = URL(fileURLWithPath: NSHomeDirectory())
+        let candidates = [
+            home.appendingPathComponent("Modèles IA/BiRefNet/model_fp16.onnx"),
+            home.appendingPathComponent("Modèles IA/BiRefNet/model.onnx"),
+            Paths.localModelsDir.appendingPathComponent("birefnet-alpha/onnx/model_fp16.onnx"),
+            Paths.localModelsDir.appendingPathComponent("birefnet-alpha/model_fp16.onnx")
+        ]
+        for url in candidates {
+            if let attrs = try? FileManager.default.attributesOfItem(atPath: url.path),
+               let sz = attrs[.size] as? Int64, sz > 1_000_000 {
+                return url.path
+            }
+        }
+        return nil
+    }
+
     public static func which(_ name: String) -> String? {
         let home = NSHomeDirectory()
         let dirs = [
@@ -155,16 +181,44 @@ public enum HostAuditor {
     }
 
     private static func scanHuggingFaceCache() -> [String] {
-        let cacheDir = URL(fileURLWithPath: NSHomeDirectory()).appendingPathComponent(".cache/huggingface/hub")
-        guard let items = try? FileManager.default.contentsOfDirectory(atPath: cacheDir.path) else { return [] }
-        return items
-            .filter { $0.hasPrefix("models--") }
-            .map { $0.replacingOccurrences(of: "models--", with: "").replacingOccurrences(of: "--", with: "/") }
-            .filter { s in
-                let low = s.lowercased()
-                return low.contains("flux") || low.contains("pixel") || low.contains("sdxl") || low.contains("birefnet") || low.contains("fibo")
+        let home = URL(fileURLWithPath: NSHomeDirectory())
+        var found: [String] = []
+        let keywords = ["flux", "fibo", "sdxl", "sd3", "birefnet", "rmbg", "ben2", "matanyone", "pixal", "qwen-image", "realesrgan", "controlnet", "depth"]
+
+        func matches(_ name: String) -> Bool {
+            let low = name.lowercased()
+            return keywords.contains { low.contains($0) }
+        }
+
+        // 1. Cache Hugging Face (~/.cache/huggingface/hub)
+        let hfDir = home.appendingPathComponent(".cache/huggingface/hub")
+        if let items = try? FileManager.default.contentsOfDirectory(atPath: hfDir.path) {
+            for item in items where item.hasPrefix("models--") {
+                let clean = item.replacingOccurrences(of: "models--", with: "").replacingOccurrences(of: "--", with: "/")
+                if matches(clean) { found.append(clean) }
             }
-            .sorted()
+        }
+
+        // 2. Dossier local ~/Modèles IA (et équivalents courants : ~/.cache/mflux, ~/ComfyUI/models/checkpoints)
+        let extraDirs = [
+            home.appendingPathComponent("Modèles IA"),
+            home.appendingPathComponent(".cache/mflux"),
+            home.appendingPathComponent("ComfyUI/models/checkpoints"),
+            home.appendingPathComponent("ComfyUI/models/unet")
+        ]
+        for dir in extraDirs {
+            guard let items = try? FileManager.default.contentsOfDirectory(atPath: dir.path) else { continue }
+            for item in items where !item.hasPrefix(".") && !item.hasSuffix(".sh") && !item.hasSuffix(".log") && !item.hasSuffix(".command") {
+                if matches(item) {
+                    let shortDir = dir.path.replacingOccurrences(of: NSHomeDirectory(), with: "~")
+                    let entry = "\(item) (\(shortDir))"
+                    let alreadySimilar = found.contains { $0.lowercased().contains(item.lowercased()) }
+                    if !alreadySimilar { found.append(entry) }
+                }
+            }
+        }
+
+        return found.sorted()
     }
 
     private static func checkMCPConfigured(at url: URL) -> Bool {

@@ -457,11 +457,49 @@ OPS = {
 }
 
 
-def apply_pipeline(src_path: str, out_path: str, ops: list, width: int = 0, height: int = 0, bg: str = "transparent", fmt: str = "png-rgba"):
+def birefnet_alpha(im: Image.Image, model_path: str) -> Image.Image:
+    """Détourage alpha avancé via BiRefNet ONNX (réutilise ~/Modèles IA/BiRefNet/model_fp16.onnx si onnxruntime est présent)."""
+    if not model_path or not os.path.exists(model_path):
+        return im
+    try:
+        import onnxruntime as ort
+    except Exception:
+        return im
+    rgba = im.convert("RGBA")
+    orig_w, orig_h = rgba.size
+    rgb = rgba.convert("RGB").resize((1024, 1024), Image.LANCZOS)
+    arr = np.array(rgb, dtype=np.float32) / 255.0
+    mean = np.array([0.485, 0.456, 0.406], dtype=np.float32)
+    std = np.array([0.229, 0.224, 0.225], dtype=np.float32)
+    arr = ((arr - mean) / std).transpose(2, 0, 1)[None, ...]
+    sess = ort.InferenceSession(model_path, providers=["CoreMLExecutionProvider", "CPUExecutionProvider"])
+    inp = sess.get_inputs()[0]
+    if "float16" in inp.type:
+        arr = arr.astype(np.float16)
+    pred = sess.run(None, {inp.name: arr})[-1]
+    mask = pred.astype(np.float32).squeeze()
+    mask = 1.0 / (1.0 + np.exp(-np.clip(mask, -20.0, 20.0)))
+    mask_u8 = np.clip(mask * 255.0, 0, 255).astype(np.uint8)
+    alpha = Image.fromarray(mask_u8, mode="L").resize((orig_w, orig_h), Image.LANCZOS)
+    out = rgba.copy()
+    out.putalpha(alpha)
+    return out
+
+
+def apply_pipeline(src_path: str, out_path: str, ops: list, width: int = 0, height: int = 0, bg: str = "transparent", fmt: str = "png-rgba", birefnet_path: str = ""):
     im = Image.open(src_path).convert("RGBA")
 
     if bg == "transparent":
-        im = chroma_key_despill(im)
+        # Si l'image a un fond vert chroma, utiliser chroma_key_despill ; sinon tenter BiRefNet ONNX s'il est disponible.
+        arr = np.array(im).astype(np.float32)
+        greenness = arr[..., 1] - np.maximum(arr[..., 0], arr[..., 2])
+        has_chroma_green = (greenness > 30.0).mean() > 0.12
+        if has_chroma_green:
+            im = chroma_key_despill(im)
+        elif birefnet_path and os.path.exists(birefnet_path):
+            im = birefnet_alpha(im, birefnet_path)
+        else:
+            im = chroma_key_despill(im)
 
     for op in ops:
         fn = OPS.get(op.get("type", ""))
@@ -512,6 +550,7 @@ def main():
     pf.add_argument("--height", type=int, default=0)
     pf.add_argument("--bg", default="transparent")
     pf.add_argument("--format", default="png-rgba")
+    pf.add_argument("--birefnet", default="")
 
     pp = sub.add_parser("palette")
     pp.add_argument("--in", dest="src", required=True)
@@ -535,7 +574,7 @@ def main():
     args = p.parse_args()
     if args.cmd == "process":
         ops = json.loads(args.ops)
-        apply_pipeline(args.src, args.dst, ops, args.width, args.height, args.bg, args.format)
+        apply_pipeline(args.src, args.dst, ops, args.width, args.height, args.bg, args.format, args.birefnet)
         print(json.dumps({"ok": True, "out": args.dst}))
     elif args.cmd == "palette":
         print(json.dumps({"palette": extract_palette(args.src, args.count)}))

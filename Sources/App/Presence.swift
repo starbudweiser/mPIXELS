@@ -41,6 +41,10 @@ final class Presence: NSObject {
         // Icône de barre de menus en couleur (corail #e07a7a), sans carré de fond (isTemplate = false)
         it.button?.image = Self.coralMenuBarIcon()
         it.button?.imagePosition = .imageOnly
+        it.button?.isBordered = false
+        it.button?.wantsLayer = false
+        it.button?.window?.isOpaque = false
+        it.button?.window?.backgroundColor = .clear
         it.button?.toolTip = "mPIXELS"
         // Règle Socle : ne jamais assigner statusItem.menu
         it.menu = nil
@@ -133,33 +137,33 @@ final class Presence: NSObject {
     @objc private func doAbout() { AboutWindow.show() }
     @objc private func doQuit() { NSApp.terminate(nil) }
 
-    /// Silhouette en couleur corail (#e07a7a) sans carré de fond : motif Grille & Éclat IA (#3).
+    /// Silhouette en couleur corail (#e67e7e) sans carré de fond : motif Grille & Éclat IA (#3) net à 18 pt.
     static func coralMenuBarIcon(size: CGFloat = 18) -> NSImage {
         let img = NSImage(size: NSSize(width: size, height: size), flipped: true) { rect in
-            let coral = NSColor(hex: 0xE07A7A)
-            let coral75 = NSColor(hex: 0xE07A7A, alpha: 0.75)
-            let coral50 = NSColor(hex: 0xE07A7A, alpha: 0.52)
+            NSColor.clear.setFill()
+            rect.fill()
+
+            let coral = NSColor(hex: 0xE67E7E)
+            let coralSoft = NSColor(hex: 0xE67E7E, alpha: 0.78)
             let s = rect.width / 100.0
 
             coral.setFill()
-            NSBezierPath(roundedRect: NSRect(x: 10*s, y: 12*s, width: 24*s, height: 24*s), xRadius: 6*s, yRadius: 6*s).fill()
-            NSBezierPath(roundedRect: NSRect(x: 72*s, y: 12*s, width: 16*s, height: 16*s), xRadius: 4.5*s, yRadius: 4.5*s).fill()
+            NSBezierPath(roundedRect: NSRect(x: 8*s, y: 10*s, width: 25*s, height: 25*s), xRadius: 6*s, yRadius: 6*s).fill()
+            NSBezierPath(roundedRect: NSRect(x: 72*s, y: 10*s, width: 18*s, height: 18*s), xRadius: 5*s, yRadius: 5*s).fill()
 
-            coral75.setFill()
-            NSBezierPath(roundedRect: NSRect(x: 39*s, y: 12*s, width: 24*s, height: 24*s), xRadius: 6*s, yRadius: 6*s).fill()
-            NSBezierPath(roundedRect: NSRect(x: 10*s, y: 41*s, width: 24*s, height: 24*s), xRadius: 6*s, yRadius: 6*s).fill()
+            coralSoft.setFill()
+            NSBezierPath(roundedRect: NSRect(x: 39*s, y: 10*s, width: 25*s, height: 25*s), xRadius: 6*s, yRadius: 6*s).fill()
+            NSBezierPath(roundedRect: NSRect(x: 8*s, y: 41*s, width: 25*s, height: 25*s), xRadius: 6*s, yRadius: 6*s).fill()
+            NSBezierPath(roundedRect: NSRect(x: 8*s, y: 72*s, width: 18*s, height: 18*s), xRadius: 5*s, yRadius: 5*s).fill()
 
-            coral50.setFill()
-            NSBezierPath(roundedRect: NSRect(x: 10*s, y: 70*s, width: 18*s, height: 18*s), xRadius: 4.5*s, yRadius: 4.5*s).fill()
-
-            // Étincelle 4 branches
+            // Étincelle 4 branches bien marquée
             coral.setFill()
             let star = NSBezierPath()
-            star.move(to: NSPoint(x: 68*s, y: 36*s))
-            star.curve(to: NSPoint(x: 92*s, y: 60*s), controlPoint1: NSPoint(x: 70*s, y: 52*s), controlPoint2: NSPoint(x: 76*s, y: 58*s))
-            star.curve(to: NSPoint(x: 68*s, y: 84*s), controlPoint1: NSPoint(x: 76*s, y: 62*s), controlPoint2: NSPoint(x: 70*s, y: 68*s))
-            star.curve(to: NSPoint(x: 44*s, y: 60*s), controlPoint1: NSPoint(x: 66*s, y: 68*s), controlPoint2: NSPoint(x: 60*s, y: 62*s))
-            star.curve(to: NSPoint(x: 68*s, y: 36*s), controlPoint1: NSPoint(x: 60*s, y: 58*s), controlPoint2: NSPoint(x: 66*s, y: 52*s))
+            star.move(to: NSPoint(x: 68*s, y: 34*s))
+            star.curve(to: NSPoint(x: 94*s, y: 60*s), controlPoint1: NSPoint(x: 70*s, y: 51*s), controlPoint2: NSPoint(x: 77*s, y: 58*s))
+            star.curve(to: NSPoint(x: 68*s, y: 86*s), controlPoint1: NSPoint(x: 77*s, y: 62*s), controlPoint2: NSPoint(x: 70*s, y: 69*s))
+            star.curve(to: NSPoint(x: 42*s, y: 60*s), controlPoint1: NSPoint(x: 66*s, y: 69*s), controlPoint2: NSPoint(x: 59*s, y: 62*s))
+            star.curve(to: NSPoint(x: 68*s, y: 34*s), controlPoint1: NSPoint(x: 59*s, y: 58*s), controlPoint2: NSPoint(x: 66*s, y: 51*s))
             star.close()
             star.fill()
             return true

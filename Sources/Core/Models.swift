@@ -263,6 +263,8 @@ public struct HostAuditReport: Codable {
     public var freeDiskGB: Int
     public var hasMetal: Bool
     public var fluxImagePath: String?
+    public var fiboImagePath: String?
+    public var birefnetModelPath: String?
     public var calculLourdPath: String?
     public var python3Path: String?
     public var hasPillowAndNumpy: Bool

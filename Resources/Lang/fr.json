@@ -179,6 +179,9 @@
   "eng.local.incache": "En cache",
   "eng.local.downloading": "Téléchargement...",
   "eng.local.installed": "Installé",
+  "eng.local.complete": "Complet",
+  "eng.local.complete.title": "Tous les modèles indispensables sont déjà présents",
+  "eng.local.complete.sub": "Aucun téléchargement complémentaire requis",
   "eng.cloud.delete": "Effacer",
   "eng.cloud.cost": "~%.2f € / proposition",
   "eng.agent.cmd": "Commande de génération CLI",
@@ -200,5 +203,8 @@
   "sheet.pin_bible": "Épingler dans la Bible",
   "sheet.pinned_bible": "Fiche épinglée dans la Bible du projet",
   "action.export_pdf": "Exporter (.PDF)",
-  "action.export_folder": "Dossier vues"
+  "action.export_folder": "Dossier vues",
+  "step3.drop": "Déposez comme image de référence",
+  "step3.drop.added": "%d image(s) de référence ajoutée(s)",
+  "hist.drop_bible": "Déposez pour épingler dans la Bible"
 }

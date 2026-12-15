@@ -295,6 +295,7 @@ struct HistoryBibleView: View {
     @State private var filterTab: String = "all"
     @State private var showNewProjectAlert = false
     @State private var newProjectName = ""
+    @State private var isDroppingBible = false
 
     private var filteredBatches: [BatchRecord] {
         switch filterTab {
@@ -352,7 +353,7 @@ struct HistoryBibleView: View {
 
                 Text(L.t("hist.pinned")).font(.system(size: 12, weight: .semibold)).foregroundColor(p.text)
                 LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 8), count: 4), spacing: 8) {
-                    ForEach(state.activeProject.bibleReferences.prefix(3)) { ref in
+                    ForEach(state.activeProject.bibleReferences.prefix(7)) { ref in
                         VStack(spacing: 3) {
                             if let img = NSImage(contentsOfFile: ref.path) {
                                 Image(nsImage: img).resizable().aspectRatio(contentMode: .fill).frame(height: 46).clipped()
@@ -362,6 +363,9 @@ struct HistoryBibleView: View {
                         }
                         .padding(4)
                         .background(RoundedRectangle(cornerRadius: p.rControl).fill(p.control))
+                        .contextMenu {
+                            Button("Retirer") { state.removeReference(ref) }
+                        }
                     }
                     Button {
                         let panel = NSOpenPanel()
@@ -411,6 +415,8 @@ struct HistoryBibleView: View {
                     }
                 }
             }
+            .opacity(isDroppingBible ? 0.18 : 1)
+            .animation(.easeOut(duration: 0.15), value: isDroppingBible)
             .padding(16)
             .frame(width: 340)
             .background(
@@ -418,6 +424,14 @@ struct HistoryBibleView: View {
                     .fill(p.card)
                     .overlay(RoundedRectangle(cornerRadius: p.rCard, style: .continuous).strokeBorder(p.sep, lineWidth: 0.5))
             )
+            .overlay {
+                if isDroppingBible {
+                    ReferenceDropOverlay(label: L.t("hist.drop_bible"), symbol: "pin.fill", p: p)
+                }
+            }
+            .onDrop(of: [.fileURL, .image], isTargeted: $isDroppingBible) { providers in
+                ReferenceDropHelper.handleDrop(providers: providers, state: state, pinToBible: true)
+            }
 
             // Colonne Historique des lots
             VStack(alignment: .leading, spacing: 12) {
@@ -668,7 +682,10 @@ struct SettingsSheetView: View {
     @State private var openaiKey: String = ""
     @State private var falKey: String = ""
     @State private var savedBanner: String? = nil
+    @State private var bannerIsError: Bool = false
     @State private var downloadingModelId: String? = nil
+    @State private var downloadProgress: Double = 0.0
+    @State private var downloadTask: Task<Void, Never>? = nil
 
     var body: some View {
         VStack(spacing: 0) {
@@ -701,8 +718,47 @@ struct SettingsSheetView: View {
                 }
                 .padding(20)
             }
+
+            // Pied de feuille dédié pour retours, erreurs et progression de téléchargement (jamais coupé)
+            if downloadingModelId != nil || savedBanner != nil {
+                VStack(alignment: .leading, spacing: 6) {
+                    if downloadingModelId != nil {
+                        HStack(spacing: 10) {
+                            ProgressView(value: downloadProgress, total: 1.0)
+                                .tint(p.accent)
+                            Button {
+                                downloadTask?.cancel()
+                                downloadTask = nil
+                                downloadingModelId = nil
+                                downloadProgress = 0
+                                bannerIsError = false
+                                savedBanner = L.t("cloud.confirm.cancel")
+                            } label: {
+                                Text(L.t("cloud.confirm.cancel"))
+                                    .font(.system(size: 11, weight: .medium))
+                                    .foregroundColor(p.text)
+                                    .padding(.horizontal, 10)
+                                    .frame(height: 24)
+                                    .background(Capsule().fill(p.control))
+                            }
+                            .buttonStyle(.plain)
+                        }
+                    }
+                    if let b = savedBanner {
+                        Text(b)
+                            .font(.system(size: 12, weight: .medium))
+                            .foregroundColor(bannerIsError ? (p.isDark ? Color(hex: 0xF79D9D) : Color(hex: 0xA62A2A)) : p.ok)
+                            .fixedSize(horizontal: false, vertical: true)
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                    }
+                }
+                .padding(.horizontal, 18)
+                .padding(.vertical, 11)
+                .background(p.sideCard)
+                .overlay(Divider().opacity(0.3), alignment: .top)
+            }
         }
-        .frame(width: 660, height: 470)
+        .frame(width: 680, height: 520)
         .background(p.bg)
     }
 
@@ -877,10 +933,6 @@ struct SettingsSheetView: View {
             case .agent:
                 agentEnginesSection
             }
-
-            if let b = savedBanner {
-                Text(b).font(.system(size: 12)).foregroundColor(p.ok)
-            }
         }
     }
 
@@ -931,20 +983,30 @@ struct SettingsSheetView: View {
                 }
             }
 
-            // 2. Sélection curatée de modèles locaux téléchargeables
+            // 2. Modèles complémentaires indispensables manquants (uniquement si une capacité locale manque sur ce Mac)
+            let missingModels = GenerationEngine.visibleCuratedModels(for: state.auditReport)
             settingGroup {
-                ForEach(GenerationEngine.curatedLocalModels) { model in
-                    let isCached = state.auditReport.cachedModels.contains { $0.lowercased().contains(model.id.prefix(4)) }
-                        || state.auditReport.installedLocalModels.contains(model.id)
-                    let isDownloading = downloadingModelId == model.id
-                    settingRow("\(model.name) · \(model.sizeLabel)", sub: "\(model.summary) (\(model.ramLabel))") {
-                        if isCached {
-                            Text(L.t("eng.local.installed"))
-                                .font(.system(size: 11, weight: .semibold))
-                                .foregroundColor(p.okPillInk)
-                                .padding(.horizontal, 10).frame(height: 24)
-                                .background(Capsule().fill(p.okPillBg))
-                        } else {
+                if missingModels.isEmpty {
+                    let reusedSummary: String = {
+                        var parts: [String] = []
+                        if state.auditReport.fluxImagePath != nil { parts.append("FLUX") }
+                        if state.auditReport.fiboImagePath != nil { parts.append("FIBO") }
+                        if let bp = state.auditReport.birefnetModelPath {
+                            parts.append("BiRefNet (\(bp.replacingOccurrences(of: NSHomeDirectory(), with: "~")))")
+                        }
+                        return parts.isEmpty ? L.t("eng.local.complete.sub") : "\(L.t("eng.local.complete.sub")) · \(parts.joined(separator: " · "))"
+                    }()
+                    settingRow(L.t("eng.local.complete.title"), sub: reusedSummary) {
+                        Text(L.t("eng.local.complete"))
+                            .font(.system(size: 11, weight: .semibold))
+                            .foregroundColor(p.okPillInk)
+                            .padding(.horizontal, 10).frame(height: 24)
+                            .background(Capsule().fill(p.okPillBg))
+                    }
+                } else {
+                    ForEach(missingModels) { model in
+                        let isDownloading = downloadingModelId == model.id
+                        settingRow("\(model.name) · \(model.sizeLabel)", sub: "\(model.summary) (\(model.ramLabel))") {
                             Button {
                                 startLocalModelDownload(model)
                             } label: {
@@ -957,9 +1019,9 @@ struct SettingsSheetView: View {
                             .buttonStyle(.plain)
                             .disabled(downloadingModelId != nil)
                         }
-                    }
-                    if model.id != GenerationEngine.curatedLocalModels.last?.id {
-                        Divider().opacity(0.25)
+                        if model.id != missingModels.last?.id {
+                            Divider().opacity(0.25)
+                        }
                     }
                 }
             }
@@ -1109,34 +1171,39 @@ struct SettingsSheetView: View {
     }
 
     private func startLocalModelDownload(_ model: GenerationEngine.CuratedLocalModel) {
+        downloadTask?.cancel()
         downloadingModelId = model.id
-        savedBanner = "\(L.t("eng.local.downloading")) (\(model.name))"
-        let repo = model.hfRepo
-        let destDir = Paths.localModelsDir.appendingPathComponent(model.id, isDirectory: true)
-        Task.detached(priority: .utility) {
+        downloadProgress = 0.02
+        bannerIsError = false
+        savedBanner = "\(L.t("eng.local.downloading")) \(model.name)"
+
+        downloadTask = Task {
             do {
-                try FileManager.default.createDirectory(at: destDir, withIntermediateDirectories: true)
-                let hf = HostAuditor.which("huggingface-cli") ?? HostAuditor.which("hf")
-                if let bin = hf {
-                    let proc = Process()
-                    proc.executableURL = URL(fileURLWithPath: bin)
-                    proc.arguments = ["download", repo, "--local-dir", destDir.path]
-                    try proc.run()
-                    proc.waitUntilExit()
-                    guard proc.terminationStatus == 0 else {
-                        throw NSError(domain: "mPIXELS", code: 60, userInfo: [NSLocalizedDescriptionKey: "Téléchargement interrompu (code \(proc.terminationStatus))"])
+                try await GenerationEngine.downloadLocalModel(model) { pct, status in
+                    Task { @MainActor in
+                        downloadProgress = pct
+                        bannerIsError = false
+                        savedBanner = status
                     }
-                } else {
-                    throw NSError(domain: "mPIXELS", code: 61, userInfo: [NSLocalizedDescriptionKey: "Installez huggingface-cli (pip install huggingface_hub) ou utilisez flux-image déjà présent."])
                 }
                 await MainActor.run {
                     downloadingModelId = nil
+                    downloadProgress = 1.0
+                    bannerIsError = false
                     state.refreshAudit()
-                    savedBanner = "\(model.name) installé"
+                    savedBanner = "\(model.name) — \(L.t("eng.local.installed"))"
+                }
+            } catch is CancellationError {
+                await MainActor.run {
+                    downloadingModelId = nil
+                    downloadProgress = 0
+                    bannerIsError = false
                 }
             } catch {
                 await MainActor.run {
                     downloadingModelId = nil
+                    downloadProgress = 0
+                    bannerIsError = true
                     savedBanner = error.localizedDescription
                 }
             }
@@ -1184,9 +1251,6 @@ struct SettingsSheetView: View {
                     }
                 }
                 .padding(14)
-            }
-            if let b = savedBanner {
-                Text(b).font(.system(size: 12)).foregroundColor(p.ok)
             }
         }
     }

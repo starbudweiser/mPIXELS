@@ -145,6 +145,9 @@ final class AppState: ObservableObject {
         let appearance = themeMode.nsAppearance
         NSApp.appearance = appearance
         for w in NSApp.windows {
+            // Ne jamais peindre ni modifier la fenêtre système NSStatusBarWindow de la barre de menus !
+            let cls = String(describing: type(of: w))
+            guard w.canBecomeMain, !cls.contains("StatusBar"), !cls.contains("Popup") else { continue }
             w.appearance = appearance
             let isDark = (themeMode == .dark) || (themeMode == .auto && NSApp.effectiveAppearance.bestMatch(from: [.darkAqua, .aqua]) == .darkAqua)
             w.backgroundColor = isDark ? NSColor(hex: 0x131316) : NSColor(hex: 0xECE3D0)

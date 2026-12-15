@@ -179,6 +179,9 @@
   "eng.local.incache": "Cached",
   "eng.local.downloading": "Downloading...",
   "eng.local.installed": "Installed",
+  "eng.local.complete": "Complete",
+  "eng.local.complete.title": "All essential models are already installed",
+  "eng.local.complete.sub": "No extra download required",
   "eng.cloud.delete": "Clear",
   "eng.cloud.cost": "~%.2f € / proposal",
   "eng.agent.cmd": "CLI generation command",
@@ -200,5 +203,8 @@
   "sheet.pin_bible": "Pin to Bible",
   "sheet.pinned_bible": "Sheet pinned to project Bible",
   "action.export_pdf": "Export (.PDF)",
-  "action.export_folder": "Views folder"
+  "action.export_folder": "Views folder",
+  "step3.drop": "Drop as reference image",
+  "step3.drop.added": "%d reference image(s) added",
+  "hist.drop_bible": "Drop to pin to Bible"
 }

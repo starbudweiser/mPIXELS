@@ -179,6 +179,9 @@
   "eng.local.incache": "In cache",
   "eng.local.downloading": "Download...",
   "eng.local.installed": "Installato",
+  "eng.local.complete": "Completo",
+  "eng.local.complete.title": "Tutti i modelli indispensabili sono già presenti",
+  "eng.local.complete.sub": "Nessun download aggiuntivo necessario",
   "eng.cloud.delete": "Elimina",
   "eng.cloud.cost": "~%.2f € / proposta",
   "eng.agent.cmd": "Comando CLI di generazione",
@@ -200,5 +203,8 @@
   "sheet.pin_bible": "Fissa nella Bibbia",
   "sheet.pinned_bible": "Scheda fissata nella Bibbia del progetto",
   "action.export_pdf": "Esporta (.PDF)",
-  "action.export_folder": "Cartella viste"
+  "action.export_folder": "Cartella viste",
+  "step3.drop": "Rilascia come immagine di riferimento",
+  "step3.drop.added": "%d immagine/i di riferimento aggiunta/e",
+  "hist.drop_bible": "Rilascia per fissare nella Bibbia"
 }

@@ -76,13 +76,213 @@ public enum GenerationEngine {
         public var sizeLabel: String
         public var ramLabel: String
         public var hfRepo: String
+        /// Liste exacte de fichiers à télécharger (si non nil, seuls ces fichiers sont pris — évite de télécharger tout un dépôt).
+        public var exactFiles: [String]?
     }
 
     public static let curatedLocalModels: [CuratedLocalModel] = [
-        CuratedLocalModel(id: "flux-3-klein", name: "FLUX 3 Klein (MLX)", summary: "Génération multi-références rapide, qualité Master HD recommandée.", sizeLabel: "8,4 Go", ramLabel: "16 Go RAM", hfRepo: "black-forest-labs/FLUX.1-schnell"),
-        CuratedLocalModel(id: "birefnet-alpha", name: "BiRefNet Détourage Alpha", summary: "Détourage propre sur fonds complexes en complément du fond vert.", sizeLabel: "920 Mo", ramLabel: "4 Go RAM", hfRepo: "ZhengPeng7/BiRefNet"),
-        CuratedLocalModel(id: "sdxl-retro-fine", name: "SDXL Fine Style", summary: "Alternative légère pour séries rapides de 6 à 8 variantes.", sizeLabel: "6,5 Go", ramLabel: "12 Go RAM", hfRepo: "stabilityai/sdxl-turbo")
+        CuratedLocalModel(
+            id: "flux-3-klein",
+            name: "FLUX 3 Klein (MLX 8-bit)",
+            summary: "Génération multi-références utilisée par flux-image (Master HD).",
+            sizeLabel: "10,5 Go",
+            ramLabel: "16 Go RAM",
+            hfRepo: "VisualInference/FLUX-3-Image-Klein-MLX-8bit",
+            exactFiles: nil
+        ),
+        CuratedLocalModel(
+            id: "fibo-2-edit",
+            name: "FIBO 2 Edit Turbo (MLX 4-bit)",
+            summary: "Retouches et variantes fidèles utilisées par fibo-image.",
+            sizeLabel: "4,8 Go",
+            ramLabel: "12 Go RAM",
+            hfRepo: "Ouinche/FIBO2-Edit-Turbo-MLX-4bit",
+            exactFiles: nil
+        ),
+        CuratedLocalModel(
+            id: "birefnet-alpha",
+            name: "BiRefNet Détourage Alpha (ONNX FP16)",
+            summary: "Détourage alpha sur fonds complexes (réutilise ~/Modèles IA/BiRefNet s'il existe).",
+            sizeLabel: "467 Mo",
+            ramLabel: "4 Go RAM",
+            hfRepo: "onnx-community/BiRefNet-ONNX",
+            exactFiles: ["onnx/model_fp16.onnx"]
+        ),
+        CuratedLocalModel(
+            id: "sdxl-turbo",
+            name: "SDXL Turbo (Alternative légère)",
+            summary: "Uniquement proposé si ni FLUX ni FIBO ne sont installés sur ce Mac.",
+            sizeLabel: "6,9 Go",
+            ramLabel: "12 Go RAM",
+            hfRepo: "stabilityai/sdxl-turbo",
+            exactFiles: ["sd_xl_turbo_1.0_fp16.safetensors"]
+        )
     ]
+
+    /// Retourne uniquement les modèles complémentaires indispensables manquants après analyse complète du système hôte.
+    public static func visibleCuratedModels(for report: HostAuditReport) -> [CuratedLocalModel] {
+        let allNames = (report.cachedModels + report.installedLocalModels).map { $0.lowercased() }
+
+        let hasImageGen = report.fluxImagePath != nil
+            || allNames.contains { $0.contains("flux") || $0.contains("sdxl") || $0.contains("sd3") || $0.contains("qwen-image") }
+        let hasImageEdit = report.fiboImagePath != nil
+            || allNames.contains { $0.contains("fibo") || $0.contains("flux-3") || $0.contains("flux3") }
+        let hasAlphaMatting = report.birefnetModelPath != nil
+            || allNames.contains { $0.contains("birefnet") || $0.contains("rmbg") || $0.contains("ben2") || $0.contains("matanyone") }
+
+        var missing: [CuratedLocalModel] = []
+        if !hasImageGen {
+            let genId = report.ramGB >= 16 ? "flux-3-klein" : "sdxl-turbo"
+            if let m = curatedLocalModels.first(where: { $0.id == genId }) { missing.append(m) }
+        }
+        if !hasImageEdit {
+            if let m = curatedLocalModels.first(where: { $0.id == "fibo-2-edit" }) { missing.append(m) }
+        }
+        if !hasAlphaMatting {
+            if let m = curatedLocalModels.first(where: { $0.id == "birefnet-alpha" }) { missing.append(m) }
+        }
+        return missing
+    }
+
+    /// Téléchargeur natif Hugging Face via URLSession (aucune dépendance huggingface-cli / pip requise).
+    public static func downloadLocalModel(
+        _ model: CuratedLocalModel,
+        onProgress: @escaping @Sendable (Double, String) -> Void
+    ) async throws {
+        let destDir = Paths.localModelsDir.appendingPathComponent(model.id, isDirectory: true)
+        try FileManager.default.createDirectory(at: destDir, withIntermediateDirectories: true)
+
+        let token = readOptionalHFToken()
+        guard let treeURL = URL(string: "https://huggingface.co/api/models/\(model.hfRepo)/tree/main?recursive=true") else {
+            throw NSError(domain: "mPIXELS", code: 60, userInfo: [NSLocalizedDescriptionKey: "URL de modèle invalide"])
+        }
+        var treeReq = URLRequest(url: treeURL)
+        treeReq.timeoutInterval = 30
+        if let tok = token { treeReq.setValue("Bearer \(tok)", forHTTPHeaderField: "Authorization") }
+
+        onProgress(0.02, "Connexion à Hugging Face...")
+        let (treeData, treeResp) = try await URLSession.shared.data(for: treeReq)
+        if let http = treeResp as? HTTPURLResponse, http.statusCode >= 400 {
+            let reason = http.statusCode == 401 || http.statusCode == 403
+                ? "Dépôt protégé (jeton Hugging Face requis dans ~/.cache/huggingface/token)"
+                : "Erreur Hugging Face (HTTP \(http.statusCode))"
+            throw NSError(domain: "mPIXELS", code: http.statusCode, userInfo: [NSLocalizedDescriptionKey: reason])
+        }
+
+        struct HFItem: Decodable {
+            let type: String
+            let path: String
+            let size: Int64?
+        }
+        let allItems = try JSONDecoder().decode([HFItem].self, from: treeData)
+        let files: [HFItem]
+        if let exact = model.exactFiles, !exact.isEmpty {
+            let wanted = Set(exact)
+            files = allItems.filter { $0.type == "file" && wanted.contains($0.path) }
+        } else {
+            files = allItems.filter { item in
+                guard item.type == "file" else { return false }
+                let low = item.path.lowercased()
+                if low.hasPrefix(".") || low.contains(".git") || low.hasSuffix(".md") || low.hasSuffix(".png") || low.hasSuffix(".jpg") { return false }
+                // Évite de télécharger en double les anciens formats .bin/.ckpt si des .safetensors sont présents
+                if low.hasSuffix(".bin") || low.hasSuffix(".ckpt") || low.hasSuffix(".msgpack") || low.hasSuffix(".h5") { return false }
+                return low.hasSuffix(".safetensors") || low.hasSuffix(".json") || low.hasSuffix(".txt") || low.hasSuffix(".onnx") || low.hasSuffix(".model")
+            }
+        }
+        guard !files.isEmpty else {
+            throw NSError(domain: "mPIXELS", code: 62, userInfo: [NSLocalizedDescriptionKey: "Aucun fichier de modèle téléchargeable trouvé sur \(model.hfRepo)"])
+        }
+
+        let totalBytes = max(1, files.reduce(Int64(0)) { $0 + ($1.size ?? 0) })
+        var doneBytes: Int64 = 0
+
+        for file in files {
+            try Task.checkCancellation()
+            let targetURL = destDir.appendingPathComponent(file.path)
+            try FileManager.default.createDirectory(at: targetURL.deletingLastPathComponent(), withIntermediateDirectories: true)
+
+            let expectedSize = file.size ?? 0
+            if expectedSize > 0,
+               let attrs = try? FileManager.default.attributesOfItem(atPath: targetURL.path),
+               let existingSize = attrs[.size] as? Int64,
+               existingSize == expectedSize {
+                doneBytes += expectedSize
+                let pct = min(0.99, Double(doneBytes) / Double(totalBytes))
+                onProgress(pct, "\(file.path) (déjà présent)")
+                continue
+            }
+
+            let encodedPath = file.path.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? file.path
+            guard let fileURL = URL(string: "https://huggingface.co/\(model.hfRepo)/resolve/main/\(encodedPath)?download=true") else { continue }
+            var req = URLRequest(url: fileURL)
+            req.timeoutInterval = 3600
+            if let tok = token { req.setValue("Bearer \(tok)", forHTTPHeaderField: "Authorization") }
+
+            let fileStartBytes = doneBytes
+            let labelName = URL(fileURLWithPath: file.path).lastPathComponent
+            let dlMB = Double(fileStartBytes) / 1_048_576.0
+            let totMB = Double(totalBytes) / 1_048_576.0
+            onProgress(min(0.99, Double(fileStartBytes) / Double(totalBytes)), String(format: "%@ (%.0f / %.0f Mo)", labelName, dlMB, totMB))
+
+            let (asyncBytes, resp) = try await URLSession.shared.bytes(for: req)
+            if let http = resp as? HTTPURLResponse, http.statusCode >= 400 {
+                throw NSError(domain: "mPIXELS", code: http.statusCode, userInfo: [NSLocalizedDescriptionKey: "Échec sur \(labelName) (HTTP \(http.statusCode))"])
+            }
+
+            let tmpURL = targetURL.appendingPathExtension("part")
+            FileManager.default.createFile(atPath: tmpURL.path, contents: nil)
+            let fh = try FileHandle(forWritingTo: tmpURL)
+            defer { try? fh.close() }
+
+            var buffer = Data()
+            buffer.reserveCapacity(256 * 1024)
+            var fileDone: Int64 = 0
+            var lastTick = Date()
+
+            for try await byte in asyncBytes {
+                buffer.append(byte)
+                if buffer.count >= 256 * 1024 {
+                    try Task.checkCancellation()
+                    try fh.write(contentsOf: buffer)
+                    fileDone += Int64(buffer.count)
+                    buffer.removeAll(keepingCapacity: true)
+                    let now = Date()
+                    if now.timeIntervalSince(lastTick) >= 0.25 {
+                        lastTick = now
+                        let cur = fileStartBytes + fileDone
+                        let pct = min(0.99, Double(cur) / Double(totalBytes))
+                        onProgress(pct, String(format: "%@ — %.0f / %.0f Mo (%.0f%%)", labelName, Double(cur) / 1_048_576.0, totMB, pct * 100.0))
+                    }
+                }
+            }
+            if !buffer.isEmpty {
+                try fh.write(contentsOf: buffer)
+                fileDone += Int64(buffer.count)
+            }
+            try fh.close()
+            if FileManager.default.fileExists(atPath: targetURL.path) {
+                try FileManager.default.removeItem(at: targetURL)
+            }
+            try FileManager.default.moveItem(at: tmpURL, to: targetURL)
+            doneBytes = fileStartBytes + max(expectedSize, fileDone)
+        }
+
+        let marker = destDir.appendingPathComponent(".complete")
+        try "ok\n".write(to: marker, atomically: true, encoding: .utf8)
+        onProgress(1.0, "\(model.name) installé")
+    }
+
+    private static func readOptionalHFToken() -> String? {
+        let home = NSHomeDirectory()
+        for rel in [".cache/huggingface/token", ".huggingface/token"] {
+            let path = "\(home)/\(rel)"
+            if let s = try? String(contentsOfFile: path, encoding: .utf8) {
+                let t = s.trimmingCharacters(in: .whitespacesAndNewlines)
+                if !t.isEmpty { return t }
+            }
+        }
+        return nil
+    }
 
     public static func generateBatch(
         request: GenerationRequest,
