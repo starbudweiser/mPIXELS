@@ -1,0 +1,13 @@
+{
+  "module.name": "Character Sheet",
+  "module.short": "Character",
+  "module.summary": "Production character reference sheets for film, video, and games: 360° turnaround, expression sheets, costumes, Fast or Production multi-view mode, PDF export, and style variations.",
+  "type.sheet_full": "Master Sheet",
+  "type.turnaround": "360° Turnaround",
+  "type.costumes": "Outfits & Props",
+  "type.expressions": "Expressions ×6",
+  "filter.hd": "Master HD",
+  "filter.annotated": "Annotated Sheet",
+  "filter.silhouette": "Silhouette B&W",
+  "filter.lineart": "Lineart"
+}

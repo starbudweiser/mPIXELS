@@ -12,6 +12,7 @@ public final class ModuleRegistry {
         var found: [LoadedRenderModule] = []
         let preferredOrder = [
             "pixel-art-90s",
+            "fiche-personnage",
             "ligne-claire",
             "vecteur-plat",
             "isometrique-25d",
@@ -140,8 +141,46 @@ public final class ModuleRegistry {
         background: OutputBackground,
         decorRatio: DecorRatio,
         hasLikeAsset: Bool,
-        referenceCount: Int
+        referenceCount: Int,
+        sheetStyle: CharacterSheetStyle = .photoreal,
+        styleOverlayModule: LoadedRenderModule? = nil
     ) -> String {
+        if module.supportsCharacterSheet {
+            let sheetContext: String
+            switch assetType {
+            case .decor:
+                sheetContext = "Complete production character reference sheet (16:9 horizontal studio board) showing full-body orthographic turnaround (front, three-quarter, side profile, back) aligned on the same ground line, plus 3 expressive facial close-ups and signature costume props on a clean neutral studio backdrop."
+            case .sprite:
+                sheetContext = "Full-body 360-degree orthographic turnaround model sheet: front view, three-quarter view, side profile view, and back view of the exact same character standing in neutral A-pose, strictly aligned head height and feet line on a clean neutral studio backdrop."
+            case .portrait:
+                sheetContext = "Character facial expression sheet showing a 3x2 grid of 6 consistent head-and-shoulders portraits of the exact same character: neutral, happy, angry, surprised, sad, and focused/determined, uniform studio lighting, no text."
+            case .object:
+                sheetContext = "Character costume breakdown and signature props sheet: detailed close-ups of fabrics, emblems, accessories, gear and alternate outfit elements belonging to the character, clean neutral studio backdrop."
+            }
+
+            let styleClause: String
+            if let overlay = styleOverlayModule, overlay.id != module.id {
+                let overlayHint = overlay.promptTemplate
+                    .replacingOccurrences(of: "{asset_context}", with: "")
+                    .replacingOccurrences(of: "{background_clause}", with: "")
+                    .replacingOccurrences(of: "{prompt}", with: "")
+                    .trimmingCharacters(in: .whitespacesAndNewlines)
+                styleClause = "Render this entire character sheet in the visual style of \(overlay.name): \(overlayHint)"
+            } else {
+                styleClause = sheetStyle.promptClause
+            }
+
+            let bgClause = background == .chromaGreen
+                ? "Clean uniform green screen studio background (#22B562) behind the character views for keying."
+                : "Clean uniform neutral light-grey studio backdrop (#ECEAE5) with zero clutter."
+
+            var refClause = ""
+            if referenceCount > 0 {
+                refClause = " Strictly preserve the facial identity, hairstyle, build, and costume details of the provided reference image(s)."
+            }
+            return "\(module.promptTemplate) \(sheetContext) \(styleClause) \(bgClause) Character: \(userPrompt.trimmingCharacters(in: .whitespacesAndNewlines))\(refClause)"
+        }
+
         let assetContext: String
         switch assetType {
         case .decor:
@@ -175,7 +214,11 @@ public final class ModuleRegistry {
             .replacingOccurrences(of: "{prompt}", with: userPrompt.trimmingCharacters(in: .whitespacesAndNewlines) + refClause)
     }
 
-    public static func dimensions(baseResolution: Int, assetType: AssetType, decorRatio: DecorRatio) -> (Int, Int) {
+    public static func dimensions(baseResolution: Int, assetType: AssetType, decorRatio: DecorRatio, isCharacterSheet: Bool = false) -> (Int, Int) {
+        if isCharacterSheet {
+            let h = decorRatio == .r43 ? Int(round(Double(baseResolution) * 3.0 / 4.0)) : Int(round(Double(baseResolution) * 9.0 / 16.0))
+            return (baseResolution, h)
+        }
         switch assetType {
         case .decor:
             let h = decorRatio == .r43 ? Int(round(Double(baseResolution) * 3.0 / 4.0)) : Int(round(Double(baseResolution) * 9.0 / 16.0))

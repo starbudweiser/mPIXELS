@@ -1,0 +1,13 @@
+{
+  "module.name": "Ficha de Personaje",
+  "module.short": "Personaje",
+  "module.summary": "Fichas de personaje de producción para cine, vídeo y videojuegos: turnaround 360°, expresiones, vestuario, modo Rápido o Producción multivista, exportación PDF y variaciones de estilo.",
+  "type.sheet_full": "Ficha completa",
+  "type.turnaround": "Turnaround 360°",
+  "type.costumes": "Trajes y Props",
+  "type.expressions": "Expresiones ×6",
+  "filter.hd": "Master HD",
+  "filter.annotated": "Lámina anotada",
+  "filter.silhouette": "Silueta B/N",
+  "filter.lineart": "Lineart"
+}

@@ -16,8 +16,8 @@ for l in langs:
 for required in ["about.menu", "about.authors", "about.support", "upd.auto", "upd.check"]:
     assert required in ref, f"Clé obligatoire absente : {required}"
 
-# Vérification des 6 plugins .mpixelsmod
-expected = {"pixel-art-90s", "ligne-claire", "vecteur-plat", "isometrique-25d", "peinture-matte-90s", "comics-moderne"}
+# Vérification des 7 plugins .mpixelsmod
+expected = {"pixel-art-90s", "fiche-personnage", "ligne-claire", "vecteur-plat", "isometrique-25d", "peinture-matte-90s", "comics-moderne"}
 found = set(os.listdir("Resources/Modules"))
 assert expected.issubset(found), f"Plugins manquants: {expected - found}"
 for mod in sorted(expected):
@@ -29,14 +29,14 @@ for mod in sorted(expected):
     m_ref = set(json.load(open(os.path.join(d, "lang/fr.json"))).keys())
     for l in langs:
         assert set(json.load(open(os.path.join(d, f"lang/{l}.json"))).keys()) == m_ref
-print(f"OK i18n ({len(ref)} clés × 4 langues) + 6 plugins complets")
+print(f"OK i18n ({len(ref)} clés × 4 langues) + 7 plugins complets")
 PY
 
 echo "=== 2. Vérification CLI & Serveur MCP (édition Dev) ==="
 CLI="./mPIXELS Dev.app/Contents/MacOS/mpixels-cli"
 [ -x "$CLI" ] || { echo "mPIXELS Dev.app introuvable — lancez DEV=1 ./build_app.sh d'abord"; exit 1; }
 
-MPIXELS_DEV=1 "$CLI" modules list | python3 -c "import sys,json; d=json.load(sys.stdin); assert len(d['modules'])==6; print('OK CLI modules list:', [m['id'] for m in d['modules']])"
+MPIXELS_DEV=1 "$CLI" modules list | python3 -c "import sys,json; d=json.load(sys.stdin); assert len(d['modules'])==7; print('OK CLI modules list:', [m['id'] for m in d['modules']])"
 MPIXELS_DEV=1 "$CLI" audit | python3 -c "import sys,json; d=json.load(sys.stdin); assert d['ramGB']>0; print('OK CLI audit:', d['chipName'], d['ramGB'], 'Go')"
 
 # Test MCP JSON-RPC initialize + tools/list + mpixels_list_modules
@@ -58,7 +58,7 @@ assert lines[0]["result"]["serverInfo"]["name"] == "mPIXELS"
 tools = [t["name"] for t in lines[1]["result"]["tools"]]
 assert "mpixels_generate_variants" in tools and "mpixels_export_asset" in tools
 mods_payload = json.loads(lines[2]["result"]["content"][0]["text"])
-assert len(mods_payload["modules"]) == 6
+assert len(mods_payload["modules"]) == 7
 print("OK MCP stdio server:", len(tools), "outils,", len(mods_payload["modules"]), "plugins")
 PY
 
@@ -73,12 +73,27 @@ for out_name, bg, fmt, ops in [
     ("b.png", "transparent", "png-rgba", [{"type":"ink_enhance","edgeStrength":0.7,"blackCrush":0.25},{"type":"halftone_screen","dotSize":6,"opacity":0.3}]),
     ("c.png", "transparent", "png-rgba", [{"type":"bw_comic_ink","contrast":1.38}]),
     ("d.png", "chroma-green", "png-chroma-green", []),
-    ("e.svg", "transparent", "svg", [{"type":"quantize","colors":12,"dither":"none"}])
+    ("e.svg", "transparent", "svg", [{"type":"quantize","colors":12,"dither":"none"}]),
+    ("f_annotated.png", "transparent", "png-rgba", [{"type":"sheet_annotate","title":"ELENA VANCE"}]),
+    ("g_silhouette.png", "transparent", "png-rgba", [{"type":"silhouette_check","contrast":1.45}]),
+    ("h_lineart.png", "transparent", "png-rgba", [{"type":"lineart_extract","edgeStrength":1.25}])
 ]:
     dst = os.path.join(tmp, out_name)
     subprocess.run(["python3", w, "process", "--in", src, "--out", dst, "--bg", bg, "--format", fmt, "--ops", json.dumps(ops)], check=True, stdout=subprocess.DEVNULL)
     assert os.path.getsize(dst) > 200
-print("OK worker Python (5 pipelines validés)")
+
+# Test assemblage multi-vues Mode Production + PDF multi-pages
+views_json = json.dumps([
+    {"label": "FACE", "path": "maquettes/samples/hd_a.png"},
+    {"label": "3/4", "path": "maquettes/samples/hd_b.png"},
+    {"label": "PROFIL", "path": "maquettes/samples/hd_c.png"},
+    {"label": "DOS", "path": "maquettes/samples/hd_d.png"}
+])
+sheet_png = os.path.join(tmp, "sheet.png")
+sheet_pdf = os.path.join(tmp, "sheet.pdf")
+subprocess.run(["python3", w, "assemble-sheet", "--views", views_json, "--out", sheet_png, "--pdf", sheet_pdf, "--title", "NOBLE RIVEBOIS", "--width", "1600", "--height", "900"], check=True, stdout=subprocess.DEVNULL)
+assert os.path.getsize(sheet_png) > 5000 and os.path.getsize(sheet_pdf) > 5000
+print("OK worker Python (8 pipelines + assemblage fiche & PDF multi-pages validés)")
 PY
 
 echo "=== TOUS LES TESTS PASSENT ==="

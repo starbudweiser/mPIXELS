@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "id": "fiche-personnage",
+  "version": "1.0.0",
+  "symbol": "person.text.rectangle",
+  "colorHex": "#f9cf87",
+  "inkHex": "#422804",
+  "nameKey": "module.name",
+  "shortNameKey": "module.short",
+  "summaryKey": "module.summary",
+  "assetTypes": [
+    "decor",
+    "sprite",
+    "object",
+    "portrait"
+  ],
+  "assetTypeLabels": {
+    "decor": "type.sheet_full",
+    "sprite": "type.turnaround",
+    "object": "type.costumes",
+    "portrait": "type.expressions"
+  },
+  "supportsCharacterSheet": true,
+  "resolutions": [
+    512,
+    1024,
+    2048
+  ],
+  "decorRatios": [
+    "4:3",
+    "16:9"
+  ],
+  "backgrounds": [
+    "transparent",
+    "chroma-green"
+  ],
+  "chromaHex": "#22B562",
+  "previewOverlay": "proportions",
+  "compatibleBackends": [
+    "local-flux-cli",
+    "local-mlx",
+    "cloud-gemini",
+    "cloud-openai",
+    "cloud-fal",
+    "external-agent"
+  ],
+  "filters": [
+    {
+      "id": "hd",
+      "labelKey": "filter.hd",
+      "operations": []
+    },
+    {
+      "id": "annotated",
+      "labelKey": "filter.annotated",
+      "operations": [
+        {
+          "type": "sheet_annotate",
+          "style": "studio"
+        }
+      ]
+    },
+    {
+      "id": "silhouette",
+      "labelKey": "filter.silhouette",
+      "operations": [
+        {
+          "type": "silhouette_check",
+          "contrast": 1.45
+        }
+      ]
+    },
+    {
+      "id": "lineart",
+      "labelKey": "filter.lineart",
+      "operations": [
+        {
+          "type": "lineart_extract",
+          "edgeStrength": 1.25
+        }
+      ]
+    }
+  ],
+  "exports": [
+    "png-rgba",
+    "png-chroma-green",
+    "pdf"
+  ]
+}

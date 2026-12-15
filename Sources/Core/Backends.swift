@@ -17,6 +17,10 @@ public struct GenerationRequest {
     public var cloudProvider: CloudProvider
     public var externalCLICommand: String
     public var source: String // "ui" | "mcp" | "cli"
+    public var sheetMode: CharacterSheetMode
+    public var sheetStyle: CharacterSheetStyle
+    public var styleOverlayModule: LoadedRenderModule?
+    public var characterTitle: String
 
     public init(
         module: LoadedRenderModule,
@@ -34,7 +38,11 @@ public struct GenerationRequest {
         execMode: ExecMode = .local,
         cloudProvider: CloudProvider = .gemini,
         externalCLICommand: String = "",
-        source: String = "ui"
+        source: String = "ui",
+        sheetMode: CharacterSheetMode = .fast,
+        sheetStyle: CharacterSheetStyle = .photoreal,
+        styleOverlayModule: LoadedRenderModule? = nil,
+        characterTitle: String = ""
     ) {
         self.module = module
         self.assetType = assetType
@@ -52,6 +60,10 @@ public struct GenerationRequest {
         self.cloudProvider = cloudProvider
         self.externalCLICommand = externalCLICommand
         self.source = source
+        self.sheetMode = sheetMode
+        self.sheetStyle = sheetStyle
+        self.styleOverlayModule = styleOverlayModule
+        self.characterTitle = characterTitle
     }
 }
 
@@ -81,13 +93,31 @@ public enum GenerationEngine {
         let batchDir = projectDir.appendingPathComponent("batches/\(batchId)", isDirectory: true)
         try FileManager.default.createDirectory(at: batchDir, withIntermediateDirectories: true)
 
-        let dims = ModuleRegistry.dimensions(baseResolution: request.baseResolution, assetType: request.assetType, decorRatio: request.decorRatio)
+        let dims = ModuleRegistry.dimensions(
+            baseResolution: request.baseResolution,
+            assetType: request.assetType,
+            decorRatio: request.decorRatio,
+            isCharacterSheet: request.module.supportsCharacterSheet
+        )
         let targetW = request.customWidth ?? dims.0
         let targetH = request.customHeight ?? dims.1
 
         var allRefs = request.references.filter { FileManager.default.fileExists(atPath: $0) }
         if let like = request.likeAssetPath, FileManager.default.fileExists(atPath: like), !allRefs.contains(like) {
             allRefs.insert(like, at: 0)
+        }
+
+        // Mode Production Fiche Personnage : génération séquentielle verrouillée (Face -> 3/4 -> Profil -> Dos -> Expressions) + assemblage Master HD & PDF
+        if request.module.supportsCharacterSheet && request.sheetMode == .production {
+            return try generateProductionCharacterSheet(
+                request: request,
+                batchId: batchId,
+                batchDir: batchDir,
+                targetW: targetW,
+                targetH: targetH,
+                initialRefs: allRefs,
+                onProgress: onProgress
+            )
         }
 
         let fullPrompt = ModuleRegistry.shared.composePrompt(
@@ -97,7 +127,9 @@ public enum GenerationEngine {
             background: request.background,
             decorRatio: request.decorRatio,
             hasLikeAsset: request.likeAssetPath != nil,
-            referenceCount: allRefs.count
+            referenceCount: allRefs.count,
+            sheetStyle: request.sheetStyle,
+            styleOverlayModule: request.styleOverlayModule
         )
 
         let letters = ["A", "B", "C", "D", "E", "F", "G", "H"]
@@ -123,9 +155,10 @@ public enum GenerationEngine {
                 externalCLI: request.externalCLICommand
             )
 
-            // Post-traitement initial : alpha (si non décor) + aperçu Master HD
-            let effectiveBG: OutputBackground = request.assetType == .decor ? .chromaGreen : request.background
-            if request.assetType == .decor {
+            // Post-traitement initial : alpha (si non décor et non fiche studio) + aperçu Master HD
+            let keepFullBackdrop = request.assetType == .decor || (request.module.supportsCharacterSheet && request.background != .chromaGreen)
+            let effectiveBG: OutputBackground = keepFullBackdrop ? .chromaGreen : request.background
+            if keepFullBackdrop {
                 try? FileManager.default.copyItem(at: masterURL, to: alphaURL)
                 try? FileManager.default.copyItem(at: masterURL, to: previewURL)
             } else {
@@ -180,6 +213,133 @@ public enum GenerationEngine {
             variants: variants
         )
 
+        let metaURL = batchDir.appendingPathComponent("meta.json")
+        let enc = JSONEncoder()
+        enc.outputFormatting = [.prettyPrinted, .sortedKeys]
+        enc.dateEncodingStrategy = .iso8601
+        try enc.encode(batch).write(to: metaURL, options: .atomic)
+        return batch
+    }
+
+    /// Mode Production : génère les vues clés séparément (en verrouillant la Face comme référence maîtresse), assemble la planche HD et produit le PDF multi-pages.
+    private static func generateProductionCharacterSheet(
+        request: GenerationRequest,
+        batchId: String,
+        batchDir: URL,
+        targetW: Int,
+        targetH: Int,
+        initialRefs: [String],
+        onProgress: ((Int, Int) -> Void)?
+    ) throws -> BatchRecord {
+        let viewsDir = batchDir.appendingPathComponent("vues", isDirectory: true)
+        try FileManager.default.createDirectory(at: viewsDir, withIntermediateDirectories: true)
+
+        let styleClause: String
+        if let overlay = request.styleOverlayModule, overlay.id != request.module.id {
+            let hint = overlay.promptTemplate
+                .replacingOccurrences(of: "{asset_context}", with: "")
+                .replacingOccurrences(of: "{background_clause}", with: "")
+                .replacingOccurrences(of: "{prompt}", with: "")
+                .trimmingCharacters(in: .whitespacesAndNewlines)
+            styleClause = "Visual style of \(overlay.name): \(hint)"
+        } else {
+            styleClause = request.sheetStyle.promptClause
+        }
+
+        let bgClause = request.background == .chromaGreen
+            ? "Clean uniform green screen studio background (#22B562)."
+            : "Clean uniform neutral light-grey studio backdrop (#ECEAE5)."
+
+        let viewSpecs: [(key: String, label: String, w: Int, h: Int, angle: String)] = [
+            ("face", "FACE", 768, 1024, "Full-body front orthographic view facing directly forward, neutral A-pose, centered head-to-toe."),
+            ("trois_quarts", "3/4", 768, 1024, "Full-body three-quarter front view of the EXACT same character, matching face, hair, proportions and outfit."),
+            ("profil", "PROFIL", 768, 1024, "Full-body strict side profile view facing right of the EXACT same character, matching height and costume."),
+            ("dos", "DOS", 768, 1024, "Full-body back view of the EXACT same character, matching hairstyle from behind, coat/outfit back and height."),
+            ("expressions", "EXPRESSIONS", 1024, 768, "3x2 grid of 6 facial expression close-ups (neutral, happy, angry, surprised, sad, focused) of the EXACT same character.")
+        ]
+
+        var refs = initialRefs
+        var assembledInput: [(label: String, path: String)] = []
+        var subMap: [String: String] = [:]
+
+        for (idx, spec) in viewSpecs.enumerated() {
+            onProgress?(idx + 1, viewSpecs.count)
+            let outURL = viewsDir.appendingPathComponent("\(spec.key).png")
+            let refNote = refs.isEmpty ? "" : " Strictly match the exact character identity, face, hair, colors and outfit from the reference image(s)."
+            let viewPrompt = "\(request.module.promptTemplate) \(spec.angle) \(styleClause) \(bgClause) Character: \(request.prompt)\(refNote)"
+            try runSingleImage(
+                prompt: viewPrompt,
+                references: refs,
+                width: spec.w,
+                height: spec.h,
+                seed: request.baseSeed + idx,
+                outputURL: outURL,
+                mode: request.execMode,
+                cloudProvider: request.cloudProvider,
+                externalCLI: request.externalCLICommand
+            )
+            // Verrouille la vue Face en tête des références pour garantir la constance des vues suivantes
+            if idx == 0 {
+                refs.insert(outURL.path, at: 0)
+            }
+            assembledInput.append((label: spec.label, path: outURL.path))
+            subMap[spec.key] = outURL.path
+        }
+
+        let masterURL = batchDir.appendingPathComponent("vA_master.png")
+        let alphaURL = batchDir.appendingPathComponent("vA_alpha.png")
+        let previewURL = batchDir.appendingPathComponent("vA_preview.png")
+        let pdfURL = batchDir.appendingPathComponent("vA_fiche_personnage.pdf")
+
+        let title = request.characterTitle.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+            ? "CHARACTER REFERENCE SHEET"
+            : request.characterTitle.trimmingCharacters(in: .whitespacesAndNewlines)
+        let styleName = request.styleOverlayModule?.name ?? request.sheetStyle.title
+
+        try PostProcess.assembleCharacterSheet(
+            views: assembledInput,
+            outputPNG: masterURL.path,
+            outputPDF: pdfURL.path,
+            title: title,
+            subtitle: "mPIXELS · \(styleName) · MODE PRODUCTION · \(viewSpecs.count) VUES",
+            width: max(1600, targetW),
+            height: max(900, targetH)
+        )
+        try? FileManager.default.copyItem(at: masterURL, to: alphaURL)
+        try? FileManager.default.copyItem(at: masterURL, to: previewURL)
+
+        let pal = PostProcess.extractPalette(sourcePath: subMap["face"] ?? masterURL.path, count: 8)
+        let variants = [
+            VariantRecord(
+                id: "A",
+                label: L.t("sheet.mode.production"),
+                seed: request.baseSeed,
+                masterPath: masterURL.path,
+                alphaPath: alphaURL.path,
+                previewPath: previewURL.path,
+                paletteHex: pal,
+                subViewPaths: subMap,
+                pdfPath: pdfURL.path
+            )
+        ]
+
+        let batch = BatchRecord(
+            id: batchId,
+            createdAt: Date(),
+            moduleId: request.module.id,
+            assetType: request.assetType,
+            prompt: request.prompt,
+            width: targetW,
+            height: targetH,
+            decorRatio: request.decorRatio,
+            background: request.background,
+            activeFilterId: "hd",
+            selectedVariantId: "A",
+            source: request.source,
+            likeAssetId: request.likeAssetPath,
+            references: refs,
+            variants: variants
+        )
         let metaURL = batchDir.appendingPathComponent("meta.json")
         let enc = JSONEncoder()
         enc.outputFormatting = [.prettyPrinted, .sortedKeys]

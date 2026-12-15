@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>mPIXELS — Propositions d'icônes d'application</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font:13px/1.45 -apple-system,"SF Pro Text",system-ui,sans-serif;
+  background:#131316;color:#f5f5f7;-webkit-font-smoothing:antialiased;
+  padding:22px 28px 40px;
+}
+header{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:14px}
+h1{font-size:20px;font-weight:750;letter-spacing:-.01em}
+h1 .m{color:#e8a257}
+.sub{color:#98989f;font-size:12.5px}
+
+.controls{
+  display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+  background:#1c1c1f;border:0.5px solid rgba(255,255,255,.09);border-radius:12px;
+  padding:12px 16px;margin-bottom:20px;
+}
+.ctrl-lbl{font-size:12px;font-weight:600;color:#98989f;margin-right:4px}
+.sw{
+  border:2px solid transparent;border-radius:999px;height:30px;padding:0 12px;
+  display:inline-flex;align-items:center;gap:7px;cursor:pointer;
+  font:inherit;font-size:12px;font-weight:600;color:#f5f5f7;background:#2c2c31;
+  transition:transform .12s,border-color .12s;
+}
+.sw:hover{transform:translateY(-1px)}
+.sw.on{border-color:#fff}
+.sw i{width:14px;height:14px;border-radius:50%;display:block;flex:none}
+.mode-seg{margin-left:auto;display:inline-flex;background:#2c2c31;border-radius:999px;padding:3px;gap:2px}
+.mode-seg button{
+  border:0;background:none;color:#98989f;font:inherit;font-size:12px;font-weight:500;
+  padding:4px 12px;border-radius:999px;cursor:pointer;
+}
+.mode-seg button.on{background:#e8a257;color:#1c1308;font-weight:650}
+
+.grid{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;max-width:1180px;
+}
+.card{
+  background:#1c1c1f;border:0.5px solid rgba(255,255,255,.09);border-radius:14px;
+  padding:18px;display:flex;flex-direction:column;gap:14px;
+}
+.card-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.num{
+  width:24px;height:24px;border-radius:50%;background:#2c2c31;color:#e8a257;
+  font-size:12px;font-weight:750;display:inline-grid;place-items:center;flex:none;
+}
+.title-wrap{display:flex;align-items:center;gap:9px}
+.title-wrap b{font-size:14px;font-weight:700}
+.tag{font-size:11px;color:#98989f;background:#232327;padding:3px 9px;border-radius:999px}
+
+.preview-row{
+  display:flex;align-items:flex-end;justify-content:center;gap:22px;
+  background:#131316;border-radius:11px;padding:20px 16px;
+}
+body.light-dock .preview-row{background:#ece3d0}
+body.dark-icon .squircle{filter:brightness(0.42) saturate(1.15)}
+
+.ico-col{display:flex;flex-direction:column;align-items:center;gap:7px}
+.ico-col span{font-size:11px;color:#98989f}
+body.light-dock .ico-col span{color:#5c533d}
+
+.squircle{
+  border-radius:22.5%;display:grid;place-items:center;flex:none;
+  transition:background .18s,filter .18s;
+}
+.sz-lg{width:108px;height:108px}
+.sz-sm{width:46px;height:46px}
+
+.desc{font-size:12px;color:#98989f;line-height:1.45}
+</style>
+</head>
+<body>
+
+<header>
+  <h1><span class="m">m</span>PIXELS — 9 propositions d'icônes</h1>
+  <span class="sub">Motif blanc pur #FFFFFF sur fond plat coloré (compatible mode icônes sombres macOS)</span>
+</header>
+
+<div class="controls" id="colorBar">
+  <span class="ctrl-lbl">Couleur de fond :</span>
+  <button class="sw on" data-c="#b8a9ff"><i style="background:#b8a9ff"></i>Lavande pastel</button>
+  <button class="sw" data-c="#8b7cf6"><i style="background:#8b7cf6"></i>Lavande soutenu</button>
+  <button class="sw" data-c="#5b6ee1"><i style="background:#5b6ee1"></i>Indigo pixel</button>
+  <button class="sw" data-c="#3a4b66"><i style="background:#3a4b66"></i>Bleu ardoise</button>
+  <button class="sw" data-c="#63bed6"><i style="background:#63bed6"></i>Cyan</button>
+  <button class="sw" data-c="#6ec993"><i style="background:#6ec993"></i>Menthe</button>
+  <button class="sw" data-c="#e8a257"><i style="background:#e8a257"></i>Ambre</button>
+  <button class="sw" data-c="#e07a7a"><i style="background:#e07a7a"></i>Corail</button>
+  <button class="sw" data-c="#9c6ade"><i style="background:#9c6ade"></i>Violet doux</button>
+
+  <div class="mode-seg" id="dockMode">
+    <button data-m="dark" class="on">Dock sombre</button>
+    <button data-m="light">Dock clair</button>
+    <button data-m="macosdark">Icône sombre macOS</button>
+  </div>
+</div>
+
+<div class="grid" id="grid"></div>
+
+<script>
+const ICONS = [
+  {
+    n: 1, name: "Pixels en vol", tag: "Création · HD",
+    desc: "Un bloc plein qui se fragmente en pixels nets vers le haut-droit. Très lisible en 108 px comme en 46 px.",
+    svg: `<svg viewBox="0 0 100 100" width="76%" height="76%" fill="#FFFFFF">
+      <rect x="14" y="34" width="46" height="46" rx="10"/>
+      <rect x="66" y="22" width="16" height="16" rx="4"/>
+      <rect x="52" y="14" width="11" height="11" rx="3" opacity=".82"/>
+      <rect x="74" y="42" width="12" height="12" rx="3" opacity=".82"/>
+      <rect x="76" y="10" width="8" height="8" rx="2" opacity=".62"/>
+    </svg>`
+  },
+  {
+    n: 2, name: "Pixel M", tag: "Monogramme",
+    desc: "Un « M » géométrique bâti en pixels arrondis. Reconnaissance instantanée de mPIXELS dans le Dock.",
+    svg: `<svg viewBox="0 0 100 100" width="74%" height="74%" fill="#FFFFFF">
+      <rect x="14" y="20" width="15" height="60" rx="4"/>
+      <rect x="71" y="20" width="15" height="60" rx="4"/>
+      <rect x="33" y="24" width="14" height="16" rx="4"/>
+      <rect x="53" y="24" width="14" height="16" rx="4"/>
+      <rect x="43" y="42" width="14" height="16" rx="4"/>
+      <rect x="43" y="61" width="14" height="12" rx="3.5" opacity=".55"/>
+    </svg>`
+  },
+  {
+    n: 3, name: "Grille & Éclat IA", tag: "Pixel + IA",
+    desc: "Une matrice pixel art dont le centre rayonne d'une étincelle 4 branches symbolisant la génération guidée.",
+    svg: `<svg viewBox="0 0 100 100" width="76%" height="76%" fill="#FFFFFF">
+      <rect x="14" y="16" width="22" height="22" rx="5.5"/>
+      <rect x="41" y="16" width="22" height="22" rx="5.5" opacity=".75"/>
+      <rect x="14" y="43" width="22" height="22" rx="5.5" opacity=".75"/>
+      <rect x="14" y="70" width="16" height="16" rx="4" opacity=".5"/>
+      <path d="M68 38 C70 53 75 58 90 60 C75 62 70 67 68 82 C66 67 61 62 46 60 C61 58 66 53 68 38 Z"/>
+      <rect x="72" y="16" width="14" height="14" rx="4" opacity=".9"/>
+    </svg>`
+  },
+  {
+    n: 4, name: "Cube Isométrique", tag: "2.5D · Modules",
+    desc: "Un prisme isométrique 2:1 composé de 3 facettes pures. Évoque les assets de jeu, tuiles et moteurs de rendu.",
+    svg: `<svg viewBox="0 0 100 100" width="76%" height="76%">
+      <polygon points="50,12 85,31 50,50 15,31" fill="#FFFFFF"/>
+      <polygon points="15,35 48,53 48,88 15,69" fill="#FFFFFF" opacity=".78"/>
+      <polygon points="85,35 52,53 52,88 85,69" fill="#FFFFFF" opacity=".52"/>
+    </svg>`
+  },
+  {
+    n: 5, name: "Diamant Pixel Art", tag: "Rétro 90s",
+    desc: "Un cristal taillé en marches de pixels nets. Clin d'œil direct au jeu vidéo des années 90–2000.",
+    svg: `<svg viewBox="0 0 100 100" width="74%" height="74%" fill="#FFFFFF">
+      <rect x="42" y="12" width="16" height="14" rx="3"/>
+      <rect x="28" y="28" width="44" height="14" rx="3"/>
+      <rect x="14" y="44" width="72" height="14" rx="3"/>
+      <rect x="28" y="60" width="44" height="14" rx="3" opacity=".82"/>
+      <rect x="42" y="76" width="16" height="12" rx="3" opacity=".62"/>
+    </svg>`
+  },
+  {
+    n: 6, name: "Fenêtre & Paysage", tag: "Décors · Assets",
+    desc: "Un cadre d'asset avec soleil pixelisé et silhouette de montagnes. Évoque décors, portraits et export PNG.",
+    svg: `<svg viewBox="0 0 100 100" width="76%" height="76%" fill="none">
+      <rect x="14" y="16" width="72" height="68" rx="14" stroke="#FFFFFF" stroke-width="7"/>
+      <rect x="58" y="28" width="14" height="14" rx="3.5" fill="#FFFFFF"/>
+      <path d="M22 74 L42 48 L56 63 L66 53 L78 74 Z" fill="#FFFFFF"/>
+    </svg>`
+  },
+  {
+    n: 7, name: "Pinceau Pixel", tag: "Atelier dessin",
+    desc: "Une plume/pinceau minimaliste qui dépose trois pixels en escalier. Simple, graphique et centré création.",
+    svg: `<svg viewBox="0 0 100 100" width="76%" height="76%" fill="#FFFFFF">
+      <path d="M74 16 L84 26 L44 66 L30 70 L34 56 Z"/>
+      <rect x="16" y="70" width="14" height="14" rx="3.5"/>
+      <rect x="34" y="74" width="12" height="12" rx="3" opacity=".78"/>
+      <rect x="16" y="52" width="10" height="10" rx="2.5" opacity=".6"/>
+    </svg>`
+  },
+  {
+    n: 8, name: "Mosaïque 4 Modules", tag: "Plugins",
+    desc: "4 blocs asymétriques (évolution de l'icône actuelle) avec hiérarchie d'opacité pour évoquer les plugins de rendu.",
+    svg: `<svg viewBox="0 0 100 100" width="74%" height="74%" fill="#FFFFFF">
+      <rect x="14" y="14" width="32" height="32" rx="8"/>
+      <rect x="52" y="14" width="32" height="32" rx="8" opacity=".72"/>
+      <rect x="14" y="52" width="32" height="32" rx="8" opacity=".72"/>
+      <rect x="52" y="52" width="36" height="36" rx="9"/>
+    </svg>`
+  },
+  {
+    n: 9, name: "Pixels Croisés (Plus)", tag: "Modulaire",
+    desc: "Une croix d'pixels inspirée du pad 90s / grille d'édition avec un cœur lumineux au centre.",
+    svg: `<svg viewBox="0 0 100 100" width="76%" height="76%" fill="#FFFFFF">
+      <rect x="38" y="12" width="24" height="24" rx="6" opacity=".82"/>
+      <rect x="38" y="64" width="24" height="24" rx="6" opacity=".82"/>
+      <rect x="12" y="38" width="24" height="24" rx="6" opacity=".82"/>
+      <rect x="64" y="38" width="24" height="24" rx="6" opacity=".82"/>
+      <rect x="38" y="38" width="24" height="24" rx="6"/>
+      <rect x="16" y="16" width="14" height="14" rx="4" opacity=".45"/>
+      <rect x="70" y="70" width="14" height="14" rx="4" opacity=".45"/>
+    </svg>`
+  }
+];
+
+let bg = '#b8a9ff';
+const grid = document.getElementById('grid');
+
+function render() {
+  grid.innerHTML = ICONS.map(ic => `
+    <article class="card">
+      <div class="card-head">
+        <div class="title-wrap"><span class="num">${ic.n}</span><b>${ic.name}</b></div>
+        <span class="tag">${ic.tag}</span>
+      </div>
+      <div class="preview-row">
+        <div class="ico-col">
+          <div class="squircle sz-lg" style="background:${bg}">${ic.svg}</div>
+          <span>Dock (108 px)</span>
+        </div>
+        <div class="ico-col">
+          <div class="squircle sz-sm" style="background:${bg}">${ic.svg}</div>
+          <span>Finder (46 px)</span>
+        </div>
+      </div>
+      <p class="desc">${ic.desc}</p>
+    </article>
+  `).join('');
+}
+
+document.querySelectorAll('#colorBar .sw').forEach(b => b.onclick = () => {
+  bg = b.dataset.c;
+  document.querySelectorAll('#colorBar .sw').forEach(x => x.classList.toggle('on', x === b));
+  document.querySelectorAll('.squircle').forEach(el => el.style.background = bg);
+});
+
+document.querySelectorAll('#dockMode button').forEach(b => b.onclick = () => {
+  document.querySelectorAll('#dockMode button').forEach(x => x.classList.toggle('on', x === b));
+  document.body.classList.toggle('light-dock', b.dataset.m === 'light');
+  document.body.classList.toggle('dark-icon', b.dataset.m === 'macosdark');
+});
+
+render();
+</script>
+</body>
+</html>

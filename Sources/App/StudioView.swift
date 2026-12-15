@@ -256,14 +256,82 @@ struct StudioView: View {
                             state.assetType = t
                             state.syncCustomDimensions()
                         } label: {
-                            Text(t.title)
-                                .font(.system(size: 12.5, weight: isOn ? .semibold : .medium))
+                            Text(state.activeModule.assetTypeTitle(t))
+                                .font(.system(size: 12, weight: isOn ? .semibold : .medium))
+                                .lineLimit(1)
                                 .foregroundColor(isOn ? ink : p.text)
                                 .frame(maxWidth: .infinity)
                                 .frame(height: 32)
                                 .background(RoundedRectangle(cornerRadius: p.rControl, style: .continuous).fill(isOn ? fill : p.control))
                         }
                         .buttonStyle(.plain)
+                    }
+                }
+
+                // Contrôles dédiés Fiche Personnage : Mode Rapide/Production + Style de rendu (ou rendu d'un autre module)
+                if state.activeModule.supportsCharacterSheet {
+                    VStack(spacing: 6) {
+                        HStack(spacing: 2) {
+                            ForEach(CharacterSheetMode.allCases) { m in
+                                let on = state.sheetMode == m
+                                Button {
+                                    state.sheetMode = m
+                                } label: {
+                                    Text(m.title)
+                                        .font(.system(size: 11.5, weight: on ? .semibold : .medium))
+                                        .lineLimit(1)
+                                        .foregroundColor(on ? p.onAccent : p.textMuted)
+                                        .frame(maxWidth: .infinity)
+                                        .frame(height: 24)
+                                        .background(Capsule().fill(on ? p.accent : Color.clear))
+                                }
+                                .buttonStyle(.plain)
+                            }
+                        }
+                        .padding(3)
+                        .background(Capsule().fill(p.control))
+
+                        Menu {
+                            ForEach(CharacterSheetStyle.allCases) { st in
+                                Button {
+                                    state.sheetStyle = st
+                                    state.styleOverlayModuleId = nil
+                                } label: {
+                                    let on = state.styleOverlayModuleId == nil && state.sheetStyle == st
+                                    Text(on ? "\(st.title) ✓" : st.title)
+                                }
+                            }
+                            Divider()
+                            Section(L.t("sheet.render_module_sec")) {
+                                ForEach(state.modules.filter { $0.id != state.activeModuleId }) { other in
+                                    Button {
+                                        state.styleOverlayModuleId = other.id
+                                    } label: {
+                                        let on = state.styleOverlayModuleId == other.id
+                                        Text(on ? "\(other.name) ✓" : other.name)
+                                    }
+                                }
+                            }
+                        } label: {
+                            HStack(spacing: 6) {
+                                Text("\(L.t("sheet.render_label")) :")
+                                    .font(.system(size: 11.5, weight: .medium))
+                                    .foregroundColor(state.styleOverlayModuleId != nil ? p.onAccent.opacity(0.8) : p.textMuted)
+                                Text(activeSheetRenderTitle)
+                                    .font(.system(size: 11.5, weight: .semibold))
+                                    .lineLimit(1)
+                                Spacer()
+                                Image(systemName: "chevron.down").font(.system(size: 9, weight: .bold))
+                            }
+                            .foregroundColor(state.styleOverlayModuleId != nil ? p.onAccent : p.text)
+                            .padding(.horizontal, 11)
+                            .frame(maxWidth: .infinity)
+                            .frame(height: 30)
+                            .background(RoundedRectangle(cornerRadius: p.rControl, style: .continuous).fill(state.styleOverlayModuleId != nil ? p.accent : p.control))
+                        }
+                        .menuStyle(.button)
+                        .buttonStyle(.plain)
+                        .menuIndicator(.hidden)
                     }
                 }
             }
@@ -316,10 +384,18 @@ struct StudioView: View {
                 .frame(minHeight: state.promptExpanded ? 190 : 84, maxHeight: state.promptExpanded ? 240 : .infinity)
 
                 // 3 pastilles d'exemples sur une seule ligne symétrique
-                HStack(spacing: 6) {
-                    quickChip(L.t("quick.portrait"), type: .portrait, idea: "Portrait de face d'un noble souriant, manteau de velours prune brodé d'argent, col de fourrure et broche saphir.")
-                    quickChip(L.t("quick.object"), type: .object, idea: "Botte en cuir médiévale nordique à boucles en laiton, posée de trois-quarts, légères étincelles dorées.")
-                    quickChip(L.t("quick.decor"), type: .decor, idea: "Rue principale d'un village nordique au coucher du soleil, maisons à colombages et pont de pierre.")
+                if state.activeModule.supportsCharacterSheet {
+                    HStack(spacing: 6) {
+                        quickChip("Héroïne film", type: .decor, idea: "Femme 34 ans, détective de cinéma, trench-coat beige usé, cicatrice discrète à la tempe, regard déterminé, bottes en cuir noir, carnet et lampe torche.")
+                        quickChip("Guerrier JV", type: .sprite, idea: "Éclaireur médiéval fantastique 30 ans, armure de cuir sombre matelassée, cape vert forêt, arc court et carquois dans le dos.")
+                        quickChip("Expressions", type: .portrait, idea: "Jeune pilote spatiale 26 ans, combinaison technique gris ardoise à col ambre, cheveux courts bruns, 6 expressions faciales cohérentes.")
+                    }
+                } else {
+                    HStack(spacing: 6) {
+                        quickChip(L.t("quick.portrait"), type: .portrait, idea: "Portrait de face d'un noble souriant, manteau de velours prune brodé d'argent, col de fourrure et broche saphir.")
+                        quickChip(L.t("quick.object"), type: .object, idea: "Botte en cuir médiévale nordique à boucles en laiton, posée de trois-quarts, légères étincelles dorées.")
+                        quickChip(L.t("quick.decor"), type: .decor, idea: "Rue principale d'un village nordique au coucher du soleil, maisons à colombages et pont de pierre.")
+                    }
                 }
             }
             .frame(maxHeight: .infinity)
@@ -392,7 +468,7 @@ struct StudioView: View {
                         .foregroundColor(p.textMuted)
                 }
 
-                if state.assetType == .decor {
+                if state.assetType == .decor || state.activeModule.supportsCharacterSheet {
                     HStack(spacing: 8) {
                         ForEach(DecorRatio.allCases) { r in
                             let isOn = state.decorRatio == r
@@ -486,6 +562,19 @@ struct StudioView: View {
                                 .frame(width: 58, height: 26)
                                 .background(RoundedRectangle(cornerRadius: p.rSmall).fill(p.fieldBg))
                         }
+                        if state.activeModule.supportsCharacterSheet {
+                            HStack {
+                                Text(L.t("sheet.char_name")).font(.system(size: 11.5)).foregroundColor(p.textMuted)
+                                Spacer()
+                                TextField("Elena Vance", text: $state.characterTitle)
+                                    .textFieldStyle(.plain)
+                                    .font(.system(size: 12, weight: .medium))
+                                    .foregroundColor(p.text)
+                                    .padding(.horizontal, 8)
+                                    .frame(width: 145, height: 26)
+                                    .background(RoundedRectangle(cornerRadius: p.rSmall).fill(p.fieldBg))
+                            }
+                        }
                         HStack {
                             Text(L.t("adv.seed")).font(.system(size: 11.5)).foregroundColor(p.textMuted)
                             Spacer()
@@ -506,25 +595,27 @@ struct StudioView: View {
             // Bouton principal Créer
             VStack(spacing: 7) {
                 HStack(spacing: 8) {
-                    Menu {
-                        ForEach([2, 4, 6, 8], id: \.self) { n in
-                            Button(L.t("gen.choices", n)) { state.variantCount = n }
+                    if !(state.activeModule.supportsCharacterSheet && state.sheetMode == .production) {
+                        Menu {
+                            ForEach([2, 4, 6, 8], id: \.self) { n in
+                                Button(L.t("gen.choices", n)) { state.variantCount = n }
+                            }
+                        } label: {
+                            HStack(spacing: 5) {
+                                Text(L.t("gen.choices", state.variantCount))
+                                    .font(.system(size: 12.5, weight: .semibold))
+                                Image(systemName: "chevron.down").font(.system(size: 9.5, weight: .semibold))
+                            }
+                            .foregroundColor(p.text)
+                            .padding(.horizontal, 12)
+                            .frame(height: 38)
+                            .background(RoundedRectangle(cornerRadius: p.rControl, style: .continuous).fill(p.control))
                         }
-                    } label: {
-                        HStack(spacing: 5) {
-                            Text(L.t("gen.choices", state.variantCount))
-                                .font(.system(size: 12.5, weight: .semibold))
-                            Image(systemName: "chevron.down").font(.system(size: 9.5, weight: .semibold))
-                        }
-                        .foregroundColor(p.text)
-                        .padding(.horizontal, 12)
-                        .frame(height: 38)
-                        .background(RoundedRectangle(cornerRadius: p.rControl, style: .continuous).fill(p.control))
+                        .menuStyle(.button)
+                        .buttonStyle(.plain)
+                        .menuIndicator(.hidden)
+                        .fixedSize()
                     }
-                    .menuStyle(.button)
-                    .buttonStyle(.plain)
-                    .menuIndicator(.hidden)
-                    .fixedSize()
 
                     Button {
                         state.triggerGenerate()
@@ -533,6 +624,8 @@ struct StudioView: View {
                             if state.isGenerating {
                                 ProgressView().controlSize(.small)
                                 Text(L.t("gen.running", state.progressCurrent, state.progressTotal))
+                            } else if state.activeModule.supportsCharacterSheet && state.sheetMode == .production {
+                                Text(L.t("sheet.gen_prod"))
                             } else {
                                 Text(L.t("gen.button", state.variantCount))
                             }
@@ -1011,10 +1104,24 @@ struct StudioView: View {
 
             Spacer(minLength: 6)
 
-            // Passerelle inter-modules : envoyer vers un autre plugin
+            // Passerelle inter-modules : décliner ici dans un autre style OU envoyer vers un autre module
             Menu {
-                ForEach(state.modules.filter { $0.id != state.activeModuleId }) { mod in
-                    Button(mod.name) { state.sendSelectedToModule(mod.id) }
+                if state.activeModule.supportsCharacterSheet {
+                    Section(L.t("sheet.decline.section")) {
+                        ForEach(state.modules.filter { $0.id != state.activeModuleId }) { mod in
+                            Button(mod.name) { state.declineSheetInModuleStyle(mod.id) }
+                        }
+                    }
+                    Divider()
+                    Section(L.t("sheet.send.section")) {
+                        ForEach(state.modules.filter { $0.id != state.activeModuleId }) { mod in
+                            Button(mod.name) { state.sendSelectedToModule(mod.id) }
+                        }
+                    }
+                } else {
+                    ForEach(state.modules.filter { $0.id != state.activeModuleId }) { mod in
+                        Button(mod.name) { state.sendSelectedToModule(mod.id) }
+                    }
                 }
             } label: {
                 Text(L.t("action.send_other"))
@@ -1031,23 +1138,75 @@ struct StudioView: View {
             .fixedSize()
             .disabled(state.currentBatch == nil)
 
-            Button {
-                if let b = state.currentBatch,
-                   let v = b.variants.first(where: { $0.id == state.selectedVariantId }) {
-                    state.triggerGenerate(likeVariant: v)
+            if state.activeModule.supportsCharacterSheet {
+                Button {
+                    state.pinSelectedToBible()
+                } label: {
+                    Image(systemName: "pin.fill")
+                        .font(.system(size: 11.5, weight: .semibold))
+                        .foregroundColor(p.text)
+                        .frame(width: 32, height: 32)
+                        .background(RoundedRectangle(cornerRadius: p.rControl, style: .continuous).fill(p.control))
                 }
-            } label: {
-                Text(L.t("action.more_like", state.variantCount))
-                    .font(.system(size: 11.5, weight: .medium))
-                    .lineLimit(1)
-                    .foregroundColor(p.text)
-                    .padding(.horizontal, 10)
-                    .frame(height: 32)
-                    .background(RoundedRectangle(cornerRadius: p.rControl, style: .continuous).fill(p.control))
+                .buttonStyle(.plain)
+                .help(L.t("sheet.pin_bible"))
+                .disabled(state.currentBatch == nil)
             }
-            .buttonStyle(.plain)
-            .fixedSize()
-            .disabled(state.currentBatch == nil || state.isGenerating)
+
+            if !state.activeModule.supportsCharacterSheet || state.sheetMode == .fast {
+                Button {
+                    if let b = state.currentBatch,
+                       let v = b.variants.first(where: { $0.id == state.selectedVariantId }) {
+                        state.triggerGenerate(likeVariant: v)
+                    }
+                } label: {
+                    Text(L.t("action.more_like", state.variantCount))
+                        .font(.system(size: 11.5, weight: .medium))
+                        .lineLimit(1)
+                        .foregroundColor(p.text)
+                        .padding(.horizontal, 10)
+                        .frame(height: 32)
+                        .background(RoundedRectangle(cornerRadius: p.rControl, style: .continuous).fill(p.control))
+                }
+                .buttonStyle(.plain)
+                .fixedSize()
+                .disabled(state.currentBatch == nil || state.isGenerating)
+            }
+
+            if state.activeModule.supportsPDF {
+                if let b = state.currentBatch,
+                   let v = b.variants.first(where: { $0.id == state.selectedVariantId }),
+                   let subs = v.subViewPaths, !subs.isEmpty {
+                    Button {
+                        state.exportProductionFolder()
+                    } label: {
+                        Text(L.t("action.export_folder"))
+                            .font(.system(size: 11.5, weight: .medium))
+                            .lineLimit(1)
+                            .foregroundColor(p.text)
+                            .padding(.horizontal, 10)
+                            .frame(height: 32)
+                            .background(RoundedRectangle(cornerRadius: p.rControl, style: .continuous).fill(p.control))
+                    }
+                    .buttonStyle(.plain)
+                    .fixedSize()
+                }
+
+                Button {
+                    state.exportSelectedAsPDF()
+                } label: {
+                    Text(L.t("action.export_pdf"))
+                        .font(.system(size: 11.5, weight: .medium))
+                        .lineLimit(1)
+                        .foregroundColor(p.text)
+                        .padding(.horizontal, 10)
+                        .frame(height: 32)
+                        .background(RoundedRectangle(cornerRadius: p.rControl, style: .continuous).fill(p.control))
+                }
+                .buttonStyle(.plain)
+                .fixedSize()
+                .disabled(state.currentBatch == nil)
+            }
 
             if state.activeModule.supportsSVG {
                 Button {
@@ -1159,6 +1318,14 @@ struct StudioView: View {
         }
     }
 
+    private var activeSheetRenderTitle: String {
+        if let oid = state.styleOverlayModuleId,
+           let m = state.modules.first(where: { $0.id == oid }) {
+            return m.shortName
+        }
+        return state.sheetStyle.title
+    }
+
     private var activeFilterLabel: String {
         if let f = state.activeModule.manifest.filters.first(where: { $0.id == state.activeFilterId }) {
             return state.activeModule.filterLabel(f)
@@ -1214,6 +1381,18 @@ struct OverlayGridView: View {
                     path.move(to: CGPoint(x: 0, y: y))
                     path.addLine(to: CGPoint(x: size.width, y: y - size.width * 0.5))
                     y += step
+                }
+            } else if style == "proportions" {
+                // Repères de proportions (tête, épaules, taille, hanches, genoux, sol) + 4 colonnes turnaround
+                for frac in [0.08, 0.22, 0.38, 0.52, 0.72, 0.92] as [CGFloat] {
+                    let y = size.height * frac
+                    path.move(to: CGPoint(x: 0, y: y))
+                    path.addLine(to: CGPoint(x: size.width, y: y))
+                }
+                for col in [0.25, 0.50, 0.75] as [CGFloat] {
+                    let x = size.width * col
+                    path.move(to: CGPoint(x: x, y: 0))
+                    path.addLine(to: CGPoint(x: x, y: size.height))
                 }
             } else {
                 let step: CGFloat = 12

@@ -8,7 +8,7 @@ import math
 import os
 import sys
 import numpy as np
-from PIL import Image, ImageEnhance, ImageFilter, ImageOps
+from PIL import Image, ImageDraw, ImageEnhance, ImageFilter, ImageFont, ImageOps
 
 CHROMA_GREEN = (34, 181, 98)  # #22B562
 
@@ -244,6 +244,202 @@ def export_vector_svg(im: Image.Image, out_path: str, max_colors: int = 12, grid
         f.write("\n".join(lines))
 
 
+def _load_font(size: int, bold: bool = False):
+    candidates = [
+        "/System/Library/Fonts/Supplemental/Arial Bold.ttf" if bold else "/System/Library/Fonts/Supplemental/Arial.ttf",
+        "/System/Library/Fonts/Helvetica.ttc",
+        "/System/Library/Fonts/SFNS.ttf",
+    ]
+    for path in candidates:
+        if os.path.exists(path):
+            try:
+                return ImageFont.truetype(path, size)
+            except Exception:
+                pass
+    return ImageFont.load_default()
+
+
+def _extract_palette_from_image(im: Image.Image, n: int = 8):
+    small = im.convert("RGBA").resize((64, 64), Image.LANCZOS)
+    arr = np.array(small)
+    vis = arr[arr[..., 3] > 180][..., :3]
+    if len(vis) == 0:
+        return ["#1c1c1f"] * n
+    flat = Image.fromarray(vis.reshape(1, len(vis), 3), mode="RGB")
+    q = flat.quantize(colors=min(n, len(vis)), method=Image.Quantize.MEDIANCUT)
+    pal = q.getpalette()[:n * 3]
+    return [f"#{pal[i]:02x}{pal[i+1]:02x}{pal[i+2]:02x}" for i in range(0, len(pal), 3)]
+
+
+def op_sheet_annotate(im: Image.Image, op: dict) -> Image.Image:
+    """Habillage fiche de production : en-tête titre/style, repères horizontaux discrets et nuancier 8 couleurs HEX."""
+    rgba = im.convert("RGBA")
+    w, h = rgba.size
+    header_h = max(46, int(h * 0.068))
+    footer_h = max(58, int(h * 0.088))
+    total_h = h + header_h + footer_h
+
+    # Fond neutre studio sur la zone d'image si transparence
+    canvas = Image.new("RGBA", (w, total_h), (28, 28, 31, 255))
+    stage_bg = Image.new("RGBA", (w, h), (236, 234, 229, 255))
+    stage = Image.alpha_composite(stage_bg, rgba)
+
+    # Repères de proportions horizontaux discrets (sommet, épaules, taille, sol)
+    draw_stage = ImageDraw.Draw(stage, "RGBA")
+    guide_labels = [
+        (0.08, "TÊTE"),
+        (0.24, "ÉPAULES"),
+        (0.50, "HANCHES"),
+        (0.92, "SOL"),
+    ]
+    gfont = _load_font(max(11, int(w * 0.0085)), bold=True)
+    for frac, lbl in guide_labels:
+        gy = int(h * frac)
+        draw_stage.line([(0, gy), (w, gy)], fill=(58, 75, 102, 75), width=max(1, h // 900))
+        draw_stage.text((12, max(2, gy - max(14, int(w * 0.011)))), lbl, fill=(58, 75, 102, 165), font=gfont)
+
+    canvas.paste(stage, (0, header_h))
+
+    # Bandeau en-tête
+    draw = ImageDraw.Draw(canvas, "RGBA")
+    title = str(op.get("title") or "CHARACTER REFERENCE SHEET").upper()
+    subtitle = str(op.get("subtitle") or f"mPIXELS · {w} × {h} px · MASTER HD")
+    tfont = _load_font(max(14, int(header_h * 0.42)), bold=True)
+    sfont = _load_font(max(11, int(header_h * 0.28)), bold=False)
+    draw.rectangle([0, 0, w, header_h], fill=(24, 24, 28, 255))
+    draw.rectangle([0, header_h - 2, w, header_h], fill=(232, 162, 87, 255))
+    draw.text((18, int(header_h * 0.26)), title, fill=(245, 245, 247, 255), font=tfont)
+    bbox = draw.textbbox((0, 0), subtitle, font=sfont)
+    draw.text((w - (bbox[2] - bbox[0]) - 18, int(header_h * 0.34)), subtitle, fill=(152, 152, 159, 255), font=sfont)
+
+    # Pied de planche : nuancier 8 couleurs dominantes + codes HEX
+    y0 = header_h + h
+    draw.rectangle([0, y0, w, total_h], fill=(24, 24, 28, 255))
+    palette = _extract_palette_from_image(rgba, 8)
+    pad_x = 18
+    gap = 10
+    n = max(1, len(palette))
+    cell_w = max(56, (w - pad_x * 2 - gap * (n - 1)) // n)
+    swatch_h = max(18, int(footer_h * 0.38))
+    hfont = _load_font(max(10, int(footer_h * 0.23)), bold=True)
+    for idx, hx in enumerate(palette):
+        sx = pad_x + idx * (cell_w + gap)
+        sy = y0 + int(footer_h * 0.16)
+        rgb = hex_to_rgb(hx)
+        draw.rounded_rectangle([sx, sy, sx + cell_w, sy + swatch_h], radius=5, fill=(*rgb, 255))
+        draw.text((sx + 2, sy + swatch_h + 4), hx.upper(), fill=(210, 210, 216, 255), font=hfont)
+
+    return canvas
+
+
+def op_silhouette_check(im: Image.Image, op: dict) -> Image.Image:
+    """Test de lisibilité de silhouette & valeurs N&B (classique en character design)."""
+    rgba = im.convert("RGBA")
+    arr = np.array(rgba).astype(np.float32)
+    alpha = arr[..., 3]
+    has_alpha = (alpha < 245).mean() > 0.08
+    if has_alpha:
+        # Silhouette pure anthracite sur fond studio clair
+        fg = alpha > 120
+        out = np.full_like(arr, [238, 236, 232, 255], dtype=np.uint8)
+        out[fg] = [26, 28, 34, 255]
+        return Image.fromarray(out, mode="RGBA")
+    # Sinon : valeurs contrastées 3 niveaux (noir silhouette / gris moyen / fond clair)
+    contrast = float(op.get("contrast", 1.45))
+    gray = ImageEnhance.Contrast(rgba.convert("L")).enhance(contrast)
+    g = np.array(gray)
+    # Estime la luminosité de fond depuis les coins
+    corners = np.concatenate([g[:8, :8].ravel(), g[:8, -8:].ravel(), g[-8:, :8].ravel(), g[-8:, -8:].ravel()])
+    bg_lum = float(np.median(corners))
+    diff = np.abs(g.astype(np.float32) - bg_lum)
+    val = np.where(diff < 22, 238, np.where(g < 115, 24, 96)).astype(np.uint8)
+    out = np.dstack([val, val, val, np.full_like(val, 255)])
+    return Image.fromarray(out, mode="RGBA")
+
+
+def op_lineart_extract(im: Image.Image, op: dict) -> Image.Image:
+    """Extrait un trait/crayonné propre sur papier studio clair."""
+    strength = float(op.get("edgeStrength", 1.25))
+    rgba = im.convert("RGBA")
+    gray = rgba.convert("L")
+    blurred = gray.filter(ImageFilter.GaussianBlur(radius=1.6))
+    g_arr = np.array(gray).astype(np.float32)
+    b_arr = np.array(blurred).astype(np.float32)
+    # Division type dodge pour isoler les traits fins
+    ratio = np.clip((g_arr + 1.0) / (b_arr + 1.0), 0.0, 1.0)
+    line = np.clip(255.0 - (1.0 - ratio) * 255.0 * strength * 4.2, 24, 252).astype(np.uint8)
+    # Teinte papier studio légèrement chaude
+    r = np.clip(line.astype(np.float32) * 0.99, 24, 248).astype(np.uint8)
+    g = np.clip(line.astype(np.float32) * 0.98, 24, 245).astype(np.uint8)
+    b = np.clip(line.astype(np.float32) * 0.95, 24, 238).astype(np.uint8)
+    a = np.array(rgba.split()[3])
+    return Image.fromarray(np.dstack([r, g, b, a]), mode="RGBA")
+
+
+def assemble_character_sheet(views: list, out_png: str, out_pdf: str = "", title: str = "CHARACTER SHEET", subtitle: str = "", width: int = 2048, height: int = 1152):
+    """Assemble des vues séparées (Face, 3/4, Profil, Dos, Expressions) en une planche Master HD + PDF multi-pages."""
+    valid = [v for v in views if os.path.exists(v.get("path", ""))]
+    if not valid:
+        raise RuntimeError("Aucune vue valide à assembler")
+
+    canvas = Image.new("RGBA", (width, height), (236, 234, 229, 255))
+    draw = ImageDraw.Draw(canvas, "RGBA")
+
+    pad = 28
+    gap = 18
+    label_h = 30
+    n = len(valid)
+    cell_w = (width - pad * 2 - gap * (n - 1)) // n
+    cell_h = height - pad * 2 - label_h
+
+    lfont = _load_font(15, bold=True)
+    loaded_pages = []
+
+    for idx, item in enumerate(valid):
+        v_im = Image.open(item["path"]).convert("RGBA")
+        loaded_pages.append((item.get("label", f"Vue {idx + 1}"), v_im))
+        x = pad + idx * (cell_w + gap)
+        y = pad
+        # Carte de vue propre
+        draw.rounded_rectangle([x, y, x + cell_w, y + cell_h + label_h], radius=12, fill=(246, 244, 239, 255), outline=(205, 200, 192, 255), width=1)
+        # Fit proportionnel dans la case
+        vw, vh = v_im.size
+        scale = min((cell_w - 16) / float(vw), (cell_h - 16) / float(vh))
+        nw, nh = max(1, int(vw * scale)), max(1, int(vh * scale))
+        resized = v_im.resize((nw, nh), Image.LANCZOS)
+        px = x + (cell_w - nw) // 2
+        py = y + (cell_h - nh) // 2
+        canvas.alpha_composite(resized, (px, py))
+        lbl = str(item.get("label", "")).upper()
+        bbox = draw.textbbox((0, 0), lbl, font=lfont)
+        draw.text((x + (cell_w - (bbox[2] - bbox[0])) // 2, y + cell_h + 6), lbl, fill=(58, 75, 102, 255), font=lfont)
+
+    annotated = op_sheet_annotate(canvas, {"title": title, "subtitle": subtitle or f"mPIXELS · MODE PRODUCTION · {n} VUES"})
+    annotated.save(out_png, optimize=True)
+
+    if out_pdf:
+        export_sheet_pdf(out_png, out_pdf, extra_paths=[v["path"] for v in valid], title=title)
+
+
+def export_sheet_pdf(main_png: str, out_pdf: str, extra_paths: list = None, title: str = "CHARACTER SHEET"):
+    """Exporte une fiche personnage en PDF haute définition (1 page ou multi-pages si vues séparées)."""
+    pages = []
+    main_im = Image.open(main_png).convert("RGBA")
+    bg = Image.new("RGBA", main_im.size, (240, 238, 233, 255))
+    pages.append(Image.alpha_composite(bg, main_im).convert("RGB"))
+
+    for ep in (extra_paths or []):
+        if os.path.exists(ep) and os.path.abspath(ep) != os.path.abspath(main_png):
+            im = Image.open(ep).convert("RGBA")
+            ebg = Image.new("RGBA", im.size, (240, 238, 233, 255))
+            pages.append(Image.alpha_composite(ebg, im).convert("RGB"))
+
+    if len(pages) == 1:
+        pages[0].save(out_pdf, "PDF", resolution=150.0)
+    else:
+        pages[0].save(out_pdf, "PDF", resolution=150.0, save_all=True, append_images=pages[1:])
+
+
 OPS = {
     "chroma_key_despill": lambda im, op: chroma_key_despill(im, float(op.get("threshold", 34)), float(op.get("despillStrength", 1.0))),
     "pixelate": op_pixelate,
@@ -255,6 +451,9 @@ OPS = {
     "gouache_smooth": op_gouache_smooth,
     "paper_grain": op_paper_grain,
     "monochrome": op_monochrome,
+    "sheet_annotate": op_sheet_annotate,
+    "silhouette_check": op_silhouette_check,
+    "lineart_extract": op_lineart_extract,
 }
 
 
@@ -318,6 +517,21 @@ def main():
     pp.add_argument("--in", dest="src", required=True)
     pp.add_argument("--count", type=int, default=8)
 
+    pa = sub.add_parser("assemble-sheet")
+    pa.add_argument("--views", required=True, help="JSON list of {label, path}")
+    pa.add_argument("--out", required=True)
+    pa.add_argument("--pdf", default="")
+    pa.add_argument("--title", default="CHARACTER SHEET")
+    pa.add_argument("--subtitle", default="")
+    pa.add_argument("--width", type=int, default=2048)
+    pa.add_argument("--height", type=int, default=1152)
+
+    ppdf = sub.add_parser("export-pdf")
+    ppdf.add_argument("--in", dest="src", required=True)
+    ppdf.add_argument("--out", dest="dst", required=True)
+    ppdf.add_argument("--extras", default="[]")
+    ppdf.add_argument("--title", default="CHARACTER SHEET")
+
     args = p.parse_args()
     if args.cmd == "process":
         ops = json.loads(args.ops)
@@ -325,6 +539,14 @@ def main():
         print(json.dumps({"ok": True, "out": args.dst}))
     elif args.cmd == "palette":
         print(json.dumps({"palette": extract_palette(args.src, args.count)}))
+    elif args.cmd == "assemble-sheet":
+        views = json.loads(args.views)
+        assemble_character_sheet(views, args.out, args.pdf, args.title, args.subtitle, args.width, args.height)
+        print(json.dumps({"ok": True, "out": args.out, "pdf": args.pdf}))
+    elif args.cmd == "export-pdf":
+        extras = json.loads(args.extras)
+        export_sheet_pdf(args.src, args.dst, extras, args.title)
+        print(json.dumps({"ok": True, "out": args.dst}))
 
 
 if __name__ == "__main__":

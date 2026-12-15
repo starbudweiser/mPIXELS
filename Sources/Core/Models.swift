@@ -25,6 +25,31 @@ public enum ExecMode: String, Codable, CaseIterable, Identifiable {
     public var id: String { rawValue }
 }
 
+public enum CharacterSheetMode: String, Codable, CaseIterable, Identifiable {
+    case fast, production
+    public var id: String { rawValue }
+    public var title: String { L.t("sheet.mode.\(rawValue)") }
+}
+
+public enum CharacterSheetStyle: String, Codable, CaseIterable, Identifiable {
+    case photoreal, anim3d, conceptJV, bdAnime
+    public var id: String { rawValue }
+    public var title: String { L.t("sheet.style.\(rawValue)") }
+
+    public var promptClause: String {
+        switch self {
+        case .photoreal:
+            return "Photorealistic live-action cinema production still, natural skin pores, realistic fabric weave, neutral softbox studio lighting, 85mm cinema lens clarity."
+        case .anim3d:
+            return "High-end 3D feature animation character model sheet (Pixar / Arcane production quality), clean sculpted forms, soft subsurface scattering, studio rim light."
+        case .conceptJV:
+            return "AAA video game character concept art sheet, clean digital painting, readable costume materials and silhouette, balanced studio lighting."
+        case .bdAnime:
+            return "Clean European graphic novel / anime character model sheet, crisp uniform linework, flat cel-shaded colors, clear readable expressions."
+        }
+    }
+}
+
 public enum CloudProvider: String, Codable, CaseIterable, Identifiable {
     case gemini, openai, fal
     public var id: String { rawValue }
@@ -102,6 +127,8 @@ public struct RenderModuleManifest: Codable, Identifiable, Hashable {
     public var shortNameKey: String
     public var summaryKey: String
     public var assetTypes: [String]
+    public var assetTypeLabels: [String: String]?
+    public var supportsCharacterSheet: Bool?
     public var resolutions: [Int]
     public var decorRatios: [String]
     public var backgrounds: [String]
@@ -128,6 +155,15 @@ public struct LoadedRenderModule: Identifiable, Hashable {
     }
 
     public var supportsSVG: Bool { manifest.exports.contains("svg") }
+    public var supportsPDF: Bool { manifest.exports.contains("pdf") }
+    public var supportsCharacterSheet: Bool { manifest.supportsCharacterSheet == true }
+
+    public func assetTypeTitle(_ type: AssetType) -> String {
+        if let key = manifest.assetTypeLabels?[type.rawValue] {
+            return L.moduleText(moduleDir: directory, key: key)
+        }
+        return type.title
+    }
 }
 
 public struct ReferenceImage: Codable, Identifiable, Hashable {
@@ -156,6 +192,30 @@ public struct VariantRecord: Codable, Identifiable, Hashable {
     public var alphaPath: String
     public var previewPath: String
     public var paletteHex: [String]
+    public var subViewPaths: [String: String]?
+    public var pdfPath: String?
+
+    public init(
+        id: String,
+        label: String,
+        seed: Int,
+        masterPath: String,
+        alphaPath: String,
+        previewPath: String,
+        paletteHex: [String],
+        subViewPaths: [String: String]? = nil,
+        pdfPath: String? = nil
+    ) {
+        self.id = id
+        self.label = label
+        self.seed = seed
+        self.masterPath = masterPath
+        self.alphaPath = alphaPath
+        self.previewPath = previewPath
+        self.paletteHex = paletteHex
+        self.subViewPaths = subViewPaths
+        self.pdfPath = pdfPath
+    }
 }
 
 public struct BatchRecord: Codable, Identifiable, Hashable {

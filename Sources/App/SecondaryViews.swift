@@ -13,14 +13,10 @@ struct AuditView: View {
         VStack(spacing: 16) {
             // En-tête d'accueil
             HStack(spacing: 18) {
-                RoundedRectangle(cornerRadius: 14, style: .continuous)
-                    .fill(Color(hex: 0xB8A9FF))
-                    .frame(width: 58, height: 58)
-                    .overlay(
-                        Image(systemName: "square.grid.2x2.fill")
-                            .font(.system(size: 26))
-                            .foregroundColor(.white)
-                    )
+                Image(nsImage: NSApp.applicationIconImage)
+                    .resizable()
+                    .aspectRatio(contentMode: .fit)
+                    .frame(width: 62, height: 62)
                 VStack(alignment: .leading, spacing: 4) {
                     Text(L.t("audit.title"))
                         .font(.system(size: 18, weight: .bold))

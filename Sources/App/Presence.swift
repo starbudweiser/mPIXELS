@@ -38,8 +38,8 @@ final class Presence: NSObject {
             item = NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)
         }
         guard let it = item else { return }
-        // Icône de barre de menus en couleur (lavande #b8a9ff), sans carré de fond (isTemplate = false)
-        it.button?.image = Self.lavenderMenuBarIcon()
+        // Icône de barre de menus en couleur (corail #e07a7a), sans carré de fond (isTemplate = false)
+        it.button?.image = Self.coralMenuBarIcon()
         it.button?.imagePosition = .imageOnly
         it.button?.toolTip = "mPIXELS"
         // Règle Socle : ne jamais assigner statusItem.menu
@@ -133,20 +133,35 @@ final class Presence: NSObject {
     @objc private func doAbout() { AboutWindow.show() }
     @objc private func doQuit() { NSApp.terminate(nil) }
 
-    /// Silhouette en couleur lavande (#b8a9ff) sans carré de fond : grille de 4 blocs pixel stylisés.
-    static func lavenderMenuBarIcon(size: CGFloat = 18) -> NSImage {
+    /// Silhouette en couleur corail (#e07a7a) sans carré de fond : motif Grille & Éclat IA (#3).
+    static func coralMenuBarIcon(size: CGFloat = 18) -> NSImage {
         let img = NSImage(size: NSSize(width: size, height: size), flipped: true) { rect in
-            let lav = NSColor(hex: 0xB8A9FF)
-            let lavSoft = NSColor(hex: 0xB8A9FF, alpha: 0.65)
-            let s = rect.width / 18.0
+            let coral = NSColor(hex: 0xE07A7A)
+            let coral75 = NSColor(hex: 0xE07A7A, alpha: 0.75)
+            let coral50 = NSColor(hex: 0xE07A7A, alpha: 0.52)
+            let s = rect.width / 100.0
 
-            lav.setFill()
-            NSBezierPath(roundedRect: NSRect(x: 1.5*s, y: 1.5*s, width: 5.5*s, height: 5.5*s), xRadius: 1.3*s, yRadius: 1.3*s).fill()
-            NSBezierPath(roundedRect: NSRect(x: 8.5*s, y: 8.5*s, width: 8.0*s, height: 8.0*s), xRadius: 1.8*s, yRadius: 1.8*s).fill()
+            coral.setFill()
+            NSBezierPath(roundedRect: NSRect(x: 10*s, y: 12*s, width: 24*s, height: 24*s), xRadius: 6*s, yRadius: 6*s).fill()
+            NSBezierPath(roundedRect: NSRect(x: 72*s, y: 12*s, width: 16*s, height: 16*s), xRadius: 4.5*s, yRadius: 4.5*s).fill()
 
-            lavSoft.setFill()
-            NSBezierPath(roundedRect: NSRect(x: 8.5*s, y: 1.5*s, width: 5.5*s, height: 5.5*s), xRadius: 1.3*s, yRadius: 1.3*s).fill()
-            NSBezierPath(roundedRect: NSRect(x: 1.5*s, y: 8.5*s, width: 5.5*s, height: 5.5*s), xRadius: 1.3*s, yRadius: 1.3*s).fill()
+            coral75.setFill()
+            NSBezierPath(roundedRect: NSRect(x: 39*s, y: 12*s, width: 24*s, height: 24*s), xRadius: 6*s, yRadius: 6*s).fill()
+            NSBezierPath(roundedRect: NSRect(x: 10*s, y: 41*s, width: 24*s, height: 24*s), xRadius: 6*s, yRadius: 6*s).fill()
+
+            coral50.setFill()
+            NSBezierPath(roundedRect: NSRect(x: 10*s, y: 70*s, width: 18*s, height: 18*s), xRadius: 4.5*s, yRadius: 4.5*s).fill()
+
+            // Étincelle 4 branches
+            coral.setFill()
+            let star = NSBezierPath()
+            star.move(to: NSPoint(x: 68*s, y: 36*s))
+            star.curve(to: NSPoint(x: 92*s, y: 60*s), controlPoint1: NSPoint(x: 70*s, y: 52*s), controlPoint2: NSPoint(x: 76*s, y: 58*s))
+            star.curve(to: NSPoint(x: 68*s, y: 84*s), controlPoint1: NSPoint(x: 76*s, y: 62*s), controlPoint2: NSPoint(x: 70*s, y: 68*s))
+            star.curve(to: NSPoint(x: 44*s, y: 60*s), controlPoint1: NSPoint(x: 66*s, y: 68*s), controlPoint2: NSPoint(x: 60*s, y: 62*s))
+            star.curve(to: NSPoint(x: 68*s, y: 36*s), controlPoint1: NSPoint(x: 60*s, y: 58*s), controlPoint2: NSPoint(x: 66*s, y: 52*s))
+            star.close()
+            star.fill()
             return true
         }
         img.isTemplate = false

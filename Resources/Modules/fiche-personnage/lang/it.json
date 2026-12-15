@@ -1,0 +1,13 @@
+{
+  "module.name": "Scheda Personaggio",
+  "module.short": "Personaggio",
+  "module.summary": "Schede personaggio di produzione per cinema, video e videogiochi: turnaround 360°, espressioni, costumi, modalità Rapida o Produzione multivista, esportazione PDF e declinazioni di stile.",
+  "type.sheet_full": "Scheda completa",
+  "type.turnaround": "Turnaround 360°",
+  "type.costumes": "Costumi e Props",
+  "type.expressions": "Espressioni ×6",
+  "filter.hd": "Master HD",
+  "filter.annotated": "Tavola annotata",
+  "filter.silhouette": "Silhouette B/N",
+  "filter.lineart": "Lineart"
+}

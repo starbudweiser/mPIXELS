@@ -40,6 +40,12 @@ final class AppState: ObservableObject {
     @Published var variantCount: Int = 4
     @Published var baseSeed: String = ""
 
+    // Options dédiées au module Fiche Personnage
+    @Published var sheetMode: CharacterSheetMode = .fast
+    @Published var sheetStyle: CharacterSheetStyle = .photoreal
+    @Published var styleOverlayModuleId: String? = nil
+    @Published var characterTitle: String = ""
+
     // Planche de propositions & prévisualisation
     @Published var currentBatch: BatchRecord? = nil
     @Published var selectedVariantId: String = "A"
@@ -169,6 +175,14 @@ final class AppState: ObservableObject {
     func selectModule(_ id: String) {
         activeModuleId = id
         activeFilterId = activeModule.manifest.filters.first?.id ?? "hd"
+        if activeModule.supportsCharacterSheet {
+            assetType = .decor
+            decorRatio = .r169
+            if baseResolution < 1024 { baseResolution = 1024 }
+        } else {
+            styleOverlayModuleId = nil
+        }
+        syncCustomDimensions()
         persistConfig()
     }
 
@@ -184,7 +198,12 @@ final class AppState: ObservableObject {
     }
 
     func syncCustomDimensions() {
-        let d = ModuleRegistry.dimensions(baseResolution: baseResolution, assetType: assetType, decorRatio: decorRatio)
+        let d = ModuleRegistry.dimensions(
+            baseResolution: baseResolution,
+            assetType: assetType,
+            decorRatio: decorRatio,
+            isCharacterSheet: activeModule.supportsCharacterSheet
+        )
         customWidth = String(d.0)
         customHeight = String(d.1)
     }
@@ -273,6 +292,7 @@ final class AppState: ObservableObject {
             refs.insert(lv.masterPath, at: 0)
         }
         let parsedSeed = Int(baseSeed) ?? Int.random(in: 1000...9999)
+        let overlayMod = styleOverlayModuleId.flatMap { oid in modules.first(where: { $0.id == oid }) }
         let req = GenerationRequest(
             module: mod,
             assetType: assetType,
@@ -284,17 +304,21 @@ final class AppState: ObservableObject {
             customHeight: Int(customHeight),
             decorRatio: decorRatio,
             background: background,
-            variantCount: variantCount,
+            variantCount: mod.supportsCharacterSheet && sheetMode == .production ? 1 : variantCount,
             baseSeed: parsedSeed,
             execMode: execMode,
             cloudProvider: cloudProvider,
             externalCLICommand: externalCLICommand,
-            source: "ui"
+            source: "ui",
+            sheetMode: sheetMode,
+            sheetStyle: sheetStyle,
+            styleOverlayModule: overlayMod,
+            characterTitle: characterTitle
         )
 
         isGenerating = true
         progressCurrent = 0
-        progressTotal = variantCount
+        progressTotal = (mod.supportsCharacterSheet && sheetMode == .production) ? 5 : variantCount
         statusBanner = nil
 
         Task.detached(priority: .userInitiated) {
@@ -342,21 +366,28 @@ final class AppState: ObservableObject {
         guard var batch = currentBatch,
               let mod = modules.first(where: { $0.id == batch.moduleId }) else { return }
         let ops = mod.manifest.filters.first(where: { $0.id == filterId })?.operations ?? []
-        let bg = batch.assetType == .decor ? OutputBackground.chromaGreen : background
+        let keepBackdrop = batch.assetType == .decor || (mod.supportsCharacterSheet && background != .chromaGreen)
+        let bg = keepBackdrop ? OutputBackground.chromaGreen : background
         batch.activeFilterId = filterId
         batch.background = background
 
+        // Conserve le ratio exact dans l'aperçu (évite d'écraser les planches 16:9)
+        let maxEdge: Double = mod.supportsCharacterSheet ? 1200.0 : 640.0
+        let scale = min(1.0, maxEdge / Double(max(batch.width, batch.height)))
+        let pw = max(1, Int(round(Double(batch.width) * scale)))
+        let ph = max(1, Int(round(Double(batch.height) * scale)))
+
         Task.detached(priority: .userInitiated) {
             for v in batch.variants {
-                let src = (bg == .transparent && batch.assetType != .decor) ? v.alphaPath : v.masterPath
+                let src = (!keepBackdrop && bg == .transparent) ? v.alphaPath : v.masterPath
                 try? PostProcess.apply(
                     sourcePath: src,
                     outputPath: v.previewPath,
                     operations: ops,
-                    width: min(batch.width, 512),
-                    height: min(batch.height, 512),
-                    background: bg,
-                    format: bg == .transparent ? "png-rgba" : "png-chroma-green"
+                    width: pw,
+                    height: ph,
+                    background: keepBackdrop ? .transparent : bg,
+                    format: (!keepBackdrop && bg == .chromaGreen) ? "png-chroma-green" : "png-rgba"
                 )
             }
             await MainActor.run {
@@ -375,6 +406,83 @@ final class AppState: ObservableObject {
         sessionReferences.insert(ref, at: 0)
         selectModule(targetModuleId)
         flashStatus("Proposition \(v.id) envoyée vers \(activeModule.shortName)")
+    }
+
+    /// Déclinaison directe dans Fiche Personnage : verrouille la fiche actuelle comme référence et applique le rendu d'un autre module installé.
+    func declineSheetInModuleStyle(_ overlayModuleId: String) {
+        guard let batch = currentBatch,
+              let v = batch.variants.first(where: { $0.id == selectedVariantId }),
+              let targetMod = modules.first(where: { $0.id == overlayModuleId }) else { return }
+        let refPath = v.subViewPaths?["face"] ?? v.masterPath
+        let ref = ReferenceImage(id: UUID().uuidString, label: "Base \(v.id)", path: refPath, isPinnedToBible: false)
+        sessionReferences.removeAll { $0.path == refPath }
+        sessionReferences.insert(ref, at: 0)
+        styleOverlayModuleId = overlayModuleId
+        flashStatus(L.t("sheet.decline.ready", targetMod.shortName))
+    }
+
+    /// Épingle la fiche/proposition retenue dans la Bible du projet actif.
+    func pinSelectedToBible() {
+        guard let batch = currentBatch,
+              let v = batch.variants.first(where: { $0.id == selectedVariantId }) else { return }
+        let src = v.subViewPaths?["face"] ?? v.masterPath
+        addReferenceFiles([URL(fileURLWithPath: src)], pinToBible: true)
+        flashStatus(L.t("sheet.pinned_bible"))
+    }
+
+    /// Exporte la fiche personnage en PDF haute définition (multi-pages si Mode Production).
+    func exportSelectedAsPDF() {
+        guard let batch = currentBatch,
+              let v = batch.variants.first(where: { $0.id == selectedVariantId }) else { return }
+        let panel = NSSavePanel()
+        panel.directoryURL = URL(fileURLWithPath: activeProject.exportFolderPath)
+        let slug = characterTitle.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty ? "fiche_personnage" : characterTitle.lowercased().replacingOccurrences(of: " ", with: "_")
+        panel.nameFieldStringValue = "\(slug)_\(v.id.lowercased()).pdf"
+        if panel.runModal() == .OK, let dest = panel.url {
+            do {
+                if let existing = v.pdfPath, FileManager.default.fileExists(atPath: existing) {
+                    if FileManager.default.fileExists(atPath: dest.path) { try FileManager.default.removeItem(at: dest) }
+                    try FileManager.default.copyItem(atPath: existing, toPath: dest.path)
+                } else {
+                    let extras = v.subViewPaths?.values.sorted() ?? []
+                    try PostProcess.exportSheetPDF(sourcePath: v.previewPath, outputPath: dest.path, extraPaths: extras, title: characterTitle.isEmpty ? "CHARACTER SHEET" : characterTitle)
+                }
+                flashStatus(L.t("action.exported", dest.lastPathComponent))
+            } catch {
+                flashStatus(error.localizedDescription)
+            }
+        }
+    }
+
+    /// Exporte le dossier complet du Mode Production (fiche complète + PDF + vues séparées + palette.json).
+    func exportProductionFolder() {
+        guard let batch = currentBatch,
+              let v = batch.variants.first(where: { $0.id == selectedVariantId }),
+              let subViews = v.subViewPaths, !subViews.isEmpty else { return }
+        let panel = NSOpenPanel()
+        panel.canChooseFiles = false
+        panel.canChooseDirectories = true
+        panel.canCreateDirectories = true
+        panel.directoryURL = URL(fileURLWithPath: activeProject.exportFolderPath)
+        if panel.runModal() == .OK, let baseDir = panel.url {
+            let slug = characterTitle.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty ? "fiche_personnage" : characterTitle.lowercased().replacingOccurrences(of: " ", with: "_")
+            let folder = baseDir.appendingPathComponent("\(slug)_\(batch.id)", isDirectory: true)
+            do {
+                try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+                try FileManager.default.copyItem(atPath: v.masterPath, toPath: folder.appendingPathComponent("fiche_complete.png").path)
+                if let pdf = v.pdfPath, FileManager.default.fileExists(atPath: pdf) {
+                    try FileManager.default.copyItem(atPath: pdf, toPath: folder.appendingPathComponent("fiche_personnage.pdf").path)
+                }
+                for (k, pth) in subViews where FileManager.default.fileExists(atPath: pth) {
+                    try FileManager.default.copyItem(atPath: pth, toPath: folder.appendingPathComponent("\(k).png").path)
+                }
+                let palData = try JSONSerialization.data(withJSONObject: ["palette": v.paletteHex], options: [.prettyPrinted])
+                try palData.write(to: folder.appendingPathComponent("palette.json"))
+                flashStatus(L.t("action.exported", folder.lastPathComponent))
+            } catch {
+                flashStatus(error.localizedDescription)
+            }
+        }
     }
 
     func exportSelectedVariant(asSVG: Bool = false) {

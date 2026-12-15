@@ -12,11 +12,12 @@ Modular macOS studio for creating graphic assets locally, in the cloud, or via M
 ## Included Render Plugins (`.mpixelsmod`)
 
 1. **Pixel Art 90–2000** (`pixel-art-90s`): Master HD generation with real-time SVGA 98, VGA 92, and 8-bit retro filters, native PNG transparency (chroma despill) or `#22B562` green screen, 4:3 and 16:9 scene ratios.
-2. **Ligne claire & BD** (`ligne-claire`): Uniform black ink linework, flat matte shading, real-time comic halftone and newsprint filters.
-3. **Vecteur plat & Icônes** (`vecteur-plat`): Flat geometric fills, live color simplification, and native `.SVG` vector export.
-4. **Isométrique 2.5D** (`isometrique-25d`): 2:1 orthographic projection with overlay isometric grid and retro/tactical filters.
-5. **Peinture matte 90s** (`peinture-matte-90s`): Classic PC adventure hand-painted look with gouache, canvas grain, and 90s film filters.
-6. **Comics US moderne** (`comics-moderne`): Dynamic ink linework with bold shadows, Ben-Day halftone, and high-contrast B&W ink filters.
+2. **Fiche Personnage / Character Sheet** (`fiche-personnage`): Production character reference sheets for film, video, and games (Master Sheet, 360° Turnaround, Expressions ×6, Outfits & Props), Fast or Production 5-view locked mode, Photoreal Cinema / 3D / Concept / Comic styles, direct cross-plugin style variations, annotated HEX/proportion sheet, B&W silhouette check, lineart, Bible pinning, and PDF export.
+3. **Ligne claire & BD** (`ligne-claire`): Uniform black ink linework, flat matte shading, real-time comic halftone and newsprint filters.
+4. **Vecteur plat & Icônes** (`vecteur-plat`): Flat geometric fills, live color simplification, and native `.SVG` vector export.
+5. **Isométrique 2.5D** (`isometrique-25d`): 2:1 orthographic projection with overlay isometric grid and retro/tactical filters.
+6. **Peinture matte 90s** (`peinture-matte-90s`): Classic PC adventure hand-painted look with gouache, canvas grain, and 90s film filters.
+7. **Comics US moderne** (`comics-moderne`): Dynamic ink linework with bold shadows, Ben-Day halftone, and high-contrast B&W ink filters.
 
 ## Key Capabilities
 
