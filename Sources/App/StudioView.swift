@@ -790,8 +790,11 @@ struct StudioView: View {
                     .overlay(RoundedRectangle(cornerRadius: p.rCard, style: .continuous).strokeBorder(p.sep, lineWidth: 0.5))
             )
 
-            // Planche de propositions (Grille 2x2 ou Vue unique plein cadre)
-            if let batch = state.currentBatch, !batch.variants.isEmpty {
+            // Planche de propositions (Attente Particules 3D / Casse-Pixels / Progression, ou Grille 2x2 / Vue unique)
+            if state.isGenerating || state.waitingFinishedPending || CommandLine.arguments.contains("--waiting-preview") || CommandLine.arguments.contains("--waiting-preview-particles") || CommandLine.arguments.contains("--waiting-preview-game") {
+                WaitingArcadeView(state: state, p: p)
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+            } else if let batch = state.currentBatch, !batch.variants.isEmpty {
                 if state.singleViewMode || batch.variants.count == 1 {
                     let selected = batch.variants.first(where: { $0.id == state.selectedVariantId }) ?? batch.variants[0]
                     singleVariantView(selected, batch: batch)
@@ -877,9 +880,20 @@ struct StudioView: View {
                     .font(.system(size: 11.5, weight: .medium).monospaced())
                     .foregroundColor(p.textMuted)
                 Spacer()
-                Text(activeFilterLabel)
-                    .font(.system(size: 11.5))
-                    .foregroundColor(p.textMuted)
+                if variant.isFastDraft == true {
+                    HStack(spacing: 4) {
+                        Image(systemName: "bolt.fill").font(.system(size: 9, weight: .bold))
+                        Text(L.t("fast.draft_badge")).font(.system(size: 10.5, weight: .semibold))
+                    }
+                    .foregroundColor(Color(hex: 0x092C36))
+                    .padding(.horizontal, 7)
+                    .frame(height: 18)
+                    .background(Capsule().fill(Color(hex: 0x7DD3E8)))
+                } else {
+                    Text(activeFilterLabel)
+                        .font(.system(size: 11.5))
+                        .foregroundColor(p.textMuted)
+                }
             }
             .padding(.horizontal, 4)
         }
@@ -1037,9 +1051,20 @@ struct StudioView: View {
                     .foregroundColor(p.textMuted)
                 Text("·")
                     .foregroundColor(p.textMuted)
-                Text(activeFilterLabel)
-                    .font(.system(size: 11.5))
-                    .foregroundColor(p.textMuted)
+                if variant.isFastDraft == true {
+                    HStack(spacing: 4) {
+                        Image(systemName: "bolt.fill").font(.system(size: 9, weight: .bold))
+                        Text(L.t("fast.draft_badge")).font(.system(size: 10.5, weight: .semibold))
+                    }
+                    .foregroundColor(Color(hex: 0x092C36))
+                    .padding(.horizontal, 8)
+                    .frame(height: 20)
+                    .background(Capsule().fill(Color(hex: 0x7DD3E8)))
+                } else {
+                    Text(activeFilterLabel)
+                        .font(.system(size: 11.5))
+                        .foregroundColor(p.textMuted)
+                }
             }
             .padding(.horizontal, 4)
         }
@@ -1233,16 +1258,39 @@ struct StudioView: View {
                 .disabled(state.currentBatch == nil)
             }
 
+            if let b = state.currentBatch,
+               let v = b.variants.first(where: { $0.id == state.selectedVariantId }),
+               v.isFastDraft == true {
+                Button {
+                    state.finalizeSelectedVariantHD()
+                } label: {
+                    HStack(spacing: 6) {
+                        Image(systemName: "sparkles").font(.system(size: 11.5, weight: .bold))
+                        Text(L.t("fast.finalize_hd"))
+                            .font(.system(size: 12, weight: .semibold))
+                            .lineLimit(1)
+                    }
+                    .foregroundColor(p.onAccent)
+                    .padding(.horizontal, 14)
+                    .frame(height: 34)
+                    .background(RoundedRectangle(cornerRadius: p.rControl, style: .continuous).fill(p.accent))
+                }
+                .buttonStyle(.plain)
+                .fixedSize()
+                .disabled(state.isGenerating)
+            }
+
+            let selectedIsDraft = state.currentBatch?.variants.first(where: { $0.id == state.selectedVariantId })?.isFastDraft == true
             Button {
                 state.exportSelectedVariant(asSVG: false)
             } label: {
                 Text(L.t("action.export_png"))
                     .font(.system(size: 12, weight: .semibold))
                     .lineLimit(1)
-                    .foregroundColor(state.activeModule.supportsSVG ? p.text : p.onAccent)
+                    .foregroundColor((state.activeModule.supportsSVG || selectedIsDraft) ? p.text : p.onAccent)
                     .padding(.horizontal, 16)
                     .frame(height: 34)
-                    .background(RoundedRectangle(cornerRadius: p.rControl, style: .continuous).fill(state.activeModule.supportsSVG ? p.control : p.accent))
+                    .background(RoundedRectangle(cornerRadius: p.rControl, style: .continuous).fill((state.activeModule.supportsSVG || selectedIsDraft) ? p.control : p.accent))
             }
             .buttonStyle(.plain)
             .fixedSize()
@@ -1382,6 +1430,9 @@ struct StudioView: View {
     private var footerEngineCaption: String {
         switch state.execMode {
         case .local:
+            if state.hasFastDraftEngine && state.fastMultiVariant && state.variantCount > 1 && !(state.activeModule.supportsCharacterSheet && state.sheetMode == .production) {
+                return L.t("gen.sub.local_fast")
+            }
             return L.t("gen.sub.local")
         case .cloud:
             let cost = Double(state.variantCount) * state.cloudProvider.estimatedUnitCostEUR

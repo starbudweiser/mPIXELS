@@ -105,6 +105,16 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         if let i = args.firstIndex(of: "--module"), i + 1 < args.count {
             AppState.shared.selectModule(args[i + 1])
         }
+        if args.contains("--settings-engines") {
+            AppState.shared.showSettingsSheet = true
+        }
+        if args.contains("--waiting-preview") || args.contains("--waiting-preview-particles") || args.contains("--waiting-preview-game") {
+            AppState.shared.isGenerating = true
+            AppState.shared.activeRunIsFast = true
+            AppState.shared.progressCurrent = 2
+            AppState.shared.progressTotal = 4
+            AppState.shared.generationStartedAt = Date().addingTimeInterval(-9)
+        }
     }
 
     private func buildMainWindow() {

@@ -21,6 +21,7 @@ public struct GenerationRequest {
     public var sheetStyle: CharacterSheetStyle
     public var styleOverlayModule: LoadedRenderModule?
     public var characterTitle: String
+    public var useFastDraft: Bool
 
     public init(
         module: LoadedRenderModule,
@@ -42,7 +43,8 @@ public struct GenerationRequest {
         sheetMode: CharacterSheetMode = .fast,
         sheetStyle: CharacterSheetStyle = .photoreal,
         styleOverlayModule: LoadedRenderModule? = nil,
-        characterTitle: String = ""
+        characterTitle: String = "",
+        useFastDraft: Bool = true
     ) {
         self.module = module
         self.assetType = assetType
@@ -64,6 +66,7 @@ public struct GenerationRequest {
         self.sheetStyle = sheetStyle
         self.styleOverlayModule = styleOverlayModule
         self.characterTitle = characterTitle
+        self.useFastDraft = useFastDraft
     }
 }
 
@@ -71,6 +74,7 @@ public enum GenerationEngine {
     /// Catalogue de modèles locaux curatés téléchargeables si l'utilisateur n'a pas encore d'outil local.
     public struct CuratedLocalModel: Identifiable, Codable {
         public var id: String
+        public var folderName: String
         public var name: String
         public var summary: String
         public var sizeLabel: String
@@ -82,7 +86,18 @@ public enum GenerationEngine {
 
     public static let curatedLocalModels: [CuratedLocalModel] = [
         CuratedLocalModel(
+            id: "z-image-turbo-mlx-4bit",
+            folderName: "Z-Image-Turbo-mflux-4bit",
+            name: "Z-Image-Turbo (MLX 4-bit · Rapide)",
+            summary: "Choix multiples ultra-rapides (6 étapes, 1 seul chargement mémoire), puis finalisation Master HD avec FLUX.",
+            sizeLabel: "5,9 Go",
+            ramLabel: "12 Go RAM",
+            hfRepo: "filipstrand/Z-Image-Turbo-mflux-4bit",
+            exactFiles: nil
+        ),
+        CuratedLocalModel(
             id: "flux-3-klein",
+            folderName: "FLUX-3-Image-Klein-MLX-8bit",
             name: "FLUX 3 Klein (MLX 8-bit)",
             summary: "Génération multi-références utilisée par flux-image (Master HD).",
             sizeLabel: "10,5 Go",
@@ -92,6 +107,7 @@ public enum GenerationEngine {
         ),
         CuratedLocalModel(
             id: "fibo-2-edit",
+            folderName: "FIBO2-Edit-Turbo-MLX-4bit",
             name: "FIBO 2 Edit Turbo (MLX 4-bit)",
             summary: "Retouches et variantes fidèles utilisées par fibo-image.",
             sizeLabel: "4,8 Go",
@@ -101,6 +117,7 @@ public enum GenerationEngine {
         ),
         CuratedLocalModel(
             id: "birefnet-alpha",
+            folderName: "BiRefNet",
             name: "BiRefNet Détourage Alpha (ONNX FP16)",
             summary: "Détourage alpha sur fonds complexes (réutilise ~/Modèles IA/BiRefNet s'il existe).",
             sizeLabel: "467 Mo",
@@ -110,6 +127,7 @@ public enum GenerationEngine {
         ),
         CuratedLocalModel(
             id: "sdxl-turbo",
+            folderName: "SDXL-Turbo",
             name: "SDXL Turbo (Alternative légère)",
             summary: "Uniquement proposé si ni FLUX ni FIBO ne sont installés sur ce Mac.",
             sizeLabel: "6,9 Go",
@@ -119,10 +137,16 @@ public enum GenerationEngine {
         )
     ]
 
+    /// Retourne le dossier cible exact d'un modèle en respectant le dossier central détecté (ex. ~/Modèles IA) ou personnalisé.
+    public static func destinationURL(for model: CuratedLocalModel, installRoot: String) -> URL {
+        URL(fileURLWithPath: installRoot, isDirectory: true).appendingPathComponent(model.folderName, isDirectory: true)
+    }
+
     /// Retourne uniquement les modèles complémentaires indispensables manquants après analyse complète du système hôte.
     public static func visibleCuratedModels(for report: HostAuditReport) -> [CuratedLocalModel] {
         let allNames = (report.cachedModels + report.installedLocalModels).map { $0.lowercased() }
 
+        let hasFastDraft = report.fastDraftModelPath != nil && report.mfluxPythonPath != nil
         let hasImageGen = report.fluxImagePath != nil
             || allNames.contains { $0.contains("flux") || $0.contains("sdxl") || $0.contains("sd3") || $0.contains("qwen-image") }
         let hasImageEdit = report.fiboImagePath != nil
@@ -131,6 +155,9 @@ public enum GenerationEngine {
             || allNames.contains { $0.contains("birefnet") || $0.contains("rmbg") || $0.contains("ben2") || $0.contains("matanyone") }
 
         var missing: [CuratedLocalModel] = []
+        if !hasFastDraft {
+            if let m = curatedLocalModels.first(where: { $0.id == "z-image-turbo-mlx-4bit" }) { missing.append(m) }
+        }
         if !hasImageGen {
             let genId = report.ramGB >= 16 ? "flux-3-klein" : "sdxl-turbo"
             if let m = curatedLocalModels.first(where: { $0.id == genId }) { missing.append(m) }
@@ -145,11 +172,14 @@ public enum GenerationEngine {
     }
 
     /// Téléchargeur natif Hugging Face via URLSession (aucune dépendance huggingface-cli / pip requise).
+    /// Installe dans le dossier détecté des modèles existants (ex. ~/Modèles IA/<Modèle>), ou dans Application Support/mPIXELS/Models s'il n'y en a pas.
     public static func downloadLocalModel(
         _ model: CuratedLocalModel,
+        installRoot: String? = nil,
         onProgress: @escaping @Sendable (Double, String) -> Void
     ) async throws {
-        let destDir = Paths.localModelsDir.appendingPathComponent(model.id, isDirectory: true)
+        let root = installRoot ?? HostAuditor.resolveModelsInstallRoot().path
+        let destDir = destinationURL(for: model, installRoot: root)
         try FileManager.default.createDirectory(at: destDir, withIntermediateDirectories: true)
 
         let token = readOptionalHFToken()
@@ -269,7 +299,179 @@ public enum GenerationEngine {
 
         let marker = destDir.appendingPathComponent(".complete")
         try "ok\n".write(to: marker, atomically: true, encoding: .utf8)
-        onProgress(1.0, "\(model.name) installé")
+        let managedMarker = destDir.appendingPathComponent(".mpixels_managed")
+        try "\(model.id)\n".write(to: managedMarker, atomically: true, encoding: .utf8)
+        recordManagedInstall(model: model, destDir: destDir)
+
+        // Enregistre l'empreinte initiale auprès de verif-poids si présent sur ce Mac (intégration transparente au pipeline utilisateur)
+        if let verif = HostAuditor.which("verif-poids") {
+            let vp = Process()
+            vp.executableURL = URL(fileURLWithPath: verif)
+            vp.arguments = [destDir.path]
+            vp.standardOutput = Pipe(); vp.standardError = Pipe()
+            try? vp.run(); vp.waitUntilExit()
+        }
+
+        // Si c'est Z-Image-Turbo MLX, s'assurer que le moteur Python mflux est prêt (venv isolé partagé)
+        if model.id == "z-image-turbo-mlx-4bit", HostAuditor.findMfluxPython() == nil {
+            onProgress(0.95, "Installation du moteur MLX (mflux)...")
+            try installMfluxRuntime()
+        }
+
+        onProgress(1.0, "\(model.name) installé dans \(destDir.path.replacingOccurrences(of: NSHomeDirectory(), with: "~"))")
+    }
+
+    // MARK: - Registre & désinstallation des modèles installés par mPIXELS
+
+    private static var managedRegistryURL: URL {
+        Paths.sharedAppSupportModelsDir.appendingPathComponent(".mpixels_installed.json")
+    }
+
+    /// Retourne la liste des modèles réellement installés par mPIXELS (jamais les modèles préexistants de l'utilisateur).
+    public static func managedInstalledModels() -> [ManagedLocalModelRecord] {
+        let fm = FileManager.default
+        var list: [ManagedLocalModelRecord] = []
+        if let data = try? Data(contentsOf: managedRegistryURL),
+           let decoded = try? JSONDecoder().decode([ManagedLocalModelRecord].self, from: data) {
+            list = decoded.filter { fm.fileExists(atPath: $0.path) }
+        }
+        // Découvre aussi d'éventuels dossiers portant le marqueur .mpixels_managed
+        let scanRoots = Set([
+            Paths.sharedAppSupportModelsDir.path,
+            Paths.localModelsDir.path,
+            HostAuditor.resolveModelsInstallRoot(customPath: ProjectStore.shared.config.customModelsDir).path
+        ])
+        for root in scanRoots {
+            guard let items = try? fm.contentsOfDirectory(atPath: root) else { continue }
+            for item in items where !item.hasPrefix(".") {
+                let dir = URL(fileURLWithPath: root, isDirectory: true).appendingPathComponent(item, isDirectory: true)
+                let marker = dir.appendingPathComponent(".mpixels_managed")
+                if fm.fileExists(atPath: marker.path), !list.contains(where: { $0.path == dir.path }) {
+                    let mid = (try? String(contentsOf: marker, encoding: .utf8))?.trimmingCharacters(in: .whitespacesAndNewlines) ?? item
+                    let name = curatedLocalModels.first(where: { $0.id == mid })?.name ?? item
+                    list.append(ManagedLocalModelRecord(id: mid, name: name, path: dir.path))
+                }
+            }
+        }
+        return list.sorted { $0.name < $1.name }
+    }
+
+    private static func recordManagedInstall(model: CuratedLocalModel, destDir: URL) {
+        var list = managedInstalledModels()
+        list.removeAll { $0.id == model.id || $0.path == destDir.path }
+        list.append(ManagedLocalModelRecord(id: model.id, name: model.name, path: destDir.path, installedAt: Date()))
+        if let data = try? JSONEncoder().encode(list) {
+            try? data.write(to: managedRegistryURL, options: .atomic)
+        }
+    }
+
+    /// Supprime définitivement un modèle installé par mPIXELS pour libérer l'espace disque, sans jamais toucher aux modèles préexistants.
+    public static func uninstallManagedModel(_ record: ManagedLocalModelRecord) throws {
+        let fm = FileManager.default
+        let targetURL = URL(fileURLWithPath: record.path, isDirectory: true).standardizedFileURL
+        let home = URL(fileURLWithPath: NSHomeDirectory(), isDirectory: true).standardizedFileURL
+        guard targetURL.path != home.path,
+              targetURL.path != "/",
+              targetURL.path != Paths.sharedAppSupportModelsDir.standardizedFileURL.path,
+              targetURL.path != home.appendingPathComponent("Modèles IA").standardizedFileURL.path else {
+            throw NSError(domain: "mPIXELS", code: 70, userInfo: [NSLocalizedDescriptionKey: "Chemin de désinstallation protégé."])
+        }
+
+        let marker = targetURL.appendingPathComponent(".mpixels_managed")
+        let tracked = managedInstalledModels().contains { $0.path == record.path }
+        guard fm.fileExists(atPath: marker.path) || tracked else {
+            throw NSError(domain: "mPIXELS", code: 71, userInfo: [NSLocalizedDescriptionKey: "Ce modèle n'a pas été installé par mPIXELS et ne sera pas supprimé automatiquement."])
+        }
+
+        if fm.fileExists(atPath: targetURL.path) {
+            try fm.removeItem(at: targetURL)
+        }
+
+        // Nettoie aussi le venv isolé mflux si c'était Z-Image-Turbo
+        if record.id == "z-image-turbo-mlx-4bit", fm.fileExists(atPath: Paths.mfluxRuntimeDir.path) {
+            try? fm.removeItem(at: Paths.mfluxRuntimeDir)
+        }
+
+        var remaining = managedInstalledModels()
+        remaining.removeAll { $0.id == record.id || $0.path == record.path }
+        if let data = try? JSONEncoder().encode(remaining) {
+            try? data.write(to: managedRegistryURL, options: .atomic)
+        }
+    }
+
+    /// Calcule la taille disque réelle d'un dossier modèle (ex. « 5,9 Go »).
+    public static func formattedDirectorySize(at path: String) -> String {
+        let fm = FileManager.default
+        let url = URL(fileURLWithPath: path, isDirectory: true)
+        guard let en = fm.enumerator(at: url, includingPropertiesForKeys: [.fileSizeKey], options: []) else {
+            return "—"
+        }
+        var total: Int64 = 0
+        for case let f as URL in en {
+            if let v = try? f.resourceValues(forKeys: [.fileSizeKey]), let sz = v.fileSize {
+                total += Int64(sz)
+            }
+        }
+        let gb = Double(total) / 1_073_741_824.0
+        if gb >= 1.0 {
+            return String(format: "%.1f Go", gb).replacingOccurrences(of: ".", with: ",")
+        }
+        let mb = max(1.0, Double(total) / 1_048_576.0)
+        return String(format: "%.0f Mo", mb)
+    }
+
+    /// Installe mflux dans un venv isolé ~/Library/Application Support/mPIXELS/Runtime/mflux-venv.
+    private static func installMfluxRuntime() throws {
+        let venvDir = Paths.mfluxRuntimeDir
+        try FileManager.default.createDirectory(at: venvDir.deletingLastPathComponent(), withIntermediateDirectories: true)
+        let pyBin = venvDir.appendingPathComponent("bin/python").path
+
+        if let uv = HostAuditor.which("uv") {
+            let p1 = Process()
+            p1.executableURL = URL(fileURLWithPath: uv)
+            p1.arguments = ["venv", "--python", "3.12", venvDir.path]
+            p1.standardOutput = Pipe(); p1.standardError = Pipe()
+            try p1.run(); p1.waitUntilExit()
+            if p1.terminationStatus != 0 {
+                let p1b = Process()
+                p1b.executableURL = URL(fileURLWithPath: uv)
+                p1b.arguments = ["venv", venvDir.path]
+                p1b.standardOutput = Pipe(); p1b.standardError = Pipe()
+                try p1b.run(); p1b.waitUntilExit()
+            }
+            let p2 = Process()
+            p2.executableURL = URL(fileURLWithPath: uv)
+            p2.arguments = ["pip", "install", "--python", pyBin, "mflux"]
+            let errPipe = Pipe()
+            p2.standardOutput = Pipe(); p2.standardError = errPipe
+            try p2.run(); p2.waitUntilExit()
+            guard p2.terminationStatus == 0 else {
+                let err = String(data: errPipe.fileHandleForReading.readDataToEndOfFile(), encoding: .utf8) ?? ""
+                throw NSError(domain: "mPIXELS", code: 66, userInfo: [NSLocalizedDescriptionKey: "Installation de mflux échouée : \(err.prefix(180))"])
+            }
+            return
+        }
+
+        guard let py3 = HostAuditor.which("python3") else {
+            throw NSError(domain: "mPIXELS", code: 67, userInfo: [NSLocalizedDescriptionKey: "python3 ou uv requis pour installer mflux"])
+        }
+        let p1 = Process()
+        p1.executableURL = URL(fileURLWithPath: py3)
+        p1.arguments = ["-m", "venv", venvDir.path]
+        p1.standardOutput = Pipe(); p1.standardError = Pipe()
+        try p1.run(); p1.waitUntilExit()
+
+        let pipBin = venvDir.appendingPathComponent("bin/pip").path
+        let p2 = Process()
+        p2.executableURL = URL(fileURLWithPath: pipBin)
+        p2.arguments = ["install", "--upgrade", "mflux"]
+        let errPipe = Pipe()
+        p2.standardOutput = Pipe(); p2.standardError = errPipe
+        try p2.run(); p2.waitUntilExit()
+        guard p2.terminationStatus == 0 else {
+            let err = String(data: errPipe.fileHandleForReading.readDataToEndOfFile(), encoding: .utf8) ?? ""
+            throw NSError(domain: "mPIXELS", code: 68, userInfo: [NSLocalizedDescriptionKey: "pip install mflux échoué : \(err.prefix(180))"])
+        }
     }
 
     private static func readOptionalHFToken() -> String? {
@@ -287,7 +489,8 @@ public enum GenerationEngine {
     public static func generateBatch(
         request: GenerationRequest,
         projectDir: URL,
-        onProgress: ((Int, Int) -> Void)? = nil
+        onProgress: ((Int, Int) -> Void)? = nil,
+        onVariantReady: ((VariantRecord) -> Void)? = nil
     ) throws -> BatchRecord {
         let batchId = "lot_\(Int(Date().timeIntervalSince1970))_\(Int.random(in: 100...999))"
         let batchDir = projectDir.appendingPathComponent("batches/\(batchId)", isDirectory: true)
@@ -335,63 +538,62 @@ public enum GenerationEngine {
         let letters = ["A", "B", "C", "D", "E", "F", "G", "H"]
         var variants: [VariantRecord] = []
 
-        for idx in 0..<request.variantCount {
-            onProgress?(idx + 1, request.variantCount)
-            let letter = letters[idx]
-            let seed = request.baseSeed + idx
-            let masterURL = batchDir.appendingPathComponent("v\(letter)_master.png")
-            let alphaURL = batchDir.appendingPathComponent("v\(letter)_alpha.png")
-            let previewURL = batchDir.appendingPathComponent("v\(letter)_preview.png")
-
-            try runSingleImage(
+        // Mode ultra-rapide multi-variantes (Z-Image-Turbo MLX 4-bit chargé une seule fois en mémoire)
+        if request.execMode == .local,
+           request.useFastDraft,
+           request.variantCount > 1,
+           let fastModelPath = HostAuditor.findFastDraftModelPath(),
+           let mfluxPy = HostAuditor.findMfluxPython(),
+           FileManager.default.fileExists(atPath: Paths.fastBatchWorkerScript.path) {
+            variants = try runFastBatchZImage(
+                mfluxPython: mfluxPy,
+                modelDir: fastModelPath,
                 prompt: fullPrompt,
                 references: allRefs,
-                width: targetW,
-                height: targetH,
-                seed: seed,
-                outputURL: masterURL,
-                mode: request.execMode,
-                cloudProvider: request.cloudProvider,
-                externalCLI: request.externalCLICommand
+                targetW: targetW,
+                targetH: targetH,
+                request: request,
+                batchDir: batchDir,
+                letters: Array(letters.prefix(request.variantCount)),
+                onProgress: onProgress,
+                onVariantReady: onVariantReady
             )
+        } else {
+            for idx in 0..<request.variantCount {
+                onProgress?(idx + 1, request.variantCount)
+                let letter = letters[idx]
+                let seed = request.baseSeed + idx
+                let masterURL = batchDir.appendingPathComponent("v\(letter)_master.png")
+                let alphaURL = batchDir.appendingPathComponent("v\(letter)_alpha.png")
+                let previewURL = batchDir.appendingPathComponent("v\(letter)_preview.png")
 
-            // Post-traitement initial : alpha (si non décor et non fiche studio) + aperçu Master HD
-            let keepFullBackdrop = request.assetType == .decor || (request.module.supportsCharacterSheet && request.background != .chromaGreen)
-            let effectiveBG: OutputBackground = keepFullBackdrop ? .chromaGreen : request.background
-            if keepFullBackdrop {
-                try? FileManager.default.copyItem(at: masterURL, to: alphaURL)
-                try? FileManager.default.copyItem(at: masterURL, to: previewURL)
-            } else {
-                try PostProcess.apply(
-                    sourcePath: masterURL.path,
-                    outputPath: alphaURL.path,
-                    operations: [],
+                try runSingleImage(
+                    prompt: fullPrompt,
+                    references: allRefs,
                     width: targetW,
                     height: targetH,
-                    background: .transparent,
-                    format: "png-rgba"
+                    seed: seed,
+                    outputURL: masterURL,
+                    mode: request.execMode,
+                    cloudProvider: request.cloudProvider,
+                    externalCLI: request.externalCLICommand
                 )
-                try PostProcess.apply(
-                    sourcePath: effectiveBG == .transparent ? alphaURL.path : masterURL.path,
-                    outputPath: previewURL.path,
-                    operations: [],
-                    width: targetW,
-                    height: targetH,
-                    background: effectiveBG,
-                    format: effectiveBG == .transparent ? "png-rgba" : "png-chroma-green"
+
+                let variant = try postProcessVariant(
+                    letter: letter,
+                    seed: seed,
+                    masterURL: masterURL,
+                    alphaURL: alphaURL,
+                    previewURL: previewURL,
+                    targetW: targetW,
+                    targetH: targetH,
+                    request: request,
+                    isFastDraft: false,
+                    engineLabel: request.execMode == .local ? "FLUX 3 Klein" : request.cloudProvider.displayName
                 )
+                variants.append(variant)
+                onVariantReady?(variant)
             }
-
-            let pal = PostProcess.extractPalette(sourcePath: alphaURL.path, count: 8)
-            variants.append(VariantRecord(
-                id: letter,
-                label: L.t("board.proposal", letter),
-                seed: seed,
-                masterPath: masterURL.path,
-                alphaPath: alphaURL.path,
-                previewPath: previewURL.path,
-                paletteHex: pal
-            ))
         }
 
         let defaultFilter = request.module.manifest.filters.first?.id ?? "hd"
@@ -419,6 +621,252 @@ public enum GenerationEngine {
         enc.dateEncodingStrategy = .iso8601
         try enc.encode(batch).write(to: metaURL, options: .atomic)
         return batch
+    }
+
+    /// Finalise en Master HD (FLUX 3 Klein, pleine résolution) une proposition générée en mode rapide.
+    public static func finalizeVariantHD(
+        batch: BatchRecord,
+        variant: VariantRecord,
+        module: LoadedRenderModule,
+        activeFilterOps: [FilterOperation],
+        execMode: ExecMode,
+        cloudProvider: CloudProvider,
+        externalCLI: String
+    ) throws -> VariantRecord {
+        let masterURL = URL(fileURLWithPath: variant.masterPath)
+        let alphaURL = URL(fileURLWithPath: variant.alphaPath)
+        let previewURL = URL(fileURLWithPath: variant.previewPath)
+        let batchDir = masterURL.deletingLastPathComponent()
+
+        // Conserve une copie du brouillon pour guider FLUX 3 Klein fidèlement
+        let draftGuideURL = batchDir.appendingPathComponent("v\(variant.id)_draft_guide.png")
+        try? FileManager.default.removeItem(at: draftGuideURL)
+        try? FileManager.default.copyItem(at: masterURL, to: draftGuideURL)
+
+        var refs = batch.references.filter { FileManager.default.fileExists(atPath: $0) }
+        if FileManager.default.fileExists(atPath: draftGuideURL.path) {
+            refs.insert(draftGuideURL.path, at: 0)
+        }
+
+        let basePrompt = ModuleRegistry.shared.composePrompt(
+            module: module,
+            assetType: batch.assetType,
+            userPrompt: batch.prompt,
+            background: batch.background,
+            decorRatio: batch.decorRatio,
+            hasLikeAsset: true,
+            referenceCount: refs.count
+        )
+        let hdPrompt = "Master HD high-resolution refinement faithful to the composition, pose and colors of the first reference image. \(basePrompt)"
+
+        try runSingleImage(
+            prompt: hdPrompt,
+            references: refs,
+            width: batch.width,
+            height: batch.height,
+            seed: variant.seed,
+            outputURL: masterURL,
+            mode: execMode,
+            cloudProvider: cloudProvider,
+            externalCLI: externalCLI
+        )
+
+        let keepFullBackdrop = batch.assetType == .decor || (module.supportsCharacterSheet && batch.background != .chromaGreen)
+        let effectiveBG: OutputBackground = keepFullBackdrop ? .chromaGreen : batch.background
+        if keepFullBackdrop {
+            try? FileManager.default.removeItem(at: alphaURL)
+            try? FileManager.default.copyItem(at: masterURL, to: alphaURL)
+        } else {
+            try PostProcess.apply(
+                sourcePath: masterURL.path,
+                outputPath: alphaURL.path,
+                operations: [],
+                width: batch.width,
+                height: batch.height,
+                background: .transparent,
+                format: "png-rgba"
+            )
+        }
+
+        let maxEdge: Double = module.supportsCharacterSheet ? 1200.0 : 640.0
+        let scale = min(1.0, maxEdge / Double(max(batch.width, batch.height)))
+        let pw = max(1, Int(round(Double(batch.width) * scale)))
+        let ph = max(1, Int(round(Double(batch.height) * scale)))
+        let previewSrc = (!keepFullBackdrop && effectiveBG == .transparent) ? alphaURL.path : masterURL.path
+        try PostProcess.apply(
+            sourcePath: previewSrc,
+            outputPath: previewURL.path,
+            operations: activeFilterOps,
+            width: pw,
+            height: ph,
+            background: keepFullBackdrop ? .transparent : effectiveBG,
+            format: (!keepFullBackdrop && effectiveBG == .chromaGreen) ? "png-chroma-green" : "png-rgba"
+        )
+
+        let pal = PostProcess.extractPalette(sourcePath: alphaURL.path, count: 8)
+        var updated = variant
+        updated.paletteHex = pal
+        updated.isFastDraft = false
+        updated.engineLabel = execMode == .local ? "FLUX 3 Klein · HD" : cloudProvider.displayName
+        return updated
+    }
+
+    private static func postProcessVariant(
+        letter: String,
+        seed: Int,
+        masterURL: URL,
+        alphaURL: URL,
+        previewURL: URL,
+        targetW: Int,
+        targetH: Int,
+        request: GenerationRequest,
+        isFastDraft: Bool,
+        engineLabel: String
+    ) throws -> VariantRecord {
+        let keepFullBackdrop = request.assetType == .decor || (request.module.supportsCharacterSheet && request.background != .chromaGreen)
+        let effectiveBG: OutputBackground = keepFullBackdrop ? .chromaGreen : request.background
+        let procW = isFastDraft ? min(targetW, 768) : targetW
+        let procH = isFastDraft ? min(targetH, 768) : targetH
+
+        if keepFullBackdrop {
+            try? FileManager.default.removeItem(at: alphaURL)
+            try? FileManager.default.copyItem(at: masterURL, to: alphaURL)
+            try? FileManager.default.removeItem(at: previewURL)
+            try? FileManager.default.copyItem(at: masterURL, to: previewURL)
+        } else {
+            try PostProcess.apply(
+                sourcePath: masterURL.path,
+                outputPath: alphaURL.path,
+                operations: [],
+                width: procW,
+                height: procH,
+                background: .transparent,
+                format: "png-rgba"
+            )
+            try PostProcess.apply(
+                sourcePath: effectiveBG == .transparent ? alphaURL.path : masterURL.path,
+                outputPath: previewURL.path,
+                operations: [],
+                width: procW,
+                height: procH,
+                background: effectiveBG,
+                format: effectiveBG == .transparent ? "png-rgba" : "png-chroma-green"
+            )
+        }
+
+        let pal = PostProcess.extractPalette(sourcePath: alphaURL.path, count: 8)
+        return VariantRecord(
+            id: letter,
+            label: L.t("board.proposal", letter),
+            seed: seed,
+            masterPath: masterURL.path,
+            alphaPath: alphaURL.path,
+            previewPath: previewURL.path,
+            paletteHex: pal,
+            isFastDraft: isFastDraft,
+            engineLabel: engineLabel
+        )
+    }
+
+    /// Exécute fast_batch_worker.py (Z-Image-Turbo MLX 4-bit) en un seul chargement mémoire, sous calcul-lourd.
+    private static func runFastBatchZImage(
+        mfluxPython: String,
+        modelDir: String,
+        prompt: String,
+        references: [String],
+        targetW: Int,
+        targetH: Int,
+        request: GenerationRequest,
+        batchDir: URL,
+        letters: [String],
+        onProgress: ((Int, Int) -> Void)?,
+        onVariantReady: ((VariantRecord) -> Void)?
+    ) throws -> [VariantRecord] {
+        // Dimensions brouillon rapides conservant exactement le ratio (arrondi à 16, max 640 px)
+        let maxDraftEdge = 640.0
+        let ratioScale = min(1.0, maxDraftEdge / Double(max(targetW, targetH)))
+        let draftW = max(384, (Int(round(Double(targetW) * ratioScale)) / 16) * 16)
+        let draftH = max(384, (Int(round(Double(targetH) * ratioScale)) / 16) * 16)
+
+        let seeds = (0..<letters.count).map { request.baseSeed + $0 }
+        var workerArgs = [
+            Paths.fastBatchWorkerScript.path,
+            "--model-dir", modelDir,
+            "--prompt", prompt,
+            "--width", String(draftW),
+            "--height", String(draftH),
+            "--steps", "6",
+            "--seeds", seeds.map(String.init).joined(separator: ","),
+            "--letters", letters.joined(separator: ","),
+            "--out-dir", batchDir.path
+        ]
+        if let firstRef = references.first, FileManager.default.fileExists(atPath: firstRef) {
+            workerArgs.append(contentsOf: ["--image", firstRef, "--image-strength", "0.55"])
+        }
+
+        let p = Process()
+        if let queueBin = HostAuditor.which("calcul-lourd") {
+            p.executableURL = URL(fileURLWithPath: queueBin)
+            p.arguments = [mfluxPython] + workerArgs
+        } else {
+            p.executableURL = URL(fileURLWithPath: mfluxPython)
+            p.arguments = workerArgs
+        }
+        let outPipe = Pipe()
+        let errPipe = Pipe()
+        p.standardOutput = outPipe
+        p.standardError = errPipe
+
+        onProgress?(1, letters.count)
+        try p.run()
+
+        var variants: [VariantRecord] = []
+        var lineBuffer = Data()
+        let outHandle = outPipe.fileHandleForReading
+
+        while true {
+            let chunk = outHandle.availableData
+            if chunk.isEmpty { break }
+            lineBuffer.append(chunk)
+            while let nl = lineBuffer.firstIndex(of: 0x0A) {
+                let lineData = lineBuffer.subdata(in: 0..<nl)
+                lineBuffer.removeSubrange(0...nl)
+                guard let obj = try? JSONSerialization.jsonObject(with: lineData) as? [String: Any],
+                      let idx = obj["ready"] as? Int,
+                      let letter = obj["letter"] as? String,
+                      let seed = obj["seed"] as? Int,
+                      let path = obj["path"] as? String else { continue }
+
+                let masterURL = URL(fileURLWithPath: path)
+                let alphaURL = batchDir.appendingPathComponent("v\(letter)_alpha.png")
+                let previewURL = batchDir.appendingPathComponent("v\(letter)_preview.png")
+                if let variant = try? postProcessVariant(
+                    letter: letter,
+                    seed: seed,
+                    masterURL: masterURL,
+                    alphaURL: alphaURL,
+                    previewURL: previewURL,
+                    targetW: draftW,
+                    targetH: draftH,
+                    request: request,
+                    isFastDraft: true,
+                    engineLabel: "Z-Image Turbo"
+                ) {
+                    variants.append(variant)
+                    onVariantReady?(variant)
+                    if idx + 2 <= letters.count {
+                        onProgress?(idx + 2, letters.count)
+                    }
+                }
+            }
+        }
+
+        p.waitUntilExit()
+        guard p.terminationStatus == 0, variants.count == letters.count else {
+            let err = String(data: errPipe.fileHandleForReading.readDataToEndOfFile(), encoding: .utf8) ?? ""
+            throw NSError(domain: "mPIXELS", code: 35, userInfo: [NSLocalizedDescriptionKey: "Moteur rapide Z-Image Turbo échoué : \(err.prefix(240))"])
+        }
+        return variants
     }
 
     /// Mode Production : génère les vues clés séparément (en verrouillant la Face comme référence maîtresse), assemble la planche HD et produit le PDF multi-pages.

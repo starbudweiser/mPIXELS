@@ -675,7 +675,7 @@ struct SettingsSheetView: View {
     let p: ThemePalette
     @Environment(\.dismiss) private var dismiss
 
-    @State private var tab: Int = 0
+    @State private var tab: Int = CommandLine.arguments.contains("--settings-engines") ? 1 : 0
     @State private var iconMode: IconMode = IconMode.current
     @State private var langPref: String = UserDefaults.standard.string(forKey: "appLanguage") ?? "system"
     @State private var geminiKey: String = ""
@@ -686,6 +686,7 @@ struct SettingsSheetView: View {
     @State private var downloadingModelId: String? = nil
     @State private var downloadProgress: Double = 0.0
     @State private var downloadTask: Task<Void, Never>? = nil
+    @State private var pendingUninstall: ManagedLocalModelRecord? = nil
 
     var body: some View {
         VStack(spacing: 0) {
@@ -758,8 +759,38 @@ struct SettingsSheetView: View {
                 .overlay(Divider().opacity(0.3), alignment: .top)
             }
         }
-        .frame(width: 680, height: 520)
+        .frame(width: 700, height: 560)
         .background(p.bg)
+        .alert(
+            L.t("models.uninstall.confirm_title", pendingUninstall?.name ?? ""),
+            isPresented: Binding(
+                get: { pendingUninstall != nil },
+                set: { if !$0 { pendingUninstall = nil } }
+            )
+        ) {
+            Button(L.t("models.uninstall.cta"), role: .destructive) {
+                if let rec = pendingUninstall {
+                    do {
+                        try state.uninstallManagedModel(rec)
+                        bannerIsError = false
+                        savedBanner = L.t("models.uninstall.done", rec.name)
+                    } catch {
+                        bannerIsError = true
+                        savedBanner = error.localizedDescription
+                    }
+                }
+                pendingUninstall = nil
+            }
+            Button(L.t("cloud.confirm.cancel"), role: .cancel) {
+                pendingUninstall = nil
+            }
+        } message: {
+            if let rec = pendingUninstall {
+                let shortPath = rec.path.replacingOccurrences(of: NSHomeDirectory(), with: "~")
+                let sz = GenerationEngine.formattedDirectorySize(at: rec.path)
+                Text(L.t("models.uninstall.confirm_msg", shortPath, sz))
+            }
+        }
     }
 
     private func tabButton(_ title: String, idx: Int) -> some View {
@@ -981,14 +1012,174 @@ struct SettingsSheetView: View {
                             .background(Capsule().fill(p.okPillBg))
                     }
                 }
+
+                Divider().opacity(0.25)
+                settingRow(
+                    L.t("fast.pref.title"),
+                    sub: state.hasFastDraftEngine ? L.t("fast.pref.sub_ready") : L.t("fast.pref.sub_missing")
+                ) {
+                    Toggle("", isOn: $state.fastMultiVariant)
+                        .labelsHidden()
+                        .toggleStyle(.switch)
+                        .controlSize(.small)
+                        .onChange(of: state.fastMultiVariant) { _, _ in state.persistConfig() }
+                }
             }
 
-            // 2. Modèles complémentaires indispensables manquants (uniquement si une capacité locale manque sur ce Mac)
+            // 2. Dossier d'installation intelligent (aligné sur les modèles existants détectés, sinon Application Support)
+            let shortInstallRoot = state.auditReport.resolvedModelsInstallRoot.replacingOccurrences(of: NSHomeDirectory(), with: "~")
+            let rootSource = state.auditReport.modelsRootSource
+            let sourcePillTitle: String = {
+                switch rootSource {
+                case "detected": return L.t("models.root.badge.detected")
+                case "custom": return L.t("models.root.badge.custom")
+                default: return L.t("models.root.badge.default")
+                }
+            }()
+            let sourceExplain: String = {
+                switch rootSource {
+                case "detected": return L.t("models.root.explain.detected", shortInstallRoot)
+                case "custom": return L.t("models.root.explain.custom", shortInstallRoot)
+                default: return L.t("models.root.explain.default", shortInstallRoot)
+                }
+            }()
+
+            settingGroup {
+                VStack(alignment: .leading, spacing: 8) {
+                    HStack(spacing: 8) {
+                        VStack(alignment: .leading, spacing: 2) {
+                            HStack(spacing: 6) {
+                                Text(L.t("models.root.title"))
+                                    .font(.system(size: 12.5, weight: .semibold))
+                                    .foregroundColor(p.text)
+                                Text(sourcePillTitle)
+                                    .font(.system(size: 10, weight: .semibold))
+                                    .foregroundColor(rootSource == "detected" ? p.okPillInk : (rootSource == "custom" ? Color(hex: 0x092C36) : p.textMuted))
+                                    .padding(.horizontal, 7)
+                                    .frame(height: 18)
+                                    .background(Capsule().fill(rootSource == "detected" ? p.okPillBg : (rootSource == "custom" ? Color(hex: 0x7DD3E8) : p.control)))
+                            }
+                            Text(shortInstallRoot)
+                                .font(.system(size: 11.5, weight: .medium).monospaced())
+                                .foregroundColor(p.accentText)
+                                .lineLimit(1)
+                                .truncationMode(.middle)
+                        }
+                        Spacer()
+                        Button {
+                            let url = URL(fileURLWithPath: state.auditReport.resolvedModelsInstallRoot, isDirectory: true)
+                            try? FileManager.default.createDirectory(at: url, withIntermediateDirectories: true)
+                            NSWorkspace.shared.open(url)
+                        } label: {
+                            Text(L.t("models.root.open"))
+                                .font(.system(size: 11, weight: .medium))
+                                .foregroundColor(p.text)
+                                .padding(.horizontal, 9).frame(height: 24)
+                                .background(Capsule().fill(p.control))
+                        }
+                        .buttonStyle(.plain)
+
+                        Button {
+                            let panel = NSOpenPanel()
+                            panel.canChooseFiles = false
+                            panel.canChooseDirectories = true
+                            panel.canCreateDirectories = true
+                            panel.directoryURL = URL(fileURLWithPath: state.auditReport.resolvedModelsInstallRoot, isDirectory: true)
+                            if panel.runModal() == .OK, let u = panel.url {
+                                state.setCustomModelsDir(u.path)
+                            }
+                        } label: {
+                            Text(L.t("models.root.change"))
+                                .font(.system(size: 11, weight: .medium))
+                                .foregroundColor(p.text)
+                                .padding(.horizontal, 9).frame(height: 24)
+                                .background(Capsule().fill(p.control))
+                        }
+                        .buttonStyle(.plain)
+
+                        if rootSource == "custom" {
+                            Button {
+                                state.setCustomModelsDir(nil)
+                            } label: {
+                                Text(L.t("models.root.reset"))
+                                    .font(.system(size: 11, weight: .semibold))
+                                    .foregroundColor(p.accentText)
+                                    .padding(.horizontal, 9).frame(height: 24)
+                                    .background(Capsule().fill(p.control))
+                            }
+                            .buttonStyle(.plain)
+                        }
+                    }
+
+                    Text(sourceExplain)
+                        .font(.system(size: 11))
+                        .foregroundColor(p.textMuted)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+                .padding(.horizontal, 14)
+                .padding(.vertical, 11)
+            }
+
+            // 3. Modèles installés par mPIXELS (désinstallables en 1 clic pour libérer de l'espace disque)
+            settingGroup {
+                if state.managedModels.isEmpty {
+                    settingRow(
+                        L.t("models.managed.title"),
+                        sub: L.t("models.managed.empty")
+                    ) {
+                        Text("0")
+                            .font(.system(size: 11, weight: .semibold).monospacedDigit())
+                            .foregroundColor(p.textMuted)
+                            .padding(.horizontal, 9).frame(height: 22)
+                            .background(Capsule().fill(p.control))
+                    }
+                } else {
+                    ForEach(state.managedModels) { rec in
+                        let shortPath = rec.path.replacingOccurrences(of: NSHomeDirectory(), with: "~")
+                        let diskSize = GenerationEngine.formattedDirectorySize(at: rec.path)
+                        settingRow(
+                            "\(rec.name) · \(diskSize)",
+                            sub: shortPath
+                        ) {
+                            HStack(spacing: 6) {
+                                Button {
+                                    NSWorkspace.shared.activateFileViewerSelecting([URL(fileURLWithPath: rec.path)])
+                                } label: {
+                                    Image(systemName: "folder")
+                                        .font(.system(size: 11, weight: .semibold))
+                                        .foregroundColor(p.text)
+                                        .frame(width: 26, height: 24)
+                                        .background(Capsule().fill(p.control))
+                                }
+                                .buttonStyle(.plain)
+                                .help(L.t("models.root.open"))
+
+                                Button {
+                                    pendingUninstall = rec
+                                } label: {
+                                    Text(L.t("models.uninstall.cta"))
+                                        .font(.system(size: 11, weight: .semibold))
+                                        .foregroundColor(Color(hex: 0x4A1010))
+                                        .padding(.horizontal, 10).frame(height: 24)
+                                        .background(Capsule().fill(Color(hex: 0xF79D9D)))
+                                }
+                                .buttonStyle(.plain)
+                            }
+                        }
+                        if rec.id != state.managedModels.last?.id {
+                            Divider().opacity(0.25)
+                        }
+                    }
+                }
+            }
+
+            // 4. Modèles complémentaires indispensables manquants (uniquement si une capacité locale manque sur ce Mac)
             let missingModels = GenerationEngine.visibleCuratedModels(for: state.auditReport)
             settingGroup {
                 if missingModels.isEmpty {
                     let reusedSummary: String = {
                         var parts: [String] = []
+                        if state.auditReport.fastDraftModelPath != nil { parts.append("Z-Image Turbo") }
                         if state.auditReport.fluxImagePath != nil { parts.append("FLUX") }
                         if state.auditReport.fiboImagePath != nil { parts.append("FIBO") }
                         if let bp = state.auditReport.birefnetModelPath {
@@ -1006,7 +1197,12 @@ struct SettingsSheetView: View {
                 } else {
                     ForEach(missingModels) { model in
                         let isDownloading = downloadingModelId == model.id
-                        settingRow("\(model.name) · \(model.sizeLabel)", sub: "\(model.summary) (\(model.ramLabel))") {
+                        let targetDir = GenerationEngine.destinationURL(for: model, installRoot: state.auditReport.resolvedModelsInstallRoot)
+                            .path.replacingOccurrences(of: NSHomeDirectory(), with: "~")
+                        settingRow(
+                            "\(model.name) · \(model.sizeLabel)",
+                            sub: "\(model.summary) (\(model.ramLabel))\n\(L.t("models.dest_line", targetDir))"
+                        ) {
                             Button {
                                 startLocalModelDownload(model)
                             } label: {
@@ -1177,9 +1373,10 @@ struct SettingsSheetView: View {
         bannerIsError = false
         savedBanner = "\(L.t("eng.local.downloading")) \(model.name)"
 
+        let installRoot = state.auditReport.resolvedModelsInstallRoot
         downloadTask = Task {
             do {
-                try await GenerationEngine.downloadLocalModel(model) { pct, status in
+                try await GenerationEngine.downloadLocalModel(model, installRoot: installRoot) { pct, status in
                     Task { @MainActor in
                         downloadProgress = pct
                         bannerIsError = false

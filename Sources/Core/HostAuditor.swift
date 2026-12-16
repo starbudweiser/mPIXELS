@@ -1,14 +1,19 @@
 import Foundation
 
 public enum HostAuditor {
-    public static func runAudit() -> HostAuditReport {
+    public static func runAudit(customModelsDir: String? = nil) -> HostAuditReport {
         let chip = sysctlString("machdep.cpu.brand_string") ?? "Apple Silicon"
         let ramGB = Int(round(Double(ProcessInfo.processInfo.physicalMemory) / 1_073_741_824.0))
         let freeDiskGB = freeSpaceGB(at: URL(fileURLWithPath: NSHomeDirectory()))
 
+        let detectedRoot = detectExistingModelsRoot()
+        let resolved = resolveModelsInstallRoot(customPath: customModelsDir, detectedRoot: detectedRoot)
+
         let flux = which("flux-image")
         let fibo = which("fibo-image")
-        let birefnet = findBiRefNetModelPath()
+        let fastDraft = findFastDraftModelPath(extraRoot: resolved.path)
+        let mfluxPy = findMfluxPython()
+        let birefnet = findBiRefNetModelPath(extraRoot: resolved.path)
         let calculLourd = which("calcul-lourd")
         let py = which("python3")
         let ffmpeg = which("ffmpeg")
@@ -26,12 +31,20 @@ public enum HostAuditor {
         let cliPath = ["/usr/local/bin/mpixels-cli", "/opt/homebrew/bin/mpixels-cli", home.appendingPathComponent(".local/bin/mpixels-cli").path]
             .first { FileManager.default.isExecutableFile(atPath: $0) }
 
-        let installedLocal = (try? FileManager.default.contentsOfDirectory(atPath: Paths.localModelsDir.path))?
-            .filter { name in
-                guard !name.hasPrefix(".") else { return false }
-                let marker = Paths.localModelsDir.appendingPathComponent(name).appendingPathComponent(".complete")
-                return FileManager.default.fileExists(atPath: marker.path)
-            } ?? []
+        let scanDirs = Array(Set([
+            Paths.localModelsDir,
+            Paths.sharedAppSupportModelsDir,
+            URL(fileURLWithPath: resolved.path, isDirectory: true)
+        ]))
+        let installedLocal = Array(Set(
+            scanDirs.flatMap { dir in
+                (try? FileManager.default.contentsOfDirectory(atPath: dir.path))?.filter { name in
+                    guard !name.hasPrefix(".") else { return false }
+                    let marker = dir.appendingPathComponent(name).appendingPathComponent(".complete")
+                    return FileManager.default.fileExists(atPath: marker.path)
+                } ?? []
+            }
+        )).sorted()
 
         let configuredCloud = CloudProvider.allCases.filter { Keychain.hasKey(for: $0) }.map { $0.rawValue }
 
@@ -42,7 +55,12 @@ public enum HostAuditor {
             hasMetal: true,
             fluxImagePath: flux,
             fiboImagePath: fibo,
+            fastDraftModelPath: fastDraft,
+            mfluxPythonPath: mfluxPy,
             birefnetModelPath: birefnet,
+            detectedModelsRoot: detectedRoot,
+            resolvedModelsInstallRoot: resolved.path,
+            modelsRootSource: resolved.source,
             calculLourdPath: calculLourd,
             python3Path: py,
             hasPillowAndNumpy: hasPil,
@@ -112,15 +130,57 @@ public enum HostAuditor {
         return configURL.path
     }
 
-    /// Réutilise ~/Modèles IA/BiRefNet/model_fp16.onnx s'il existe déjà sur ce Mac, sinon le modèle téléchargé par mPIXELS.
-    public static func findBiRefNetModelPath() -> String? {
+    /// Détecte le dossier central où les modèles IA locaux de l'utilisateur sont déjà rangés (ex. ~/Modèles IA).
+    public static func detectExistingModelsRoot() -> String? {
+        let fm = FileManager.default
         let home = URL(fileURLWithPath: NSHomeDirectory())
         let candidates = [
+            home.appendingPathComponent("Modèles IA"),
+            home.appendingPathComponent("Models"),
+            home.appendingPathComponent("AI-Models"),
+            home.appendingPathComponent("ComfyUI/models")
+        ]
+        for dir in candidates {
+            var isDir: ObjCBool = false
+            guard fm.fileExists(atPath: dir.path, isDirectory: &isDir), isDir.boolValue else { continue }
+            let items = (try? fm.contentsOfDirectory(atPath: dir.path))?.filter { !$0.hasPrefix(".") } ?? []
+            if !items.isEmpty {
+                return dir.path
+            }
+        }
+        return nil
+    }
+
+    /// Résout intelligemment le dossier d'installation des nouveaux modèles :
+    /// 1) Dossier personnalisé s'il est défini, 2) dossier détecté des modèles existants, 3) dossier Application Support/mPIXELS/Models.
+    public static func resolveModelsInstallRoot(customPath: String? = nil, detectedRoot: String? = nil) -> (path: String, source: String) {
+        if let custom = customPath?.trimmingCharacters(in: .whitespacesAndNewlines), !custom.isEmpty {
+            return (custom, "custom")
+        }
+        if let detected = detectedRoot ?? detectExistingModelsRoot() {
+            return (detected, "detected")
+        }
+        return (Paths.sharedAppSupportModelsDir.path, "default")
+    }
+
+    /// Réutilise ~/Modèles IA/BiRefNet/model_fp16.onnx s'il existe déjà sur ce Mac, sinon le modèle téléchargé par mPIXELS.
+    public static func findBiRefNetModelPath(extraRoot: String? = nil) -> String? {
+        let effectiveExtra = extraRoot ?? ProjectStore.shared.config.customModelsDir
+        let home = URL(fileURLWithPath: NSHomeDirectory())
+        var candidates = [
             home.appendingPathComponent("Modèles IA/BiRefNet/model_fp16.onnx"),
+            home.appendingPathComponent("Modèles IA/BiRefNet/onnx/model_fp16.onnx"),
             home.appendingPathComponent("Modèles IA/BiRefNet/model.onnx"),
+            Paths.sharedAppSupportModelsDir.appendingPathComponent("BiRefNet/onnx/model_fp16.onnx"),
+            Paths.sharedAppSupportModelsDir.appendingPathComponent("birefnet-alpha/onnx/model_fp16.onnx"),
             Paths.localModelsDir.appendingPathComponent("birefnet-alpha/onnx/model_fp16.onnx"),
             Paths.localModelsDir.appendingPathComponent("birefnet-alpha/model_fp16.onnx")
         ]
+        if let extra = effectiveExtra, !extra.isEmpty {
+            let base = URL(fileURLWithPath: extra, isDirectory: true)
+            candidates.insert(base.appendingPathComponent("BiRefNet/model_fp16.onnx"), at: 0)
+            candidates.insert(base.appendingPathComponent("BiRefNet/onnx/model_fp16.onnx"), at: 1)
+        }
         for url in candidates {
             if let attrs = try? FileManager.default.attributesOfItem(atPath: url.path),
                let sz = attrs[.size] as? Int64, sz > 1_000_000 {
@@ -128,6 +188,73 @@ public enum HostAuditor {
             }
         }
         return nil
+    }
+
+    /// Détecte un modèle ultra-rapide MLX 4-bit (Z-Image-Turbo) déjà présent sur ce Mac ou téléchargé par mPIXELS.
+    public static func findFastDraftModelPath(extraRoot: String? = nil) -> String? {
+        let effectiveExtra = extraRoot ?? ProjectStore.shared.config.customModelsDir
+        let fm = FileManager.default
+        let home = URL(fileURLWithPath: NSHomeDirectory())
+        var candidates: [URL] = [
+            home.appendingPathComponent("Modèles IA/Z-Image-Turbo-mflux-4bit"),
+            home.appendingPathComponent("Modèles IA/z-image-turbo-mlx-4bit"),
+            Paths.sharedAppSupportModelsDir.appendingPathComponent("Z-Image-Turbo-mflux-4bit"),
+            Paths.sharedAppSupportModelsDir.appendingPathComponent("z-image-turbo-mlx-4bit"),
+            Paths.localModelsDir.appendingPathComponent("Z-Image-Turbo-mflux-4bit"),
+            Paths.localModelsDir.appendingPathComponent("z-image-turbo-mlx-4bit"),
+            home.appendingPathComponent(".cache/mflux/Z-Image-Turbo-mflux-4bit")
+        ]
+        if let extra = effectiveExtra, !extra.isEmpty {
+            let base = URL(fileURLWithPath: extra, isDirectory: true)
+            candidates.insert(base.appendingPathComponent("Z-Image-Turbo-mflux-4bit"), at: 0)
+            candidates.insert(base.appendingPathComponent("z-image-turbo-mlx-4bit"), at: 1)
+        }
+        // Vérifie aussi le cache Hugging Face snapshots
+        let hfSnap = home.appendingPathComponent(".cache/huggingface/hub/models--filipstrand--Z-Image-Turbo-mflux-4bit/snapshots")
+        if let snaps = try? fm.contentsOfDirectory(atPath: hfSnap.path) {
+            for s in snaps where !s.hasPrefix(".") {
+                candidates.append(hfSnap.appendingPathComponent(s))
+            }
+        }
+        for dir in candidates where fm.fileExists(atPath: dir.path) {
+            if directoryContainsSafetensors(dir) {
+                return dir.path
+            }
+        }
+        return nil
+    }
+
+    /// Détecte un interpréteur Python disposant de mflux (venv mPIXELS, uv tool, ou CLI système).
+    public static func findMfluxPython() -> String? {
+        let fm = FileManager.default
+        let home = NSHomeDirectory()
+        var candidates = [
+            Paths.mfluxRuntimeDir.appendingPathComponent("bin/python").path,
+            Paths.mfluxRuntimeDir.appendingPathComponent("bin/python3").path,
+            "\(home)/.local/share/uv/tools/mflux/bin/python",
+            "\(home)/.local/share/uv/tools/mflux/bin/python3"
+        ]
+        if let cli = which("mflux-generate-z-image-turbo") {
+            let sibling = URL(fileURLWithPath: cli).resolvingSymlinksInPath().deletingLastPathComponent().appendingPathComponent("python3").path
+            candidates.append(sibling)
+        }
+        for py in candidates where fm.isExecutableFile(atPath: py) {
+            return py
+        }
+        return nil
+    }
+
+    private static func directoryContainsSafetensors(_ dir: URL) -> Bool {
+        let fm = FileManager.default
+        guard let en = fm.enumerator(at: dir, includingPropertiesForKeys: [.fileSizeKey], options: [.skipsHiddenFiles]) else { return false }
+        for case let url as URL in en {
+            if url.pathExtension.lowercased() == "safetensors",
+               let vals = try? url.resourceValues(forKeys: [.fileSizeKey]),
+               (vals.fileSize ?? 0) > 10_000_000 {
+                return true
+            }
+        }
+        return false
     }
 
     public static func which(_ name: String) -> String? {
@@ -183,7 +310,7 @@ public enum HostAuditor {
     private static func scanHuggingFaceCache() -> [String] {
         let home = URL(fileURLWithPath: NSHomeDirectory())
         var found: [String] = []
-        let keywords = ["flux", "fibo", "sdxl", "sd3", "birefnet", "rmbg", "ben2", "matanyone", "pixal", "qwen-image", "realesrgan", "controlnet", "depth"]
+        let keywords = ["flux", "fibo", "z-image", "schnell", "sdxl", "sd3", "birefnet", "rmbg", "ben2", "matanyone", "pixal", "qwen-image", "realesrgan", "controlnet", "depth"]
 
         func matches(_ name: String) -> Bool {
             let low = name.lowercased()

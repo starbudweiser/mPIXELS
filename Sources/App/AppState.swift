@@ -60,12 +60,40 @@ final class AppState: ObservableObject {
     @Published var execMode: ExecMode = .local
     @Published var cloudProvider: CloudProvider = .gemini
     @Published var externalCLICommand: String = ""
+    @Published var fastMultiVariant: Bool = true
+    @Published var customModelsDir: String? = nil
+    @Published var managedModels: [ManagedLocalModelRecord] = []
     @Published var auditReport: HostAuditReport
     @Published var isGenerating: Bool = false
+    @Published var isFinalizingHD: Bool = false
+    @Published var finalizingSourcePath: String? = nil
+    @Published var activeRunIsFast: Bool = false
     @Published var progressCurrent: Int = 0
     @Published var progressTotal: Int = 4
+    @Published var generationStartedAt: Date? = nil
+    @Published var partialVariants: [VariantRecord] = []
+    @Published var waitingPlayTouched: Bool = false
+    @Published var waitingFinishedPending: Bool = false
     @Published var statusBanner: String? = nil
     @Published var pendingCloudConfirm: Bool = false
+
+    var hasFastDraftEngine: Bool {
+        auditReport.fastDraftModelPath != nil && auditReport.mfluxPythonPath != nil
+    }
+
+    var activeEngineBadge: String {
+        if isFinalizingHD {
+            return L.t("fast.badge.hd")
+        }
+        if activeRunIsFast {
+            return L.t("fast.badge.turbo")
+        }
+        switch execMode {
+        case .local: return L.t("fast.badge.hd")
+        case .cloud: return cloudProvider.displayName
+        case .agent: return L.t("eng.mode.agent")
+        }
+    }
 
     private var syncObserver: NSObjectProtocol?
 
@@ -76,11 +104,14 @@ final class AppState: ObservableObject {
         self.execMode = store.config.execMode
         self.cloudProvider = store.config.cloudProvider
         self.externalCLICommand = store.config.externalCLICommand
+        self.fastMultiVariant = store.config.fastMultiVariant ?? true
+        self.customModelsDir = store.config.customModelsDir
         self.activeProjectId = store.config.activeProjectId
         self.activeModuleId = store.config.activeModuleId
         self.modules = ModuleRegistry.shared.modules
         self.projects = store.projects
-        self.auditReport = HostAuditor.runAudit()
+        self.auditReport = HostAuditor.runAudit(customModelsDir: store.config.customModelsDir)
+        self.managedModels = GenerationEngine.managedInstalledModels()
 
         let loadedBatches = store.loadBatches(for: self.activeProjectId)
         self.batches = loadedBatches
@@ -135,6 +166,8 @@ final class AppState: ObservableObject {
         store.config.execMode = execMode
         store.config.cloudProvider = cloudProvider
         store.config.externalCLICommand = externalCLICommand
+        store.config.fastMultiVariant = fastMultiVariant
+        store.config.customModelsDir = customModelsDir
         store.config.activeProjectId = activeProjectId
         store.config.activeModuleId = activeModuleId
         store.saveConfig()
@@ -161,7 +194,20 @@ final class AppState: ObservableObject {
     }
 
     func refreshAudit() {
-        auditReport = HostAuditor.runAudit()
+        auditReport = HostAuditor.runAudit(customModelsDir: customModelsDir)
+        managedModels = GenerationEngine.managedInstalledModels()
+    }
+
+    func setCustomModelsDir(_ path: String?) {
+        let clean = path?.trimmingCharacters(in: .whitespacesAndNewlines)
+        customModelsDir = (clean?.isEmpty == false) ? clean : nil
+        persistConfig()
+        refreshAudit()
+    }
+
+    func uninstallManagedModel(_ record: ManagedLocalModelRecord) throws {
+        try GenerationEngine.uninstallManagedModel(record)
+        refreshAudit()
     }
 
     func reloadFromDisk() {
@@ -301,6 +347,12 @@ final class AppState: ObservableObject {
         let effectivePrompt = trimmedPrompt.isEmpty
             ? "Faithfully transform the provided reference image into this visual style while preserving identity and pose."
             : trimmedPrompt
+        let willUseFast = execMode == .local
+            && fastMultiVariant
+            && hasFastDraftEngine
+            && !(mod.supportsCharacterSheet && sheetMode == .production)
+            && variantCount > 1
+
         let req = GenerationRequest(
             module: mod,
             assetType: assetType,
@@ -321,33 +373,125 @@ final class AppState: ObservableObject {
             sheetMode: sheetMode,
             sheetStyle: sheetStyle,
             styleOverlayModule: overlayMod,
-            characterTitle: characterTitle
+            characterTitle: characterTitle,
+            useFastDraft: willUseFast
         )
 
         isGenerating = true
+        isFinalizingHD = false
+        finalizingSourcePath = nil
+        activeRunIsFast = willUseFast
         progressCurrent = 0
         progressTotal = (mod.supportsCharacterSheet && sheetMode == .production) ? 5 : variantCount
+        generationStartedAt = Date()
+        partialVariants = []
+        waitingPlayTouched = false
+        waitingFinishedPending = false
         statusBanner = nil
 
         Task.detached(priority: .userInitiated) {
             do {
-                let batch = try GenerationEngine.generateBatch(request: req, projectDir: projDir) { cur, tot in
-                    Task { @MainActor in
-                        AppState.shared.progressCurrent = cur
-                        AppState.shared.progressTotal = tot
+                let batch = try GenerationEngine.generateBatch(
+                    request: req,
+                    projectDir: projDir,
+                    onProgress: { cur, tot in
+                        Task { @MainActor in
+                            AppState.shared.progressCurrent = cur
+                            AppState.shared.progressTotal = tot
+                        }
+                    },
+                    onVariantReady: { variant in
+                        Task { @MainActor in
+                            AppState.shared.partialVariants.append(variant)
+                        }
                     }
-                }
+                )
                 await MainActor.run {
                     let s = AppState.shared
                     s.isGenerating = false
                     s.batches.insert(batch, at: 0)
                     s.openBatch(batch)
+                    // Si l'utilisateur est en pleine partie de Casse-Pixels, ne pas lui couper sa balle brutalement : proposer le bouton "Voir les propositions"
+                    if s.waitingPlayTouched {
+                        s.waitingFinishedPending = true
+                    } else {
+                        s.waitingFinishedPending = false
+                    }
                     ProjectStore.shared.notifyChange()
                 }
             } catch {
                 await MainActor.run {
                     let s = AppState.shared
                     s.isGenerating = false
+                    s.isFinalizingHD = false
+                    s.finalizingSourcePath = nil
+                    s.waitingFinishedPending = false
+                    s.flashStatus(error.localizedDescription)
+                }
+            }
+        }
+    }
+
+    /// Finalise en Master HD (FLUX 3 Klein, pleine résolution) la proposition rapide actuellement choisie.
+    func finalizeSelectedVariantHD() {
+        guard !isGenerating,
+              var batch = currentBatch,
+              let idx = batch.variants.firstIndex(where: { $0.id == selectedVariantId }),
+              let mod = modules.first(where: { $0.id == batch.moduleId }) else { return }
+        let targetVariant = batch.variants[idx]
+        let filterOps = mod.manifest.filters.first(where: { $0.id == activeFilterId })?.operations ?? []
+        let mode = execMode
+        let prov = cloudProvider
+        let cli = externalCLICommand
+        let projId = activeProjectId
+
+        isGenerating = true
+        isFinalizingHD = true
+        activeRunIsFast = false
+        finalizingSourcePath = targetVariant.masterPath
+        progressCurrent = 1
+        progressTotal = 1
+        generationStartedAt = Date()
+        partialVariants = []
+        waitingPlayTouched = false
+        waitingFinishedPending = false
+        statusBanner = nil
+
+        Task.detached(priority: .userInitiated) {
+            do {
+                let upgraded = try GenerationEngine.finalizeVariantHD(
+                    batch: batch,
+                    variant: targetVariant,
+                    module: mod,
+                    activeFilterOps: filterOps,
+                    execMode: mode,
+                    cloudProvider: prov,
+                    externalCLI: cli
+                )
+                batch.variants[idx] = upgraded
+                try? ProjectStore.shared.saveBatch(batch, projectId: projId)
+                await MainActor.run {
+                    let s = AppState.shared
+                    s.isGenerating = false
+                    s.isFinalizingHD = false
+                    s.finalizingSourcePath = nil
+                    s.currentBatch = batch
+                    if let bi = s.batches.firstIndex(where: { $0.id == batch.id }) {
+                        s.batches[bi] = batch
+                    }
+                    s.previewTick += 1
+                    if s.waitingPlayTouched {
+                        s.waitingFinishedPending = true
+                    }
+                    s.flashStatus(L.t("fast.finalized_ok", upgraded.id))
+                }
+            } catch {
+                await MainActor.run {
+                    let s = AppState.shared
+                    s.isGenerating = false
+                    s.isFinalizingHD = false
+                    s.finalizingSourcePath = nil
+                    s.waitingFinishedPending = false
                     s.flashStatus(error.localizedDescription)
                 }
             }

@@ -194,6 +194,8 @@ public struct VariantRecord: Codable, Identifiable, Hashable {
     public var paletteHex: [String]
     public var subViewPaths: [String: String]?
     public var pdfPath: String?
+    public var isFastDraft: Bool?
+    public var engineLabel: String?
 
     public init(
         id: String,
@@ -204,7 +206,9 @@ public struct VariantRecord: Codable, Identifiable, Hashable {
         previewPath: String,
         paletteHex: [String],
         subViewPaths: [String: String]? = nil,
-        pdfPath: String? = nil
+        pdfPath: String? = nil,
+        isFastDraft: Bool? = nil,
+        engineLabel: String? = nil
     ) {
         self.id = id
         self.label = label
@@ -215,6 +219,8 @@ public struct VariantRecord: Codable, Identifiable, Hashable {
         self.paletteHex = paletteHex
         self.subViewPaths = subViewPaths
         self.pdfPath = pdfPath
+        self.isFastDraft = isFastDraft
+        self.engineLabel = engineLabel
     }
 }
 
@@ -255,6 +261,8 @@ public struct AppConfig: Codable {
     public var activeProjectId: String = "default"
     public var activeModuleId: String = "pixel-art-90s"
     public var autoUpdate: Bool = true
+    public var fastMultiVariant: Bool? = true
+    public var customModelsDir: String? = nil
 }
 
 public struct HostAuditReport: Codable {
@@ -264,7 +272,12 @@ public struct HostAuditReport: Codable {
     public var hasMetal: Bool
     public var fluxImagePath: String?
     public var fiboImagePath: String?
+    public var fastDraftModelPath: String?
+    public var mfluxPythonPath: String?
     public var birefnetModelPath: String?
+    public var detectedModelsRoot: String?
+    public var resolvedModelsInstallRoot: String
+    public var modelsRootSource: String // "detected" | "custom" | "default"
     public var calculLourdPath: String?
     public var python3Path: String?
     public var hasPillowAndNumpy: Bool
@@ -277,4 +290,18 @@ public struct HostAuditReport: Codable {
     public var cliInstalledPath: String?
     public var installedLocalModels: [String]
     public var configuredCloudProviders: [String]
+}
+
+public struct ManagedLocalModelRecord: Codable, Identifiable, Hashable {
+    public var id: String
+    public var name: String
+    public var path: String
+    public var installedAt: Date
+
+    public init(id: String, name: String, path: String, installedAt: Date = Date()) {
+        self.id = id
+        self.name = name
+        self.path = path
+        self.installedAt = installedAt
+    }
 }

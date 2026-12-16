@@ -39,6 +39,21 @@ public enum Paths {
         return d
     }
 
+    /// Dossier partagé entre mPIXELS et mPIXELS Dev pour ne jamais télécharger un modèle IA en double.
+    public static var sharedAppSupportModelsDir: URL {
+        let base = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask).first!
+        let d = base.appendingPathComponent("mPIXELS/Models", isDirectory: true)
+        try? FileManager.default.createDirectory(at: d, withIntermediateDirectories: true)
+        return d
+    }
+
+    /// Environnement Python isolé pour mflux (Z-Image-Turbo MLX 4-bit), partagé Dev/Prod.
+    public static var mfluxRuntimeDir: URL {
+        let base = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask).first!
+        let d = base.appendingPathComponent("mPIXELS/Runtime/mflux-venv", isDirectory: true)
+        return d
+    }
+
     /// Dossier Resources (fonctionne dans le .app bundle ET en lancement CLI depuis le dossier projet).
     public static var resourcesDir: URL {
         if let res = Bundle.main.resourceURL,
@@ -59,6 +74,7 @@ public enum Paths {
     public static var bundledModulesDir: URL { resourcesDir.appendingPathComponent("Modules", isDirectory: true) }
     public static var langDir: URL { resourcesDir.appendingPathComponent("Lang", isDirectory: true) }
     public static var workerScript: URL { resourcesDir.appendingPathComponent("worker/pixel_worker.py") }
+    public static var fastBatchWorkerScript: URL { resourcesDir.appendingPathComponent("worker/fast_batch_worker.py") }
 
     public static var cliBinaryURL: URL {
         let exeDir = URL(fileURLWithPath: CommandLine.arguments[0]).resolvingSymlinksInPath().deletingLastPathComponent()
