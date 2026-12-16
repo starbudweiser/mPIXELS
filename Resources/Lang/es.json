@@ -258,7 +258,7 @@
   "wait.tip.2": "Consejo: los filtros retro (SVGA, VGA, Ben-Day, Lineart) son instantáneos y no destructivos.",
   "wait.tip.3": "Consejo: arrastra varias imágenes al panel izquierdo para combinar rostro, traje y paleta.",
   "wait.tip.4": "Consejo: en Ficha de Personaje modo Producción, la vista frontal bloquea perfil, espalda y expresiones.",
-  "fast.badge.turbo": "Z-Image Turbo · Rápido (6 pasos)",
+  "fast.badge.turbo": "Z-Image Turbo · Rápido (4 pasos)",
   "fast.badge.hd": "FLUX 3 Klein · Master HD",
   "fast.draft_badge": "Borrador rápido",
   "fast.finalize_hd": "Finalizar en HD",
@@ -283,5 +283,8 @@
   "models.uninstall.cta": "Desinstalar",
   "models.uninstall.confirm_title": "¿Desinstalar «%@»?",
   "models.uninstall.confirm_msg": "Elimina definitivamente la carpeta %@ y libera %@ de espacio en disco.",
-  "models.uninstall.done": "Modelo «%@» desinstalado"
+  "models.uninstall.done": "Modelo «%@» desinstalado",
+  "models.status.complete": "Completo",
+  "models.status.incomplete": "Incompleto",
+  "models.resume": "Reanudar"
 }

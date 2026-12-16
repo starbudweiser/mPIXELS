@@ -13,7 +13,14 @@ struct AuditView: View {
         VStack(spacing: 16) {
             // En-tête d'accueil
             HStack(spacing: 18) {
-                Image(nsImage: NSApp.applicationIconImage)
+                let appIconImg: NSImage = {
+                    if let url = Bundle.main.url(forResource: "AppIcon", withExtension: "icns"),
+                       let img = ImageCache.shared.image(at: url.path, maxPixelSize: 256) {
+                        return img
+                    }
+                    return NSApp.applicationIconImage
+                }()
+                Image(nsImage: appIconImg)
                     .resizable()
                     .aspectRatio(contentMode: .fit)
                     .frame(width: 62, height: 62)
@@ -83,7 +90,7 @@ struct AuditView: View {
                         title: "Python 3 + Pillow + NumPy",
                         badge: state.auditReport.hasPillowAndNumpy ? L.t("audit.detected") : L.t("audit.missing"),
                         badgeOK: state.auditReport.hasPillowAndNumpy,
-                        sub: "Filtres temps réel des 6 plugins, détourage alpha, despill et export SVG",
+                        sub: "Filtres temps réel des \(state.modules.count) plugins, détourage alpha, despill et export SVG",
                         actionTitle: state.auditReport.hasPillowAndNumpy ? L.t("audit.active") : L.t("audit.missing"),
                         primary: false
                     ) {}
@@ -133,7 +140,7 @@ struct AuditView: View {
                         title: "Claude Code",
                         badge: state.auditReport.claudeMCPConfigured ? L.t("audit.connected") : (state.auditReport.hasClaudeCode ? L.t("audit.detected") : L.t("audit.missing")),
                         badgeOK: state.auditReport.hasClaudeCode || state.auditReport.claudeMCPConfigured,
-                        sub: "~/.claude.json — exposition MCP directe des 6 plugins",
+                        sub: "~/.claude.json — exposition MCP directe des \(state.modules.count) plugins",
                         actionTitle: state.auditReport.claudeMCPConfigured ? L.t("audit.connected") : L.t("audit.connect_mcp"),
                         primary: !state.auditReport.claudeMCPConfigured && state.auditReport.hasClaudeCode
                     ) {
@@ -355,7 +362,7 @@ struct HistoryBibleView: View {
                 LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 8), count: 4), spacing: 8) {
                     ForEach(state.activeProject.bibleReferences.prefix(7)) { ref in
                         VStack(spacing: 3) {
-                            if let img = NSImage(contentsOfFile: ref.path) {
+                            if let img = ImageCache.shared.image(at: ref.path, maxPixelSize: 160) {
                                 Image(nsImage: img).resizable().aspectRatio(contentMode: .fill).frame(height: 46).clipped()
                                     .clipShape(RoundedRectangle(cornerRadius: max(3, p.rControl - 2)))
                             }
@@ -503,11 +510,13 @@ struct HistoryBibleView: View {
     private func batchCard(_ batch: BatchRecord) -> some View {
         let chosen = batch.variants.first(where: { $0.id == batch.selectedVariantId }) ?? batch.variants.first
         return VStack(alignment: .leading, spacing: 8) {
-            ZStack(alignment: .topLeading) {
+            ZStack {
                 CheckerboardView(isDark: p.isDark)
-                if let path = chosen?.previewPath, let img = NSImage(contentsOfFile: path) {
+                if let path = chosen?.previewPath, let img = ImageCache.shared.image(at: path, maxPixelSize: 320) {
                     Image(nsImage: img).interpolation(.none).resizable().aspectRatio(contentMode: .fit).padding(6)
                 }
+            }
+            .overlay(alignment: .topLeading) {
                 if batch.source == "mcp" || batch.source == "cli" {
                     Text(batch.source.uppercased())
                         .font(.system(size: 10, weight: .bold))
@@ -761,6 +770,7 @@ struct SettingsSheetView: View {
         }
         .frame(width: 700, height: 560)
         .background(p.bg)
+        .onAppear { state.refreshAudit() }
         .alert(
             L.t("models.uninstall.confirm_title", pendingUninstall?.name ?? ""),
             isPresented: Binding(
@@ -1137,11 +1147,44 @@ struct SettingsSheetView: View {
                     ForEach(state.managedModels) { rec in
                         let shortPath = rec.path.replacingOccurrences(of: NSHomeDirectory(), with: "~")
                         let diskSize = GenerationEngine.formattedDirectorySize(at: rec.path)
-                        settingRow(
-                            "\(rec.name) · \(diskSize)",
-                            sub: shortPath
-                        ) {
+                        let complete = rec.isComplete ?? true
+                        let curated = GenerationEngine.curatedLocalModels.first(where: { $0.id == rec.id })
+                        HStack(spacing: 10) {
+                            VStack(alignment: .leading, spacing: 3) {
+                                HStack(spacing: 6) {
+                                    Text("\(rec.name) · \(diskSize)")
+                                        .font(.system(size: 12.5, weight: .semibold))
+                                        .foregroundColor(p.text)
+                                        .lineLimit(1)
+                                    Text(complete ? L.t("models.status.complete") : L.t("models.status.incomplete"))
+                                        .font(.system(size: 10, weight: .semibold))
+                                        .foregroundColor(complete ? p.okPillInk : Color(hex: 0x422804))
+                                        .padding(.horizontal, 7)
+                                        .frame(height: 18)
+                                        .background(Capsule().fill(complete ? p.okPillBg : Color(hex: 0xF9CF87)))
+                                }
+                                Text(shortPath)
+                                    .font(.system(size: 11).monospaced())
+                                    .foregroundColor(p.textMuted)
+                                    .lineLimit(1)
+                                    .truncationMode(.middle)
+                            }
+                            Spacer(minLength: 8)
                             HStack(spacing: 6) {
+                                if !complete, let model = curated {
+                                    Button {
+                                        startLocalModelDownload(model)
+                                    } label: {
+                                        Text(downloadingModelId == model.id ? L.t("eng.local.downloading") : L.t("models.resume"))
+                                            .font(.system(size: 11, weight: .semibold))
+                                            .foregroundColor(p.onAccent)
+                                            .padding(.horizontal, 10).frame(height: 24)
+                                            .background(Capsule().fill(p.accent))
+                                    }
+                                    .buttonStyle(.plain)
+                                    .disabled(downloadingModelId != nil)
+                                }
+
                                 Button {
                                     NSWorkspace.shared.activateFileViewerSelecting([URL(fileURLWithPath: rec.path)])
                                 } label: {
@@ -1164,8 +1207,11 @@ struct SettingsSheetView: View {
                                         .background(Capsule().fill(Color(hex: 0xF79D9D)))
                                 }
                                 .buttonStyle(.plain)
+                                .disabled(downloadingModelId == rec.id)
                             }
                         }
+                        .padding(.horizontal, 14)
+                        .padding(.vertical, 10)
                         if rec.id != state.managedModels.last?.id {
                             Divider().opacity(0.25)
                         }
@@ -1395,12 +1441,14 @@ struct SettingsSheetView: View {
                     downloadingModelId = nil
                     downloadProgress = 0
                     bannerIsError = false
+                    state.refreshAudit()
                 }
             } catch {
                 await MainActor.run {
                     downloadingModelId = nil
                     downloadProgress = 0
                     bannerIsError = true
+                    state.refreshAudit()
                     savedBanner = error.localizedDescription
                 }
             }

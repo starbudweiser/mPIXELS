@@ -117,10 +117,18 @@ final class AppState: ObservableObject {
         self.batches = loadedBatches
         self.currentBatch = loadedBatches.first
         if let first = loadedBatches.first {
+            self.activeModuleId = first.moduleId
+            self.assetType = first.assetType
+            self.promptText = first.prompt
+            self.decorRatio = first.decorRatio
+            self.background = first.background
             self.selectedVariantId = first.selectedVariantId
             self.activeFilterId = first.activeFilterId
+            self.customWidth = String(first.width)
+            self.customHeight = String(first.height)
+        } else {
+            syncCustomDimensions()
         }
-        syncCustomDimensions()
 
         // Premier lancement : ouvrir sur l'audit guidé si non encore complété (sauf argument CLI --screen)
         if !store.config.hasCompletedAudit && !CommandLine.arguments.contains("--screen") {
@@ -480,6 +488,7 @@ final class AppState: ObservableObject {
                         s.batches[bi] = batch
                     }
                     s.previewTick += 1
+                    ImageCache.shared.invalidateAll()
                     if s.waitingPlayTouched {
                         s.waitingFinishedPending = true
                     }
@@ -530,19 +539,24 @@ final class AppState: ObservableObject {
         let ph = max(1, Int(round(Double(batch.height) * scale)))
 
         Task.detached(priority: .userInitiated) {
-            for v in batch.variants {
-                let src = (!keepBackdrop && bg == .transparent) ? v.alphaPath : v.masterPath
-                try? PostProcess.apply(
-                    sourcePath: src,
-                    outputPath: v.previewPath,
-                    operations: ops,
-                    width: pw,
-                    height: ph,
-                    background: keepBackdrop ? .transparent : bg,
-                    format: (!keepBackdrop && bg == .chromaGreen) ? "png-chroma-green" : "png-rgba"
-                )
+            await withTaskGroup(of: Void.self) { group in
+                for v in batch.variants {
+                    group.addTask {
+                        let src = (!keepBackdrop && bg == .transparent) ? v.alphaPath : v.masterPath
+                        try? PostProcess.apply(
+                            sourcePath: src,
+                            outputPath: v.previewPath,
+                            operations: ops,
+                            width: pw,
+                            height: ph,
+                            background: keepBackdrop ? .transparent : bg,
+                            format: (!keepBackdrop && bg == .chromaGreen) ? "png-chroma-green" : "png-rgba"
+                        )
+                    }
+                }
             }
             await MainActor.run {
+                ImageCache.shared.invalidateAll()
                 AppState.shared.currentBatch = batch
                 try? ProjectStore.shared.saveBatch(batch, projectId: AppState.shared.activeProjectId)
                 AppState.shared.previewTick += 1

@@ -833,7 +833,7 @@ struct StudioView: View {
                     CheckerboardView(isDark: p.isDark)
                 }
 
-                if let nsImg = NSImage(contentsOfFile: variant.previewPath) ?? NSImage(contentsOfFile: variant.masterPath) {
+                if let nsImg = ImageCache.shared.image(at: variant.previewPath, maxPixelSize: 768) ?? ImageCache.shared.image(at: variant.masterPath, maxPixelSize: 768) {
                     Image(nsImage: nsImg)
                         .interpolation(.none)
                         .resizable()
@@ -876,7 +876,7 @@ struct StudioView: View {
             .frame(minHeight: 220, maxHeight: .infinity)
 
             HStack {
-                Text("#\(variant.seed)")
+                Text("#\(String(variant.seed))")
                     .font(.system(size: 11.5, weight: .medium).monospaced())
                     .foregroundColor(p.textMuted)
                 Spacer()
@@ -938,7 +938,7 @@ struct StudioView: View {
                     CheckerboardView(isDark: p.isDark)
                 }
 
-                if let nsImg = NSImage(contentsOfFile: variant.previewPath) ?? NSImage(contentsOfFile: variant.masterPath) {
+                if let nsImg = ImageCache.shared.image(at: variant.previewPath, maxPixelSize: 1400) ?? ImageCache.shared.image(at: variant.masterPath, maxPixelSize: 1400) {
                     Image(nsImage: nsImg)
                         .interpolation(.none)
                         .resizable()
@@ -1024,7 +1024,7 @@ struct StudioView: View {
                                 selectVariant(v.id)
                             } label: {
                                 HStack(spacing: 5) {
-                                    if let thumb = NSImage(contentsOfFile: v.previewPath) ?? NSImage(contentsOfFile: v.masterPath) {
+                                    if let thumb = ImageCache.shared.image(at: v.previewPath, maxPixelSize: 96) ?? ImageCache.shared.image(at: v.masterPath, maxPixelSize: 96) {
                                         Image(nsImage: thumb)
                                             .interpolation(.none)
                                             .resizable()
@@ -1046,7 +1046,7 @@ struct StudioView: View {
                     }
                 }
                 Spacer()
-                Text("#\(variant.seed)")
+                Text("#\(String(variant.seed))")
                     .font(.system(size: 11.5, weight: .medium).monospaced())
                     .foregroundColor(p.textMuted)
                 Text("·")
@@ -1117,7 +1117,8 @@ struct StudioView: View {
                         .foregroundColor(p.text)
                         .lineLimit(1)
                 }
-                Text("\(state.customWidth) × \(state.customHeight) px · \(activeFilterLabel) · \(state.assetType == .decor ? state.decorRatio.rawValue : state.background.title)")
+                let shortBg = state.assetType == .decor ? state.decorRatio.rawValue : (state.background == .transparent ? "PNG" : "Chroma")
+                Text("\(state.customWidth) × \(state.customHeight) px · \(activeFilterLabel) · \(shortBg)")
                     .font(.system(size: 11.5).monospacedDigit())
                     .foregroundColor(p.textMuted)
                     .lineLimit(1)
@@ -1372,7 +1373,7 @@ struct StudioView: View {
     private func referenceTile(_ ref: ReferenceImage) -> some View {
         VStack(spacing: 3) {
             ZStack(alignment: .topTrailing) {
-                if let img = NSImage(contentsOfFile: ref.path) {
+                if let img = ImageCache.shared.image(at: ref.path, maxPixelSize: 160) {
                     Image(nsImage: img)
                         .resizable()
                         .aspectRatio(contentMode: .fill)

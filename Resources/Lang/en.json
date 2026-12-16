@@ -258,7 +258,7 @@
   "wait.tip.2": "Tip: retro filters (SVGA, VGA, Ben-Day, Lineart) are non-destructive and instant.",
   "wait.tip.3": "Tip: drag and drop multiple images onto the left panel to combine face, outfit, and palette.",
   "wait.tip.4": "Tip: in Character Sheet Production mode, the Front view locks Side, Back, and Expressions.",
-  "fast.badge.turbo": "Z-Image Turbo · Fast (6 steps)",
+  "fast.badge.turbo": "Z-Image Turbo · Fast (4 steps)",
   "fast.badge.hd": "FLUX 3 Klein · Master HD",
   "fast.draft_badge": "Fast draft",
   "fast.finalize_hd": "Finalize in HD",
@@ -283,5 +283,8 @@
   "models.uninstall.cta": "Uninstall",
   "models.uninstall.confirm_title": "Uninstall \"%@\"?",
   "models.uninstall.confirm_msg": "Permanently deletes %@ and frees %@ of disk space.",
-  "models.uninstall.done": "Model \"%@\" uninstalled"
+  "models.uninstall.done": "Model \"%@\" uninstalled",
+  "models.status.complete": "Complete",
+  "models.status.incomplete": "Incomplete",
+  "models.resume": "Resume"
 }

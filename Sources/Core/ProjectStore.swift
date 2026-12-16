@@ -68,8 +68,16 @@ public final class ProjectStore {
         projects.first { $0.id == config.activeProjectId } ?? projects[0]
     }
 
+    private static func safePathComponent(_ raw: String, fallback: String) -> String {
+        let allowed = CharacterSet.alphanumerics.union(CharacterSet(charactersIn: "-_"))
+        let cleaned = raw.unicodeScalars.map { allowed.contains($0) ? Character($0) : "_" }
+        let s = String(cleaned).trimmingCharacters(in: CharacterSet(charactersIn: "."))
+        return s.isEmpty ? fallback : s
+    }
+
     public func projectDirectory(id: String) -> URL {
-        let d = Paths.projectsDir.appendingPathComponent(id, isDirectory: true)
+        let safeId = Self.safePathComponent(id, fallback: "default")
+        let d = Paths.projectsDir.appendingPathComponent(safeId, isDirectory: true)
         try? FileManager.default.createDirectory(at: d, withIntermediateDirectories: true)
         return d
     }
@@ -122,7 +130,8 @@ public final class ProjectStore {
     }
 
     public func saveBatch(_ batch: BatchRecord, projectId: String) throws {
-        let dir = projectDirectory(id: projectId).appendingPathComponent("batches/\(batch.id)", isDirectory: true)
+        let safeBatchId = Self.safePathComponent(batch.id, fallback: "lot_\(Int(Date().timeIntervalSince1970))")
+        let dir = projectDirectory(id: projectId).appendingPathComponent("batches/\(safeBatchId)", isDirectory: true)
         try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
         let enc = JSONEncoder()
         enc.outputFormatting = [.prettyPrinted, .sortedKeys]

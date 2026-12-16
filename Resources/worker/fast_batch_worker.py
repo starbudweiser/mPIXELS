@@ -60,7 +60,7 @@ def main() -> None:
     ap.add_argument("--prompt", required=True)
     ap.add_argument("--width", type=int, default=640)
     ap.add_argument("--height", type=int, default=640)
-    ap.add_argument("--steps", type=int, default=6)
+    ap.add_argument("--steps", type=int, default=4)
     ap.add_argument("--seeds", required=True, help="Graines séparées par des virgules")
     ap.add_argument("--letters", required=True, help="Lettres séparées par des virgules (A,B,C,D)")
     ap.add_argument("--out-dir", required=True)

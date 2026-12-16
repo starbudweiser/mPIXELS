@@ -89,7 +89,7 @@ public enum GenerationEngine {
             id: "z-image-turbo-mlx-4bit",
             folderName: "Z-Image-Turbo-mflux-4bit",
             name: "Z-Image-Turbo (MLX 4-bit · Rapide)",
-            summary: "Choix multiples ultra-rapides (6 étapes, 1 seul chargement mémoire), puis finalisation Master HD avec FLUX.",
+            summary: "Choix multiples ultra-rapides (4 étapes, 1 seul chargement mémoire), puis finalisation Master HD avec FLUX.",
             sizeLabel: "5,9 Go",
             ramLabel: "12 Go RAM",
             hfRepo: "filipstrand/Z-Image-Turbo-mflux-4bit",
@@ -182,6 +182,16 @@ public enum GenerationEngine {
         let destDir = destinationURL(for: model, installRoot: root)
         try FileManager.default.createDirectory(at: destDir, withIntermediateDirectories: true)
 
+        // Marque immédiatement le dossier comme géré par mPIXELS (et en cours de téléchargement)
+        // pour qu'il reste visible, reprenable et désinstallable même en cas d'interruption.
+        let managedMarker = destDir.appendingPathComponent(".mpixels_managed")
+        let downloadingMarker = destDir.appendingPathComponent(".downloading")
+        let completeMarker = destDir.appendingPathComponent(".complete")
+        try? FileManager.default.removeItem(at: completeMarker)
+        try? "\(model.id)\n".write(to: managedMarker, atomically: true, encoding: .utf8)
+        try? "downloading\n".write(to: downloadingMarker, atomically: true, encoding: .utf8)
+        recordManagedInstall(model: model, destDir: destDir, isComplete: false)
+
         let token = readOptionalHFToken()
         guard let treeURL = URL(string: "https://huggingface.co/api/models/\(model.hfRepo)/tree/main?recursive=true") else {
             throw NSError(domain: "mPIXELS", code: 60, userInfo: [NSLocalizedDescriptionKey: "URL de modèle invalide"])
@@ -226,9 +236,16 @@ public enum GenerationEngine {
         let totalBytes = max(1, files.reduce(Int64(0)) { $0 + ($1.size ?? 0) })
         var doneBytes: Int64 = 0
 
+        let destRootPath = destDir.standardizedFileURL.path + "/"
         for file in files {
             try Task.checkCancellation()
-            let targetURL = destDir.appendingPathComponent(file.path)
+            if file.path.hasPrefix("/") || file.path.contains("..") {
+                continue
+            }
+            let targetURL = destDir.appendingPathComponent(file.path).standardizedFileURL
+            guard targetURL.path.hasPrefix(destRootPath) else {
+                continue
+            }
             try FileManager.default.createDirectory(at: targetURL.deletingLastPathComponent(), withIntermediateDirectories: true)
 
             let expectedSize = file.size ?? 0
@@ -297,11 +314,9 @@ public enum GenerationEngine {
             doneBytes = fileStartBytes + max(expectedSize, fileDone)
         }
 
-        let marker = destDir.appendingPathComponent(".complete")
-        try "ok\n".write(to: marker, atomically: true, encoding: .utf8)
-        let managedMarker = destDir.appendingPathComponent(".mpixels_managed")
-        try "\(model.id)\n".write(to: managedMarker, atomically: true, encoding: .utf8)
-        recordManagedInstall(model: model, destDir: destDir)
+        try? FileManager.default.removeItem(at: downloadingMarker)
+        try "ok\n".write(to: completeMarker, atomically: true, encoding: .utf8)
+        recordManagedInstall(model: model, destDir: destDir, isComplete: true)
 
         // Enregistre l'empreinte initiale auprès de verif-poids si présent sur ce Mac (intégration transparente au pipeline utilisateur)
         if let verif = HostAuditor.which("verif-poids") {
@@ -327,15 +342,29 @@ public enum GenerationEngine {
         Paths.sharedAppSupportModelsDir.appendingPathComponent(".mpixels_installed.json")
     }
 
-    /// Retourne la liste des modèles réellement installés par mPIXELS (jamais les modèles préexistants de l'utilisateur).
+    /// Vérifie si un dossier modèle géré est complet ou interrompu.
+    public static func isModelDirectoryComplete(modelId: String, dir: URL) -> Bool {
+        if HostAuditor.directoryHasIncompleteDownload(dir) { return false }
+        if modelId == "z-image-turbo-mlx-4bit" {
+            return HostAuditor.isCompleteZImageTurboDirectory(dir)
+        }
+        return FileManager.default.fileExists(atPath: dir.appendingPathComponent(".complete").path)
+    }
+
+    /// Retourne la liste des modèles installés (ou partiellement téléchargés) par mPIXELS (jamais les modèles préexistants de l'utilisateur).
     public static func managedInstalledModels() -> [ManagedLocalModelRecord] {
         let fm = FileManager.default
-        var list: [ManagedLocalModelRecord] = []
+        var byPath: [String: ManagedLocalModelRecord] = [:]
+
         if let data = try? Data(contentsOf: managedRegistryURL),
            let decoded = try? JSONDecoder().decode([ManagedLocalModelRecord].self, from: data) {
-            list = decoded.filter { fm.fileExists(atPath: $0.path) }
+            for var rec in decoded where fm.fileExists(atPath: rec.path) {
+                rec.isComplete = isModelDirectoryComplete(modelId: rec.id, dir: URL(fileURLWithPath: rec.path))
+                byPath[rec.path] = rec
+            }
         }
-        // Découvre aussi d'éventuels dossiers portant le marqueur .mpixels_managed
+
+        // Découvre aussi les dossiers portant .mpixels_managed OU un dossier curaté incomplet (.part / .downloading)
         let scanRoots = Set([
             Paths.sharedAppSupportModelsDir.path,
             Paths.localModelsDir.path,
@@ -345,27 +374,38 @@ public enum GenerationEngine {
             guard let items = try? fm.contentsOfDirectory(atPath: root) else { continue }
             for item in items where !item.hasPrefix(".") {
                 let dir = URL(fileURLWithPath: root, isDirectory: true).appendingPathComponent(item, isDirectory: true)
-                let marker = dir.appendingPathComponent(".mpixels_managed")
-                if fm.fileExists(atPath: marker.path), !list.contains(where: { $0.path == dir.path }) {
-                    let mid = (try? String(contentsOf: marker, encoding: .utf8))?.trimmingCharacters(in: .whitespacesAndNewlines) ?? item
+                let managedMarker = dir.appendingPathComponent(".mpixels_managed")
+                let curatedMatch = curatedLocalModels.first { $0.folderName == item || $0.id == item }
+                let hasIncompleteCurated = curatedMatch != nil && HostAuditor.directoryHasIncompleteDownload(dir)
+
+                if fm.fileExists(atPath: managedMarker.path) || hasIncompleteCurated {
+                    let mid = (try? String(contentsOf: managedMarker, encoding: .utf8))?.trimmingCharacters(in: .whitespacesAndNewlines)
+                        ?? curatedMatch?.id
+                        ?? item
                     let name = curatedLocalModels.first(where: { $0.id == mid })?.name ?? item
-                    list.append(ManagedLocalModelRecord(id: mid, name: name, path: dir.path))
+                    let complete = isModelDirectoryComplete(modelId: mid, dir: dir)
+                    if var existing = byPath[dir.path] {
+                        existing.isComplete = complete
+                        byPath[dir.path] = existing
+                    } else {
+                        byPath[dir.path] = ManagedLocalModelRecord(id: mid, name: name, path: dir.path, isComplete: complete)
+                    }
                 }
             }
         }
-        return list.sorted { $0.name < $1.name }
+        return byPath.values.sorted { $0.name < $1.name }
     }
 
-    private static func recordManagedInstall(model: CuratedLocalModel, destDir: URL) {
+    private static func recordManagedInstall(model: CuratedLocalModel, destDir: URL, isComplete: Bool) {
         var list = managedInstalledModels()
         list.removeAll { $0.id == model.id || $0.path == destDir.path }
-        list.append(ManagedLocalModelRecord(id: model.id, name: model.name, path: destDir.path, installedAt: Date()))
+        list.append(ManagedLocalModelRecord(id: model.id, name: model.name, path: destDir.path, installedAt: Date(), isComplete: isComplete))
         if let data = try? JSONEncoder().encode(list) {
             try? data.write(to: managedRegistryURL, options: .atomic)
         }
     }
 
-    /// Supprime définitivement un modèle installé par mPIXELS pour libérer l'espace disque, sans jamais toucher aux modèles préexistants.
+    /// Supprime définitivement un modèle installé (ou interrompu) par mPIXELS pour libérer l'espace disque, sans jamais toucher aux modèles préexistants.
     public static func uninstallManagedModel(_ record: ManagedLocalModelRecord) throws {
         let fm = FileManager.default
         let targetURL = URL(fileURLWithPath: record.path, isDirectory: true).standardizedFileURL
@@ -379,7 +419,9 @@ public enum GenerationEngine {
 
         let marker = targetURL.appendingPathComponent(".mpixels_managed")
         let tracked = managedInstalledModels().contains { $0.path == record.path }
-        guard fm.fileExists(atPath: marker.path) || tracked else {
+        let isIncompleteCurated = curatedLocalModels.contains { $0.folderName == targetURL.lastPathComponent || $0.id == record.id }
+            && HostAuditor.directoryHasIncompleteDownload(targetURL)
+        guard fm.fileExists(atPath: marker.path) || tracked || isIncompleteCurated else {
             throw NSError(domain: "mPIXELS", code: 71, userInfo: [NSLocalizedDescriptionKey: "Ce modèle n'a pas été installé par mPIXELS et ne sera pas supprimé automatiquement."])
         }
 
@@ -795,7 +837,7 @@ public enum GenerationEngine {
             "--prompt", prompt,
             "--width", String(draftW),
             "--height", String(draftH),
-            "--steps", "6",
+            "--steps", "4",
             "--seeds", seeds.map(String.init).joined(separator: ","),
             "--letters", letters.joined(separator: ","),
             "--out-dir", batchDir.path
@@ -1056,7 +1098,7 @@ public enum GenerationEngine {
         }
         switch provider {
         case .gemini:
-            let url = URL(string: "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-image-preview:generateContent?key=\(apiKey)")!
+            let url = URL(string: "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-image-preview:generateContent")!
             var parts: [[String: Any]] = [["text": prompt]]
             for ref in references.prefix(3) {
                 if let d = try? Data(contentsOf: URL(fileURLWithPath: ref)) {
@@ -1067,7 +1109,7 @@ public enum GenerationEngine {
                 "contents": [["parts": parts]],
                 "generationConfig": ["responseModalities": ["IMAGE"]]
             ]
-            let data = try httpPostJSON(url: url, headers: [:], body: body)
+            let data = try httpPostJSON(url: url, headers: ["x-goog-api-key": apiKey], body: body)
             guard let json = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
                   let cands = json["candidates"] as? [[String: Any]],
                   let content = cands.first?["content"] as? [String: Any],
@@ -1107,15 +1149,26 @@ public enum GenerationEngine {
         }
     }
 
+    /// Échappe une valeur pour une inclusion sûre dans un argument shell (bloque toute injection $(...), backticks, $VAR).
+    private static func shellSingleQuoted(_ s: String) -> String {
+        "'" + s.replacingOccurrences(of: "'", with: "'\\''") + "'"
+    }
+
     private static func runExternalCLI(command: String, prompt: String, references: [String], width: Int, height: Int, seed: Int, outputURL: URL) throws {
         let cmd = command.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !cmd.isEmpty else {
             try runLocalFlux(prompt: prompt, references: references, width: width, height: height, seed: seed, outputURL: outputURL)
             return
         }
+        let safePrompt = shellSingleQuoted(prompt)
+        let safeOut = shellSingleQuoted(outputURL.path)
         let expanded = cmd
-            .replacingOccurrences(of: "{prompt}", with: prompt.replacingOccurrences(of: "\"", with: "\\\""))
-            .replacingOccurrences(of: "{out}", with: outputURL.path)
+            .replacingOccurrences(of: "\"{prompt}\"", with: safePrompt)
+            .replacingOccurrences(of: "'{prompt}'", with: safePrompt)
+            .replacingOccurrences(of: "{prompt}", with: safePrompt)
+            .replacingOccurrences(of: "\"{out}\"", with: safeOut)
+            .replacingOccurrences(of: "'{out}'", with: safeOut)
+            .replacingOccurrences(of: "{out}", with: safeOut)
             .replacingOccurrences(of: "{width}", with: String(width))
             .replacingOccurrences(of: "{height}", with: String(height))
             .replacingOccurrences(of: "{seed}", with: String(seed))

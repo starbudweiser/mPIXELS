@@ -166,7 +166,7 @@ struct WaitingArcadeView: View {
                 ZStack {
                     RoundedRectangle(cornerRadius: p.rControl, style: .continuous)
                         .fill(p.mediaBg)
-                    if let v = doneVariant, let img = NSImage(contentsOfFile: v.previewPath) ?? NSImage(contentsOfFile: v.masterPath) {
+                    if let v = doneVariant, let img = ImageCache.shared.image(at: v.previewPath, maxPixelSize: 512) ?? ImageCache.shared.image(at: v.masterPath, maxPixelSize: 512) {
                         Image(nsImage: img)
                             .interpolation(.none)
                             .resizable()
@@ -537,9 +537,6 @@ private struct ParticleSculptureCanvas: View {
     @State private var loadedKey: String = ""
     @State private var hoverNorm: CGPoint = CGPoint(x: 0.5, y: 0.5)
     @State private var isHovering: Bool = false
-    @State private var animTime: Double = 0.35
-
-    private let animTimer = Timer.publish(every: 1.0 / 60.0, on: .main, in: .common).autoconnect()
 
     private var sourceImagePath: String? {
         if let fin = state.finalizingSourcePath, FileManager.default.fileExists(atPath: fin) {
@@ -554,7 +551,7 @@ private struct ParticleSculptureCanvas: View {
         let readyCount = Double(state.partialVariants.count)
         let started = state.generationStartedAt ?? Date()
         let elapsed = max(0, Date().timeIntervalSince(started))
-        let estPerItem = state.activeRunIsFast ? 4.5 : 18.0
+        let estPerItem = state.activeRunIsFast ? 3.5 : 18.0
         let inFlight = min(0.88, (elapsed.truncatingRemainder(dividingBy: estPerItem)) / estPerItem)
         return min(0.97, max(0.06, (readyCount + inFlight) / Double(total)))
     }
@@ -575,108 +572,64 @@ private struct ParticleSculptureCanvas: View {
                         )
                     )
 
-                Canvas { gc, size in
-                    let t = animTime
-                    let cx = size.width * 0.5
-                    let cy = size.height * 0.46
-                    let scaleBase = min(size.width, size.height) * 0.36
+                // Sous-vue isolée à 60 fps : ne redessine pas la barre de progression ni les textes à chaque frame
+                ParticleFieldLayer(particles: particles, hoverNorm: hoverNorm, isHovering: isHovering)
+                    .allowsHitTesting(false)
 
-                    let mouseYaw = isHovering ? (Double(hoverNorm.x) - 0.5) * 0.65 : 0.0
-                    let mousePitch = isHovering ? (Double(hoverNorm.y) - 0.5) * 0.42 : 0.0
-                    let yaw = t * 0.36 + mouseYaw
-                    let pitch = sin(t * 0.28) * 0.12 + mousePitch
+                // Surimpression basse : titre, barre lumineuse + étincelle ambre, moteur actif et astuce (rafraîchie à 2 Hz)
+                TimelineView(.periodic(from: .now, by: 0.5)) { _ in
+                    VStack(spacing: 10) {
+                        Spacer()
 
-                    let cosY = cos(yaw), sinY = sin(yaw)
-                    let cosX = cos(pitch), sinX = sin(pitch)
+                        Text(state.isFinalizingHD ? L.t("wait.finalizing_hd") : L.t("wait.generating"))
+                            .font(.system(size: 16, weight: .semibold))
+                            .foregroundColor(Color.white.opacity(0.94))
 
-                    for pt in particles {
-                        let breathe = 1.0 + 0.028 * sin(t * 1.45 + pt.phase)
-                        let driftY = 0.016 * sin(t * 0.9 + pt.phase * 1.7)
-                        let driftX = 0.012 * cos(t * 1.1 + pt.phase * 1.3)
-
-                        let px = pt.x * breathe + driftX
-                        let py = pt.y * breathe + driftY
-                        let pz = pt.z * breathe
-
-                        let rx = px * cosY - pz * sinY
-                        let rz1 = px * sinY + pz * cosY
-                        let ry = py * cosX - rz1 * sinX
-                        let rz = py * sinX + rz1 * cosX
-
-                        let persp = 2.55 / max(0.8, 2.55 - rz)
-                        let sx = cx + CGFloat(rx * persp) * scaleBase
-                        let sy = cy + CGFloat(ry * persp) * scaleBase
-
-                        let depthNorm = max(0.0, min(1.0, (rz + 1.15) / 2.3))
-                        let twinkle = 0.75 + 0.25 * sin(t * 2.8 + pt.phase * 3.1)
-                        let alpha = min(1.0, (0.20 + 0.80 * depthNorm) * pt.brightness * twinkle)
-                        let r = CGFloat(pt.radius * (0.72 + 0.72 * depthNorm) * persp)
-
-                        if r > 0.5 && alpha > 0.05 {
-                            if depthNorm > 0.65 && pt.brightness > 0.76 {
-                                let hr = r * 2.3
-                                let hRect = CGRect(x: sx - hr, y: sy - hr, width: hr * 2, height: hr * 2)
-                                gc.fill(Path(ellipseIn: hRect), with: .color(pt.tint.opacity(alpha * 0.22)))
-                            }
-                            let rect = CGRect(x: sx - r, y: sy - r, width: r * 2, height: r * 2)
-                            gc.fill(Path(ellipseIn: rect), with: .color(pt.tint.opacity(alpha)))
-                        }
-                    }
-                }
-                .allowsHitTesting(false)
-
-                // Surimpression basse : titre, barre lumineuse + étincelle ambre, moteur actif et astuce
-                VStack(spacing: 10) {
-                    Spacer()
-
-                    Text(state.isFinalizingHD ? L.t("wait.finalizing_hd") : L.t("wait.generating"))
-                        .font(.system(size: 16, weight: .semibold))
-                        .foregroundColor(Color.white.opacity(0.94))
-
-                    let prog = progressFraction
-                    let barW = min(360.0, max(180.0, geo.size.width * 0.46))
-                    ZStack(alignment: .leading) {
-                        Capsule()
-                            .fill(Color.white.opacity(0.16))
-                            .frame(width: barW, height: 4)
-                        Capsule()
-                            .fill(
-                                LinearGradient(
-                                    colors: [Color.white.opacity(0.78), Color(hex: 0xF9CF87)],
-                                    startPoint: .leading,
-                                    endPoint: .trailing
+                        let prog = progressFraction
+                        let barW = min(360.0, max(180.0, geo.size.width * 0.46))
+                        ZStack(alignment: .leading) {
+                            Capsule()
+                                .fill(Color.white.opacity(0.16))
+                                .frame(width: barW, height: 4)
+                            Capsule()
+                                .fill(
+                                    LinearGradient(
+                                        colors: [Color.white.opacity(0.78), Color(hex: 0xF9CF87)],
+                                        startPoint: .leading,
+                                        endPoint: .trailing
+                                    )
                                 )
-                            )
-                            .frame(width: max(12, barW * prog), height: 4)
-                            .shadow(color: Color(hex: 0xF9CF87).opacity(0.55), radius: 5, x: 0, y: 0)
+                                .frame(width: max(12, barW * prog), height: 4)
+                                .shadow(color: Color(hex: 0xF9CF87).opacity(0.55), radius: 5, x: 0, y: 0)
 
-                        Image(systemName: "sparkle")
-                            .font(.system(size: 13, weight: .bold))
-                            .foregroundColor(Color(hex: 0xF9CF87))
-                            .shadow(color: Color(hex: 0xE8A257).opacity(0.9), radius: 6, x: 0, y: 0)
-                            .offset(x: max(4, barW * prog - 6))
+                            Image(systemName: "sparkle")
+                                .font(.system(size: 13, weight: .bold))
+                                .foregroundColor(Color(hex: 0xF9CF87))
+                                .shadow(color: Color(hex: 0xE8A257).opacity(0.9), radius: 6, x: 0, y: 0)
+                                .offset(x: max(4, barW * prog - 6))
+                        }
+                        .frame(width: barW, height: 18)
+
+                        // Badge moteur actif
+                        HStack(spacing: 6) {
+                            Image(systemName: state.activeRunIsFast ? "bolt.fill" : "sparkles")
+                                .font(.system(size: 10.5, weight: .bold))
+                            Text(state.activeEngineBadge)
+                                .font(.system(size: 11.5, weight: .semibold))
+                        }
+                        .foregroundColor(Color(hex: 0xF9CF87))
+                        .padding(.horizontal, 12)
+                        .frame(height: 22)
+                        .background(Capsule().fill(Color(hex: 0xE8A257).opacity(0.16)))
+
+                        Text(tipText)
+                            .font(.system(size: 11.5))
+                            .foregroundColor(Color.white.opacity(0.54))
+                            .lineLimit(1)
+                            .padding(.horizontal, 24)
                     }
-                    .frame(width: barW, height: 18)
-
-                    // Badge moteur actif
-                    HStack(spacing: 6) {
-                        Image(systemName: state.activeRunIsFast ? "bolt.fill" : "sparkles")
-                            .font(.system(size: 10.5, weight: .bold))
-                        Text(state.activeEngineBadge)
-                            .font(.system(size: 11.5, weight: .semibold))
-                    }
-                    .foregroundColor(Color(hex: 0xF9CF87))
-                    .padding(.horizontal, 12)
-                    .frame(height: 22)
-                    .background(Capsule().fill(Color(hex: 0xE8A257).opacity(0.16)))
-
-                    Text(tipText)
-                        .font(.system(size: 11.5))
-                        .foregroundColor(Color.white.opacity(0.54))
-                        .lineLimit(1)
-                        .padding(.horizontal, 24)
+                    .padding(.bottom, 22)
                 }
-                .padding(.bottom, 22)
                 .allowsHitTesting(false)
             }
             .clipShape(RoundedRectangle(cornerRadius: max(6, p.rCard - 2), style: .continuous))
@@ -697,9 +650,6 @@ private struct ParticleSculptureCanvas: View {
             .onChange(of: state.assetType) { _, _ in rebuildCloudIfNeeded() }
             .onChange(of: state.finalizingSourcePath) { _, _ in rebuildCloudIfNeeded() }
             .onChange(of: state.sessionReferences.count) { _, _ in rebuildCloudIfNeeded() }
-            .onReceive(animTimer) { _ in
-                animTime += 1.0 / 60.0
-            }
         }
     }
 
@@ -894,5 +844,69 @@ private struct ParticleSculptureCanvas: View {
             ))
         }
         return pts
+    }
+}
+
+/// Calque isolé à 60 fps pour les particules 3D (évite de réévaluer les textes/barres SwiftUI à chaque frame).
+private struct ParticleFieldLayer: View {
+    let particles: [Particle3D]
+    let hoverNorm: CGPoint
+    let isHovering: Bool
+
+    @State private var animTime: Double = 0.35
+    private let animTimer = Timer.publish(every: 1.0 / 60.0, on: .main, in: .common).autoconnect()
+
+    var body: some View {
+        Canvas { gc, size in
+            let t = animTime
+            let cx = size.width * 0.5
+            let cy = size.height * 0.46
+            let scaleBase = min(size.width, size.height) * 0.36
+
+            let mouseYaw = isHovering ? (Double(hoverNorm.x) - 0.5) * 0.65 : 0.0
+            let mousePitch = isHovering ? (Double(hoverNorm.y) - 0.5) * 0.42 : 0.0
+            let yaw = t * 0.36 + mouseYaw
+            let pitch = sin(t * 0.28) * 0.12 + mousePitch
+
+            let cosY = cos(yaw), sinY = sin(yaw)
+            let cosX = cos(pitch), sinX = sin(pitch)
+
+            for pt in particles {
+                let breathe = 1.0 + 0.028 * sin(t * 1.45 + pt.phase)
+                let driftY = 0.016 * sin(t * 0.9 + pt.phase * 1.7)
+                let driftX = 0.012 * cos(t * 1.1 + pt.phase * 1.3)
+
+                let px = pt.x * breathe + driftX
+                let py = pt.y * breathe + driftY
+                let pz = pt.z * breathe
+
+                let rx = px * cosY - pz * sinY
+                let rz1 = px * sinY + pz * cosY
+                let ry = py * cosX - rz1 * sinX
+                let rz = py * sinX + rz1 * cosX
+
+                let persp = 2.55 / max(0.8, 2.55 - rz)
+                let sx = cx + CGFloat(rx * persp) * scaleBase
+                let sy = cy + CGFloat(ry * persp) * scaleBase
+
+                let depthNorm = max(0.0, min(1.0, (rz + 1.15) / 2.3))
+                let twinkle = 0.75 + 0.25 * sin(t * 2.8 + pt.phase * 3.1)
+                let alpha = min(1.0, (0.20 + 0.80 * depthNorm) * pt.brightness * twinkle)
+                let r = CGFloat(pt.radius * (0.72 + 0.72 * depthNorm) * persp)
+
+                if r > 0.5 && alpha > 0.05 {
+                    if depthNorm > 0.65 && pt.brightness > 0.76 {
+                        let hr = r * 2.3
+                        let hRect = CGRect(x: sx - hr, y: sy - hr, width: hr * 2, height: hr * 2)
+                        gc.fill(Path(ellipseIn: hRect), with: .color(pt.tint.opacity(alpha * 0.22)))
+                    }
+                    let rect = CGRect(x: sx - r, y: sy - r, width: r * 2, height: r * 2)
+                    gc.fill(Path(ellipseIn: rect), with: .color(pt.tint.opacity(alpha)))
+                }
+            }
+        }
+        .onReceive(animTimer) { _ in
+            animTime += 1.0 / 60.0
+        }
     }
 }

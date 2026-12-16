@@ -1,6 +1,42 @@
 import Foundation
 
 public enum HostAuditor {
+    private static var cachedWorkerPython: (path: String?, hasPil: Bool, hasORT: Bool)? = nil
+
+    /// Sélectionne le meilleur interpréteur Python 3 du Mac (privilégie celui ayant PIL + numpy + onnxruntime pour BiRefNet).
+    /// Résultat mis en cache pour la durée du processus afin d'éviter de relancer python3 à chaque ouverture des Réglages.
+    public static func bestWorkerPython() -> (path: String?, hasPil: Bool, hasORT: Bool) {
+        if let hit = cachedWorkerPython { return hit }
+        let candidates = [
+            "/Library/Frameworks/Python.framework/Versions/3.12/bin/python3",
+            "/Library/Frameworks/Python.framework/Versions/3.13/bin/python3",
+            "/Library/Frameworks/Python.framework/Versions/3.11/bin/python3",
+            "/opt/homebrew/bin/python3",
+            "/usr/local/bin/python3",
+            "/usr/bin/python3"
+        ].filter { FileManager.default.isExecutableFile(atPath: $0) }
+
+        var fallbackPy: String? = nil
+        var fallbackPil = false
+        for py in candidates {
+            let (pil, ort) = probePythonCapabilities(py)
+            if pil && ort {
+                let res = (py, true, true)
+                cachedWorkerPython = res
+                return res
+            }
+            if pil && !fallbackPil {
+                fallbackPy = py
+                fallbackPil = true
+            } else if fallbackPy == nil {
+                fallbackPy = py
+            }
+        }
+        let res = (fallbackPy, fallbackPil, false)
+        cachedWorkerPython = res
+        return res
+    }
+
     public static func runAudit(customModelsDir: String? = nil) -> HostAuditReport {
         let chip = sysctlString("machdep.cpu.brand_string") ?? "Apple Silicon"
         let ramGB = Int(round(Double(ProcessInfo.processInfo.physicalMemory) / 1_073_741_824.0))
@@ -15,9 +51,10 @@ public enum HostAuditor {
         let mfluxPy = findMfluxPython()
         let birefnet = findBiRefNetModelPath(extraRoot: resolved.path)
         let calculLourd = which("calcul-lourd")
-        let py = which("python3")
+        let pyInfo = bestWorkerPython()
+        let py = pyInfo.path
         let ffmpeg = which("ffmpeg")
-        let hasPil = py.map { checkPythonPackages($0) } ?? false
+        let hasPil = pyInfo.hasPil
 
         let cached = scanHuggingFaceCache()
         let home = URL(fileURLWithPath: NSHomeDirectory())
@@ -217,11 +254,46 @@ public enum HostAuditor {
             }
         }
         for dir in candidates where fm.fileExists(atPath: dir.path) {
-            if directoryContainsSafetensors(dir) {
+            if isCompleteZImageTurboDirectory(dir) {
                 return dir.path
             }
         }
         return nil
+    }
+
+    /// Vérifie qu'un dossier Z-Image-Turbo est réellement complet (aucun .part / .downloading, et poids text_encoder + transformer + vae présents).
+    public static func isCompleteZImageTurboDirectory(_ dir: URL) -> Bool {
+        let fm = FileManager.default
+        if directoryHasIncompleteDownload(dir) { return false }
+        let managed = dir.appendingPathComponent(".mpixels_managed")
+        let complete = dir.appendingPathComponent(".complete")
+        if fm.fileExists(atPath: managed.path) && !fm.fileExists(atPath: complete.path) {
+            return false
+        }
+        // Z-Image-Turbo MLX requiert au minimum text_encoder, transformer et vae avec des poids .safetensors
+        let requiredSubdirs = ["text_encoder", "transformer", "vae"]
+        for sub in requiredSubdirs {
+            let subURL = dir.appendingPathComponent(sub, isDirectory: true)
+            guard fm.fileExists(atPath: subURL.path), directoryContainsSafetensors(subURL) else {
+                return false
+            }
+        }
+        return true
+    }
+
+    /// Retourne vrai si le dossier contient un marqueur .downloading ou au moins un fichier .part incomplet.
+    public static func directoryHasIncompleteDownload(_ dir: URL) -> Bool {
+        let fm = FileManager.default
+        if fm.fileExists(atPath: dir.appendingPathComponent(".downloading").path) {
+            return true
+        }
+        guard let en = fm.enumerator(at: dir, includingPropertiesForKeys: nil, options: []) else { return false }
+        for case let url as URL in en {
+            if url.pathExtension.lowercased() == "part" {
+                return true
+            }
+        }
+        return false
     }
 
     /// Détecte un interpréteur Python disposant de mflux (venv mPIXELS, uv tool, ou CLI système).
@@ -293,17 +365,19 @@ public enum HostAuditor {
         return 0
     }
 
-    private static func checkPythonPackages(_ py: String) -> Bool {
+    private static func probePythonCapabilities(_ py: String) -> (hasPil: Bool, hasORT: Bool) {
         let p = Process()
         p.executableURL = URL(fileURLWithPath: py)
-        p.arguments = ["-c", "import PIL, numpy"]
-        p.standardOutput = Pipe()
+        p.arguments = ["-c", "import PIL, numpy; print('PIL');\ntry:\n import onnxruntime; print('ORT')\nexcept Exception:\n pass"]
+        let outPipe = Pipe()
+        p.standardOutput = outPipe
         p.standardError = Pipe()
         do {
             try p.run(); p.waitUntilExit()
-            return p.terminationStatus == 0
+            let txt = String(data: outPipe.fileHandleForReading.readDataToEndOfFile(), encoding: .utf8) ?? ""
+            return (txt.contains("PIL"), txt.contains("ORT"))
         } catch {
-            return false
+            return (false, false)
         }
     }
 
@@ -337,6 +411,8 @@ public enum HostAuditor {
             guard let items = try? FileManager.default.contentsOfDirectory(atPath: dir.path) else { continue }
             for item in items where !item.hasPrefix(".") && !item.hasSuffix(".sh") && !item.hasSuffix(".log") && !item.hasSuffix(".command") {
                 if matches(item) {
+                    let itemURL = dir.appendingPathComponent(item)
+                    if directoryHasIncompleteDownload(itemURL) { continue }
                     let shortDir = dir.path.replacingOccurrences(of: NSHomeDirectory(), with: "~")
                     let entry = "\(item) (\(shortDir))"
                     let alreadySimilar = found.contains { $0.lowercased().contains(item.lowercased()) }

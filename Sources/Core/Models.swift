@@ -297,11 +297,13 @@ public struct ManagedLocalModelRecord: Codable, Identifiable, Hashable {
     public var name: String
     public var path: String
     public var installedAt: Date
+    public var isComplete: Bool?
 
-    public init(id: String, name: String, path: String, installedAt: Date = Date()) {
+    public init(id: String, name: String, path: String, installedAt: Date = Date(), isComplete: Bool? = true) {
         self.id = id
         self.name = name
         self.path = path
         self.installedAt = installedAt
+        self.isComplete = isComplete
     }
 }

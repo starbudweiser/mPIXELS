@@ -28,7 +28,7 @@ func runCLI() {
 
     switch cmd {
     case "audit":
-        let report = HostAuditor.runAudit()
+        let report = HostAuditor.runAudit(customModelsDir: ProjectStore.shared.config.customModelsDir)
         if let data = try? JSONEncoder().encode(report),
            let obj = try? JSONSerialization.jsonObject(with: data) {
             printJSON(obj)
@@ -140,13 +140,16 @@ func executeGenerate(opts: [String: [String]], source: String) throws -> BatchRe
     guard let module = ModuleRegistry.shared.module(id: modId) else {
         throw NSError(domain: "mPIXELS", code: 10, userInfo: [NSLocalizedDescriptionKey: "Module introuvable : \(modId)"])
     }
-    let prompt = opts["prompt"]?.first ?? ""
-    guard !prompt.isEmpty else {
-        throw NSError(domain: "mPIXELS", code: 11, userInfo: [NSLocalizedDescriptionKey: "Paramètre --prompt obligatoire"])
-    }
+    let rawPrompt = (opts["prompt"]?.first ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
     let variants = Int(opts["variants"]?.first ?? "4") ?? 4
     var refs = proj.bibleReferences.map { $0.path }
     refs.append(contentsOf: opts["ref"] ?? [])
+    guard !rawPrompt.isEmpty || !refs.isEmpty else {
+        throw NSError(domain: "mPIXELS", code: 11, userInfo: [NSLocalizedDescriptionKey: "Paramètre --prompt ou --ref obligatoire"])
+    }
+    let prompt = rawPrompt.isEmpty
+        ? "Faithfully transform the provided reference image into this visual style while preserving identity and pose."
+        : rawPrompt
 
     let req = GenerationRequest(
         module: module,
@@ -233,7 +236,7 @@ func mcpToolList() -> [[String: Any]] {
                 "type": "object",
                 "required": ["prompt"],
                 "properties": [
-                    "module": ["type": "string", "description": "Plugin id: pixel-art-90s, ligne-claire, vecteur-plat, isometrique-25d, peinture-matte-90s, comics-moderne"],
+                    "module": ["type": "string", "description": "Plugin id: pixel-art-90s, fiche-personnage, ligne-claire, vecteur-plat, isometrique-25d, peinture-matte-90s, comics-moderne"],
                     "prompt": ["type": "string", "description": "Description of the asset to create"],
                     "type": ["type": "string", "enum": ["decor", "sprite", "object", "portrait"]],
                     "size": ["type": "integer", "enum": [512, 1024, 2048]],

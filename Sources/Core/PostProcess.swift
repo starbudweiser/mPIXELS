@@ -1,6 +1,13 @@
 import Foundation
 
 public enum PostProcess {
+    private static func workerPython() throws -> String {
+        guard let py = HostAuditor.bestWorkerPython().path ?? HostAuditor.which("python3") else {
+            throw NSError(domain: "mPIXELS", code: 20, userInfo: [NSLocalizedDescriptionKey: "python3 introuvable sur ce Mac"])
+        }
+        return py
+    }
+
     public static func apply(
         sourcePath: String,
         outputPath: String,
@@ -10,9 +17,7 @@ public enum PostProcess {
         background: OutputBackground = .transparent,
         format: String = "png-rgba"
     ) throws {
-        guard let py = HostAuditor.which("python3") else {
-            throw NSError(domain: "mPIXELS", code: 20, userInfo: [NSLocalizedDescriptionKey: "python3 introuvable sur ce Mac"])
-        }
+        let py = try workerPython()
         let opsArray = operations.map { $0.toJSONObject() }
         let opsData = try JSONSerialization.data(withJSONObject: opsArray)
         let opsStr = String(data: opsData, encoding: .utf8) ?? "[]"
@@ -54,9 +59,7 @@ public enum PostProcess {
         width: Int = 2048,
         height: Int = 1152
     ) throws {
-        guard let py = HostAuditor.which("python3") else {
-            throw NSError(domain: "mPIXELS", code: 20, userInfo: [NSLocalizedDescriptionKey: "python3 introuvable sur ce Mac"])
-        }
+        let py = try workerPython()
         let arr: [[String: String]] = views.map { ["label": $0.label, "path": $0.path] }
         let jsonData = try JSONSerialization.data(withJSONObject: arr)
         let jsonStr = String(data: jsonData, encoding: .utf8) ?? "[]"
@@ -91,9 +94,7 @@ public enum PostProcess {
         extraPaths: [String] = [],
         title: String = "CHARACTER SHEET"
     ) throws {
-        guard let py = HostAuditor.which("python3") else {
-            throw NSError(domain: "mPIXELS", code: 20, userInfo: [NSLocalizedDescriptionKey: "python3 introuvable sur ce Mac"])
-        }
+        let py = try workerPython()
         let exData = try JSONSerialization.data(withJSONObject: extraPaths)
         let exStr = String(data: exData, encoding: .utf8) ?? "[]"
 
@@ -119,7 +120,7 @@ public enum PostProcess {
     }
 
     public static func extractPalette(sourcePath: String, count: Int = 8) -> [String] {
-        guard let py = HostAuditor.which("python3") else { return [] }
+        guard let py = HostAuditor.bestWorkerPython().path ?? HostAuditor.which("python3") else { return [] }
         let p = Process()
         p.executableURL = URL(fileURLWithPath: py)
         p.arguments = [Paths.workerScript.path, "palette", "--in", sourcePath, "--count", String(count)]
