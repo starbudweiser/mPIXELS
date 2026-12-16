@@ -226,7 +226,7 @@ public enum GenerationEngine {
                 if low.hasPrefix(".") || low.contains(".git") || low.hasSuffix(".md") || low.hasSuffix(".png") || low.hasSuffix(".jpg") { return false }
                 // Évite de télécharger en double les anciens formats .bin/.ckpt si des .safetensors sont présents
                 if low.hasSuffix(".bin") || low.hasSuffix(".ckpt") || low.hasSuffix(".msgpack") || low.hasSuffix(".h5") { return false }
-                return low.hasSuffix(".safetensors") || low.hasSuffix(".json") || low.hasSuffix(".txt") || low.hasSuffix(".onnx") || low.hasSuffix(".model")
+                return low.hasSuffix(".safetensors") || low.hasSuffix(".json") || low.hasSuffix(".txt") || low.hasSuffix(".onnx") || low.hasSuffix(".model") || low.hasSuffix(".jinja") || low.hasSuffix(".tiktoken") || low.hasSuffix(".spm")
             }
         }
         guard !files.isEmpty else {
@@ -544,8 +544,8 @@ public enum GenerationEngine {
             decorRatio: request.decorRatio,
             isCharacterSheet: request.module.supportsCharacterSheet
         )
-        let targetW = request.customWidth ?? dims.0
-        let targetH = request.customHeight ?? dims.1
+        let targetW = min(max(request.customWidth ?? dims.0, 256), 4096)
+        let targetH = min(max(request.customHeight ?? dims.1, 256), 4096)
 
         var allRefs = request.references.filter { FileManager.default.fileExists(atPath: $0) }
         if let like = request.likeAssetPath, FileManager.default.fileExists(atPath: like), !allRefs.contains(like) {
@@ -580,10 +580,14 @@ public enum GenerationEngine {
         let letters = ["A", "B", "C", "D", "E", "F", "G", "H"]
         var variants: [VariantRecord] = []
 
-        // Mode ultra-rapide multi-variantes (Z-Image-Turbo MLX 4-bit chargé une seule fois en mémoire)
+        // Mode rapide multi-variantes (512 px max, puis Finaliser en HD à la résolution cible choisie) :
+        // 1) Sans image de référence + Z-Image-Turbo installé -> Z-Image-Turbo MLX 4-bit (4 étapes, 1 chargement, ~2 s/image)
+        // 2) Avec image(s) de référence + FIBO 2.0 Edit Turbo installé -> FIBO 2 Turbo MLX 4-bit (4 étapes, 1 seul chargement, ~5 s/image)
+        // 3) Repli -> FLUX 3 Klein rapide (512 px, 6 étapes)
         if request.execMode == .local,
            request.useFastDraft,
            request.variantCount > 1,
+           allRefs.isEmpty,
            let fastModelPath = HostAuditor.findFastDraftModelPath(),
            let mfluxPy = HostAuditor.findMfluxPython(),
            FileManager.default.fileExists(atPath: Paths.fastBatchWorkerScript.path) {
@@ -600,6 +604,69 @@ public enum GenerationEngine {
                 onProgress: onProgress,
                 onVariantReady: onVariantReady
             )
+        } else if request.execMode == .local,
+                  request.useFastDraft,
+                  request.variantCount > 1,
+                  let fiboDir = HostAuditor.findFiboModelPath(),
+                  let fiboPy = HostAuditor.bestWorkerPython().path,
+                  FileManager.default.fileExists(atPath: Paths.fiboBatchWorkerScript.path) {
+            variants = try runFastBatchFibo(
+                pythonBin: fiboPy,
+                modelDir: fiboDir,
+                prompt: fullPrompt,
+                references: allRefs,
+                targetW: targetW,
+                targetH: targetH,
+                request: request,
+                batchDir: batchDir,
+                letters: Array(letters.prefix(request.variantCount)),
+                onProgress: onProgress,
+                onVariantReady: onVariantReady
+            )
+        } else if request.execMode == .local,
+                  request.useFastDraft,
+                  request.variantCount > 1,
+                  HostAuditor.which("flux-image") != nil {
+            let maxDraftEdge = 512.0
+            let ratioScale = min(1.0, maxDraftEdge / Double(max(targetW, targetH)))
+            let draftW = max(256, (Int(round(Double(targetW) * ratioScale)) / 16) * 16)
+            let draftH = max(256, (Int(round(Double(targetH) * ratioScale)) / 16) * 16)
+            AppLog.write("FAST_FLUX start: size=\(draftW)x\(draftH) steps=6 refs=\(allRefs.count) variants=\(request.variantCount)")
+
+            for idx in 0..<request.variantCount {
+                onProgress?(idx + 1, request.variantCount)
+                let letter = letters[idx]
+                let seed = request.baseSeed + idx
+                let masterURL = batchDir.appendingPathComponent("v\(letter)_master.png")
+                let alphaURL = batchDir.appendingPathComponent("v\(letter)_alpha.png")
+                let previewURL = batchDir.appendingPathComponent("v\(letter)_preview.png")
+
+                try runLocalFlux(
+                    prompt: fullPrompt,
+                    references: allRefs,
+                    width: draftW,
+                    height: draftH,
+                    seed: seed,
+                    outputURL: masterURL,
+                    steps: 6
+                )
+
+                let variant = try postProcessVariant(
+                    letter: letter,
+                    seed: seed,
+                    masterURL: masterURL,
+                    alphaURL: alphaURL,
+                    previewURL: previewURL,
+                    targetW: draftW,
+                    targetH: draftH,
+                    request: request,
+                    isFastDraft: true,
+                    engineLabel: "FLUX 3 · Rapide 512"
+                )
+                variants.append(variant)
+                onVariantReady?(variant)
+            }
+            AppLog.write("FAST_FLUX OK: \(variants.count) variantes générées")
         } else {
             for idx in 0..<request.variantCount {
                 onProgress?(idx + 1, request.variantCount)
@@ -824,27 +891,30 @@ public enum GenerationEngine {
         onProgress: ((Int, Int) -> Void)?,
         onVariantReady: ((VariantRecord) -> Void)?
     ) throws -> [VariantRecord] {
-        // Dimensions brouillon rapides conservant exactement le ratio (arrondi à 16, max 640 px)
-        let maxDraftEdge = 640.0
+        // Dimensions brouillon rapides systématiquement en 512 px max (ratio conservé, multiple de 16), quelle que soit la résolution HD choisie (1024 / 2048 / 4096)
+        let maxDraftEdge = 512.0
         let ratioScale = min(1.0, maxDraftEdge / Double(max(targetW, targetH)))
-        let draftW = max(384, (Int(round(Double(targetW) * ratioScale)) / 16) * 16)
-        let draftH = max(384, (Int(round(Double(targetH) * ratioScale)) / 16) * 16)
+        let draftW = max(256, (Int(round(Double(targetW) * ratioScale)) / 16) * 16)
+        let draftH = max(256, (Int(round(Double(targetH) * ratioScale)) / 16) * 16)
 
         let seeds = (0..<letters.count).map { request.baseSeed + $0 }
+        let hasRef = references.first.map { FileManager.default.fileExists(atPath: $0) } ?? false
+        let stepsArg = hasRef ? "8" : "4"
         var workerArgs = [
             Paths.fastBatchWorkerScript.path,
             "--model-dir", modelDir,
             "--prompt", prompt,
             "--width", String(draftW),
             "--height", String(draftH),
-            "--steps", "4",
+            "--steps", stepsArg,
             "--seeds", seeds.map(String.init).joined(separator: ","),
             "--letters", letters.joined(separator: ","),
             "--out-dir", batchDir.path
         ]
-        if let firstRef = references.first, FileManager.default.fileExists(atPath: firstRef) {
-            workerArgs.append(contentsOf: ["--image", firstRef, "--image-strength", "0.55"])
+        if let firstRef = references.first, hasRef {
+            workerArgs.append(contentsOf: ["--image", firstRef, "--image-strength", "0.38"])
         }
+        AppLog.write("FAST_BATCH start: model=\(modelDir) size=\(draftW)x\(draftH) steps=\(stepsArg) ref=\(hasRef) variants=\(letters.count)")
 
         let p = Process()
         if let queueBin = HostAuditor.which("calcul-lourd") {
@@ -906,8 +976,113 @@ public enum GenerationEngine {
         p.waitUntilExit()
         guard p.terminationStatus == 0, variants.count == letters.count else {
             let err = String(data: errPipe.fileHandleForReading.readDataToEndOfFile(), encoding: .utf8) ?? ""
+            AppLog.write("FAST_BATCH FAILED (rc=\(p.terminationStatus)): \(err)")
             throw NSError(domain: "mPIXELS", code: 35, userInfo: [NSLocalizedDescriptionKey: "Moteur rapide Z-Image Turbo échoué : \(err.prefix(240))"])
         }
+        AppLog.write("FAST_BATCH OK: \(variants.count) variantes générées")
+        return variants
+    }
+
+    /// Exécute fibo_batch_worker.py (FIBO 2.0 Edit Turbo MLX 4-bit, 4 étapes) en UN SEUL chargement mémoire pour toutes les variantes.
+    private static func runFastBatchFibo(
+        pythonBin: String,
+        modelDir: String,
+        prompt: String,
+        references: [String],
+        targetW: Int,
+        targetH: Int,
+        request: GenerationRequest,
+        batchDir: URL,
+        letters: [String],
+        onProgress: ((Int, Int) -> Void)?,
+        onVariantReady: ((VariantRecord) -> Void)?
+    ) throws -> [VariantRecord] {
+        let maxDraftEdge = 512.0
+        let ratioScale = min(1.0, maxDraftEdge / Double(max(targetW, targetH)))
+        let draftW = max(256, (Int(round(Double(targetW) * ratioScale)) / 16) * 16)
+        let draftH = max(256, (Int(round(Double(targetH) * ratioScale)) / 16) * 16)
+
+        let seeds = (0..<letters.count).map { request.baseSeed + $0 }
+        var workerArgs = [
+            Paths.fiboBatchWorkerScript.path,
+            "--model-dir", modelDir,
+            "--prompt", prompt,
+            "--width", String(draftW),
+            "--height", String(draftH),
+            "--steps", "4",
+            "--seeds", seeds.map(String.init).joined(separator: ","),
+            "--letters", letters.joined(separator: ","),
+            "--out-dir", batchDir.path
+        ]
+        for ref in references.prefix(4) where FileManager.default.fileExists(atPath: ref) {
+            workerArgs.append(contentsOf: ["-i", ref])
+        }
+        AppLog.write("FAST_FIBO start: size=\(draftW)x\(draftH) steps=4 refs=\(references.count) variants=\(letters.count)")
+
+        let p = Process()
+        if let queueBin = HostAuditor.which("calcul-lourd") {
+            p.executableURL = URL(fileURLWithPath: queueBin)
+            p.arguments = [pythonBin] + workerArgs
+        } else {
+            p.executableURL = URL(fileURLWithPath: pythonBin)
+            p.arguments = workerArgs
+        }
+        let outPipe = Pipe()
+        let errPipe = Pipe()
+        p.standardOutput = outPipe
+        p.standardError = errPipe
+
+        onProgress?(1, letters.count)
+        try p.run()
+
+        var variants: [VariantRecord] = []
+        var lineBuffer = Data()
+        let outHandle = outPipe.fileHandleForReading
+
+        while true {
+            let chunk = outHandle.availableData
+            if chunk.isEmpty { break }
+            lineBuffer.append(chunk)
+            while let nl = lineBuffer.firstIndex(of: 0x0A) {
+                let lineData = lineBuffer.subdata(in: 0..<nl)
+                lineBuffer.removeSubrange(0...nl)
+                guard let obj = try? JSONSerialization.jsonObject(with: lineData) as? [String: Any],
+                      let idx = obj["ready"] as? Int,
+                      let letter = obj["letter"] as? String,
+                      let seed = obj["seed"] as? Int,
+                      let path = obj["path"] as? String else { continue }
+
+                let masterURL = URL(fileURLWithPath: path)
+                let alphaURL = batchDir.appendingPathComponent("v\(letter)_alpha.png")
+                let previewURL = batchDir.appendingPathComponent("v\(letter)_preview.png")
+                if let variant = try? postProcessVariant(
+                    letter: letter,
+                    seed: seed,
+                    masterURL: masterURL,
+                    alphaURL: alphaURL,
+                    previewURL: previewURL,
+                    targetW: draftW,
+                    targetH: draftH,
+                    request: request,
+                    isFastDraft: true,
+                    engineLabel: "FIBO 2 Turbo"
+                ) {
+                    variants.append(variant)
+                    onVariantReady?(variant)
+                    if idx + 2 <= letters.count {
+                        onProgress?(idx + 2, letters.count)
+                    }
+                }
+            }
+        }
+
+        p.waitUntilExit()
+        guard p.terminationStatus == 0, variants.count == letters.count else {
+            let err = String(data: errPipe.fileHandleForReading.readDataToEndOfFile(), encoding: .utf8) ?? ""
+            AppLog.write("FAST_FIBO FAILED (rc=\(p.terminationStatus)): \(err)")
+            throw NSError(domain: "mPIXELS", code: 36, userInfo: [NSLocalizedDescriptionKey: "Moteur rapide FIBO 2 Turbo échoué : \(err.prefix(240))"])
+        }
+        AppLog.write("FAST_FIBO OK: \(variants.count) variantes générées")
         return variants
     }
 
@@ -1059,16 +1234,19 @@ public enum GenerationEngine {
         }
     }
 
-    private static func runLocalFlux(prompt: String, references: [String], width: Int, height: Int, seed: Int, outputURL: URL) throws {
+    private static func runLocalFlux(prompt: String, references: [String], width: Int, height: Int, seed: Int, outputURL: URL, steps: Int? = nil) throws {
         guard let flux = HostAuditor.which("flux-image") else {
             throw NSError(domain: "mPIXELS", code: 30, userInfo: [NSLocalizedDescriptionKey: "Outil local flux-image non détecté. Ouvrez Audit du Mac pour installer un modèle local ou activer un service Cloud."])
         }
         // Respect strict de la règle : 1 calcul lourd à la fois via calcul-lourd s'il existe
-        let genW = min(max(width, 512), 1280)
-        let genH = min(max(height, 512), 1280)
+        let genW = min(max(width, 256), 1280)
+        let genH = min(max(height, 256), 1280)
         let sizeArg = "\((genW / 16) * 16)x\((genH / 16) * 16)"
 
         var fluxArgs = [prompt, "-s", sizeArg, "--seed", String(seed), "-o", outputURL.path]
+        if let st = steps {
+            fluxArgs.append(contentsOf: ["--steps", String(st)])
+        }
         for ref in references.prefix(4) {
             fluxArgs.append(contentsOf: ["-i", ref])
         }
@@ -1088,6 +1266,7 @@ public enum GenerationEngine {
         p.waitUntilExit()
         guard p.terminationStatus == 0, FileManager.default.fileExists(atPath: outputURL.path) else {
             let err = String(data: errPipe.fileHandleForReading.readDataToEndOfFile(), encoding: .utf8) ?? ""
+            AppLog.write("LOCAL_FLUX FAILED (rc=\(p.terminationStatus)): \(err)")
             throw NSError(domain: "mPIXELS", code: 31, userInfo: [NSLocalizedDescriptionKey: "Génération locale échouée : \(err)"])
         }
     }

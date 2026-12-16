@@ -329,6 +329,27 @@ public enum HostAuditor {
         return false
     }
 
+    /// Détecte le dossier local de FIBO 2.0 Edit Turbo (MLX 4-bit) s'il est installé sur ce Mac.
+    public static func findFiboModelPath(extraRoot: String? = nil) -> String? {
+        let effectiveExtra = extraRoot ?? ProjectStore.shared.config.customModelsDir
+        let fm = FileManager.default
+        let home = URL(fileURLWithPath: NSHomeDirectory())
+        var candidates: [URL] = [
+            home.appendingPathComponent("Modèles IA/FIBO2-Edit-Turbo-MLX-4bit"),
+            Paths.sharedAppSupportModelsDir.appendingPathComponent("FIBO2-Edit-Turbo-MLX-4bit"),
+            Paths.localModelsDir.appendingPathComponent("FIBO2-Edit-Turbo-MLX-4bit")
+        ]
+        if let extra = effectiveExtra, !extra.isEmpty {
+            candidates.insert(URL(fileURLWithPath: extra, isDirectory: true).appendingPathComponent("FIBO2-Edit-Turbo-MLX-4bit"), at: 0)
+        }
+        for dir in candidates where fm.fileExists(atPath: dir.appendingPathComponent("fibo2_generate.py").path) {
+            if !directoryHasIncompleteDownload(dir) && fm.fileExists(atPath: dir.appendingPathComponent("transformer").path) {
+                return dir.path
+            }
+        }
+        return nil
+    }
+
     public static func which(_ name: String) -> String? {
         let home = NSHomeDirectory()
         let dirs = [

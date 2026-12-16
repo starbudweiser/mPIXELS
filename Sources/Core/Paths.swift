@@ -75,9 +75,43 @@ public enum Paths {
     public static var langDir: URL { resourcesDir.appendingPathComponent("Lang", isDirectory: true) }
     public static var workerScript: URL { resourcesDir.appendingPathComponent("worker/pixel_worker.py") }
     public static var fastBatchWorkerScript: URL { resourcesDir.appendingPathComponent("worker/fast_batch_worker.py") }
+    public static var fiboBatchWorkerScript: URL { resourcesDir.appendingPathComponent("worker/fibo_batch_worker.py") }
 
     public static var cliBinaryURL: URL {
         let exeDir = URL(fileURLWithPath: CommandLine.arguments[0]).resolvingSymlinksInPath().deletingLastPathComponent()
         return exeDir.appendingPathComponent("mpixels-cli")
+    }
+
+    public static var logFileURL: URL {
+        let base = FileManager.default.urls(for: .libraryDirectory, in: .userDomainMask).first!
+        let dir = base.appendingPathComponent("Logs/mPIXELS", isDirectory: true)
+        try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
+        return dir.appendingPathComponent(isDev ? "mpixels-dev.log" : "mpixels.log")
+    }
+}
+
+/// Journal léger persistant dans ~/Library/Logs/mPIXELS/mpixels.log (rotation automatique > 2 Mo).
+public enum AppLog {
+    private static let queue = DispatchQueue(label: "fr.stephan.mpixels.log")
+
+    public static func write(_ message: String) {
+        let ts = ISO8601DateFormatter().string(from: Date())
+        let line = "[\(ts)] \(message)\n"
+        queue.async {
+            let url = Paths.logFileURL
+            if let attrs = try? FileManager.default.attributesOfItem(atPath: url.path),
+               let sz = attrs[.size] as? Int64, sz > 2_000_000 {
+                try? FileManager.default.removeItem(at: url)
+            }
+            if !FileManager.default.fileExists(atPath: url.path) {
+                try? line.write(to: url, atomically: true, encoding: .utf8)
+            } else if let fh = try? FileHandle(forWritingTo: url) {
+                defer { try? fh.close() }
+                _ = try? fh.seekToEnd()
+                if let data = line.data(using: .utf8) {
+                    try? fh.write(contentsOf: data)
+                }
+            }
+        }
     }
 }

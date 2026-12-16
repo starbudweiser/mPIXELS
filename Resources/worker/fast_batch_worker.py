@@ -45,13 +45,29 @@ def load_z_image_turbo(model_dir: str):
         kwargs["quantize"] = 4
 
     try:
-        return ZImageTurbo(**kwargs)
+        model = ZImageTurbo(**kwargs)
     except Exception:
         # Fallback : quantize explicite si requis par certaines versions de mflux
         if "quantize" in sig.parameters:
             kwargs["quantize"] = 4
-            return ZImageTurbo(**kwargs)
-        raise
+            model = ZImageTurbo(**kwargs)
+        else:
+            raise
+
+    # Filet de sécurité : garantit un chat_template Qwen3 si chat_template.jinja était absent
+    fallback_tpl = (
+        "{%- for message in messages %}"
+        "<|im_start|>{{ message['role'] }}\n{{ message['content'] }}<|im_end|>\n"
+        "{%- endfor %}"
+        "{%- if add_generation_prompt %}<|im_start|>assistant\n{%- endif %}"
+    )
+    toks = getattr(model, "tokenizers", None)
+    if isinstance(toks, dict):
+        for tw in toks.values():
+            inner = getattr(tw, "tokenizer", None)
+            if inner is not None and not getattr(inner, "chat_template", None):
+                inner.chat_template = fallback_tpl
+    return model
 
 
 def main() -> None:

@@ -75,6 +75,7 @@ final class AppState: ObservableObject {
     @Published var waitingPlayTouched: Bool = false
     @Published var waitingFinishedPending: Bool = false
     @Published var statusBanner: String? = nil
+    @Published var statusIsError: Bool = false
     @Published var pendingCloudConfirm: Bool = false
 
     var hasFastDraftEngine: Bool {
@@ -86,7 +87,13 @@ final class AppState: ObservableObject {
             return L.t("fast.badge.hd")
         }
         if activeRunIsFast {
-            return L.t("fast.badge.turbo")
+            if allActiveReferences.isEmpty && hasFastDraftEngine {
+                return L.t("fast.badge.turbo")
+            }
+            if HostAuditor.findFiboModelPath() != nil {
+                return "FIBO 2 Turbo · 4 étapes (512 px)"
+            }
+            return "FLUX 3 · Rapide 512 px"
         }
         switch execMode {
         case .local: return L.t("fast.badge.hd")
@@ -357,7 +364,7 @@ final class AppState: ObservableObject {
             : trimmedPrompt
         let willUseFast = execMode == .local
             && fastMultiVariant
-            && hasFastDraftEngine
+            && (hasFastDraftEngine || auditReport.fluxImagePath != nil)
             && !(mod.supportsCharacterSheet && sheetMode == .production)
             && variantCount > 1
 
@@ -434,7 +441,7 @@ final class AppState: ObservableObject {
                     s.isFinalizingHD = false
                     s.finalizingSourcePath = nil
                     s.waitingFinishedPending = false
-                    s.flashStatus(error.localizedDescription)
+                    s.flashStatus(error.localizedDescription, isError: true)
                 }
             }
         }
@@ -501,7 +508,7 @@ final class AppState: ObservableObject {
                     s.isFinalizingHD = false
                     s.finalizingSourcePath = nil
                     s.waitingFinishedPending = false
-                    s.flashStatus(error.localizedDescription)
+                    s.flashStatus(error.localizedDescription, isError: true)
                 }
             }
         }
@@ -691,11 +698,17 @@ final class AppState: ObservableObject {
         }
     }
 
-    func flashStatus(_ msg: String) {
+    func flashStatus(_ msg: String, isError: Bool = false) {
         statusBanner = msg
+        statusIsError = isError
+        if isError { AppLog.write("UI_ERROR: \(msg)") }
+        let holdNs: UInt64 = isError ? 12_000_000_000 : 4_000_000_000
         Task {
-            try? await Task.sleep(nanoseconds: 4_000_000_000)
-            if statusBanner == msg { statusBanner = nil }
+            try? await Task.sleep(nanoseconds: holdNs)
+            if statusBanner == msg {
+                statusBanner = nil
+                statusIsError = false
+            }
         }
     }
 }

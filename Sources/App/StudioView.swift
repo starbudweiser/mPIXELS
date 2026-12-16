@@ -801,9 +801,14 @@ struct StudioView: View {
                         .frame(maxWidth: .infinity, maxHeight: .infinity)
                 } else {
                     let cols = batch.variants.count <= 2 ? 2 : (batch.variants.count <= 4 ? 2 : 3)
-                    LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 14), count: cols), spacing: 14) {
-                        ForEach(batch.variants) { variant in
-                            variantCard(variant, batch: batch)
+                    let rows = max(1, Int(ceil(Double(batch.variants.count) / Double(cols))))
+                    GeometryReader { geo in
+                        let cardH = max(140, (geo.size.height - CGFloat(rows - 1) * 14) / CGFloat(rows))
+                        LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 14), count: cols), spacing: 14) {
+                            ForEach(batch.variants) { variant in
+                                variantCard(variant, batch: batch)
+                                    .frame(height: cardH)
+                            }
                         }
                     }
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -873,7 +878,7 @@ struct StudioView: View {
                 .padding(10)
             }
             .clipShape(RoundedRectangle(cornerRadius: max(4, p.rCard - 3), style: .continuous))
-            .frame(minHeight: 220, maxHeight: .infinity)
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
 
             HStack {
                 Text("#\(String(variant.seed))")
@@ -1104,8 +1109,9 @@ struct StudioView: View {
                 if let banner = state.statusBanner {
                     Text(banner)
                         .font(.system(size: 12.5, weight: .semibold))
-                        .foregroundColor(p.ok)
+                        .foregroundColor(state.statusIsError ? (p.isDark ? Color(hex: 0xF79D9D) : Color(hex: 0xA62A2A)) : p.ok)
                         .lineLimit(1)
+                        .help(banner)
                 } else if state.currentBatch != nil {
                     Text(L.t("action.chosen", state.selectedVariantId))
                         .font(.system(size: 13, weight: .semibold))
@@ -1126,7 +1132,8 @@ struct StudioView: View {
             .layoutPriority(1)
 
             if let batch = state.currentBatch,
-               let v = batch.variants.first(where: { $0.id == state.selectedVariantId }) {
+               let v = batch.variants.first(where: { $0.id == state.selectedVariantId }),
+               v.isFastDraft != true {
                 HStack(spacing: 3) {
                     ForEach(v.paletteHex.prefix(8), id: \.self) { hex in
                         RoundedRectangle(cornerRadius: 3)
