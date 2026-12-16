@@ -1,0 +1,51 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><title>mPIXELS · Bibliothèque et Laboratoire</title>
+<style>
+:root{--bg:#131316;--card:#1c1c1f;--sub:#232327;--ctl:#2c2c31;--tx:#ececee;--mu:#a2a2aa;--ac:#e8a257;--on:#221607;--r:8px}
+.sable{--bg:#ece3d0;--card:#f7f1e3;--sub:#efe6d3;--ctl:#e1d6bd;--tx:#2b2619;--mu:#6b624d;--ac:#d98c3c}
+body{margin:0;background:var(--bg);color:var(--tx);font:13px -apple-system,system-ui;padding:14px}
+nav{display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap}
+button{font:inherit;border:0;border-radius:var(--r);background:var(--ctl);color:var(--tx);padding:7px 12px;cursor:pointer}
+button.on,button.go{background:var(--ac);color:var(--on);font-weight:600}
+.win{display:none;background:var(--card);border-radius:14px;padding:14px;max-width:1100px}.win.on{display:flex;gap:14px}
+.col{width:290px;flex:none;background:var(--sub);border-radius:12px;padding:12px}.main{flex:1;min-width:0}
+h4{margin:12px 0 7px;font-size:13px}h4:first-child{margin-top:0}
+.row{display:flex;gap:6px;flex-wrap:wrap}.eq>button{flex:1}
+.box{background:var(--bg);border-radius:var(--r);padding:9px;color:var(--mu);min-height:52px;line-height:1.45}
+.li{display:block;width:100%;text-align:left;margin-bottom:4px;background:var(--bg)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:12px}
+.t{background:var(--sub);border-radius:12px;overflow:hidden;cursor:pointer}.t:hover,.t.on{background:var(--ctl)}
+.t .im{height:120px;background:center/cover}.t b,.t span{display:block;padding:0 9px}.t b{margin-top:7px}.t span{color:var(--mu);font-size:11.5px;padding-bottom:9px}
+.drop{flex:1;background:var(--sub);border-radius:12px;padding:10px;text-align:center}.drop img{width:100%;height:230px;object-fit:contain;border-radius:var(--r)}
+.note{color:var(--mu);font-size:12px;margin-top:8px}.end{justify-content:flex-end;margin-top:12px}
+</style>
+<nav><button class="on" data-w="a">1 · Galerie de prompts</button><button data-w="b">2 · Liste dans la colonne</button><button data-w="c">3 · Imiter une création</button><button data-w="d">4 · Laboratoire</button><button id="th">Clair / sombre</button></nav>
+
+<section class="win on" id="a"><div class="main">
+<div class="row"><button class="on">Comics US moderne</button><button>Pixel Art</button><button>Ligne claire</button><button>Vecteur</button><button>Isométrique</button><button>Peinture</button></div>
+<div class="row eq" style="margin-top:6px"><button class="on">Portrait</button><button>Personnage</button><button>Décor</button><button>Objet</button></div>
+<div class="row" style="margin-top:6px"><button class="on">Tous</button><button>Avec ma photo</button><button>Sans image</button></div>
+<div class="grid" id="g"></div>
+<div class="row end"><span class="note" style="margin:0 auto 0 0">Un clic remplit la consigne. Elle reste modifiable.</span><button>Fermer</button><button class="go">Utiliser ce prompt</button></div>
+</div></section>
+
+<section class="win" id="b"><div class="col"><h4>Décrivez votre idée</h4><div class="box">Portrait de trois-quarts, héros de nuit sous la pluie, néons rouges en contre-jour…</div>
+<h4>Idées prêtes · Portrait</h4><button class="li on">Héros sous la pluie</button><button class="li">Couverture de numéro 1</button><button class="li">Détective noir et blanc</button><button class="li">Éclair de pouvoir</button><button class="li">Au hasard</button><button class="li" style="color:var(--ac)">Voir la galerie (12)</button></div><div class="main note">La liste suit le style et le type d'asset choisis.</div></section>
+
+<section class="win" id="c"><div class="main"><h4>Imiter une de mes créations</h4><div class="note">La nouvelle image reprendra le cadrage, les couleurs et la lumière de la création choisie.</div>
+<div class="grid" id="h"></div><div class="row end"><button>Aucune</button><button class="go">Imiter</button></div></div></section>
+
+<section class="win" id="d"><div class="main"><h4>Laboratoire : apprendre un style</h4>
+<div class="row" style="flex-wrap:nowrap"><div class="drop"><b>Mon image</b><img src="local/sujet.jpg"></div><div class="drop"><b>Exemples du style (1 à 4)</b><img src="local/style.jpg"></div><div class="drop"><b>Résultat (essai réel)</b><img src="local/transfert_flux.jpg"></div></div>
+<h4>Ce que l'appli a compris du style (modifiable)</h4><div class="box">Aquarelle et gouache d'affiche des années 1910, coups de pinceau visibles, ombres saturées, fond papier blanc.</div>
+<div class="row end"><button>Relire les exemples</button><button>Essayer</button><button class="go">Enregistrer comme style</button></div>
+<div class="note">Le style enregistré rejoint la liste des modules de rendu, avec ses propres prompts prêts à l'emploi.</div></div></section>
+<script>
+const P=[["Héros sous la pluie","néons, contre-jour rouge"],["Couverture n° 1","contre-plongée, titre libre"],["Détective","noir et blanc, stores"],["Éclair de pouvoir","yeux lumineux"],["Vieux mentor","cicatrices, lumière dure"],["Pilote","casque, reflets"],["Vilain élégant","ombre à mi-visage"],["Fin d'épisode","regard caméra"]];
+const I=["samples/hd_a.png","samples/hd_b.png","samples/hd_c.png","samples/hd_d.png"];
+const tile=(t,s,i)=>`<div class="t"><div class="im" style="background-image:url(${I[i%4]})"></div><b>${t}</b><span>${s}</span></div>`;
+g.innerHTML=P.map((p,i)=>tile(p[0],p[1],i)).join('');h.innerHTML=["Portrait · 3/4","Portrait · dynamique","Personnage · 3/4","Portrait · face"].map((t,i)=>tile(t,"aujourd'hui",i)).join('');
+document.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-w],.win').forEach(e=>e.classList.remove('on'));b.classList.add('on');document.getElementById(b.dataset.w).classList.add('on')});
+th.onclick=()=>document.documentElement.classList.toggle('sable');
+document.querySelectorAll('.t').forEach(t=>t.onclick=()=>{t.parentNode.querySelectorAll('.t').forEach(x=>x.classList.remove('on'));t.classList.add('on')});
+if(location.hash)document.querySelector(`[data-w="${location.hash.slice(1)}"]`)?.click();
+</script></html>
