@@ -142,6 +142,8 @@ struct StudioView: View {
     @State private var newRecipeName: String = ""
     @State private var showSaveRecipeAlert: Bool = false
     @State private var isDroppingRef: Bool = CommandLine.arguments.contains("--drop-preview")
+    @State private var panOffset: CGSize = .zero
+    @State private var lastPanOffset: CGSize = .zero
 
     var body: some View {
         HStack(spacing: 14) {
@@ -543,6 +545,9 @@ struct StudioView: View {
                             Text(L.t("adv.custom_size")).font(.system(size: 11.5)).foregroundColor(p.textMuted)
                             Spacer()
                             TextField("L", text: $state.customWidth)
+                                .onChange(of: state.customWidth, initial: true) { _, value in
+                                    if let n = Int(value), n > GenerationEngine.maxOutputEdge { state.customWidth = String(GenerationEngine.maxOutputEdge) }
+                                }
                                 .textFieldStyle(.plain)
                                 .font(.system(size: 12, weight: .semibold).monospacedDigit())
                                 .foregroundColor(p.accentText)
@@ -551,6 +556,9 @@ struct StudioView: View {
                                 .background(RoundedRectangle(cornerRadius: p.rSmall).fill(p.fieldBg))
                             Text("×").font(.system(size: 11)).foregroundColor(p.textMuted)
                             TextField("H", text: $state.customHeight)
+                                .onChange(of: state.customHeight, initial: true) { _, value in
+                                    if let n = Int(value), n > GenerationEngine.maxOutputEdge { state.customHeight = String(GenerationEngine.maxOutputEdge) }
+                                }
                                 .textFieldStyle(.plain)
                                 .font(.system(size: 12, weight: .semibold).monospacedDigit())
                                 .foregroundColor(p.accentText)
@@ -611,6 +619,8 @@ struct StudioView: View {
                         .buttonStyle(.plain)
                         .menuIndicator(.hidden)
                         .fixedSize()
+                        .disabled(state.isGenerating)
+                        .opacity(state.isGenerating ? 0.5 : 1)
                     }
 
                     let canGenerate = !state.isGenerating && (!state.promptText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty || !state.allActiveReferences.isEmpty)
@@ -620,7 +630,9 @@ struct StudioView: View {
                         HStack(spacing: 8) {
                             if state.isGenerating {
                                 ProgressView().controlSize(.small)
-                                Text(L.t("gen.running", state.progressCurrent, state.progressTotal))
+                                Text(state.isFinalizingHD ? L.t("wait.finalizing_hd") : L.t("gen.running", max(1, state.progressCurrent), max(1, state.progressTotal)))
+                                    .lineLimit(1)
+                                    .minimumScaleFactor(0.85)
                             } else if state.activeModule.supportsCharacterSheet && state.sheetMode == .production {
                                 Text(L.t("sheet.gen_prod"))
                             } else {
@@ -732,6 +744,9 @@ struct StudioView: View {
                 // Aperçu sur décor du projet
                 Button {
                     state.showOnDecor.toggle()
+                    if state.background == .chromaGreen {
+                        state.applyLiveFilter(state.activeFilterId)
+                    }
                 } label: {
                     Text(L.t("board.on_decor"))
                         .font(.system(size: 11.5, weight: state.showOnDecor ? .semibold : .medium))
@@ -765,6 +780,7 @@ struct StudioView: View {
                         let isOn = state.zoomFactor == z
                         Button {
                             state.zoomFactor = z
+                            if z == 1 { panOffset = .zero; lastPanOffset = .zero }
                         } label: {
                             Text(z == 1 ? L.t("board.fit") : "×\(z)")
                                 .font(.system(size: 11.5, weight: isOn ? .semibold : .medium).monospacedDigit())
@@ -789,9 +805,11 @@ struct StudioView: View {
                     .fill(p.card)
                     .overlay(RoundedRectangle(cornerRadius: p.rCard, style: .continuous).strokeBorder(p.sep, lineWidth: 0.5))
             )
+            .disabled(state.isGenerating)
+            .opacity(state.isGenerating ? 0.52 : 1)
 
             // Planche de propositions (Attente Particules 3D / Casse-Pixels / Progression, ou Grille 2x2 / Vue unique)
-            if state.isGenerating || state.waitingFinishedPending || CommandLine.arguments.contains("--waiting-preview") || CommandLine.arguments.contains("--waiting-preview-particles") || CommandLine.arguments.contains("--waiting-preview-game") {
+            if state.isGenerating || state.waitingFinishedPending || CommandLine.arguments.contains("--waiting-preview") || CommandLine.arguments.contains("--waiting-preview-particles") || CommandLine.arguments.contains("--waiting-preview-game") || CommandLine.arguments.contains("--waiting-preview-live") {
                 WaitingArcadeView(state: state, p: p)
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
             } else if let batch = state.currentBatch, !batch.variants.isEmpty {
@@ -845,11 +863,11 @@ struct StudioView: View {
                         .aspectRatio(contentMode: .fit)
                         .scaleEffect(CGFloat(state.zoomFactor))
                         .padding(10)
-                        .id("\(variant.id)-\(state.previewTick)-\(state.activeFilterId)-\(state.background.rawValue)")
+                        .id("\(variant.id)-\(state.previewTick)-\(state.activeFilterId)-\(state.background.rawValue)-\(state.showOnDecor)")
                 }
 
                 if state.showGrid {
-                    OverlayGridView(style: state.activeModule.manifest.previewOverlay)
+                    OverlayGridView(style: state.activeModule.manifest.previewOverlay, isDark: p.isDark)
                 }
 
                 // Pastille nom + badge Choisie
@@ -949,12 +967,13 @@ struct StudioView: View {
                         .resizable()
                         .aspectRatio(contentMode: .fit)
                         .scaleEffect(CGFloat(state.zoomFactor))
+                        .offset(state.zoomFactor > 1 ? panOffset : .zero)
                         .padding(14)
-                        .id("single-\(variant.id)-\(state.previewTick)-\(state.activeFilterId)-\(state.background.rawValue)")
+                        .id("single-\(variant.id)-\(state.previewTick)-\(state.activeFilterId)-\(state.background.rawValue)-\(state.showOnDecor)")
                 }
 
                 if state.showGrid {
-                    OverlayGridView(style: state.activeModule.manifest.previewOverlay)
+                    OverlayGridView(style: state.activeModule.manifest.previewOverlay, isDark: p.isDark)
                 }
 
                 // En-tête : Proposition + Choisie
@@ -1015,8 +1034,27 @@ struct StudioView: View {
             .clipShape(RoundedRectangle(cornerRadius: max(4, p.rCard - 3), style: .continuous))
             .frame(maxWidth: .infinity, maxHeight: .infinity)
             .contentShape(Rectangle())
+            .gesture(
+                DragGesture(minimumDistance: 3)
+                    .onChanged { val in
+                        guard state.zoomFactor > 1 else { return }
+                        panOffset = CGSize(
+                            width: lastPanOffset.width + val.translation.width,
+                            height: lastPanOffset.height + val.translation.height
+                        )
+                    }
+                    .onEnded { _ in
+                        lastPanOffset = panOffset
+                    }
+            )
             .onTapGesture(count: 2) {
-                if batch.variants.count > 1 { state.singleViewMode = false }
+                if state.zoomFactor > 1 {
+                    state.zoomFactor = 1
+                    panOffset = .zero
+                    lastPanOffset = .zero
+                } else if batch.variants.count > 1 {
+                    state.singleViewMode = false
+                }
             }
 
             // Bande de sélection rapide A / B / C / D + métadonnées
@@ -1104,9 +1142,15 @@ struct StudioView: View {
     }
 
     private var bottomActionBar: some View {
-        HStack(spacing: 10) {
+        let actionsDisabled = state.currentBatch == nil || state.isGenerating
+        return HStack(spacing: 10) {
             VStack(alignment: .leading, spacing: 2) {
-                if let banner = state.statusBanner {
+                if state.isGenerating {
+                    Text(state.isFinalizingHD ? L.t("wait.finalizing_hd") : L.t("gen.running", max(1, state.progressCurrent), max(1, state.progressTotal)))
+                        .font(.system(size: 13, weight: .semibold))
+                        .foregroundColor(p.accentText)
+                        .lineLimit(1)
+                } else if let banner = state.statusBanner {
                     Text(banner)
                         .font(.system(size: 12.5, weight: .semibold))
                         .foregroundColor(state.statusIsError ? (p.isDark ? Color(hex: 0xF79D9D) : Color(hex: 0xA62A2A)) : p.ok)
@@ -1131,7 +1175,8 @@ struct StudioView: View {
             }
             .layoutPriority(1)
 
-            if let batch = state.currentBatch,
+            if !state.isGenerating,
+               let batch = state.currentBatch,
                let v = batch.variants.first(where: { $0.id == state.selectedVariantId }),
                v.isFastDraft != true {
                 HStack(spacing: 3) {
@@ -1177,7 +1222,8 @@ struct StudioView: View {
             .buttonStyle(.plain)
             .menuIndicator(.hidden)
             .fixedSize()
-            .disabled(state.currentBatch == nil)
+            .disabled(actionsDisabled)
+            .opacity(actionsDisabled ? 0.42 : 1)
 
             if state.activeModule.supportsCharacterSheet {
                 Button {
@@ -1191,7 +1237,8 @@ struct StudioView: View {
                 }
                 .buttonStyle(.plain)
                 .help(L.t("sheet.pin_bible"))
-                .disabled(state.currentBatch == nil)
+                .disabled(actionsDisabled)
+                .opacity(actionsDisabled ? 0.42 : 1)
             }
 
             if !state.activeModule.supportsCharacterSheet || state.sheetMode == .fast {
@@ -1211,7 +1258,8 @@ struct StudioView: View {
                 }
                 .buttonStyle(.plain)
                 .fixedSize()
-                .disabled(state.currentBatch == nil || state.isGenerating)
+                .disabled(actionsDisabled)
+                .opacity(actionsDisabled ? 0.42 : 1)
             }
 
             if state.activeModule.supportsPDF {
@@ -1231,6 +1279,8 @@ struct StudioView: View {
                     }
                     .buttonStyle(.plain)
                     .fixedSize()
+                    .disabled(actionsDisabled)
+                    .opacity(actionsDisabled ? 0.42 : 1)
                 }
 
                 Button {
@@ -1246,7 +1296,8 @@ struct StudioView: View {
                 }
                 .buttonStyle(.plain)
                 .fixedSize()
-                .disabled(state.currentBatch == nil)
+                .disabled(actionsDisabled)
+                .opacity(actionsDisabled ? 0.42 : 1)
             }
 
             if state.activeModule.supportsSVG {
@@ -1263,7 +1314,8 @@ struct StudioView: View {
                 }
                 .buttonStyle(.plain)
                 .fixedSize()
-                .disabled(state.currentBatch == nil)
+                .disabled(actionsDisabled)
+                .opacity(actionsDisabled ? 0.42 : 1)
             }
 
             if let b = state.currentBatch,
@@ -1286,6 +1338,7 @@ struct StudioView: View {
                 .buttonStyle(.plain)
                 .fixedSize()
                 .disabled(state.isGenerating)
+                .opacity(state.isGenerating ? 0.42 : 1)
             }
 
             let selectedIsDraft = state.currentBatch?.variants.first(where: { $0.id == state.selectedVariantId })?.isFastDraft == true
@@ -1302,7 +1355,8 @@ struct StudioView: View {
             }
             .buttonStyle(.plain)
             .fixedSize()
-            .disabled(state.currentBatch == nil)
+            .disabled(actionsDisabled)
+            .opacity(actionsDisabled ? 0.42 : 1)
         }
         .padding(.horizontal, 16)
         .frame(height: 56)
@@ -1474,6 +1528,7 @@ struct CheckerboardView: View {
 
 struct OverlayGridView: View {
     let style: String
+    let isDark: Bool
     var body: some View {
         Canvas { ctx, size in
             var path = Path()
@@ -1499,8 +1554,8 @@ struct OverlayGridView: View {
                     path.move(to: CGPoint(x: x, y: 0))
                     path.addLine(to: CGPoint(x: x, y: size.height))
                 }
-            } else {
-                let step: CGFloat = 12
+            } else if style == "pixel-grid" {
+                let step: CGFloat = 16
                 var x: CGFloat = 0
                 while x < size.width {
                     path.move(to: CGPoint(x: x, y: 0))
@@ -1513,8 +1568,23 @@ struct OverlayGridView: View {
                     path.addLine(to: CGPoint(x: size.width, y: y))
                     y += step
                 }
+            } else {
+                // Règle des tiers + axe central pour Comics, Ligne claire, Peinture matte
+                for f in [1.0 / 3.0, 2.0 / 3.0] as [CGFloat] {
+                    path.move(to: CGPoint(x: size.width * f, y: 0))
+                    path.addLine(to: CGPoint(x: size.width * f, y: size.height))
+                    path.move(to: CGPoint(x: 0, y: size.height * f))
+                    path.addLine(to: CGPoint(x: size.width, y: size.height * f))
+                }
+                let cx = size.width * 0.5
+                let cy = size.height * 0.5
+                path.move(to: CGPoint(x: cx - 10, y: cy))
+                path.addLine(to: CGPoint(x: cx + 10, y: cy))
+                path.move(to: CGPoint(x: cx, y: cy - 10))
+                path.addLine(to: CGPoint(x: cx, y: cy + 10))
             }
-            ctx.stroke(path, with: .color(Color.white.opacity(0.14)), lineWidth: 0.75)
+            let strokeColor = isDark ? Color.white.opacity(0.22) : Color.black.opacity(0.22)
+            ctx.stroke(path, with: .color(strokeColor), lineWidth: 0.85)
         }
         .allowsHitTesting(false)
     }

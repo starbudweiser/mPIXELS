@@ -266,7 +266,7 @@
   "fast.pref.title": "Mode rapide pour les choix multiples",
   "fast.pref.sub_ready": "Z-Image-Turbo MLX 4-bit prêt · choix en quelques secondes, puis Finaliser en HD avec FLUX.",
   "fast.pref.sub_missing": "Installez Z-Image-Turbo ci-dessous pour accélérer les planches multi-choix (sinon FLUX est utilisé).",
-  "gen.sub.local_fast": "Mode rapide Z-Image Turbo · finalisation HD FLUX à la demande",
+  "gen.sub.local_fast": "Aperçus rapides 512 px · Finalisation HD",
   "models.root.title": "Dossier d'installation des modèles",
   "models.root.badge.detected": "Détecté auto",
   "models.root.badge.custom": "Personnalisé",
@@ -286,5 +286,6 @@
   "models.uninstall.done": "Modèle « %@ » désinstallé",
   "models.status.complete": "Complet",
   "models.status.incomplete": "Incomplet",
-  "models.resume": "Reprendre"
+  "models.resume": "Reprendre",
+  "wait.holo.subject": "SUJET RÉFÉRENCE"
 }

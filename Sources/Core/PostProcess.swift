@@ -15,7 +15,8 @@ public enum PostProcess {
         width: Int = 0,
         height: Int = 0,
         background: OutputBackground = .transparent,
-        format: String = "png-rgba"
+        format: String = "png-rgba",
+        keepOpaqueBackdrop: Bool = false
     ) throws {
         let py = try workerPython()
         let opsArray = operations.map { $0.toJSONObject() }
@@ -32,10 +33,10 @@ public enum PostProcess {
             "--ops", opsStr,
             "--width", String(width),
             "--height", String(height),
-            "--bg", background.rawValue,
+            "--bg", keepOpaqueBackdrop ? "none" : background.rawValue,
             "--format", format
         ]
-        if background == .transparent, let biref = HostAuditor.findBiRefNetModelPath() {
+        if !keepOpaqueBackdrop, background == .transparent, let biref = HostAuditor.findBiRefNetModelPath() {
             args.append(contentsOf: ["--birefnet", biref])
         }
         p.arguments = args

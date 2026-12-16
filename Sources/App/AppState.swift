@@ -133,6 +133,8 @@ final class AppState: ObservableObject {
             self.activeFilterId = first.activeFilterId
             self.customWidth = String(first.width)
             self.customHeight = String(first.height)
+            let maxDim = max(first.width, first.height)
+            if [512, 1024, 2048].contains(maxDim) { self.baseResolution = maxDim }
         } else {
             syncCustomDimensions()
         }
@@ -459,6 +461,10 @@ final class AppState: ObservableObject {
         let prov = cloudProvider
         let cli = externalCLICommand
         let projId = activeProjectId
+        let desiredW = min(max(Int(customWidth) ?? batch.width, 256), GenerationEngine.maxOutputEdge)
+        let desiredH = min(max(Int(customHeight) ?? batch.height, 256), GenerationEngine.maxOutputEdge)
+        let curSheetStyle = sheetStyle
+        let curOverlayMod = styleOverlayModuleId.flatMap { oid in modules.first(where: { $0.id == oid }) }
 
         isGenerating = true
         isFinalizingHD = true
@@ -481,8 +487,14 @@ final class AppState: ObservableObject {
                     activeFilterOps: filterOps,
                     execMode: mode,
                     cloudProvider: prov,
-                    externalCLI: cli
+                    externalCLI: cli,
+                    targetWidth: desiredW,
+                    targetHeight: desiredH,
+                    sheetStyle: curSheetStyle,
+                    styleOverlayModule: curOverlayMod
                 )
+                batch.width = desiredW
+                batch.height = desiredH
                 batch.variants[idx] = upgraded
                 try? ProjectStore.shared.saveBatch(batch, projectId: projId)
                 await MainActor.run {
@@ -525,17 +537,20 @@ final class AppState: ObservableObject {
         selectedVariantId = batch.selectedVariantId
         customWidth = String(batch.width)
         customHeight = String(batch.height)
+        let maxDim = max(batch.width, batch.height)
+        if [512, 1024, 2048].contains(maxDim) { baseResolution = maxDim }
         screen = .studio
     }
 
-    /// Applique instantanément un filtre non destructif (ou changement de fond) sur les Masters HD du lot courant.
+    /// Applique instantanément un filtre non destructif (ou changement de fond / aperçu sur décor) sur les Masters HD du lot courant.
     func applyLiveFilter(_ filterId: String) {
         activeFilterId = filterId
         guard var batch = currentBatch,
               let mod = modules.first(where: { $0.id == batch.moduleId }) else { return }
         let ops = mod.manifest.filters.first(where: { $0.id == filterId })?.operations ?? []
         let keepBackdrop = batch.assetType == .decor || (mod.supportsCharacterSheet && background != .chromaGreen)
-        let bg = keepBackdrop ? OutputBackground.chromaGreen : background
+        let wantsTransparentForDecor = showOnDecor && !keepBackdrop
+        let effectivePreviewBG: OutputBackground = keepBackdrop ? .chromaGreen : (wantsTransparentForDecor ? .transparent : background)
         batch.activeFilterId = filterId
         batch.background = background
 
@@ -549,15 +564,16 @@ final class AppState: ObservableObject {
             await withTaskGroup(of: Void.self) { group in
                 for v in batch.variants {
                     group.addTask {
-                        let src = (!keepBackdrop && bg == .transparent) ? v.alphaPath : v.masterPath
+                        let src = (!keepBackdrop && effectivePreviewBG == .transparent) ? v.alphaPath : v.masterPath
                         try? PostProcess.apply(
                             sourcePath: src,
                             outputPath: v.previewPath,
                             operations: ops,
                             width: pw,
                             height: ph,
-                            background: keepBackdrop ? .transparent : bg,
-                            format: (!keepBackdrop && bg == .chromaGreen) ? "png-chroma-green" : "png-rgba"
+                            background: keepBackdrop ? .transparent : effectivePreviewBG,
+                            format: (!keepBackdrop && effectivePreviewBG == .chromaGreen) ? "png-chroma-green" : "png-rgba",
+                            keepOpaqueBackdrop: keepBackdrop
                         )
                     }
                 }
@@ -669,14 +685,24 @@ final class AppState: ObservableObject {
         panel.nameFieldStringValue = "\(mod.id)_\(batch.assetType.rawValue)_\(v.id.lowercased()).\(ext)"
         if panel.runModal() == .OK, let dest = panel.url {
             let ops = mod.manifest.filters.first(where: { $0.id == activeFilterId })?.operations ?? []
-            let bg = batch.assetType == .decor ? OutputBackground.chromaGreen : background
-            let fmt = asSVG ? "svg" : (bg == .chromaGreen ? "png-chroma-green" : "png-rgba")
-            let src = (bg == .transparent && batch.assetType != .decor) ? v.alphaPath : v.masterPath
+            let keepBackdrop = batch.assetType == .decor || (mod.supportsCharacterSheet && background != .chromaGreen)
+            let bg = keepBackdrop ? OutputBackground.chromaGreen : background
+            let fmt = asSVG ? "svg" : ((!keepBackdrop && bg == .chromaGreen) ? "png-chroma-green" : "png-rgba")
+            let src = (!keepBackdrop && bg == .transparent) ? v.alphaPath : v.masterPath
             do {
-                try PostProcess.apply(sourcePath: src, outputPath: dest.path, operations: ops, width: batch.width, height: batch.height, background: bg, format: fmt)
+                try PostProcess.apply(
+                    sourcePath: src,
+                    outputPath: dest.path,
+                    operations: ops,
+                    width: batch.width,
+                    height: batch.height,
+                    background: bg,
+                    format: fmt,
+                    keepOpaqueBackdrop: keepBackdrop
+                )
                 flashStatus(L.t("action.exported", dest.lastPathComponent))
             } catch {
-                flashStatus(error.localizedDescription)
+                flashStatus(error.localizedDescription, isError: true)
             }
         }
     }

@@ -21,7 +21,8 @@ def round16(v: int) -> int:
 def main() -> None:
     ap = argparse.ArgumentParser(description="mPIXELS fast multi-variant reference generator (FIBO 2.0 Edit Turbo MLX 4-bit)")
     ap.add_argument("--model-dir", required=True)
-    ap.add_argument("--prompt", required=True)
+    ap.add_argument("--prompt", default="")
+    ap.add_argument("--prompts-json", default="", help="Fichier JSON contenant une liste de prompts distincts (un par variante)")
     ap.add_argument("--width", type=int, default=512)
     ap.add_argument("--height", type=int, default=512)
     ap.add_argument("--steps", type=int, default=4)
@@ -52,10 +53,24 @@ def main() -> None:
     ref_paths = [os.path.abspath(p) for p in args.image if p and os.path.isfile(p)][:4]
     ref_images = [Image.open(p).convert("RGB") for p in ref_paths]
 
-    prompt = args.prompt.strip()
-    if ref_images and "<image_1>" not in prompt:
-        tags = " and ".join(f"<image_{k}>" for k in range(1, len(ref_images) + 1))
-        prompt = f"Stylized reinterpretation of {tags}: {prompt}"
+    raw_prompts = []
+    if args.prompts_json and os.path.isfile(args.prompts_json):
+        with open(args.prompts_json, "r", encoding="utf-8") as f:
+            loaded = json.load(f)
+            if isinstance(loaded, list):
+                raw_prompts = [str(x).strip() for x in loaded]
+    if len(raw_prompts) != len(letters):
+        base_p = args.prompt.strip()
+        if not base_p:
+            sys.exit("Prompt manquant")
+        raw_prompts = [base_p] * len(letters)
+
+    prompts = []
+    for p_txt in raw_prompts:
+        if ref_images and "<image_1>" not in p_txt:
+            tags = " and ".join(f"<image_{k}>" for k in range(1, len(ref_images) + 1))
+            p_txt = f"Completely redraw and transform {tags}: {p_txt}"
+        prompts.append(p_txt)
 
     sys.path.insert(0, model_dir)
     import mlx.core as mx
@@ -65,12 +80,20 @@ def main() -> None:
     dtype = mx.bfloat16
     t_stage1 = time.perf_counter()
 
-    # Stage 1 : encodage multimodal du prompt + références UNE SEULE FOIS pour tout le lot
+    # Stage 1 : encodage multimodal de chaque prompt de variante en UN SEUL chargement de Q4TextEncoder
     te = Q4TextEncoder(os.path.join(model_dir, "text_encoder"), dtype=dtype)
+    conds = []
     context_latents = None
     if ref_images:
-        cond = te.encode(prompt, images=ref_images)
-        mx.eval(cond)
+        unique_cache = {}
+        for p_txt in prompts:
+            if p_txt in unique_cache:
+                conds.append(unique_cache[p_txt])
+            else:
+                c = te.encode(p_txt, images=ref_images)
+                mx.eval(c)
+                unique_cache[p_txt] = c
+                conds.append(c)
         del te
         gc.collect()
         mx.clear_cache()
@@ -83,8 +106,15 @@ def main() -> None:
         gc.collect()
         mx.clear_cache()
     else:
-        cond = te.encode(generation_prompt(prompt))
-        mx.eval(cond)
+        unique_cache = {}
+        for p_txt in prompts:
+            if p_txt in unique_cache:
+                conds.append(unique_cache[p_txt])
+            else:
+                c = te.encode(generation_prompt(p_txt))
+                mx.eval(c)
+                unique_cache[p_txt] = c
+                conds.append(c)
         del te
         gc.collect()
         mx.clear_cache()
@@ -95,7 +125,7 @@ def main() -> None:
     sigmas = sigmas_for(args.steps, width, height)
     print(json.dumps({"loaded": True, "elapsed": round(time.perf_counter() - t_stage1, 2)}), flush=True)
 
-    for idx, (letter, seed) in enumerate(zip(letters, seeds)):
+    for idx, (letter, seed, cond) in enumerate(zip(letters, seeds, conds)):
         t0 = time.perf_counter()
         latents = seed_noise((1, tr.in_channels, height // 8, width // 8), seed).astype(mx.float32)
         for s, s_next in zip(sigmas[:-1], sigmas[1:]):
@@ -119,7 +149,7 @@ def main() -> None:
             "elapsed": dt,
         }), flush=True)
 
-    del tr, vae, cond, context_latents
+    del tr, vae, conds, context_latents
     gc.collect()
     mx.clear_cache()
 

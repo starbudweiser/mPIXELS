@@ -73,7 +73,8 @@ def load_z_image_turbo(model_dir: str):
 def main() -> None:
     ap = argparse.ArgumentParser(description="mPIXELS fast multi-variant batch generator (Z-Image-Turbo MLX 4-bit)")
     ap.add_argument("--model-dir", required=True)
-    ap.add_argument("--prompt", required=True)
+    ap.add_argument("--prompt", default="")
+    ap.add_argument("--prompts-json", default="", help="Liste JSON de prompts distincts par variante")
     ap.add_argument("--width", type=int, default=640)
     ap.add_argument("--height", type=int, default=640)
     ap.add_argument("--steps", type=int, default=4)
@@ -94,6 +95,17 @@ def main() -> None:
     if len(seeds) != len(letters) or not seeds:
         sys.exit("Liste de graines / lettres invalide")
 
+    prompts = []
+    if args.prompts_json and os.path.isfile(args.prompts_json):
+        with open(args.prompts_json, "r", encoding="utf-8") as f:
+            loaded = json.load(f)
+            if isinstance(loaded, list):
+                prompts = [str(x).strip() for x in loaded]
+    if len(prompts) != len(letters):
+        if not args.prompt.strip():
+            sys.exit("Prompt manquant")
+        prompts = [args.prompt.strip()] * len(letters)
+
     width = round16(args.width)
     height = round16(args.height)
     os.makedirs(args.out_dir, exist_ok=True)
@@ -105,12 +117,12 @@ def main() -> None:
     gen_sig = inspect.signature(model.generate_image)
     ref_path = os.path.abspath(args.image) if args.image and os.path.isfile(args.image) else None
 
-    for idx, (letter, seed) in enumerate(zip(letters, seeds)):
+    for idx, (letter, seed, var_prompt) in enumerate(zip(letters, seeds, prompts)):
         t0 = time.perf_counter()
         out_path = os.path.join(args.out_dir, f"v{letter}_master.png")
         call_kwargs = {
             "seed": seed,
-            "prompt": args.prompt,
+            "prompt": var_prompt,
             "num_inference_steps": args.steps,
             "width": width,
             "height": height,

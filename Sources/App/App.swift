@@ -108,11 +108,17 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         if args.contains("--settings-engines") {
             AppState.shared.showSettingsSheet = true
         }
-        if args.contains("--waiting-preview") || args.contains("--waiting-preview-particles") || args.contains("--waiting-preview-game") {
+        if args.contains("--waiting-preview") || args.contains("--waiting-preview-particles") || args.contains("--waiting-preview-game") || args.contains("--waiting-preview-live") {
             AppState.shared.isGenerating = true
-            AppState.shared.activeRunIsFast = true
-            AppState.shared.progressCurrent = 2
-            AppState.shared.progressTotal = 4
+            let finalizing = args.contains("--waiting-finalizing")
+            AppState.shared.isFinalizingHD = finalizing
+            AppState.shared.activeRunIsFast = !finalizing
+            AppState.shared.progressCurrent = finalizing ? 1 : 2
+            AppState.shared.progressTotal = finalizing ? 1 : 4
+            if finalizing, let refIdx = args.firstIndex(of: "--waiting-ref"), refIdx + 1 < args.count {
+                AppState.shared.finalizingSourcePath = args[refIdx + 1]
+                AppState.shared.selectedVariantId = "B"
+            }
             AppState.shared.generationStartedAt = Date().addingTimeInterval(-9)
         }
     }

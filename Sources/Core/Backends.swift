@@ -71,6 +71,9 @@ public struct GenerationRequest {
 }
 
 public enum GenerationEngine {
+    /// Plus grand côté autorisé en sortie (pas de 4096 pour l'instant).
+    public static let maxOutputEdge = 2048
+
     /// Catalogue de modèles locaux curatés téléchargeables si l'utilisateur n'a pas encore d'outil local.
     public struct CuratedLocalModel: Identifiable, Codable {
         public var id: String
@@ -544,8 +547,8 @@ public enum GenerationEngine {
             decorRatio: request.decorRatio,
             isCharacterSheet: request.module.supportsCharacterSheet
         )
-        let targetW = min(max(request.customWidth ?? dims.0, 256), 4096)
-        let targetH = min(max(request.customHeight ?? dims.1, 256), 4096)
+        let targetW = min(max(request.customWidth ?? dims.0, 256), maxOutputEdge)
+        let targetH = min(max(request.customHeight ?? dims.1, 256), maxOutputEdge)
 
         var allRefs = request.references.filter { FileManager.default.fileExists(atPath: $0) }
         if let like = request.likeAssetPath, FileManager.default.fileExists(atPath: like), !allRefs.contains(like) {
@@ -565,19 +568,30 @@ public enum GenerationEngine {
             )
         }
 
-        let fullPrompt = ModuleRegistry.shared.composePrompt(
-            module: request.module,
-            assetType: request.assetType,
-            userPrompt: request.prompt,
-            background: request.background,
-            decorRatio: request.decorRatio,
-            hasLikeAsset: request.likeAssetPath != nil,
-            referenceCount: allRefs.count,
-            sheetStyle: request.sheetStyle,
-            styleOverlayModule: request.styleOverlayModule
-        )
-
         let letters = ["A", "B", "C", "D", "E", "F", "G", "H"]
+        let activeLetters = Array(letters.prefix(request.variantCount))
+
+        // Un prompt artistiquement nuancé par proposition (A, B, C, D...) pour un vrai choix visuel + rotation 3/4 explicite
+        let variantPrompts: [String] = (0..<request.variantCount).map { idx in
+            ModuleRegistry.shared.composePrompt(
+                module: request.module,
+                assetType: request.assetType,
+                userPrompt: request.prompt,
+                background: request.background,
+                decorRatio: request.decorRatio,
+                hasLikeAsset: request.likeAssetPath != nil,
+                referenceCount: allRefs.count,
+                sheetStyle: request.sheetStyle,
+                styleOverlayModule: request.styleOverlayModule,
+                variantIndex: request.variantCount > 1 ? idx : nil,
+                variantCount: request.variantCount
+            )
+        }
+        let promptsJSONURL = batchDir.appendingPathComponent("prompts.json")
+        if let pData = try? JSONSerialization.data(withJSONObject: variantPrompts, options: [.prettyPrinted]) {
+            try? pData.write(to: promptsJSONURL, options: .atomic)
+        }
+
         var variants: [VariantRecord] = []
 
         // Mode rapide multi-variantes (512 px max, puis Finaliser en HD à la résolution cible choisie) :
@@ -594,13 +608,14 @@ public enum GenerationEngine {
             variants = try runFastBatchZImage(
                 mfluxPython: mfluxPy,
                 modelDir: fastModelPath,
-                prompt: fullPrompt,
+                prompts: variantPrompts,
+                promptsJSONPath: promptsJSONURL.path,
                 references: allRefs,
                 targetW: targetW,
                 targetH: targetH,
                 request: request,
                 batchDir: batchDir,
-                letters: Array(letters.prefix(request.variantCount)),
+                letters: activeLetters,
                 onProgress: onProgress,
                 onVariantReady: onVariantReady
             )
@@ -613,13 +628,14 @@ public enum GenerationEngine {
             variants = try runFastBatchFibo(
                 pythonBin: fiboPy,
                 modelDir: fiboDir,
-                prompt: fullPrompt,
+                prompts: variantPrompts,
+                promptsJSONPath: promptsJSONURL.path,
                 references: allRefs,
                 targetW: targetW,
                 targetH: targetH,
                 request: request,
                 batchDir: batchDir,
-                letters: Array(letters.prefix(request.variantCount)),
+                letters: activeLetters,
                 onProgress: onProgress,
                 onVariantReady: onVariantReady
             )
@@ -642,7 +658,7 @@ public enum GenerationEngine {
                 let previewURL = batchDir.appendingPathComponent("v\(letter)_preview.png")
 
                 try runLocalFlux(
-                    prompt: fullPrompt,
+                    prompt: variantPrompts[idx],
                     references: allRefs,
                     width: draftW,
                     height: draftH,
@@ -677,7 +693,7 @@ public enum GenerationEngine {
                 let previewURL = batchDir.appendingPathComponent("v\(letter)_preview.png")
 
                 try runSingleImage(
-                    prompt: fullPrompt,
+                    prompt: variantPrompts[idx],
                     references: allRefs,
                     width: targetW,
                     height: targetH,
@@ -732,7 +748,7 @@ public enum GenerationEngine {
         return batch
     }
 
-    /// Finalise en Master HD (FLUX 3 Klein, pleine résolution) une proposition générée en mode rapide.
+    /// Finalise en Master HD (FLUX 3 Klein, pleine résolution choisie) une proposition générée en mode rapide.
     public static func finalizeVariantHD(
         batch: BatchRecord,
         variant: VariantRecord,
@@ -740,14 +756,21 @@ public enum GenerationEngine {
         activeFilterOps: [FilterOperation],
         execMode: ExecMode,
         cloudProvider: CloudProvider,
-        externalCLI: String
+        externalCLI: String,
+        targetWidth: Int? = nil,
+        targetHeight: Int? = nil,
+        sheetStyle: CharacterSheetStyle = .photoreal,
+        styleOverlayModule: LoadedRenderModule? = nil
     ) throws -> VariantRecord {
+        let outW = min(max(targetWidth ?? batch.width, 256), maxOutputEdge)
+        let outH = min(max(targetHeight ?? batch.height, 256), maxOutputEdge)
+
         let masterURL = URL(fileURLWithPath: variant.masterPath)
         let alphaURL = URL(fileURLWithPath: variant.alphaPath)
         let previewURL = URL(fileURLWithPath: variant.previewPath)
         let batchDir = masterURL.deletingLastPathComponent()
 
-        // Conserve une copie du brouillon pour guider FLUX 3 Klein fidèlement
+        // Conserve une copie du brouillon choisi pour verrouiller fidèlement la pose (ex. 3/4), la composition et la palette
         let draftGuideURL = batchDir.appendingPathComponent("v\(variant.id)_draft_guide.png")
         try? FileManager.default.removeItem(at: draftGuideURL)
         try? FileManager.default.copyItem(at: masterURL, to: draftGuideURL)
@@ -764,15 +787,19 @@ public enum GenerationEngine {
             background: batch.background,
             decorRatio: batch.decorRatio,
             hasLikeAsset: true,
-            referenceCount: refs.count
+            referenceCount: refs.count,
+            sheetStyle: sheetStyle,
+            styleOverlayModule: styleOverlayModule,
+            variantIndex: nil,
+            variantCount: 1
         )
-        let hdPrompt = "Master HD high-resolution refinement faithful to the composition, pose and colors of the first reference image. \(basePrompt)"
+        let hdPrompt = "Master HD high-resolution refinement strictly faithful to the exact pose, camera angle, framing, expression and style of the first reference image (<image_1>). \(basePrompt)"
 
         try runSingleImage(
             prompt: hdPrompt,
             references: refs,
-            width: batch.width,
-            height: batch.height,
+            width: outW,
+            height: outH,
             seed: variant.seed,
             outputURL: masterURL,
             mode: execMode,
@@ -790,17 +817,17 @@ public enum GenerationEngine {
                 sourcePath: masterURL.path,
                 outputPath: alphaURL.path,
                 operations: [],
-                width: batch.width,
-                height: batch.height,
+                width: outW,
+                height: outH,
                 background: .transparent,
                 format: "png-rgba"
             )
         }
 
         let maxEdge: Double = module.supportsCharacterSheet ? 1200.0 : 640.0
-        let scale = min(1.0, maxEdge / Double(max(batch.width, batch.height)))
-        let pw = max(1, Int(round(Double(batch.width) * scale)))
-        let ph = max(1, Int(round(Double(batch.height) * scale)))
+        let scale = min(1.0, maxEdge / Double(max(outW, outH)))
+        let pw = max(1, Int(round(Double(outW) * scale)))
+        let ph = max(1, Int(round(Double(outH) * scale)))
         let previewSrc = (!keepFullBackdrop && effectiveBG == .transparent) ? alphaURL.path : masterURL.path
         try PostProcess.apply(
             sourcePath: previewSrc,
@@ -809,7 +836,8 @@ public enum GenerationEngine {
             width: pw,
             height: ph,
             background: keepFullBackdrop ? .transparent : effectiveBG,
-            format: (!keepFullBackdrop && effectiveBG == .chromaGreen) ? "png-chroma-green" : "png-rgba"
+            format: (!keepFullBackdrop && effectiveBG == .chromaGreen) ? "png-chroma-green" : "png-rgba",
+            keepOpaqueBackdrop: keepFullBackdrop
         )
 
         let pal = PostProcess.extractPalette(sourcePath: alphaURL.path, count: 8)
@@ -881,7 +909,8 @@ public enum GenerationEngine {
     private static func runFastBatchZImage(
         mfluxPython: String,
         modelDir: String,
-        prompt: String,
+        prompts: [String],
+        promptsJSONPath: String,
         references: [String],
         targetW: Int,
         targetH: Int,
@@ -891,7 +920,7 @@ public enum GenerationEngine {
         onProgress: ((Int, Int) -> Void)?,
         onVariantReady: ((VariantRecord) -> Void)?
     ) throws -> [VariantRecord] {
-        // Dimensions brouillon rapides systématiquement en 512 px max (ratio conservé, multiple de 16), quelle que soit la résolution HD choisie (1024 / 2048 / 4096)
+        // Dimensions brouillon rapides systématiquement en 512 px max (ratio conservé, multiple de 16), quelle que soit la résolution HD choisie (1024 / 2048)
         let maxDraftEdge = 512.0
         let ratioScale = min(1.0, maxDraftEdge / Double(max(targetW, targetH)))
         let draftW = max(256, (Int(round(Double(targetW) * ratioScale)) / 16) * 16)
@@ -903,7 +932,8 @@ public enum GenerationEngine {
         var workerArgs = [
             Paths.fastBatchWorkerScript.path,
             "--model-dir", modelDir,
-            "--prompt", prompt,
+            "--prompt", prompts.first ?? "",
+            "--prompts-json", promptsJSONPath,
             "--width", String(draftW),
             "--height", String(draftH),
             "--steps", stepsArg,
@@ -987,7 +1017,8 @@ public enum GenerationEngine {
     private static func runFastBatchFibo(
         pythonBin: String,
         modelDir: String,
-        prompt: String,
+        prompts: [String],
+        promptsJSONPath: String,
         references: [String],
         targetW: Int,
         targetH: Int,
@@ -1006,7 +1037,8 @@ public enum GenerationEngine {
         var workerArgs = [
             Paths.fiboBatchWorkerScript.path,
             "--model-dir", modelDir,
-            "--prompt", prompt,
+            "--prompt", prompts.first ?? "",
+            "--prompts-json", promptsJSONPath,
             "--width", String(draftW),
             "--height", String(draftH),
             "--steps", "4",
@@ -1239,8 +1271,9 @@ public enum GenerationEngine {
             throw NSError(domain: "mPIXELS", code: 30, userInfo: [NSLocalizedDescriptionKey: "Outil local flux-image non détecté. Ouvrez Audit du Mac pour installer un modèle local ou activer un service Cloud."])
         }
         // Respect strict de la règle : 1 calcul lourd à la fois via calcul-lourd s'il existe
-        let genW = min(max(width, 256), 1280)
-        let genH = min(max(height, 256), 1280)
+        // Génération native jusqu'à 2048 px (validé : 2048² en ~3 min, pic 21 Go).
+        let genW = min(max(width, 256), maxOutputEdge)
+        let genH = min(max(height, 256), maxOutputEdge)
         let sizeArg = "\((genW / 16) * 16)x\((genH / 16) * 16)"
 
         var fluxArgs = [prompt, "-s", sizeArg, "--seed", String(seed), "-o", outputURL.path]

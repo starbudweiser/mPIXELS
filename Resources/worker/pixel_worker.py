@@ -29,26 +29,56 @@ def hex_to_rgb(h: str):
 
 
 def chroma_key_despill(im: Image.Image, threshold: float = 34.0, despill: float = 1.0) -> Image.Image:
-    """Détourage propre du fond vert chroma + suppression des franges vertes (cheveux/fourrure)."""
+    """Détourage propre du fond vert chroma connecté aux bords (flood-fill : ne perce jamais
+    les reflets verts dans des lunettes, yeux ou vêtements) + suppression des franges vertes."""
     rgba = im.convert("RGBA")
     arr = np.array(rgba).astype(np.float32)
     r, g, b, orig_a = arr[..., 0], arr[..., 1], arr[..., 2], arr[..., 3]
 
-    # Si l'image a déjà de la transparence réelle, on la conserve et on ne fait qu'un léger despill.
+    # Si l'image a déjà de la transparence réelle, on la conserve.
     if (orig_a < 250).mean() > 0.05:
         return rgba
 
+    h, w = r.shape
     greenness = g - np.maximum(r, b)
-    mask = np.where(greenness > threshold, 0, 255).astype(np.uint8)
+    is_green = greenness > threshold
 
-    # Nettoyage des pixels isolés de bord sans manger les détails fins
+    # Flood-fill depuis les 4 bords pour ne détourer que le fond vert extérieur
+    bg = np.zeros((h, w), dtype=bool)
+    seed_mask = np.zeros((h, w), dtype=bool)
+    seed_mask[0, :] = is_green[0, :]
+    seed_mask[-1, :] = is_green[-1, :]
+    seed_mask[:, 0] = is_green[:, 0]
+    seed_mask[:, -1] = is_green[:, -1]
+
+    from collections import deque
+    ys, xs = np.nonzero(seed_mask)
+    q = deque(zip(ys.tolist(), xs.tolist()))
+    for y, x in zip(ys.tolist(), xs.tolist()):
+        bg[y, x] = True
+
+    while q:
+        cy, cx = q.popleft()
+        if cy > 0 and not bg[cy - 1, cx] and is_green[cy - 1, cx]:
+            bg[cy - 1, cx] = True; q.append((cy - 1, cx))
+        if cy + 1 < h and not bg[cy + 1, cx] and is_green[cy + 1, cx]:
+            bg[cy + 1, cx] = True; q.append((cy + 1, cx))
+        if cx > 0 and not bg[cy, cx - 1] and is_green[cy, cx - 1]:
+            bg[cy, cx - 1] = True; q.append((cy, cx - 1))
+        if cx + 1 < w and not bg[cy, cx + 1] and is_green[cy, cx + 1]:
+            bg[cy, cx + 1] = True; q.append((cy, cx + 1))
+
+    # Adoucit 1 px de halo vert contigu au fond détouré sans toucher l'intérieur du sujet
+    mask = np.where(bg, 0, 255).astype(np.uint8)
     eroded = np.array(Image.fromarray(mask).filter(ImageFilter.MinFilter(3)))
-    final_a = np.where((greenness > threshold * 0.55) & (eroded == 0), 0, mask)
+    final_a = np.where((greenness > threshold * 0.52) & (eroded == 0), 0, mask)
 
-    # Despill vert sur les pixels de bord restants
+    # Despill vert sur les franges extérieures ET reflets verts de lunettes résiduels
     max_rb = np.maximum(r, b)
     g_despill = np.minimum(g, max_rb + 6.0)
-    edge = (greenness > 8.0) & (final_a > 0)
+    near_edge = (eroded == 0) & (final_a > 0) & (greenness > 8.0)
+    lens_spill = (final_a > 0) & (greenness > 26.0)
+    edge = near_edge | lens_spill
     g_out = np.where(edge, g * (1.0 - despill) + g_despill * despill, g)
 
     out = np.dstack([r, g_out, b, final_a]).astype(np.uint8)
@@ -490,10 +520,10 @@ def apply_pipeline(src_path: str, out_path: str, ops: list, width: int = 0, heig
     im = Image.open(src_path).convert("RGBA")
 
     if bg == "transparent":
-        # Si l'image a un fond vert chroma, utiliser chroma_key_despill ; sinon tenter BiRefNet ONNX s'il est disponible.
+        # Si l'image a un fond vert chroma, utiliser chroma_key_despill (flood-fill bord) ; sinon BiRefNet ONNX.
         arr = np.array(im).astype(np.float32)
         greenness = arr[..., 1] - np.maximum(arr[..., 0], arr[..., 2])
-        has_chroma_green = (greenness > 30.0).mean() > 0.12
+        has_chroma_green = (greenness > 30.0).mean() > 0.10
         if has_chroma_green:
             im = chroma_key_despill(im)
         elif birefnet_path and os.path.exists(birefnet_path):
@@ -514,7 +544,9 @@ def apply_pipeline(src_path: str, out_path: str, ops: list, width: int = 0, heig
         export_vector_svg(im, out_path, max_colors=12, grid=64)
         return
 
-    if bg == "chroma-green" or fmt == "png-chroma-green":
+    if bg == "none":
+        im.convert("RGB").save(out_path, optimize=True)
+    elif bg == "chroma-green" or fmt == "png-chroma-green":
         bg_im = Image.new("RGBA", im.size, (*CHROMA_GREEN, 255))
         im = Image.alpha_composite(bg_im, im).convert("RGB")
         im.save(out_path, optimize=True)
