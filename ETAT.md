@@ -41,5 +41,6 @@ Suivi étape par étape de la réalisation de **mPIXELS** (macOS SwiftUI/AppKit,
 - [x] **6. Version 1.3 (16/12/2026)** : pose et variantes, HD 2048 maximum, hologramme, bibliothèque de prompts, « Imiter une création », Laboratoire
 - [x] **7. Version 1.3.0 (17/12/2026)** : interfaces Leisure et Experte, styles par module, redessin, planche de poses, splash, CLI et MCP complétés, module Dessin animé
 - [x] **8. Version 1.3.1 (17/12/2026)** : nouveau splash (la troupe sort du cartable, le logo passe du dessin aux cubes), logo dessiné dans la barre des deux interfaces, volet de comparaison sans liseré une fois replié
+- [x] **9. Version 1.3.2 (17/12/2026)** : passe de débogage (processus qui ne se figent plus, annulation réelle, commande externe sans shell, garde-fous MCP et import de module), détourage rapide, interface plus légère ; téléchargement de modèle suivi hors des Réglages, empreintes SHA-256 vérifiées, mflux figé en 0.24.0, lot FLUX en un seul chargement, mise à jour vérifiée par signature avant échange
 - [ ] Guides PDF à regénérer (ils décrivent l'ancienne interface)
 - [x] Nouvelle icône « tourbillon »
