@@ -1,0 +1,1017 @@
+[
+ {
+  "id": "caoutchouc-noir-blanc",
+  "family": {
+   "fr": "Cartoon classique (1928–1965)",
+   "en": "Classic cartoon (1928–1965)",
+   "es": "Cartoon clásico (1928–1965)",
+   "it": "Cartoon classico (1928–1965)"
+  },
+  "name": {
+   "fr": "Membres en tuyau noir et blanc",
+   "en": "Black-and-white rubber hose",
+   "es": "Manguera de goma en blanco y negro",
+   "it": "Tubo di gomma in bianco e nero"
+  },
+  "desc": {
+   "fr": "Bras sans coudes, gants blancs, yeux en parts de tarte",
+   "en": "Elbowless arms, white gloves, pie-cut eyes",
+   "es": "Brazos sin codos, guantes blancos, ojos de tarta",
+   "it": "Braccia senza gomiti, guanti bianchi, occhi a torta"
+  },
+  "refs": "Steamboat Willie, Betty Boop",
+  "years": "1928–1935",
+  "clause": "Early nineteen-thirties black and white cartoon drawing, bouncy circular construction, soft boneless curves, even black outline, soft gray wash tones, film grain, slight flicker, cheerful rhythmic staging",
+  "figure": "noodle limbs without elbows, big round head, black oval eyes with wedge cut, button nose, puffy four-fingered gloves, oversized shoes",
+  "grid": null,
+  "colors": null,
+  "scene": "Buildings are bouncy boneless shapes that bulge and sway, walls round like dough, roofs droop like soft hats, chimneys bend and puff, windows look like squashed circles, curly looping trees, rolling rubbery ground, gray washes, black and white only, no straight line.",
+  "object": "Make the object a round, boneless, bouncy blob, nearly spherical, bulging as if breathing. Parts become soft noodle loops and big circular buttons. Even black contour made only of curves, gray wash volume, black and white, no corners, no small detail."
+ },
+ {
+  "id": "feerie-peinte-1937",
+  "family": {
+   "fr": "Cartoon classique (1928–1965)",
+   "en": "Classic cartoon (1928–1965)",
+   "es": "Cartoon clásico (1928–1965)",
+   "it": "Cartoon classico (1928–1965)"
+  },
+  "name": {
+   "fr": "Féerie peinte en technicolor",
+   "en": "Painted technicolor fairy tale",
+   "es": "Cuento de hadas en technicolor",
+   "it": "Fiaba dipinta in technicolor"
+  },
+  "desc": {
+   "fr": "Rondeurs douces, joues roses, décors à l'aquarelle",
+   "en": "Soft roundness, rosy cheeks, watercolor sets",
+   "es": "Redondeces suaves, mejillas rosadas, acuarela",
+   "it": "Rotondità morbide, guance rosa, acquerello"
+  },
+  "refs": "Silly Symphonies, Snow White and the Seven Dwarfs",
+  "years": "1932–1942",
+  "clause": "Late nineteen-thirties feature cartoon fairy tale look, thin tinted outlines, soft rounded volumes, gentle airbrushed shading, muted technicolor palette, lush detailed watercolor rendering, warm enchanted light",
+  "figure": "large glossy eyes with lashes, plump rosy cheeks, round bulbous nose, delicate graceful hands",
+  "grid": null,
+  "colors": null,
+  "scene": "Buildings become storybook cottages and turrets with sagging rounded thatch, swollen beams, crooked arched windows, ancient trees with soft twisting trunks, winding mossy paths, lush watercolor depth, warm shafts of light, a delicate hazy sky, thin tinted outlines, everything gently curved.",
+  "object": "Draw the object plump and gently sagging, wide rounded base, softly curling flaps and straps like a storybook heirloom. Thin tinted contour instead of black, airbrushed rounded volume, delicate stitching and small ornaments, warm glints, three-quarter view, no hard angle."
+ },
+ {
+  "id": "comedie-animaux-1950",
+  "family": {
+   "fr": "Cartoon classique (1928–1965)",
+   "en": "Classic cartoon (1928–1965)",
+   "es": "Cartoon clásico (1928–1965)",
+   "it": "Cartoon classico (1928–1965)"
+  },
+  "name": {
+   "fr": "Comédie d'animaux à la réplique",
+   "en": "Wisecracking animal comedy",
+   "es": "Comedia de animales descarada",
+   "it": "Commedia di animali ciarlieri"
+  },
+  "desc": {
+   "fr": "Corps en poire, mimiques nettes, aplats francs",
+   "en": "Pear bodies, sharp takes, bold flats",
+   "es": "Cuerpos de pera, gestos marcados, colores francos",
+   "it": "Corpi a pera, mimica netta, colori pieni"
+  },
+  "refs": "Bugs Bunny, Daffy Duck",
+  "years": "1945–1962",
+  "clause": "Nineteen-fifties theatrical slapstick cartoon drawing, crisp supple black outline, pear-shaped volumes, pure flat cel colors, sharply posed comic staging, simplified angular gouache painting, smooth cel finish",
+  "figure": "long flexible legs, tall joined oval eyes, lively eyebrows, long snout-like nose, white gloved hands",
+  "grid": null,
+  "colors": null,
+  "scene": "Buildings are pear-shaped and squat, leaning cheerfully, roofs pinched into bent tips, doors wider at the bottom, trees as simple lumpy crowns on curving trunks, angular gouache backdrop shapes, a flat clear sky, crisp supple black outline, pure flat colors.",
+  "hidden": true
+ },
+ {
+  "id": "burlesque-elastique-1940",
+  "family": {
+   "fr": "Cartoon classique (1928–1965)",
+   "en": "Classic cartoon (1928–1965)",
+   "es": "Cartoon clásico (1928–1965)",
+   "it": "Cartoon classico (1928–1965)"
+  },
+  "name": {
+   "fr": "Burlesque élastique",
+   "en": "Elastic screwball",
+   "es": "Burlesco elástico",
+   "it": "Comica elastica"
+  },
+  "desc": {
+   "fr": "Yeux exorbités, mâchoires qui tombent, déformations",
+   "en": "Popping eyes, dropping jaws, wild distortion",
+   "es": "Ojos desorbitados, mandíbulas caídas",
+   "it": "Occhi fuori dalle orbite, mascelle cadenti"
+  },
+  "refs": "Red Hot Riding Hood, Droopy",
+  "years": "1942–1957",
+  "clause": "Nineteen-forties screwball cartoon drawing, wildly stretched and squashed shapes, extreme diagonal composition, thick clean outline, saturated flat colors, plain painted backdrop, explosive speed energy, snappy slapstick timing",
+  "figure": "huge eyes popping out, jaw dropping low, long rubbery muzzle, lolling tongue, extreme pose",
+  "grid": null,
+  "colors": null,
+  "scene": "Buildings stretch and squash violently, walls rubbering toward the viewer, roofs whipped sideways, doors and windows warped into slanted ovals, spindly bent trees, ground tilted on a steep diagonal, plain painted backdrop, speed strokes, thick clean outline, saturated flats.",
+  "hidden": true
+ },
+ {
+  "id": "moderniste-aplats-1950",
+  "family": {
+   "fr": "Cartoon classique (1928–1965)",
+   "en": "Classic cartoon (1928–1965)",
+   "es": "Cartoon clásico (1928–1965)",
+   "it": "Cartoon classico (1928–1965)"
+  },
+  "name": {
+   "fr": "Modernisme en formes découpées",
+   "en": "Mid-century cut-shape modernism",
+   "es": "Modernismo de formas planas",
+   "it": "Modernismo a sagome piatte"
+  },
+  "desc": {
+   "fr": "Silhouettes géométriques, couleurs qui débordent le trait",
+   "en": "Geometric figures, color off the line",
+   "es": "Figuras geométricas, color fuera del trazo",
+   "it": "Figure geometriche, colore fuori linea"
+  },
+  "refs": "Gerald McBoing-Boing, Mr. Magoo",
+  "years": "1949–1959",
+  "clause": "Mid-century modernist cartoon drawing, flat geometric shapes, thin sketchy line drifting off the color areas, no shading, large fields of mustard, brick red and midnight blue, sparse linear accents floating on empty space",
+  "figure": "tiny dot eyes, triangle nose, stick legs, asymmetrical flat body shape",
+  "grid": null,
+  "colors": null,
+  "scene": "Buildings become flat unshaded geometric cutouts, tall skinny trapezoids and triangles, windows as scattered squares, trees as circles on hairlines, thin sketchy linework drifting off the color areas, no perspective, huge empty fields of mustard, brick red and midnight blue.",
+  "object": "Flatten the object into one skinny, tall trapezoid, wider at one end, with no volume or perspective. A thin sketchy line floats off the color patch; fittings shrink to a few tiny squares and hairlines. No shading, no texture, lots of emptiness."
+ },
+ {
+  "id": "tv-economique-1960",
+  "family": {
+   "fr": "Cartoon classique (1928–1965)",
+   "en": "Classic cartoon (1928–1965)",
+   "es": "Cartoon clásico (1928–1965)",
+   "it": "Cartoon classico (1928–1965)"
+  },
+  "name": {
+   "fr": "Série télé économique",
+   "en": "Limited TV animation",
+   "es": "Animación televisiva limitada",
+   "it": "Animazione televisiva limitata"
+  },
+  "desc": {
+   "fr": "Gros contour noir, barbe d'ombre, décors graphiques",
+   "en": "Thick black line, stubble shade, graphic sets",
+   "es": "Contorno grueso, barba sombreada, fondos gráficos",
+   "it": "Contorno spesso, barba in ombra, fondali grafici"
+  },
+  "refs": "The Flintstones, The Jetsons",
+  "years": "1958–1975",
+  "clause": "Early nineteen-sixties limited television animation look, thick even black outline, unshaded flat colors, simplified repeating stylized shapes, dry-brush texture, curvy mid-century design forms, economical composition",
+  "figure": "simple oval eyes with black dots, big rounded nose, two-tone stubble jaw, four-fingered hands",
+  "grid": null,
+  "colors": null,
+  "scene": "Buildings are simplified repeating shapes with slanted boomerang roofs and thick even outlines, identical windows, triangular or lozenge trees, a looping plain ground, dry-brush texture patches, flat shallow depth, a solid color sky, curvy mid-century forms, very little detail.",
+  "hidden": true
+ },
+ {
+  "id": "xerographie-1961",
+  "family": {
+   "fr": "Longs métrages et 3D peinte",
+   "en": "Feature films and painted 3D",
+   "es": "Largometrajes y 3D pintado",
+   "it": "Lungometraggi e 3D dipinto"
+  },
+  "name": {
+   "fr": "Trait de crayon xérographié",
+   "en": "Xeroxed pencil line",
+   "es": "Trazo de lápiz xerografiado",
+   "it": "Tratto a matita xerografato"
+  },
+  "desc": {
+   "fr": "Lignes de croquis visibles sur les aplats",
+   "en": "Visible sketch lines over flat color",
+   "es": "Líneas de boceto visibles",
+   "it": "Linee di schizzo visibili"
+  },
+  "refs": "One Hundred and One Dalmatians, The Jungle Book",
+  "years": "1961–1977",
+  "clause": "Nineteen-sixties feature animation look, scratchy dark pencil outline with visible construction strokes, elegant observed draftsmanship, flat muted cel colors, loose painted color blocks overlaid with separate fine sketch linework",
+  "figure": "long nose, expressive medium-sized eyes, supple observed anatomy, natural graceful pose",
+  "grid": null,
+  "colors": null,
+  "scene": "Buildings are drawn in scratchy dark pencil with visible construction strokes, slightly crooked angular walls and tall pitched roofs, loose flat color blocks deliberately misaligned with the linework, spiky sketched trees, cobbles as quick marks, a brushy painted sky.",
+  "hidden": true
+ },
+ {
+  "id": "grand-spectacle-1990",
+  "family": {
+   "fr": "Longs métrages et 3D peinte",
+   "en": "Feature films and painted 3D",
+   "es": "Largometrajes y 3D pintado",
+   "it": "Lungometraggi e 3D dipinto"
+  },
+  "name": {
+   "fr": "Grand spectacle dessiné",
+   "en": "Hand-drawn blockbuster",
+   "es": "Gran espectáculo dibujado",
+   "it": "Kolossal disegnato"
+  },
+  "desc": {
+   "fr": "Grands yeux en amande, lignes en S, ciels dramatiques",
+   "en": "Big almond eyes, S-curves, dramatic skies",
+   "es": "Ojos almendrados, curvas en S, cielos dramáticos",
+   "it": "Occhi a mandorla, curve a S, cieli drammatici"
+  },
+  "refs": "Aladdin, The Lion King",
+  "years": "1989–1999",
+  "clause": "Nineteen-nineties hand-drawn musical feature look, fluid colored outlines, sweeping S-curve rhythm, crisp two-tone cel shading, lush painted depth in theatrical violet, amber and deep blue, dramatic stage lighting",
+  "figure": "large almond eyes, expressive brows, small elegant nose, slim waist, tapered hands, sweeping pose",
+  "grid": null,
+  "colors": null,
+  "scene": "Buildings sweep upward in grand S-curves, tapered towers and flaring arched roofs, windows elongated and tilted, trees arching in rhythmic swoops, ground rising in curved terraces, lush painted depth, theatrical violet, amber and blue sky, colored outlines, two-tone shading.",
+  "hidden": true
+ },
+ {
+  "id": "peinture-3d-2021",
+  "family": {
+   "fr": "Longs métrages et 3D peinte",
+   "en": "Feature films and painted 3D",
+   "es": "Largometrajes y 3D pintado",
+   "it": "Lungometraggi e 3D dipinto"
+  },
+  "name": {
+   "fr": "3D repeinte à la main",
+   "en": "Hand-painted 3D",
+   "es": "3D pintado a mano",
+   "it": "3D dipinto a mano"
+  },
+  "desc": {
+   "fr": "Volumes 3D, coups de pinceau, lumière colorée",
+   "en": "3D volumes, brush strokes, colored light",
+   "es": "Volúmenes 3D, pinceladas, luz de color",
+   "it": "Volumi 3D, pennellate, luce colorata"
+  },
+  "refs": "Arcane, Spider-Verse",
+  "years": "2018–aujourd'hui",
+  "clause": "Stylized three-dimensional animation repainted by hand, faceted angular planes, visible brush strokes over every surface, painted shadow edges, strong teal and crimson rim light, hazy atmospheric depth, cinematic framing",
+  "figure": "semi-realistic face, faceted nose and cheekbones, detailed luminous eyes, expressive lean stance",
+  "grid": null,
+  "colors": null,
+  "scene": "Buildings are built from faceted angular planes painted with thick visible brush strokes, slightly off-kilter verticals, jagged roof edges, foliage as broad paint dabs, painted hard shadow shapes, teal and crimson rim light, hazy layered depth, a smeared atmospheric sky.",
+  "hidden": true
+ },
+ {
+  "id": "sitcom-jaune",
+  "family": {
+   "fr": "Sitcoms pour adultes",
+   "en": "Adult animated sitcoms",
+   "es": "Comedias animadas para adultos",
+   "it": "Sitcom animate per adulti"
+  },
+  "name": {
+   "fr": "Sitcom à gros yeux globuleux",
+   "en": "Bulging-eye sitcom",
+   "es": "Comedia de ojos saltones",
+   "it": "Sitcom dagli occhi a palla"
+  },
+  "desc": {
+   "fr": "Yeux ronds accolés, mâchoire rentrante, peau jaune",
+   "en": "Touching round eyes, overbite, yellow skin",
+   "es": "Ojos redondos pegados, sobremordida, piel amarilla",
+   "it": "Occhi tondi uniti, sovramorso, pelle gialla"
+  },
+  "refs": "The Simpsons, Futurama",
+  "years": "1989–aujourd'hui",
+  "clause": "Satirical animated sitcom drawing, uniform medium black outline, flat unshaded saturated colors, simple rounded shapes, flat frontal staging, plain solid backdrop hues, clean digital cel finish",
+  "figure": "bright yellow skin, huge touching round eyes, tiny dot pupils, sausage nose, overbite, receding chin, four-fingered hands",
+  "grid": null,
+  "colors": null,
+  "scene": "Buildings are plain squat boxes with rounded corners, uniform medium black outline, identical window rectangles, bulbous cloud-shaped bushes, flat green lawn and grey pavement, frontal no-depth staging, unshaded saturated colors, a flat sky with puffy simple clouds.",
+  "object": "Simplify the object into a plain squat box with rounded corners, seen dead front, slightly wider than tall. Uniform medium black outline, two or three identical simple fittings, completely flat fills, no shadow, no seams, no wear, like a clean icon."
+ },
+ {
+  "id": "science-delirante",
+  "family": {
+   "fr": "Sitcoms pour adultes",
+   "en": "Adult animated sitcoms",
+   "es": "Comedias animadas para adultos",
+   "it": "Sitcom animate per adulti"
+  },
+  "name": {
+   "fr": "Science-fiction délirante au trait tremblé",
+   "en": "Wobbly-line mad science",
+   "es": "Ciencia ficción delirante de trazo tembloroso",
+   "it": "Fantascienza folle a tratto tremolante"
+  },
+  "desc": {
+   "fr": "Pupilles gribouillées, mono-sourcil, bave verte",
+   "en": "Scribbled pupils, unibrow, drool",
+   "es": "Pupilas garabateadas, ceja única",
+   "it": "Pupille scarabocchiate, monosopracciglio"
+  },
+  "refs": "Rick and Morty, Solar Opposites",
+  "years": "2013–aujourd'hui",
+  "clause": "Irreverent science-fiction sitcom drawing, thin slightly wobbly outline, flat color with one hard shadow, acid green glowing accents, strange otherworldly hues, loose eccentric shapes, clean digital finish",
+  "figure": "large separate round eyes, scribble pupils, heavy unibrow, under-eye creases, wide drooling toothy mouth, lanky tube body",
+  "grid": null,
+  "colors": null,
+  "scene": "Buildings are lopsided eccentric pods, domes and crooked towers drawn with a thin wobbly line, uneven porthole windows, bulbous coiling plants, lumpy rocky ground, strange purple and teal sky with odd orbs, acid green glows, one hard shadow tone.",
+  "object": "Make the object a lopsided eccentric pod, one side taller than the other, with uneven round knobs and a crooked sagging opening. Thin slightly shaky outline, flat fills with one hard shadow, a few odd bumps and drips, faint acid glow from gaps."
+ },
+ {
+  "id": "menton-rond",
+  "family": {
+   "fr": "Sitcoms pour adultes",
+   "en": "Adult animated sitcoms",
+   "es": "Comedias animadas para adultos",
+   "it": "Sitcom animate per adulti"
+  },
+  "name": {
+   "fr": "Sitcom au menton bombé",
+   "en": "Bulbous-chin sitcom",
+   "es": "Comedia de mentón redondo",
+   "it": "Sitcom dal mento bombato"
+  },
+  "desc": {
+   "fr": "Petits yeux ovales, menton énorme, poses raides",
+   "en": "Small oval eyes, big chin, stiff poses",
+   "es": "Ojos pequeños, mentón enorme, poses rígidas",
+   "it": "Occhi piccoli, mento enorme, pose rigide"
+  },
+  "refs": "Family Guy, American Dad",
+  "years": "1999–aujourd'hui",
+  "clause": "Contemporary family sitcom cartoon drawing, smooth constant-width outline, clean flat colors, tidy pastel palette, rigid frontal staging, simple rounded shapes, no texture, even soft lighting",
+  "figure": "medium oval eyes, dot pupils, short round nose, enormous double chin, barrel torso, short legs",
+  "grid": null,
+  "colors": null,
+  "scene": "Buildings become neat simplified flat facades with smooth constant-width outlines, rounded gable roofs, evenly spaced pastel windows, identical round shrubs, flat lawns and driveway bands, rigid frontal staging, no texture, a uniform pale sky, soft even light, tidy repetition.",
+  "hidden": true
+ },
+ {
+  "id": "papier-decoupe",
+  "family": {
+   "fr": "Sitcoms pour adultes",
+   "en": "Adult animated sitcoms",
+   "es": "Comedias animadas para adultos",
+   "it": "Sitcom animate per adulti"
+  },
+  "name": {
+   "fr": "Papier découpé naïf",
+   "en": "Naive paper cut-out",
+   "es": "Papel recortado ingenuo",
+   "it": "Carta ritagliata ingenua"
+  },
+  "desc": {
+   "fr": "Têtes rondes, corps minuscules, formes empilées",
+   "en": "Round heads, tiny bodies, stacked shapes",
+   "es": "Cabezas redondas, cuerpos diminutos",
+   "it": "Teste tonde, corpi minuscoli"
+  },
+  "refs": "South Park",
+  "years": "1997–aujourd'hui",
+  "clause": "Construction-paper cut-out animation look, front-facing composition built from layered flat shapes, matte paper colors and fibre texture, slight drop shadows between layers, naive childlike simplicity, crisp cut edges",
+  "figure": "squat body, oversized round head, joined white oval eyes, no nose, line mouth, mitten hands",
+  "grid": null,
+  "colors": null,
+  "scene": "Everything is torn construction paper, buildings as crooked stacked rectangles and triangles, windows as glued squares, trees as brown strips with jagged green blobs, ground as one flat band, front view only, fibre texture, small drop shadows, naive childlike proportions.",
+  "object": "Assemble the object from a few flat torn and scissored pieces, strict front view, crooked rectangle for the body, triangle for the flap, tiny glued squares for fittings. Childlike uneven proportions, no outline, no volume, only small drop shadows between layers."
+ },
+ {
+  "id": "realisme-banlieue",
+  "family": {
+   "fr": "Sitcoms pour adultes",
+   "en": "Adult animated sitcoms",
+   "es": "Comedias animadas para adultos",
+   "it": "Sitcom animate per adulti"
+  },
+  "name": {
+   "fr": "Réalisme de banlieue",
+   "en": "Suburban realism",
+   "es": "Realismo de barrio residencial",
+   "it": "Realismo di provincia"
+  },
+  "desc": {
+   "fr": "Proportions normales, petits yeux, couleurs sourdes",
+   "en": "Normal proportions, small eyes, muted colors",
+   "es": "Proporciones normales, ojos pequeños",
+   "it": "Proporzioni normali, occhi piccoli"
+  },
+  "refs": "King of the Hill",
+  "years": "1997–2010",
+  "clause": "Understated animated comedy drawing, thin dark outline, muted earthy colors, minimal shading, careful sober draftsmanship, level flat perspective, quiet small-town mood, clean cel finish, even light",
+  "figure": "near-realistic adult proportions, small close-set round eyes, modest precise nose, straight small mouth",
+  "grid": null,
+  "colors": null,
+  "scene": "Buildings are sober low flat structures with thin careful outlines, level horizontal perspective, repetitive siding and roof lines, trimmed shrubs, wide lawns, utility poles and wires, gently rounded distant hills, muted earthy flat color, minimal shading, a calm pale sky.",
+  "hidden": true
+ },
+ {
+  "id": "anthropo-melancolique",
+  "family": {
+   "fr": "Sitcoms pour adultes",
+   "en": "Adult animated sitcoms",
+   "es": "Comedias animadas para adultos",
+   "it": "Sitcom animate per adulti"
+  },
+  "name": {
+   "fr": "Animaux adultes mélancoliques",
+   "en": "Melancholy grown-up animals",
+   "es": "Animales adultos melancólicos",
+   "it": "Animali adulti malinconici"
+  },
+  "desc": {
+   "fr": "Têtes animales sur corps humains, aplats mats",
+   "en": "Animal heads on human bodies, matte flats",
+   "es": "Cabezas animales en cuerpos humanos",
+   "it": "Teste animali su corpi umani"
+  },
+  "refs": "BoJack Horseman, Tuca & Bertie",
+  "years": "2014–2020",
+  "clause": "Indie adult animation, flat designer-illustration look, thin steady outline, textured matte colors, densely detailed composition, purple nocturnal hues with pale cool light, deadpan melancholy mood",
+  "figure": "small pupils under weary half-lowered lids, muzzle-like elongated nose, relaxed slouched posture",
+  "grid": null,
+  "colors": null,
+  "scene": "Buildings are dense designer flats with thin steady outlines, slightly skewed narrow facades crowded with tiny decorative details, patterned windows, stylized matte foliage, cluttered ground, shallow layered depth, a purple night sky with a pale moon, cool quiet light.",
+  "hidden": true
+ },
+ {
+  "id": "ados-grincants-1993",
+  "family": {
+   "fr": "Sitcoms pour adultes",
+   "en": "Adult animated sitcoms",
+   "es": "Comedias animadas para adultos",
+   "it": "Sitcom animate per adulti"
+  },
+  "name": {
+   "fr": "Ados grinçants au feutre rugueux",
+   "en": "Crude slacker scrawl",
+   "es": "Adolescentes de trazo tosco",
+   "it": "Adolescenti dal tratto rozzo"
+  },
+  "desc": {
+   "fr": "Traits rêches, petits yeux, gencives",
+   "en": "Rough line, beady eyes, gums",
+   "es": "Trazo áspero, ojos diminutos, encías",
+   "it": "Tratto ruvido, occhietti, gengive"
+  },
+  "refs": "Beavis and Butt-Head",
+  "years": "1993–1997",
+  "clause": "Crude early nineties adult cartoon drawing, rough uneven ink line, lumpy irregular shapes, dull grimy flat colors, flat shallow staging, cheap hand-made cel finish, grainy video look",
+  "figure": "oversized lumpy head, skinny body, tiny squinting eyes, big protruding nose, exposed gums, tall greasy hair",
+  "grid": null,
+  "colors": null,
+  "scene": "Buildings are crude lopsided boxes drawn with a rough uneven line, sagging roofs, off-square windows, stains and scribbles, scraggly stick trees, patchy brown ground, flat shallow staging, dull grimy colors, a flat washed-out sky, deliberately clumsy and cheap.",
+  "hidden": true
+ },
+ {
+  "id": "jouets-action-1980",
+  "family": {
+   "fr": "Séries TV (1980–2020)",
+   "en": "TV series (1980–2020)",
+   "es": "Series de TV (1980–2020)",
+   "it": "Serie TV (1980–2020)"
+  },
+  "name": {
+   "fr": "Héros musclés des années 80",
+   "en": "Eighties muscle action",
+   "es": "Héroes musculosos de los 80",
+   "it": "Eroi muscolosi anni '80"
+  },
+  "desc": {
+   "fr": "Anatomie sculptée, visages sérieux, ombres dures",
+   "en": "Sculpted anatomy, stern faces, hard shade",
+   "es": "Anatomía esculpida, rostros serios",
+   "it": "Anatomia scolpita, volti seri"
+  },
+  "refs": "He-Man, G.I. Joe",
+  "years": "1983–1989",
+  "clause": "Nineteen-eighties syndicated action cartoon drawing, medium black outline, inner contour lines, single hard-edged shadow tone, painted dramatic depth, bold saturated colors, heroic low angle, painted cel finish",
+  "figure": "heroic proportions, broad chest, square jaw, small serious eyes, straight brows, angular nose",
+  "grid": null,
+  "colors": null,
+  "scene": "Buildings become imposing angular fortress-like masses with inked inner contour lines, jagged rock spires, sharp battlements and slanted pylons, heroic low angle, single hard-edged shadow per form, painted dramatic depth, bold saturated sky with streaked clouds.",
+  "hidden": true
+ },
+ {
+  "id": "noir-art-deco-1992",
+  "family": {
+   "fr": "Séries TV (1980–2020)",
+   "en": "TV series (1980–2020)",
+   "es": "Series de TV (1980–2020)",
+   "it": "Serie TV (1980–2020)"
+  },
+  "name": {
+   "fr": "Polar animé art déco",
+   "en": "Art deco animated noir",
+   "es": "Noir animado art déco",
+   "it": "Noir animato art déco"
+  },
+  "desc": {
+   "fr": "Formes anguleuses, fonds peints sur noir",
+   "en": "Angular shapes, sets painted on black",
+   "es": "Formas angulosas, fondos sobre negro",
+   "it": "Forme angolose, fondali su nero"
+  },
+  "refs": "Batman: The Animated Series",
+  "years": "1992–2006",
+  "clause": "Nineties dark deco animation drawing, bold simplified angular shapes, flat black shadow masses, painting on black paper, deep red glow, streamlined nineteen-forties design, stark vertical beams of light",
+  "figure": "huge shoulders, narrow hips, block jaw, narrow slit eyes, single-angle nose",
+  "grid": null,
+  "colors": null,
+  "scene": "Buildings are monumental streamlined slabs that taper toward the sky, simplified to bold angles, flat black shadow masses with few glowing slit windows, stark vertical beams of light, spare spiked silhouettes of trees, painted on black with a deep red sky.",
+  "object": "Shape the object as a heavy streamlined slab, broad squared shoulders and narrow base, seen low. Most of it is solid black shadow; one deep red edge light defines bold angles and rounded nineteen-forties corners. Fittings reduced to two glints, no texture."
+ },
+ {
+  "id": "geometrique-2000",
+  "family": {
+   "fr": "Séries TV (1980–2020)",
+   "en": "TV series (1980–2020)",
+   "es": "Series de TV (1980–2020)",
+   "it": "Serie TV (1980–2020)"
+  },
+  "name": {
+   "fr": "Géométrie pop",
+   "en": "Pop geometry",
+   "es": "Geometría pop",
+   "it": "Geometria pop"
+  },
+  "desc": {
+   "fr": "Formes simples, contour épais, parfois aucun",
+   "en": "Simple shapes, thick or no outline",
+   "es": "Formas simples, trazo grueso o nulo",
+   "it": "Forme semplici, tratto spesso o assente"
+  },
+  "refs": "Dexter's Laboratory, The Powerpuff Girls, Samurai Jack",
+  "years": "1996–2008",
+  "clause": "Turn-of-the-millennium graphic television cartoon drawing, construction from pure circles, rectangles and wedges, very thick black outline, bold flat colors, stylized color blocks and hard diagonals, no texture",
+  "figure": "enormous simple eyes or thin slits, missing or angular nose, stubby hands",
+  "grid": null,
+  "colors": null,
+  "scene": "Buildings are assembled from pure rectangles, circles and wedges with very thick black outlines, triangular roofs, round windows, trees as perfect discs or cones, ground cut by hard color diagonals, completely flat, no texture, a sky of bold color blocks.",
+  "hidden": true
+ },
+ {
+  "id": "degout-expressif-1991",
+  "family": {
+   "fr": "Séries TV (1980–2020)",
+   "en": "TV series (1980–2020)",
+   "es": "Series de TV (1980–2020)",
+   "it": "Serie TV (1980–2020)"
+  },
+  "name": {
+   "fr": "Grimaces outrées et gros plans peints",
+   "en": "Grotesque takes and painted close-ups",
+   "es": "Muecas grotescas en primer plano",
+   "it": "Smorfie grottesche in primo piano"
+  },
+  "desc": {
+   "fr": "Yeux injectés, veines, textures écœurantes",
+   "en": "Bloodshot eyes, veins, gross texture",
+   "es": "Ojos inyectados, venas, texturas",
+   "it": "Occhi iniettati, vene, texture"
+  },
+  "refs": "The Ren & Stimpy Show",
+  "years": "1991–1996",
+  "clause": "Early nineties gross-out cartoon drawing, elastic lopsided shapes, thick wavering outline, sudden hyper-detailed painted rendering of pores and veins, sickly colors, retro fifties abstract patterns",
+  "figure": "huge bloodshot heavy-lidded eyes, giant glossy nose, cracked teeth, wet gums, lopsided body",
+  "grid": null,
+  "colors": null,
+  "scene": "Buildings slump and lean like wet clay, thick wavering outlines, warts and cracks bulging on walls, crooked melting windows, knobby trees, sickly yellow-green ground, a backdrop of retro abstract blobs and starbursts instead of a plain sky, grotesque lopsided proportions.",
+  "hidden": true
+ },
+ {
+  "id": "fond-marin-loufoque",
+  "family": {
+   "fr": "Séries TV (1980–2020)",
+   "en": "TV series (1980–2020)",
+   "es": "Series de TV (1980–2020)",
+   "it": "Serie TV (1980–2020)"
+  },
+  "name": {
+   "fr": "Fond marin hilare",
+   "en": "Zany undersea",
+   "es": "Fondo marino desternillante",
+   "it": "Fondale marino strampalato"
+  },
+  "desc": {
+   "fr": "Yeux ronds à iris bleus, sourires énormes",
+   "en": "Round blue-iris eyes, giant grins",
+   "es": "Ojos redondos azules, sonrisas enormes",
+   "it": "Occhi tondi azzurri, sorrisi enormi"
+  },
+  "refs": "SpongeBob SquarePants",
+  "years": "1999–aujourd'hui",
+  "clause": "Zany television comedy drawing, simple squishy shapes, crisp dark outline, candy-bright flat colors, watery turquoise light, wavy painted texture, flower-shaped abstract patterns, bouncy energy, even light",
+  "figure": "huge touching round eyes, blue irises, three lashes, enormous grin, two front teeth, spindly limbs",
+  "grid": null,
+  "colors": null,
+  "scene": "Buildings become squishy bulbous shapes like coral, knobbly stone pods and barrel domes, crooked round windows, waving ribbon plants, sandy bumpy ground, a watery turquoise sky filled with flower-shaped patterns and bubbles, crisp dark outline, candy-bright flats.",
+  "hidden": true
+ },
+ {
+  "id": "tubes-aventure-2010",
+  "family": {
+   "fr": "Séries TV (1980–2020)",
+   "en": "TV series (1980–2020)",
+   "es": "Series de TV (1980–2020)",
+   "it": "Serie TV (1980–2020)"
+  },
+  "name": {
+   "fr": "Aventure aux membres en nouille",
+   "en": "Noodle-limbed adventure",
+   "es": "Aventura de miembros de fideo",
+   "it": "Avventura con arti a spaghetto"
+  },
+  "desc": {
+   "fr": "Points pour les yeux, bras tuyaux, pays bonbon",
+   "en": "Dot eyes, tube arms, candy lands",
+   "es": "Ojos de punto, brazos de tubo",
+   "it": "Occhi a puntino, braccia a tubo"
+  },
+  "refs": "Adventure Time",
+  "years": "2010–2018",
+  "clause": "Twenty-tens whimsical adventure cartoon drawing, extremely simple rounded shapes, even black outline, flat candy colors with minimal shading, soft rolling curves, storybook openness, clean digital finish",
+  "figure": "two black dot eyes, tiny curved mouth, no nose, boneless noodle arms and legs",
+  "grid": null,
+  "colors": null,
+  "scene": "Buildings are tall wobbly cylinders and soft rounded blocks with tiny dot windows, noodle-thin trees with lollipop crowns, hills as smooth candy domes, curving ribbon paths, even black outline, flat pastel candy colors, an open storybook sky with rounded clouds.",
+  "object": "Turn the object into a soft tall capsule or tube, smooth dome top, much taller than wide, straps as thin noodle loops. Even black outline, flat candy fills, at most one shadow patch, two or three tiny dot fittings, nothing else."
+ },
+ {
+  "id": "shojo-1975",
+  "family": {
+   "fr": "Animation japonaise",
+   "en": "Japanese animation",
+   "es": "Animación japonesa",
+   "it": "Animazione giapponese"
+  },
+  "name": {
+   "fr": "Héroïne aux yeux étoilés",
+   "en": "Starry-eyed heroine",
+   "es": "Heroína de ojos estrellados",
+   "it": "Eroina dagli occhi stellati"
+  },
+  "desc": {
+   "fr": "Yeux immenses à reflets, boucles, fleurs",
+   "en": "Huge sparkling eyes, curls, flowers",
+   "es": "Ojos enormes brillantes, rizos, flores",
+   "it": "Occhi enormi lucenti, riccioli, fiori"
+  },
+  "refs": "Candy Candy, The Rose of Versailles",
+  "years": "1970–1980",
+  "clause": "Nineteen-seventies romantic anime drawing, thin delicate line, soft pastel cel colors, spiralling curves, ornamental petal and feather patterns, sparkling star highlights, dreamy emotional atmosphere, airy composition",
+  "figure": "enormous tall starry eyes, long lashes, single-stroke nose, small mouth, spiral curls, slender hands",
+  "grid": null,
+  "colors": null,
+  "scene": "Buildings are slender and ornamental, thin delicate lines, tall arched windows, spiralling ironwork, rose vines curling over walls, drifting petals, soft pastel cel colors, sparkling star highlights, a dreamy gradient sky with airy swirls, depth dissolving into patterns.",
+  "hidden": true
+ },
+ {
+  "id": "robot-geant-1975",
+  "family": {
+   "fr": "Animation japonaise",
+   "en": "Japanese animation",
+   "es": "Animación japonesa",
+   "it": "Animazione giapponese"
+  },
+  "name": {
+   "fr": "Robot géant et héros à favoris",
+   "en": "Giant robot heroics",
+   "es": "Robot gigante heroico",
+   "it": "Robot gigante eroico"
+  },
+  "desc": {
+   "fr": "Armures massives, traits épais, ciels de combat",
+   "en": "Massive armor, heavy line, battle skies",
+   "es": "Armaduras macizas, trazo grueso",
+   "it": "Armature massicce, tratto pesante"
+  },
+  "refs": "UFO Robot Grendizer, Mazinger Z",
+  "years": "1972–1982",
+  "clause": "Nineteen-seventies action anime drawing, bold outline, hard black shadows, speed lines, massive angular design, black, red and blue palette, grainy hand-painted gradients, heroic low angle",
+  "figure": "thick eyebrows, spiky sideburns, intense eyes, broad shoulders, dramatic fighting pose",
+  "grid": null,
+  "colors": null,
+  "scene": "Buildings are massive angular megastructures with thick bold outlines, sharp fins and slanted antennae, hard black shadows splitting every face, low heroic angle, speed lines radiating across a grainy hand-painted red and black gradient sky, rocky ground in jagged wedges.",
+  "hidden": true
+ },
+ {
+  "id": "ova-1980",
+  "family": {
+   "fr": "Animation japonaise",
+   "en": "Japanese animation",
+   "es": "Animación japonesa",
+   "it": "Animazione giapponese"
+  },
+  "name": {
+   "fr": "Vidéo directe néon des années 80",
+   "en": "Eighties neon video anime",
+   "es": "Anime de vídeo de los 80",
+   "it": "Anime home video anni '80"
+  },
+  "desc": {
+   "fr": "Grosses chevelures, reflets métal, ville de nuit",
+   "en": "Big hair, metallic shine, night city",
+   "es": "Melenas, brillos metálicos, noche",
+   "it": "Chiome voluminose, riflessi, notte"
+  },
+  "refs": "Bubblegum Crisis, City Hunter",
+  "years": "1983–1992",
+  "clause": "Nineteen-eighties direct-to-video anime, detailed glossy highlights, multi-step cel shading, airbrushed glows, deep blue nocturnal palette with magenta neon accents, film grain, sleek science-fiction design sense",
+  "figure": "voluminous feathered hair, large banded-highlight eyes, small pointed nose, long legs, broad shoulders",
+  "grid": null,
+  "colors": null,
+  "scene": "Buildings are sleek futuristic towers with curved chrome panels and countless glowing windows, multi-step cel shading, glossy highlights, airbrushed halos around lights, reflective streets, silhouetted stylized palms, a deep blue night sky with magenta neon, film grain.",
+  "hidden": true
+ },
+ {
+  "id": "magique-1992",
+  "family": {
+   "fr": "Animation japonaise",
+   "en": "Japanese animation",
+   "es": "Animación japonesa",
+   "it": "Animazione giapponese"
+  },
+  "name": {
+   "fr": "Justicière magique pastel",
+   "en": "Pastel magical heroine",
+   "es": "Heroína mágica pastel",
+   "it": "Eroina magica pastello"
+  },
+  "desc": {
+   "fr": "Jambes interminables, menton pointu, étincelles",
+   "en": "Endless legs, pointed chin, sparkles",
+   "es": "Piernas larguísimas, mentón en punta",
+   "it": "Gambe lunghissime, mento a punta"
+  },
+  "refs": "Sailor Moon",
+  "years": "1992–1999",
+  "clause": "Nineties sparkling anime drawing, thin line, luminous flat colors with one shadow, pink and violet palette, glittering sparkle effects, flowing ribbon-like curves, airy radiant composition",
+  "figure": "extremely long slim legs, heart-shaped face, pointed chin, large glossy eyes, barely drawn nose, twin tails",
+  "grid": null,
+  "colors": null,
+  "scene": "Buildings become slender fairytale shapes with curved pink and violet roofs, heart and crescent ornaments, thin fine lines, flowing ribbon-like clouds, sparkling trees, glittering particles everywhere, a radiant pastel gradient sky, airy composition, luminous flat colors with one shadow.",
+  "hidden": true
+ },
+ {
+  "id": "combat-muscle-1990",
+  "family": {
+   "fr": "Animation japonaise",
+   "en": "Japanese animation",
+   "es": "Animación japonesa",
+   "it": "Animazione giapponese"
+  },
+  "name": {
+   "fr": "Combattants aux cheveux en pics",
+   "en": "Spiky-haired fighters",
+   "es": "Luchadores de pelo en punta",
+   "it": "Combattenti dai capelli a punte"
+  },
+  "desc": {
+   "fr": "Muscles découpés, yeux anguleux, auras",
+   "en": "Ripped muscles, angular eyes, auras",
+   "es": "Músculos marcados, ojos angulosos, auras",
+   "it": "Muscoli scolpiti, occhi spigolosi, aure"
+  },
+  "refs": "Dragon Ball Z",
+  "years": "1986–1996",
+  "clause": "Early nineties martial arts anime drawing, clean black outline, hard-edged cel shading, flying speed lines, blazing jagged energy glows, saturated dynamic colors, violent perspective, cel animation grain",
+  "figure": "segmented muscles, sharp trapezoid eyes, hard brow ridges, triangular nose shadow, large rigid hair spikes",
+  "grid": null,
+  "colors": null,
+  "scene": "Buildings are cracked and tilted in violent wide-angle perspective, ground splitting into jagged slabs, rock pillars rising steeply, trees bent by wind, flying speed lines, blazing jagged energy shapes in the sky, hard-edged cel shading, saturated dynamic color.",
+  "object": "Draw the object in dramatic wide-angle view, near end enormous, far end small, edges taut and bulging as if under strain. Clean black contour, sharp faceted creases, hard-edged two-step shadows, jagged highlight shapes, loose parts whipping out with speed lines."
+ },
+ {
+  "id": "cine-realiste-1995",
+  "family": {
+   "fr": "Animation japonaise",
+   "en": "Japanese animation",
+   "es": "Animación japonesa",
+   "it": "Animazione giapponese"
+  },
+  "name": {
+   "fr": "Cinéma adulte réaliste",
+   "en": "Realist adult anime cinema",
+   "es": "Cine de animación adulto realista",
+   "it": "Cinema anime adulto realista"
+  },
+  "desc": {
+   "fr": "Visages sobres, villes détaillées, lumière froide",
+   "en": "Restrained faces, dense cities, cold light",
+   "es": "Rostros sobrios, ciudades densas",
+   "it": "Volti sobri, città dense"
+  },
+  "refs": "Akira, Ghost in the Shell, Cowboy Bebop",
+  "years": "1988–2001",
+  "clause": "Mid-nineties adult cinematic anime, fine precise line, cool two-tone cel shading, desaturated blue-gray and olive palette, densely detailed rendering, rain-like atmosphere, film noir lighting, subtle film grain",
+  "figure": "realistic proportions, moderately sized eyes with defined lids, fully drawn nose and lips",
+  "grid": null,
+  "colors": null,
+  "scene": "Buildings are densely detailed stacked concrete in cool two-tone cel shading, tangled overhead cables, pipes and vents, repeating windows, slanting rain streaks, puddled reflective ground, desaturated blue-grey and olive, a low overcast sky, fine precise line, film grain.",
+  "hidden": true
+ },
+ {
+  "id": "conte-peint",
+  "family": {
+   "fr": "Animation japonaise",
+   "en": "Japanese animation",
+   "es": "Animación japonesa",
+   "it": "Animazione giapponese"
+  },
+  "name": {
+   "fr": "Conte à décors de gouache",
+   "en": "Gouache-painted fable",
+   "es": "Fábula pintada al gouache",
+   "it": "Fiaba dipinta a tempera"
+  },
+  "desc": {
+   "fr": "Visages simples, nature peinte, lumière douce",
+   "en": "Simple faces, painted nature, soft light",
+   "es": "Rostros sencillos, naturaleza pintada",
+   "it": "Volti semplici, natura dipinta"
+  },
+  "refs": "My Neighbor Totoro, Spirited Away",
+  "years": "1984–aujourd'hui",
+  "clause": "Hand-drawn feature fable anime, thin brown-black line, flat cel color with one gentle shadow over richly hand-painted gouache depth, deep greens, luminous billowing soft forms, warm natural light",
+  "figure": "simple rounded face, medium round eyes, small nose, natural childlike proportions",
+  "grid": null,
+  "colors": null,
+  "scene": "Buildings are hand-painted gouache forms with mossy sagging roofs, warm weathered wood, gently irregular walls drawn with brown-black line, overflowing billowing vegetation in deep greens, winding dirt paths, towering luminous cumulus clouds in a vivid sky, soft rounded abundance.",
+  "object": "Keep the object rounded, roomy and lived-in, softly slumped under its own weight, slightly irregular. Thin brown-black line, flat fills with one gentle shadow, a few honest creases, scuffs and stitches, comfortable three-quarter view, nothing sharp or glossy."
+ },
+ {
+  "id": "ciel-lumineux",
+  "family": {
+   "fr": "Animation japonaise",
+   "en": "Japanese animation",
+   "es": "Animación japonesa",
+   "it": "Animazione giapponese"
+  },
+  "name": {
+   "fr": "Ciels éclatants et lumière réaliste",
+   "en": "Radiant skies and real light",
+   "es": "Cielos radiantes y luz realista",
+   "it": "Cieli radiosi e luce realistica"
+  },
+  "desc": {
+   "fr": "Reflets, halos, crépuscules, décors quasi photo",
+   "en": "Flares, halos, dusk, near-photo sets",
+   "es": "Destellos, halos, atardeceres",
+   "it": "Riflessi, aloni, crepuscoli"
+  },
+  "refs": "Your Name, Weathering with You",
+  "years": "2007–aujourd'hui",
+  "clause": "Contemporary luminous anime film look, very fine line, warm rim light, near-photographic detail, vast smooth gradients, lens flares, glittering reflections, blue to rose twilight palette",
+  "figure": "slim natural proportions, smooth face, softly highlighted eyes, tiny nose",
+  "grid": null,
+  "colors": null,
+  "scene": "Buildings are painted with near-photographic fine detail yet heightened, very thin lines, glinting windows, wires across the view, glowing grass blades, mirror-like puddles, an enormous blue to rose twilight sky filling most of the frame, lens flares and sunlit clouds.",
+  "hidden": true
+ },
+ {
+  "id": "moe-2000",
+  "family": {
+   "fr": "Animation japonaise",
+   "en": "Japanese animation",
+   "es": "Animación japonesa",
+   "it": "Animazione giapponese"
+  },
+  "name": {
+   "fr": "Tranche de vie toute ronde",
+   "en": "Soft slice-of-life cute",
+   "es": "Cotidiano adorable",
+   "it": "Quotidiano tenero"
+  },
+  "desc": {
+   "fr": "Grosse tête, yeux larges et bas, petite bouche",
+   "en": "Big head, wide low eyes, tiny mouth",
+   "es": "Cabeza grande, ojos anchos y bajos",
+   "it": "Testa grande, occhi larghi e bassi"
+  },
+  "refs": "Lucky Star, K-On!",
+  "years": "2005–2015",
+  "clause": "Two-thousands cute slice-of-life anime drawing, thin colored line, pale bright flats, soft rounded shapes, gentle warm daylight, clean airy composition, minimal shading, gentle quiet mood",
+  "figure": "wide head, short small body, large low-set gradient eyes, dot nose, tiny mouth, mitten hands, chunky hair locks",
+  "grid": null,
+  "colors": null,
+  "scene": "Buildings are simplified pale facades with thin colored lines, softly rounded corners, clean windows, fluffy pastel trees, spotless sunlit paths, gentle warm daylight with very light shadows, a wide airy sky with soft clouds, minimal texture and much breathing room.",
+  "hidden": true
+ },
+ {
+  "id": "moderne-combat-2019",
+  "family": {
+   "fr": "Animation japonaise",
+   "en": "Japanese animation",
+   "es": "Animación japonesa",
+   "it": "Animazione giapponese"
+  },
+  "name": {
+   "fr": "Combat moderne à effets peints",
+   "en": "Modern battle anime with painted effects",
+   "es": "Combate moderno con efectos pintados",
+   "it": "Combattimento moderno con effetti dipinti"
+  },
+  "desc": {
+   "fr": "Contour variable, dégradés, effets numériques",
+   "en": "Variable line, gradients, digital effects",
+   "es": "Trazo variable, degradados, efectos",
+   "it": "Tratto variabile, sfumature, effetti"
+  },
+  "refs": "Demon Slayer, Jujutsu Kaisen",
+  "years": "2016–aujourd'hui",
+  "clause": "Contemporary high-budget action anime, variable-weight outline, crisp digital shading with glowing highlights, sweeping calligraphic brush-stroke energy swirls in woodblock-print manner, saturated dramatic lighting, dynamic low angles",
+  "figure": "sharp eyes with layered gradient irises, small nose, layered hair with tinted tips",
+  "grid": null,
+  "colors": null,
+  "scene": "Buildings are painted with dynamic low angles, converging towering verticals, curved sweeping roofs, crisp digital shading and glowing edges, bold variable outlines, huge calligraphic brush-stroke swirls like woodblock waves curling through sky and foliage, saturated dramatic lighting.",
+  "hidden": true
+ },
+ {
+  "id": "caricature-sepia",
+  "family": {
+   "fr": "Animation européenne",
+   "en": "European animation",
+   "es": "Animación europea",
+   "it": "Animazione europea"
+  },
+  "name": {
+   "fr": "Caricature sépia à la française",
+   "en": "French sepia caricature",
+   "es": "Caricatura sepia a la francesa",
+   "it": "Caricatura seppia alla francese"
+  },
+  "desc": {
+   "fr": "Silhouettes démesurées, tons ocre, trait fin",
+   "en": "Extreme silhouettes, ochre tones, fine line",
+   "es": "Siluetas extremas, tonos ocres",
+   "it": "Sagome estreme, toni ocra"
+  },
+  "refs": "The Triplets of Belleville, The Illusionist",
+  "years": "2003–2010",
+  "clause": "French auteur caricature animation, outrageous elongation or enormous roundness of shapes, fine grainy pencil line, ochre, olive and brick sepia washes, crooked tall vertical perspective, wordless wry mood",
+  "figure": "very elongated or very round body, long drooping nose, tiny heavy-lidded eyes",
+  "grid": null,
+  "colors": null,
+  "scene": "Buildings are absurdly tall, thin and crooked, stacked high and leaning over, or enormously round and bulging, fine grainy pencil line, tiny askew windows, cobbles swelling underfoot, scratchy bare trees, ochre, olive and brick sepia washes, a pale narrow sky.",
+  "hidden": true
+ },
+ {
+  "id": "enluminure-celtique",
+  "family": {
+   "fr": "Animation européenne",
+   "en": "European animation",
+   "es": "Animación europea",
+   "it": "Animazione europea"
+  },
+  "name": {
+   "fr": "Enluminure celtique animée",
+   "en": "Animated Celtic illumination",
+   "es": "Iluminación celta animada",
+   "it": "Miniatura celtica animata"
+  },
+  "desc": {
+   "fr": "Perspective aplatie, spirales, forêts ornées",
+   "en": "Flattened perspective, spirals, ornate woods",
+   "es": "Perspectiva plana, espirales",
+   "it": "Prospettiva piatta, spirali"
+  },
+  "refs": "The Secret of Kells, Wolfwalkers",
+  "years": "2009–2020",
+  "clause": "Folk illumination animation, flattened storybook perspective, almond and circle shapes, swirling spiral knotwork ornament, symmetrical medallion composition, loose visible pencil line, watercolor textures in moss green, gold leaf and russet",
+  "figure": "large dark-pupiled almond eyes, simple angular nose, small simplified hands",
+  "grid": null,
+  "colors": null,
+  "scene": "Buildings flatten into illuminated-manuscript shapes, almond arches and circular towers with no depth, symmetrical medallion framing, trees as swirling spiral knotwork, ground tilted upward as a decorative pattern, loose pencil line, moss green, gold leaf and russet watercolor, ornamented sky.",
+  "hidden": true
+ },
+ {
+  "id": "aquarelle-album",
+  "family": {
+   "fr": "Animation européenne",
+   "en": "European animation",
+   "es": "Animación europea",
+   "it": "Animazione europea"
+  },
+  "name": {
+   "fr": "Album à l'aquarelle",
+   "en": "Watercolor picture book",
+   "es": "Álbum ilustrado en acuarela",
+   "it": "Albo illustrato ad acquerello"
+  },
+  "desc": {
+   "fr": "Trait tremblé ouvert, lavis pâles, blanc du papier",
+   "en": "Open shaky line, pale washes, paper white",
+   "es": "Trazo abierto, aguadas pálidas",
+   "it": "Tratto aperto, velature pallide"
+  },
+  "refs": "Ernest et Célestine",
+  "years": "2012–aujourd'hui",
+  "clause": "Gentle watercolor picture-book animation, broken trembling pen line, translucent pale washes bleeding past the lines, dove gray, ochre and faded rose, sketchy edges dissolving into bare paper",
+  "figure": "tiny dot eyes, soft round nose, small simple hands, modest quiet posture",
+  "grid": null,
+  "colors": null,
+  "scene": "Buildings are sketched with broken trembling pen lines, gently crooked walls and soft sagging roofs, trees as feathery scribbles, translucent dove grey, ochre and faded rose washes bleeding past edges, ground and sky dissolving into bare paper, much left unfinished.",
+  "hidden": true
+ }
+]

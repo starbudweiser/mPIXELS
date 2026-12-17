@@ -58,6 +58,8 @@ mon-style.mpixelsmod/
   icon.svg                 # Pictogramme vectoriel monochrome (16×16)
   prompts/
     default.txt            # Gabarit de prompt Master HD
+    library.json           # Bibliothèque de prompts (facultatif)
+    thumbs/<id>.jpg        # Vignettes de la galerie (facultatif)
     flux-local.txt         # Surcharge optionnelle pour FLUX local
     cloud-gemini.txt       # Surcharge optionnelle pour Gemini
   palettes/                # Palettes maîtresses optionnelles (.json / .gpl)
@@ -158,3 +160,18 @@ Pour garantir la sécurité (aucun code arbitraire exécuté lors de l'import d'
 3. **Normalisation & détourage** : si le mode `Transparent (PNG)` est actif, mPIXELS exécute `chroma_key_despill` (ou BiRefNet s'il est installé) et sauvegarde à la fois `vX_master.png` et `vX_alpha.png`.
 4. **Rendu temps réel** : le changement de filtre dans la barre supérieure recalcule l'affichage en mémoire sur `vX_alpha.png` (ou `vX_master.png` pour les décors et fonds verts) sans toucher aux fichiers d'origine.
 5. **Export & passerelle** : l'export produit le fichier final à la résolution demandée (`512`, `1024`, `2048` ou sur mesure) dans le format choisi, et la proposition peut être transférée directement vers un autre plugin.
+
+---
+
+## 7. Bibliothèque de prompts (`prompts/library.json`)
+
+Un tableau par type d'asset (`decor`, `sprite`, `object`, `portrait`). `ref` vaut `photo` quand l'idée s'appuie sur une image de l'utilisateur, `none` sinon.
+
+```json
+{"portrait": [{"id": "portrait-heros", "ref": "photo",
+  "title": {"fr": "", "en": "", "es": "", "it": ""},
+  "desc": {"fr": "", "en": "", "es": "", "it": ""},
+  "prompt": {"fr": "", "en": "", "es": "", "it": ""}}]}
+```
+
+Un style créé dans le Laboratoire reçoit une copie de la bibliothèque du module Peinture matte.

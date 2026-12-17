@@ -34,6 +34,7 @@ Crée un plugin complet au format `.mpixelsmod` pour l'application macOS **mPIXE
    - `icon.svg` (pictogramme vectoriel 16×16 au trait `stroke="currentColor"`, `stroke-width="1.6"`, `fill="none"`)
    - `prompts/default.txt` (gabarit de prompt Master HD en anglais pour le générateur d'images)
    - `lang/fr.json`, `lang/en.json`, `lang/es.json`, `lang/it.json` (tous les 4 avec exactement les mêmes clés)
+   - `prompts/library.json` (12 idées par type d'asset, 6 avec `"ref": "photo"` et 6 avec `"ref": "none"`, champs `id`, `title`, `desc`, `prompt` en 4 langues)
 
 3. Règles strictes pour `module.json` (`schemaVersion: 1`) :
    - Champs obligatoires : `schemaVersion` (1), `id`, `version` ("1.0.0"), `symbol` (nom SF Symbol valide), `colorHex` (pastille pastel lisible), `inkHex` (encre foncée contrastée), `nameKey` ("module.name"), `shortNameKey` ("module.short"), `summaryKey` ("module.summary"), `assetTypes` (["decor", "sprite", "object", "portrait"]), `resolutions` ([512, 1024, 2048]), `decorRatios` (["4:3", "16:9"]), `backgrounds` (["transparent", "chroma-green"]), `chromaHex` ("#22B562"), `previewOverlay` ("none", "pixel-grid" ou "iso-grid"), `compatibleBackends` (["local-flux-cli", "local-mlx", "cloud-gemini", "cloud-openai", "cloud-fal", "external-agent"]), `filters` (4 objets : le premier a `"id": "hd"` et `"operations": []`), `exports` (parmi "png-rgba", "png-indexed", "png-chroma-green", "svg").

@@ -2,7 +2,7 @@
 
 Application macOS native du DESKTOP MAC TOOLKIT dédiée à la création guidée d'assets graphiques par plugins de rendu spécialisés.
 
-Auteurs : Starbudweiser & Gemini (Google). Licence MIT.
+Auteurs : Starbudweiser & Gemini (Google), avec Claude Code (Anthropic). Licence MIT.
 
 ---
 
@@ -41,11 +41,12 @@ Le cœur de mPIXELS est conçu comme un hôte neutre autour duquel viennent se g
 
 *Le catalogue `+ Style` présente les plugins inclus, leur compatibilité matérielle et permet d'importer de nouveaux paquets `.mpixelsmod`.*
 
-### Les 6 plugins inclus dès la version 1.0
+### Les 7 plugins inclus
 
 | Plugin (`id`) | Usage principal | Filtres temps réel non destructifs | Formats d'export |
 |---|---|---|---|
 | **Pixel Art 90–2000** (`pixel-art-90s`) | Jeux d'aventure, portraits HD, sprites, objets, décors 4/3 et 16/9 | `Master HD`, `SVGA 98` (64 coul.), `VGA 92` (32 coul., Bayer doux), `8-bit` (16 coul., Bayer 4×4) | PNG RGBA transparent, PNG indexé, PNG fond vert `#22B562` |
+| **Fiche Personnage** (`fiche-personnage`) | Planches de référence d'un personnage (vues, expressions, tenues) | Rendus photo, 3D, concept ou BD | PNG, PDF |
 | **Ligne claire & BD** (`ligne-claire`) | Portraits de dialogue, bulles, illustrations éditoriales, bandes dessinées | `Original HD`, `Encrage fin`, `Trame BD`, `Papier journal` | PNG RGBA transparent, PNG fond vert |
 | **Vecteur plat & Icônes** (`vecteur-plat`) | Icônes d'applis, badges, interfaces, pictogrammes, logos | `Original HD`, `Aplats 12 coul.`, `Aplats 6 coul.`, `Monochrome` | **SVG vectoriel natif**, PNG RGBA transparent |
 | **Isométrique 2.5D** (`isometrique-25d`) | Bâtiments, tuiles, accessoires, cartes tactiques en projection 2:1 | `Master HD`, `Rétro iso`, `Aplat tactique`, grille isométrique 2:1 superposable | PNG RGBA transparent, PNG fond vert |
@@ -57,6 +58,8 @@ Pour créer ou personnaliser un plugin `.mpixelsmod`, consultez le document déd
 ---
 
 ## 3. Gros plan sur le module Pixel Art 90–2000
+
+La sortie va jusqu'à 2048 px de côté.
 
 Conçu à partir du pipeline de production du jeu *Le Seau de Rivebois*, ce module répond aux contraintes concrètes du jeu vidéo rétro et néo-rétro.
 
@@ -79,7 +82,23 @@ Pour les **Décors**, cette ligne laisse automatiquement sa place au choix de pr
 
 ---
 
-## 4. Audit du Mac, exécution locale et services Cloud
+## 4. Bibliothèque de prompts
+
+Chaque plugin fournit 12 idées prêtes à l'emploi par type d'asset (décor, personnage, objet, portrait), soit 336 en tout, dans les quatre langues. Six s'appuient sur une image fournie (un visage, un lieu, un objet à vous) et six se suffisent à elles-mêmes.
+
+- **Dans la colonne** : sous la consigne, trois idées, un bouton `Au hasard` et `Voir d'autres idées`. Un clic remplit la consigne, qui reste modifiable.
+- **Galerie** : des vignettes filtrées par style, type d'asset et avec ou sans image. Un clic affiche le prompt, un double-clic l'utilise.
+
+## 5. Laboratoire : apprendre un style
+
+Le Laboratoire s'ouvre depuis le menu des styles.
+
+1. Déposez 1 à 4 exemples d'un style, et si vous voulez votre propre image.
+2. `Lire les exemples` écrit une description du style, que vous pouvez corriger. La lecture se fait sur le Mac, avec le modèle de vision fourni avec FLUX 3 Klein, ou avec Claude Code (les exemples partent alors chez Anthropic).
+3. `Essayer` applique la description à votre image avec FLUX.
+4. `Enregistrer comme style` crée un module de rendu à côté des sept autres, avec sa propre bibliothèque de prompts.
+
+## 6. Audit du Mac, exécution locale et services Cloud
 
 Au premier lancement, mPIXELS inspecte l'environnement sans modifier aucun fichier et affiche un bilan clair.
 
@@ -93,21 +112,21 @@ Au premier lancement, mPIXELS inspecte l'environnement sans modifier aucun fichi
 
 ---
 
-## 5. Projets, Bible de style et historique non destructif
+## 7. Projets, Bible de style et historique non destructif
 
 L'écran **Historique & Bible** regroupe la mémoire visuelle de chaque projet.
 
 ![Historique des lots et Bible de style du projet](illustrations/ecran_03_historique_bible.png)
 
 - **Bible du projet** : dossier d'export par défaut, références de style et palette maîtresse **épinglées** (injectées automatiquement dans chaque nouvelle génération du projet).
-- **Cohérence de série (`Comme un asset...`)** : aligne la taille relative, le cadrage et l'éclairage d'un nouvel asset sur un asset déjà validé.
+- **Imiter une de mes créations** : à l'étape 3, on choisit une création par son image. La nouvelle reprend son cadrage, ses couleurs et sa lumière.
 - **Aperçu `Sur décor`** : pose les variantes détourées devant un décor du projet pour contrôler la lisibilité en situation réelle.
 - **Recettes nommées** : enregistre une combinaison complète (module, résolution, fond, filtre, options) pour la recharger d'un clic ou par son nom en CLI/MCP (`--preset rivebois-portrait-hd`).
 - **Historique visuel synchronisé** : conserve les Masters HD de chaque lot, qu'il provienne de l'interface ou d'un agent MCP (repéré par la pastille `Agent MCP`).
 
 ---
 
-## 6. Pilotage par agent : serveur MCP et `mpixels-cli`
+## 8. Pilotage par agent : serveur MCP et `mpixels-cli`
 
 mPIXELS embarque un binaire compagnon `mpixels-cli` (distinct de `mPIXELS` afin d'éviter tout conflit sur volume APFS insensible à la casse).
 
@@ -115,36 +134,55 @@ mPIXELS embarque un binaire compagnon `mpixels-cli` (distinct de `mPIXELS` afin 
 
 | Outil MCP | Rôle |
 |---|---|
-| `mpixels_audit_host` | Retourne l'état du matériel, des modèles locaux, des services Cloud et des modules installés. |
-| `mpixels_list_modules` | Liste les plugins `.mpixelsmod` disponibles, leurs filtres et leurs formats d'export. |
-| `mpixels_list_presets` | Liste les recettes enregistrées pour un projet donné. |
-| `mpixels_generate_variants` | Lance un lot de 2 à 8 variantes Master HD (avec prompt, références, `like_asset`, résolution, ratio, fond ou recette). |
-| `mpixels_apply_filter` | Applique un filtre temps réel non destructif sur un Master HD existant. |
-| `mpixels_export_asset` | Exporte une variante choisie vers un chemin cible (`.PNG` RGBA/indexé/vert ou `.SVG`). |
+| `mpixels_audit_host` | État du matériel, des modèles locaux, des services Cloud et des agents. |
+| `mpixels_list_modules` | Modules de rendu, filtres et formats d'export. |
+| `mpixels_list_presets` | Recettes du projet actif. |
+| `mpixels_list_schools` | Styles proposés par chaque module. |
+| `mpixels_list_prompts` | Idées de prompts d'un module, par type d'image. |
+| `mpixels_generate_variants` | Lot de 1 à 8 variantes, avec style (`school`), idée (`idea`), références, `like_asset` ou recette. Avec un style et une référence, le sujet est redessiné. |
+| `mpixels_describe_subject` | Traits d'un personnage ou d'un objet, plan d'un décor, lus en local. |
+| `mpixels_pose_sheet` | Planche de poses d'un personnage validé, découpée sur fond transparent. |
+| `mpixels_read_style` | Style d'images d'exemple, lu en local ou par Claude. |
+| `mpixels_save_style` | Enregistre un style comme module utilisateur. |
+| `mpixels_list_history` | Derniers lots du projet actif. |
+| `mpixels_apply_filter` | Applique un filtre à une variante sans toucher au Master. |
+| `mpixels_export_asset` | Exporte une variante en PNG (RGBA, indexé, fond vert) ou SVG. |
 
-### Exemples en ligne de commande
+### Commandes en ligne
+
+| Commande | Rôle |
+|---|---|
+| `audit` | Audit du Mac, en JSON. |
+| `modules list`, `modules validate <chemin>` | Modules installés, contrôle d'un paquet. |
+| `presets [projet]` | Recettes. |
+| `schools [--module]` | Styles proposés. |
+| `prompts --module [--type]` | Idées de prompts. |
+| `generate` | Lot de variantes (`--school`, `--idea`, `--ref`, `--like`, `--preset`, `--size`, `--ratio`, `--background`, `--variants`). |
+| `poses <image> [--out] [--poses] [--module --school]` | Planche de poses. |
+| `describe <image> [--type]` | Lecture du sujet. |
+| `style read --ref … [--reader]`, `style save --name --style` | Laboratoire. |
+| `history [--limit]` | Derniers lots. |
+| `filter --batch --variant --filter` | Filtre sur une variante. |
+| `export --batch --variant [--filter] [--format] [--out]` | Export. |
+| `mcp` | Serveur MCP sur stdio. |
+| `help` | Liste complète des options. |
+
+### Exemples
 
 ```bash
-# Auditer le Mac et les modules disponibles
-mpixels-cli audit --json
+mpixels-cli schools --module pixel-art-90s
 
-# Générer 4 variantes Pixel Art HD en s'appuyant sur une recette et deux références
-mpixels-cli generate \
-  --module pixel-art-90s \
-  --preset rivebois-portrait-hd \
-  --size 1024 \
-  --background transparent \
-  --variants 4 \
-  --ref visage.png --ref style_90s.png \
-  --prompt "Portrait de face d'un noble souriant en velours prune"
+mpixels-cli generate --module pixel-art-90s --school aventure-cartoon-anguleux \
+  --type portrait --ref visage.png --variants 4
 
-# Appliquer le filtre VGA 92 sur la variante B et exporter
-mpixels-cli export --batch lot_012 --variant B --filter vga --out assets/portrait_noble.png
+mpixels-cli poses personnage.png --out poses/ --poses walk,run,sit
+
+mpixels-cli export --batch lot_012 --variant B --filter era --out assets/portrait.png
 ```
 
 ---
 
-## 7. Réglages visuels, présence macOS et mises à jour
+## 9. Réglages visuels, présence macOS et mises à jour
 
 ![Fenêtre des Préférences et fenêtre À propos de mPIXELS](illustrations/ecran_05_reglages_apropos.png)
 
@@ -152,3 +190,18 @@ mpixels-cli export --batch lot_012 --variant B --filter vga --out assets/portrai
 - **Présence sur le Mac** : choix entre **Barre de menus** (icône couleur ambre, menu ouvert sur l'écran actif par `socleShow`), **Dock** ou **Les deux**.
 - **Quatre langues** : français, anglais, espagnol et italien (langue du système par défaut).
 - **Mises à jour automatiques** : vérification quotidienne sur GitHub Releases avec contrôle de la signature Developer ID avant remplacement.
+
+---
+
+## 10. Interface Leisure, styles et planche de poses
+
+L'application s'ouvre sur l'interface **Leisure**. La bascule en haut à droite, ou les réglages, ramènent à l'atelier complet, dit **Experte**.
+
+- **Prisme** : choisissez le sujet (personnage, objet ou lieu), déposez une image ou décrivez-le, faites tourner la roue des styles. La lame de l'arche compare votre image et le résultat. Maintenez « Forger » : plus longtemps, plus de variantes (de 1 à 4).
+- **Troupe** : le personnage validé est dessiné en huit poses, découpées sur fond transparent. Cliquez une pose pour la mettre sur la planche, puis exportez-la en PNG avec son fichier de découpage JSON.
+
+Avec un style et une image, l'application lit le sujet et le redessine au lieu de retoucher la photo. Pour un décor, elle n'en garde que le plan ; pour un objet, sa nature, ses pièces et ses couleurs.
+
+La cohérence des poses n'est pas garantie : un détail peut changer de côté, et une pose peut rester proche de l'image de départ. « Redessiner » recommence la série.
+
+Les modèles gardent leurs propres licences. mPIXELS vise le contenu non commercial ; FIBO, sous licence CC BY-NC, peut être désactivé dans les réglages.

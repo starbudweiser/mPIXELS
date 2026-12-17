@@ -1,0 +1,814 @@
+[
+ {
+  "id": "matte-verre-classique",
+  "family": {
+   "fr": "Matte painting et décors de cinéma",
+   "en": "Matte painting and film sets",
+   "es": "Matte painting y decorados de cine",
+   "it": "Matte painting e scenografie"
+  },
+  "name": {
+   "fr": "Matte sur verre, cinéma classique",
+   "en": "Classic Cinema Glass Matte",
+   "es": "Matte sobre vidrio, cine clásico",
+   "it": "Matte su vetro, cinema classico"
+  },
+  "desc": {
+   "fr": "Touches larges réalistes de loin, atmosphère, détail focal",
+   "en": "Broad dabs realistic from afar, atmosphere, focal detail",
+   "es": "Pinceladas anchas realistas de lejos, atmósfera, detalle focal",
+   "it": "Pennellate larghe realistiche da lontano, atmosfera, dettaglio focale"
+  },
+  "refs": "N. Dawn, P. Ellenshaw, A. Whitlock ; Mary Poppins (1964), Earthquake (1974)",
+  "years": "v. 1907-1980",
+  "clause": "traditional oil matte painting on glass, broad confident brush dabs that read as photographic from a distance, unified atmospheric perspective, softly diffused light, detail concentrated at the focal area, lost edges in the periphery, subtle vintage film stock colour",
+  "figure": "",
+  "grid": null,
+  "colors": null,
+  "scene": "Buildings are broad confident oil dabs that only read as solid from afar, grand heightened architecture, sharp detail at the focal area dissolving into loose blurry strokes at the edges, hazy layered foliage, a vast softly painted sky with glowing clouds.",
+  "object": "Paint the object with realistic proportions and broad confident oil dabs, no outline. One focal area crisply defined, the other parts melting into loose strokes and lost edges, soft diffuse light modelling volume, hazy depth, muted film color."
+ },
+ {
+  "id": "matte-numerique-photoreel",
+  "family": {
+   "fr": "Matte painting et décors de cinéma",
+   "en": "Matte painting and film sets",
+   "es": "Matte painting y decorados de cine",
+   "it": "Matte painting e scenografie"
+  },
+  "name": {
+   "fr": "Matte numérique photoréaliste",
+   "en": "Photorealistic Digital Matte",
+   "es": "Matte digital fotorrealista",
+   "it": "Matte digitale fotorealistico"
+  },
+  "desc": {
+   "fr": "Rendu quasi photo, textures réelles, plans de brume",
+   "en": "Near-photo finish, real textures, hazy depth planes",
+   "es": "Acabado casi fotográfico, texturas reales, planos de bruma",
+   "it": "Resa quasi fotografica, texture reali, piani di foschia"
+  },
+  "refs": "Matte painting de blockbusters, projection sur géométrie 3D",
+  "years": "années 1990 à aujourd'hui",
+  "clause": "photorealistic digital matte painting, seamless blend of photographic textures and painted detail, layered depth planes separated by volumetric haze, cinematic directional lighting, physically plausible materials, fine grain, restrained filmic colour grading, crisp near planes against soft distance",
+  "figure": "",
+  "grid": null,
+  "colors": null,
+  "scene": "Buildings become monumental cinematic structures at exaggerated epic scale, photographic textures blended with paint, weathered surfaces, deep separated planes veiled in volumetric haze, towering distant silhouettes, wet or dusty ground, a dramatic directional-lit sky, crisp near against soft far.",
+  "hidden": true
+ },
+ {
+  "id": "aquarelle-conte-europeen",
+  "family": {
+   "fr": "Décors d'animation",
+   "en": "Animation backgrounds",
+   "es": "Fondos de animación",
+   "it": "Fondali d'animazione"
+  },
+  "name": {
+   "fr": "Aquarelle de livre de contes",
+   "en": "Storybook Watercolor",
+   "es": "Acuarela de libro de cuentos",
+   "it": "Acquerello da libro di fiabe"
+  },
+  "desc": {
+   "fr": "Lavis bruns et verts, trait visible, coins sombres",
+   "en": "Brown and green washes, visible line, dark corners",
+   "es": "Aguadas marrones y verdes, trazo visible, esquinas oscuras",
+   "it": "Velature brune e verdi, tratto visibile, angoli scuri"
+  },
+  "refs": "G. Tenggren, premiers longs métrages animés",
+  "years": "1930-1945",
+  "clause": "antique storybook watercolour, translucent earthy washes over fine pencil and pen linework, muted browns, ochres and sage greens, cold-pressed paper texture, warm pool of light with darkened vignetted edges, intricate hand-crafted detail",
+  "figure": "gentle storybook proportions, small expressive features, delicate hands",
+  "grid": null,
+  "colors": null,
+  "scene": "Buildings are crooked storybook cottages with bowed beams, sagging mossy roofs, lopsided small windows and twisting chimneys, gnarled enveloping trees, winding cobbles, fine pencil and pen lines under earthy translucent washes, warm light pool, darkened edges, textured paper.",
+  "object": "Draw the object as a crooked old keepsake, bowed, lopsided, narrow top and heavy sagging bottom. Fine scratchy pencil and pen line, intricate stitches, patches and hand-wrought fittings, translucent earthy washes pooling in creases, paper grain, darkened edges."
+ },
+ {
+  "id": "lavis-brume-poetique",
+  "family": {
+   "fr": "Décors d'animation",
+   "en": "Animation backgrounds",
+   "es": "Fondos de animación",
+   "it": "Fondali d'animazione"
+  },
+  "name": {
+   "fr": "Lavis atmosphérique et brume",
+   "en": "Atmospheric Wash and Mist",
+   "es": "Aguada atmosférica y bruma",
+   "it": "Acquerello atmosferico e nebbia"
+  },
+  "desc": {
+   "fr": "Formes suggérées, grands vides, détail au centre",
+   "en": "Suggested forms, wide emptiness, central detail",
+   "es": "Formas sugeridas, grandes vacíos, detalle central",
+   "it": "Forme suggerite, grandi vuoti, dettaglio al centro"
+  },
+  "refs": "Tyrus Wong, Bambi (1942)",
+  "years": "1940-1945",
+  "clause": "minimal atmospheric wash painting, soft misty gradients, forms merely suggested by a few delicate brushstrokes, large areas of quiet negative space, detail only around the focal point, limited harmonious palette, dreamy diffused light, gentle wet-into-wet edges",
+  "figure": "",
+  "grid": null,
+  "colors": null,
+  "scene": "Buildings are barely suggested by a few delicate strokes, rooflines emerging from soft mist, trees as feathery wet blooms, ground dissolving into blank space, distance fading to nothing, detail only at one point, pale limited hues, a diffuse sky.",
+  "hidden": true
+ },
+ {
+  "id": "gothique-graphique",
+  "family": {
+   "fr": "Décors d'animation",
+   "en": "Animation backgrounds",
+   "es": "Fondos de animación",
+   "it": "Fondali d'animazione"
+  },
+  "name": {
+   "fr": "Décor graphique à verticales",
+   "en": "Graphic Vertical Background",
+   "es": "Fondo gráfico de verticales",
+   "it": "Fondale grafico a verticali"
+  },
+  "desc": {
+   "fr": "Verticales fortes, formes découpées, détail net partout",
+   "en": "Strong verticals, cut-out shapes, detail at every depth",
+   "es": "Verticales fuertes, formas recortadas, detalle en todos los planos",
+   "it": "Verticali decise, forme ritagliate, dettaglio su ogni piano"
+  },
+  "refs": "Eyvind Earle, La Belle au bois dormant (1959)",
+  "years": "1955-1960",
+  "clause": "stylized tapestry-like gouache, strong vertical rhythm, angular geometric silhouettes, razor-sharp detail at every depth, flat layered planes, meticulous stippled and dry-brush patterns, deep jewel greens with cool accents, medieval decorative design",
+  "figure": "slender angular proportions, narrow stylized eyes, long sharp nose",
+  "grid": null,
+  "colors": null,
+  "scene": "Buildings stretch into tall narrow angular silhouettes, pointed arches and spindly towers, flat tapestry layers, square-cut or spiralled trees, patterned stonework stippled at every depth, no atmospheric blur, strong vertical rhythm, deep jewel greens, a decorative patterned sky.",
+  "hidden": true
+ },
+ {
+  "id": "modernisme-aplats-50s",
+  "family": {
+   "fr": "Décors d'animation",
+   "en": "Animation backgrounds",
+   "es": "Fondos de animación",
+   "it": "Fondali d'animazione"
+  },
+  "name": {
+   "fr": "Modernisme en aplats, années 50",
+   "en": "Fifties Flat Modernism",
+   "es": "Modernismo plano de los años 50",
+   "it": "Modernismo a campiture anni Cinquanta"
+  },
+  "desc": {
+   "fr": "Formes géométriques, couleur libre, perspective aplatie, tampons",
+   "en": "Geometric shapes, free color, flattened perspective, sponging",
+   "es": "Formas geométricas, color libre, perspectiva aplanada, estampados",
+   "it": "Forme geometriche, colore libero, prospettiva appiattita, tamponature"
+  },
+  "refs": "Studio UPA, Mary Blair, Maurice Noble",
+  "years": "1945-1965",
+  "clause": "mid-century modern gouache illustration, flat bold geometric shapes, flattened perspective, unexpected saturated colour blocks, thin offset linework drifting from the colour, sponged and dry-brushed textures, playful asymmetrical composition, generous simplified areas",
+  "figure": "angular simplified figure, tiny features, pointed nose, thin limbs",
+  "grid": null,
+  "colors": null,
+  "scene": "Buildings are flat mid-century geometric blocks in flattened perspective, slanted roofs, scattered off-grid windows, thin black lines drifting from unexpected color shapes, trees as sponged ovals on stick trunks, tilted ground planes, asymmetrical playful layout, a flat tinted sky.",
+  "hidden": true
+ },
+ {
+  "id": "poster-color-naturaliste",
+  "family": {
+   "fr": "Décors d'animation",
+   "en": "Animation backgrounds",
+   "es": "Fondos de animación",
+   "it": "Fondali d'animazione"
+  },
+  "name": {
+   "fr": "Décor naturaliste à la gouache japonaise",
+   "en": "Japanese Naturalistic Gouache Background",
+   "es": "Fondo naturalista en gouache japonés",
+   "it": "Fondale naturalista a guazzo giapponese"
+  },
+  "desc": {
+   "fr": "Gouache opaque, verts riches, nuages doux, lumière d'été",
+   "en": "Opaque gouache, rich greens, soft clouds, summer light",
+   "es": "Gouache opaco, verdes ricos, nubes suaves, luz estival",
+   "it": "Guazzo coprente, verdi ricchi, nuvole morbide, luce estiva"
+  },
+  "refs": "Kazuo Oga, Studio Ghibli",
+  "years": "1980 à aujourd'hui",
+  "clause": "japanese animation production painting in opaque poster colour, lush layered greens, soft wet-blended gradients, billowing soft forms, crisp dabbed detail over broad base washes, clear natural daylight, gentle nostalgic calm, visible hand brushwork",
+  "figure": "",
+  "grid": null,
+  "colors": null,
+  "scene": "Buildings are hand-painted in opaque poster color, warm wood and tile slightly irregular and lived in, overflowing layered greenery in crisp dabs, soft blended earth, towering billowy white clouds, vivid blue sky, clear daylight, visible brushwork, gentle abundance.",
+  "object": "Show the object with natural, comfortable proportions resting on its own weight in clear daylight. No ink outline: broad opaque color blocks for volume, then crisp dabbed strokes for worn edges and fittings, soft cast shadow, visible brushwork."
+ },
+ {
+  "id": "nocturne-cyberpunk-cel",
+  "family": {
+   "fr": "Décors d'animation",
+   "en": "Animation backgrounds",
+   "es": "Fondos de animación",
+   "it": "Fondali d'animazione"
+  },
+  "name": {
+   "fr": "Décor urbain nocturne, pinceau et aérographe",
+   "en": "Night City, Brush and Airbrush",
+   "es": "Ciudad nocturna, pincel y aerógrafo",
+   "it": "Città notturna, pennello e aerografo"
+  },
+  "desc": {
+   "fr": "Densité urbaine, néons, halos, rouges et cyans",
+   "en": "Urban density, neon, airbrushed halos, red and cyan",
+   "es": "Densidad urbana, neones, halos, rojos y cianes",
+   "it": "Densità urbana, neon, aloni, rossi e ciano"
+  },
+  "refs": "Akira (1988), OVA de science-fiction",
+  "years": "1980-1995",
+  "clause": "late 1980s japanese cel-era art, poster colour and airbrush, extremely dense hand-painted detail, glowing neon halos, soft airbrushed smog, deep indigo shadows with red and cyan accent lights, precise perspective, slight film grain",
+  "figure": "",
+  "grid": null,
+  "colors": null,
+  "scene": "Buildings are impossibly dense stacked blocks with precise converging perspective, countless lit windows, pipes, cables, balconies and blank signs, glowing neon halos, airbrushed smog, wet reflective streets, deep indigo night sky with red and cyan accents, slight grain.",
+  "object": "Turn the object into a compact, dense, hard-edged industrial form in precise perspective, crammed with vents, cables, clasps, panels and tiny lights. Fine painted detail, deep indigo shadows, red and cyan rim lines, neon halos, slight grain."
+ },
+ {
+  "id": "encre-lavis-orientale",
+  "family": {
+   "fr": "Décors d'animation",
+   "en": "Animation backgrounds",
+   "es": "Fondos de animación",
+   "it": "Fondali d'animazione"
+  },
+  "name": {
+   "fr": "Encre et lavis au pinceau",
+   "en": "East Asian Brush and Ink",
+   "es": "Tinta y aguada a pincel",
+   "it": "Inchiostro e acquerello a pennello"
+  },
+  "desc": {
+   "fr": "Encre diluée, papier de riz, calligraphie, rares couleurs",
+   "en": "Diluted ink, rice paper, calligraphy, rare color",
+   "es": "Tinta diluida, papel de arroz, caligrafía, poco color",
+   "it": "Inchiostro diluito, carta di riso, calligrafia, poco colore"
+  },
+  "refs": "Studio d'animation de Shanghai, Okami (2006)",
+  "years": "tradition ancienne ; animation 1960-1988 ; jeu 2006",
+  "clause": "east asian ink wash painting on absorbent rice paper, expressive calligraphic brush strokes varying from wet black to pale grey, feathered bleeding edges, vast untouched paper, sparse touches of mineral colour, economy of gesture",
+  "figure": "features reduced to a few strokes, flowing gestural pose",
+  "grid": null,
+  "colors": null,
+  "scene": "Buildings are tiny calligraphic strokes beneath huge brushed mountains, curving roofs in a few wet black lines, twisted pines, feathered bleeding edges, flat stacked distance without vanishing point, mist as untouched rice paper, sparse mineral color.",
+  "object": "Evoke the object in a few calligraphic brush strokes: a gestural, asymmetrical silhouette, one wet black sweep for the body edge, dry pale strokes elsewhere, parts left open into blank paper. No fittings or texture, feathered bleeding, one mineral accent."
+ },
+ {
+  "id": "conte-slave-orne",
+  "family": {
+   "fr": "Décors d'animation",
+   "en": "Animation backgrounds",
+   "es": "Fondos de animación",
+   "it": "Fondali d'animazione"
+  },
+  "name": {
+   "fr": "Conte illustré à cerne et ornements",
+   "en": "Ornamented Outlined Folk Tale",
+   "es": "Cuento ilustrado con contorno y ornamentos",
+   "it": "Fiaba illustrata a contorni e ornamenti"
+  },
+  "desc": {
+   "fr": "Contour noir ferme, aplats d'aquarelle, frises folkloriques",
+   "en": "Firm black outline, watercolor flats, folk borders",
+   "es": "Contorno negro firme, acuarela plana, cenefas folclóricas",
+   "it": "Contorno nero deciso, acquerello piatto, fregi folclorici"
+  },
+  "refs": "Ivan Bilibine ; décors de contes soviétiques",
+  "years": "1899-1960",
+  "clause": "ornamental folk tale illustration, firm even black ink outlines, flat controlled watercolour fills, intricate decorative folk patterns, woodblock-inspired stylized shapes, muted northern palette, elaborate patterned border, elegant two-dimensional composition",
+  "figure": "stylized profile proportions, almond eyes, straight long nose, formal pose",
+  "grid": null,
+  "colors": null,
+  "scene": "Buildings are decorative folk forms with onion and tent roofs, carved wooden borders, firm black outlines, repeating patterns on walls, trees as stylized symmetrical fans, hills as ornamented scalloped bands, flat watercolor, patterned frame around, a stylized swirled sky.",
+  "object": "Draw the object flat and symmetrical, front view, with an ornamental outline: swelling curved base, pointed onion-shaped flap. Firm even black line, every surface divided into repeating folk motifs and decorative bands, flat controlled washes, no perspective or shading."
+ },
+ {
+  "id": "textures-peintes-sur-volumes",
+  "family": {
+   "fr": "Décors d'animation",
+   "en": "Animation backgrounds",
+   "es": "Fondos de animación",
+   "it": "Fondali d'animazione"
+  },
+  "name": {
+   "fr": "Peinture projetée sur volumes 3D",
+   "en": "Paint Projected on 3D Volumes",
+   "es": "Pintura proyectada sobre volúmenes 3D",
+   "it": "Pittura proiettata su volumi 3D"
+  },
+  "desc": {
+   "fr": "Volumes 3D, coups de pinceau visibles, lumière peinte",
+   "en": "3D volumes, visible brushstrokes, painted light",
+   "es": "Volúmenes 3D, pinceladas visibles, luz pintada",
+   "it": "Volumi 3D, pennellate visibili, luce dipinta"
+  },
+  "refs": "Arcane (Fortiche)",
+  "years": "2018 à aujourd'hui",
+  "clause": "hand-painted textures over three-dimensional forms, visible angular brush strokes on every surface, painted light and shadow, rich complementary colour contrast, glowing rim lights, gritty layered detail, cinematic depth of field, stylized realism",
+  "figure": "angular faceted features, bright expressive eyes, sturdy hands",
+  "grid": null,
+  "colors": null,
+  "scene": "Buildings are chunky exaggerated three-dimensional forms with bent roofs and tapered walls, every surface covered in visible angular brush strokes, painted shadows, gritty layered detail, clumped foliage, glowing rim light, complementary color contrast, cinematic depth blur.",
+  "hidden": true
+ },
+ {
+  "id": "aventure-vga-peinte-scannee",
+  "family": {
+   "fr": "Jeux d'aventure et jeux peints",
+   "en": "Adventure and painted games",
+   "es": "Juegos de aventura y pintados",
+   "it": "Avventure grafiche e giochi dipinti"
+  },
+  "name": {
+   "fr": "Aventure VGA, peinture numérisée",
+   "en": "VGA Adventure, Scanned Painting",
+   "es": "Aventura VGA, pintura digitalizada",
+   "it": "Avventura VGA, pittura digitalizzata"
+  },
+  "desc": {
+   "fr": "Peinture scannée, grain de tramage, basse résolution",
+   "en": "Scanned paint, dithering grain, low resolution",
+   "es": "Pintura escaneada, grano de trama, baja resolución",
+   "it": "Pittura scansionata, grana di retinatura, bassa risoluzione"
+  },
+  "refs": "Monkey Island 2 (décors au marqueur de P. Chan et S. Purcell), King's Quest V et VI",
+  "years": "1990-1994",
+  "clause": "early 1990s adventure game art, traditional marker and paint artwork scanned and reduced to a 256 colour palette, visible dithering grain, low resolution softness, rich saturated night blues and warm light, clear stage-like composition",
+  "figure": "",
+  "grid": null,
+  "colors": null,
+  "scene": "Buildings are traditional paintwork crushed to grainy low resolution, slightly leaning hand-drawn walls, inked roof lines, dithered foliage masses, clear stage-like foreground, middle and back planes, saturated night blue sky with warm glowing windows, soft scanned texture.",
+  "hidden": true
+ },
+ {
+  "id": "cartoon-perspective-tordue",
+  "family": {
+   "fr": "Jeux d'aventure et jeux peints",
+   "en": "Adventure and painted games",
+   "es": "Juegos de aventura y pintados",
+   "it": "Avventure grafiche e giochi dipinti"
+  },
+  "name": {
+   "fr": "Cartoon à perspective tordue",
+   "en": "Twisted Perspective Cartoon",
+   "es": "Cartoon de perspectiva torcida",
+   "it": "Cartoon a prospettiva distorta"
+  },
+  "desc": {
+   "fr": "Murs penchés, angles impossibles, aplats saturés, ombres franches",
+   "en": "Leaning walls, impossible angles, saturated flats, hard shadows",
+   "es": "Paredes inclinadas, ángulos imposibles, colores saturados, sombras duras",
+   "it": "Muri storti, angoli impossibili, campiture sature, ombre nette"
+  },
+  "refs": "Day of the Tentacle (P. Chan), Maurice Noble",
+  "years": "1993 (héritage années 50)",
+  "clause": "zany animated cartoon art, wildly skewed perspective, leaning verticals and bent angles, exaggerated wedge shapes, bold saturated flat colour with simple hard shadows, clean dark outlines, elastic comedic design, strong readable silhouettes",
+  "figure": "exaggerated wedge-shaped proportions, big eyes, large nose, gangly pose",
+  "grid": null,
+  "colors": null,
+  "scene": "Every vertical leans, walls bend and pinch, roofs are exaggerated wedges and hooked peaks, doors are skewed trapezoids, chimneys zigzag, trees spiral, the ground tilts and curves, bold flat colors with hard shadows, clean dark outlines, no right angle anywhere.",
+  "hidden": true
+ },
+ {
+  "id": "aventure-animee-peinte-97",
+  "family": {
+   "fr": "Jeux d'aventure et jeux peints",
+   "en": "Adventure and painted games",
+   "es": "Juegos de aventura y pintados",
+   "it": "Avventure grafiche e giochi dipinti"
+  },
+  "name": {
+   "fr": "Aventure dessin animé peint, fin 90",
+   "en": "Late-90s Painted Animated Adventure",
+   "es": "Aventura de animación pintada, finales de los 90",
+   "it": "Avventura animata dipinta di fine anni Novanta"
+  },
+  "desc": {
+   "fr": "Courbes élancées, lumière théâtrale, peinture lisse détaillée",
+   "en": "Sweeping curves, theatrical light, smooth detailed painting",
+   "es": "Curvas estilizadas, luz teatral, pintura lisa y detallada",
+   "it": "Curve slanciate, luce teatrale, pittura liscia e dettagliata"
+  },
+  "refs": "The Curse of Monkey Island (1997, Bill Tiller)",
+  "years": "1995-2000",
+  "clause": "late 1990s feature animation game art, smooth detailed digital painting, elongated swooping curves, theatrical coloured lighting, lush twilight gradients, whimsical tapered shapes, soft modelled volumes, rich storybook atmosphere",
+  "figure": "elongated tapered proportions, large expressive eyes, slim hands",
+  "grid": null,
+  "colors": null,
+  "scene": "Buildings flow in elongated swooping curves, tapered towers bending gracefully, roofs like curled waves, windows teardrop arched, trees sweeping in soft modelled masses, ground winding in ribbons, lush twilight gradient sky, theatrical colored lights, smooth painterly detail.",
+  "hidden": true
+ },
+ {
+  "id": "aventure-franco-anglaise-nette",
+  "family": {
+   "fr": "Jeux d'aventure et jeux peints",
+   "en": "Adventure and painted games",
+   "es": "Juegos de aventura y pintados",
+   "it": "Avventure grafiche e giochi dipinti"
+  },
+  "name": {
+   "fr": "Décor d'aventure net, école européenne",
+   "en": "Crisp European Adventure Background",
+   "es": "Fondo de aventura nítido, escuela europea",
+   "it": "Fondale d'avventura nitido, scuola europea"
+  },
+  "desc": {
+   "fr": "Architecture précise, cerne fin, peinture mate, lumière naturelle",
+   "en": "Precise architecture, fine outline, matte paint, natural light",
+   "es": "Arquitectura precisa, línea fina, pintura mate, luz natural",
+   "it": "Architettura precisa, contorno fine, pittura opaca, luce naturale"
+  },
+  "refs": "Les Chevaliers de Baphomet (1996)",
+  "years": "1996-2000",
+  "clause": "european animated adventure art, precise draftsmanship with fine dark linework, calm matte painted colour, accurate perspective, soft natural daylight, gentle cel-like shadows, clean readable detail, travel illustration mood",
+  "figure": "realistic proportions, small simple eyes, defined nose, natural pose",
+  "grid": null,
+  "colors": null,
+  "scene": "Buildings are precisely drafted with fine dark lines in accurate perspective yet clearly illustrated, simplified tidy stones, shutters and tiles, calm matte painted planes, gentle cel shadows, neat stylized foliage, clean paving, soft daylight, a serene flat-washed travel-poster sky.",
+  "hidden": true
+ },
+ {
+  "id": "aquarelle-encre-poetique",
+  "family": {
+   "fr": "Jeux d'aventure et jeux peints",
+   "en": "Adventure and painted games",
+   "es": "Juegos de aventura y pintados",
+   "it": "Avventure grafiche e giochi dipinti"
+  },
+  "name": {
+   "fr": "Aquarelle onirique et encre fine",
+   "en": "Dreamlike Watercolor and Fine Ink",
+   "es": "Acuarela onírica y tinta fina",
+   "it": "Acquerello onirico e china sottile"
+  },
+  "desc": {
+   "fr": "Flaques d'aquarelle, papier clair, trait fin, silhouettes élancées",
+   "en": "Watercolor blooms, pale paper, fine line, slender shapes",
+   "es": "Manchas de acuarela, papel claro, línea fina, siluetas esbeltas",
+   "it": "Macchie d'acquerello, carta chiara, tratto fine, figure slanciate"
+  },
+  "refs": "Child of Light (2014), Gris (2018, Conrad Roset)",
+  "years": "2014 à aujourd'hui",
+  "clause": "ethereal watercolour with delicate fine pen linework, luminous pigment blooms and spreading stains on white paper, pastel palette punctuated by one deep accent, airy negative space, slender elegant shapes, weightless dreamlike atmosphere",
+  "figure": "slender elongated proportions, tiny delicate features",
+  "grid": null,
+  "colors": null,
+  "scene": "Buildings are slender elongated wisps with needle spires and delicate bridges, fine pen lines, pigment blooms and stains bleeding across walls, trees as branching ink threads, floating ground fragments, airy white paper, pastel sky with one deep accent.",
+  "hidden": true
+ },
+ {
+  "id": "jeu-lumineux-en-couches",
+  "family": {
+   "fr": "Jeux d'aventure et jeux peints",
+   "en": "Adventure and painted games",
+   "es": "Juegos de aventura y pintados",
+   "it": "Avventure grafiche e giochi dipinti"
+  },
+  "name": {
+   "fr": "Peinture lumineuse en plans superposés",
+   "en": "Luminous Layered Painting",
+   "es": "Pintura luminosa en planos superpuestos",
+   "it": "Pittura luminosa a piani sovrapposti"
+  },
+  "desc": {
+   "fr": "Lueurs bioluminescentes, bords doux, avant-plans sombres, profondeur",
+   "en": "Bioluminescent glows, soft edges, dark foregrounds, depth",
+   "es": "Brillos bioluminiscentes, bordes suaves, primeros planos oscuros",
+   "it": "Bagliori bioluminescenti, bordi morbidi, primi piani scuri"
+  },
+  "refs": "Ori and the Blind Forest",
+  "years": "2015 à aujourd'hui",
+  "clause": "luminous layered digital painting, glowing bioluminescent accents, dark framing silhouettes up close, several soft parallax depth planes fading into coloured haze, deep blue and teal shadows, floating light particles, silky soft edges",
+  "figure": "small simple silhouette, large glowing eyes",
+  "grid": null,
+  "colors": null,
+  "scene": "Buildings are smooth painted silhouettes with gently organic curved shapes, dark framing forms up close, several parallax planes fading into colored haze, glowing bioluminescent plants and windows, deep teal and blue shadows, floating light particles, silky edges, luminous sky.",
+  "hidden": true
+ },
+ {
+  "id": "huile-expressive-empatee",
+  "family": {
+   "fr": "Jeux d'aventure et jeux peints",
+   "en": "Adventure and painted games",
+   "es": "Juegos de aventura y pintados",
+   "it": "Avventure grafiche e giochi dipinti"
+  },
+  "name": {
+   "fr": "Huile expressive à l'empâtement",
+   "en": "Expressive Impasto Oil",
+   "es": "Óleo expresivo con empaste",
+   "it": "Olio espressivo a impasto"
+  },
+  "desc": {
+   "fr": "Touches épaisses, formes dissoutes, gris colorés, coulures",
+   "en": "Thick strokes, dissolving forms, tinted greys, drips",
+   "es": "Pinceladas gruesas, formas disueltas, grises coloreados, chorreos",
+   "it": "Pennellate spesse, forme dissolte, grigi colorati, colature"
+  },
+  "refs": "Disco Elysium (direction artistique A. Rostov)",
+  "years": "2019 à aujourd'hui",
+  "clause": "expressionist oil painting, thick impasto and palette knife strokes, fragmented loose edges, scraped and dripping paint, desaturated teal greys broken by rust and ochre, visible canvas, melancholic weathered mood, forms dissolving into abstraction",
+  "figure": "features half dissolved in paint, hollow shadowed eyes",
+  "grid": null,
+  "colors": null,
+  "scene": "Buildings crumble into thick impasto slabs and knife scrapes, sagging walls, broken loose contours, dripping windows, ragged trees as paint slashes, churned ground, desaturated teal grey with rust and ochre, canvas showing, a heavy sky dissolving into abstraction.",
+  "hidden": true
+ },
+ {
+  "id": "dessin-sombre-cerne",
+  "family": {
+   "fr": "Jeux d'aventure et jeux peints",
+   "en": "Adventure and painted games",
+   "es": "Juegos de aventura y pintados",
+   "it": "Avventure grafiche e giochi dipinti"
+  },
+  "name": {
+   "fr": "Dessin sombre à contours épais",
+   "en": "Dark Thick-Outline Drawing",
+   "es": "Dibujo oscuro de contornos gruesos",
+   "it": "Disegno cupo a contorni spessi"
+  },
+  "desc": {
+   "fr": "Gros contour noir, palette étroite, halos pâles",
+   "en": "Heavy black outline, narrow palette, pale halos",
+   "es": "Contorno negro grueso, paleta estrecha, halos pálidos",
+   "it": "Contorno nero marcato, tavolozza ristretta, aloni pallidi"
+  },
+  "refs": "Hollow Knight",
+  "years": "2017 à aujourd'hui",
+  "clause": "hand-drawn gothic storybook art, bold black contour lines, restrained monochromatic cool palette, flat fills with soft shading, layered ink silhouettes receding into pale fog, small warm glows, elegant simple rounded shapes",
+  "figure": "small rounded proportions, big head, simple blank eyes, no nose",
+  "grid": null,
+  "colors": null,
+  "scene": "Buildings are elegant simple rounded shapes with bold black contours, slightly stooped crooked roofs, tiny warm windows, bare curling branches, layered ink silhouettes receding into pale fog, flat soft shading, cool monochrome palette, a low misty sky.",
+  "hidden": true
+ },
+ {
+  "id": "age-dor-narratif-huile",
+  "family": {
+   "fr": "Illustration et concept art",
+   "en": "Illustration and concept art",
+   "es": "Ilustración y concept art",
+   "it": "Illustrazione e concept art"
+  },
+  "name": {
+   "fr": "Illustration narrative à l'huile, Âge d'or",
+   "en": "Golden Age Narrative Oil",
+   "es": "Ilustración narrativa al óleo, edad de oro",
+   "it": "Illustrazione narrativa a olio, età dell'oro"
+  },
+  "desc": {
+   "fr": "Grandes masses, clair-obscur franc, geste dramatique, touche visible",
+   "en": "Large masses, strong chiaroscuro, dramatic gesture, visible brushwork",
+   "es": "Grandes masas, claroscuro marcado, gesto dramático, pincelada visible",
+   "it": "Grandi masse, chiaroscuro netto, gesto drammatico, pennellata visibile"
+  },
+  "refs": "Howard Pyle, N. C. Wyeth",
+  "years": "1880-1940",
+  "clause": "golden age narrative book illustration in oil, large simple value masses, strong directional sunlight against deep shadow, visible vigorous brushwork, warm earth palette with vivid accents, dramatic low viewpoint, textured canvas, heroic storytelling mood",
+  "figure": "robust realistic anatomy, weathered expressive features, bold gesture",
+  "grid": null,
+  "colors": null,
+  "scene": "Buildings are large simple value masses in vigorous oil strokes, rugged looming architecture from a dramatic low viewpoint, strong sunlight slicing deep shadow, windswept trees, broken earth, warm earth palette with vivid accents, huge theatrical cloud banks, textured canvas.",
+  "hidden": true
+ },
+ {
+  "id": "glacis-neoclassique-lumineux",
+  "family": {
+   "fr": "Illustration et concept art",
+   "en": "Illustration and concept art",
+   "es": "Ilustración y concept art",
+   "it": "Illustrazione e concept art"
+  },
+  "name": {
+   "fr": "Glacis lumineux et ciels cobalt",
+   "en": "Luminous Glazes and Cobalt Skies",
+   "es": "Veladuras luminosas y cielos cobalto",
+   "it": "Velature luminose e cieli cobalto"
+  },
+  "desc": {
+   "fr": "Glacis lisses, bleus intenses, lumière dorée, fini émaillé",
+   "en": "Smooth glazes, intense blues, golden light, enamel finish",
+   "es": "Veladuras lisas, azules intensos, luz dorada, acabado esmaltado",
+   "it": "Velature lisce, blu intensi, luce dorata, finitura smaltata"
+  },
+  "refs": "Maxfield Parrish",
+  "years": "1895-1935",
+  "clause": "luminous glazed oil illustration, many thin transparent layers producing an enamel-smooth surface, intense cobalt tones, golden evening light on edges, crisp idealised forms, symmetrical serene composition, porcelain-like gradations, romantic stillness",
+  "figure": "idealised proportions, smooth serene face, graceful resting pose",
+  "grid": null,
+  "colors": null,
+  "scene": "Buildings are idealised symmetrical marble-like forms with porcelain smoothness, slender columns and terraces, perfectly arranged feathery trees, mirror-still water, golden evening light tracing every edge, luminous thin glazes, an immense intense cobalt sky with sculpted glowing clouds.",
+  "hidden": true
+ },
+ {
+  "id": "fantasy-heroique-huile",
+  "family": {
+   "fr": "Illustration et concept art",
+   "en": "Illustration and concept art",
+   "es": "Ilustración y concept art",
+   "it": "Illustrazione e concept art"
+  },
+  "name": {
+   "fr": "Fantasy héroïque à l'huile",
+   "en": "Heroic Fantasy Oil",
+   "es": "Fantasía heroica al óleo",
+   "it": "Fantasy eroica a olio"
+  },
+  "desc": {
+   "fr": "Clair-obscur violent, fond brossé abstrait, figure modelée",
+   "en": "Violent chiaroscuro, abstract brushed backdrop, sculpted figure",
+   "es": "Claroscuro violento, fondo abstracto, figura muy modelada",
+   "it": "Chiaroscuro violento, fondo quasi astratto, figura scolpita"
+  },
+  "refs": "Frank Frazetta",
+  "years": "1960-1990",
+  "clause": "heroic fantasy oil painting, powerful sculptural forms sharply lit from one side, smoky loosely brushed near-abstract backdrop, earthy umber and amber palette with blood red accents, dynamic triangular composition, raw primal energy",
+  "figure": "massive muscular anatomy, fierce eyes, strong hands, coiled pose",
+  "grid": null,
+  "colors": null,
+  "scene": "Buildings are massive sculptural ruins lit hard from one side, jagged leaning stone, twisted roots, rocky crags exaggerated into triangular compositions, the backdrop loosely brushed and nearly abstract, smoky umber and amber, blood red accents, a turbulent sky.",
+  "object": "Make the object a rugged, heavy, sculptural mass, broad and powerful, set on a low diagonal forming a triangle. Battered edges, thick crude fittings, hard one-side light carving deep volumes, loose oil strokes, shadow side lost in smoky darkness."
+ },
+ {
+  "id": "realisme-imaginaire",
+  "family": {
+   "fr": "Illustration et concept art",
+   "en": "Illustration and concept art",
+   "es": "Ilustración y concept art",
+   "it": "Illustrazione e concept art"
+  },
+  "name": {
+   "fr": "Réalisme de l'imaginaire",
+   "en": "Imaginative Realism",
+   "es": "Realismo de lo imaginario",
+   "it": "Realismo dell'immaginario"
+  },
+  "desc": {
+   "fr": "Huile académique, lumière observée, détail crédible",
+   "en": "Academic oil, observed light, believable detail",
+   "es": "Óleo académico, luz observada, detalle creíble",
+   "it": "Olio accademico, luce osservata, dettaglio credibile"
+  },
+  "refs": "James Gurney (Dinotopia)",
+  "years": "1980 à aujourd'hui",
+  "clause": "academic realist oil painting of the imagined, observed natural outdoor light with warm reflected bounce and cool shadows, careful construction, believable materials, soft aerial perspective, polished but painterly detail",
+  "figure": "accurate lifelike anatomy, natural features and pose",
+  "grid": null,
+  "colors": null,
+  "scene": "Buildings are believable yet fantastical academic oil painting, invented architecture with carefully observed weathered stone and wood, subtly organic curving forms, natural outdoor light with warm bounce and cool shadow, soft aerial perspective, painterly foliage, a nuanced real sky.",
+  "hidden": true
+ },
+ {
+  "id": "concept-gouache-sf-70",
+  "family": {
+   "fr": "Illustration et concept art",
+   "en": "Illustration and concept art",
+   "es": "Ilustración y concept art",
+   "it": "Illustrazione e concept art"
+  },
+  "name": {
+   "fr": "Concept art SF à la gouache",
+   "en": "70s Gouache Sci-Fi Concept Art",
+   "es": "Concept art de ciencia ficción en gouache",
+   "it": "Concept art fantascientifico a guazzo"
+  },
+  "desc": {
+   "fr": "Grandes formes sobres, échelle monumentale, mat, peu de couleurs",
+   "en": "Large plain shapes, monumental scale, matte, few colors",
+   "es": "Grandes formas sobrias, escala monumental, mate, poco color",
+   "it": "Grandi forme sobrie, scala monumentale, opaco, pochi colori"
+  },
+  "refs": "Ralph McQuarrie",
+  "years": "1975-1985",
+  "clause": "1970s science fiction production painting in gouache on board, matte opaque paint, monumental simple shapes against graded tones, restrained palette, crisp masked edges with economical brush detail, quiet cinematic framing, immense scale",
+  "figure": "tiny silhouette proportions, no facial detail",
+  "grid": null,
+  "colors": null,
+  "scene": "Buildings are immense simple monoliths, discs, domes and slabs in matte gouache, crisp masked edges against graded tones, sparse economical window marks, flat barren ground, tiny scale cues, a huge sky with oversized pale spheres, quiet restrained palette.",
+  "object": "Simplify the object into a smooth monumental form, long, low and wedge-like with clean chamfered planes. Crisp masked edges, matte opaque graded tones, no outline, only a few tiny inset marks suggesting fittings, which makes it feel enormous."
+ },
+ {
+  "id": "gouache-design-futuriste",
+  "family": {
+   "fr": "Illustration et concept art",
+   "en": "Illustration and concept art",
+   "es": "Ilustración y concept art",
+   "it": "Illustrazione e concept art"
+  },
+  "name": {
+   "fr": "Gouache de design futuriste",
+   "en": "Futurist Design Gouache",
+   "es": "Gouache de diseño futurista",
+   "it": "Guazzo di design futuristico"
+  },
+  "desc": {
+   "fr": "Reflets chromés, perspective industrielle précise, finition nette",
+   "en": "Chrome reflections, precise industrial perspective, clean finish",
+   "es": "Reflejos cromados, perspectiva industrial precisa, acabado limpio",
+   "it": "Riflessi cromati, prospettiva industriale precisa, finitura netta"
+  },
+  "refs": "Syd Mead",
+  "years": "1965-1995",
+  "clause": "retro-futurist industrial design rendering in gouache, immaculate perspective, gleaming chrome and glossy reflective surfaces, sweeping streamlined curves, airbrushed gradients, sparkling specular highlights, optimistic palette, precise hard edges, smooth meticulous finish",
+  "figure": "sleek elegant proportions, bright neat smile, poised pose",
+  "grid": null,
+  "colors": null,
+  "scene": "Buildings become streamlined sweeping curves, bubble domes, fins and cantilevered chrome terraces, immaculate exaggerated perspective, mirror-glossy surfaces, airbrushed gradients, sculpted rounded greenery, polished ribbon roads, sparkling highlights, a bright optimistic graded sky, hard precise edges.",
+  "hidden": true
+ },
+ {
+  "id": "pulp-gouache-poche",
+  "family": {
+   "fr": "Illustration et concept art",
+   "en": "Illustration and concept art",
+   "es": "Ilustración y concept art",
+   "it": "Illustrazione e concept art"
+  },
+  "name": {
+   "fr": "Couverture pulp à la gouache",
+   "en": "Gouache Paperback Pulp Cover",
+   "es": "Portada pulp en gouache",
+   "it": "Copertina pulp a guazzo"
+  },
+  "desc": {
+   "fr": "Couleurs crues, lumière dure, fond sombre, papier imprimé",
+   "en": "Raw colors, harsh light, dark ground, printed paper",
+   "es": "Colores crudos, luz dura, fondo oscuro, papel impreso",
+   "it": "Colori crudi, luce dura, fondo scuro, carta stampata"
+  },
+  "refs": "Robert McGinnis et l'édition de poche",
+  "years": "1940-1965",
+  "clause": "mid-century paperback cover painting in gouache on illustration board, bold quick brushstrokes, raw saturated colours, harsh theatrical lighting, smoothly modelled focal point against a loosely scrubbed dark ground, dramatic tension, slightly aged print",
+  "figure": "realistic glamorous anatomy, intense eyes, tense dramatic pose",
+  "grid": null,
+  "colors": null,
+  "scene": "Buildings are bold quick gouache strokes, leaning dramatically in harsh theatrical light, the focal part smoothly modelled and the rest loosely scrubbed into darkness, raw saturated colors, slashing foliage, rough ground, a dark streaked sky, slightly aged print.",
+  "hidden": true
+ },
+ {
+  "id": "speedpainting-numerique",
+  "family": {
+   "fr": "Illustration et concept art",
+   "en": "Illustration and concept art",
+   "es": "Ilustración y concept art",
+   "it": "Illustrazione e concept art"
+  },
+  "name": {
+   "fr": "Concept art numérique à grosses touches",
+   "en": "Broad-Stroke Digital Concept Art",
+   "es": "Concept art digital de pinceladas amplias",
+   "it": "Concept art digitale a pennellate larghe"
+  },
+  "desc": {
+   "fr": "Brosses texturées, bords perdus, valeurs fortes, esquisse assumée",
+   "en": "Textured brushes, lost edges, strong values, sketch feel",
+   "es": "Pinceles texturados, bordes perdidos, valores fuertes, aire de boceto",
+   "it": "Pennelli materici, bordi persi, valori forti, aria di bozzetto"
+  },
+  "refs": "Craig Mullins",
+  "years": "1995 à aujourd'hui",
+  "clause": "loose digital concept painting, broad textured brush strokes, strong value design, lost and found edges, sharp detail only at the focal point, rough unfinished margins, atmospheric cinematic light, quick confident layered colour",
+  "figure": "",
+  "grid": null,
+  "colors": null,
+  "scene": "Buildings are broad textured digital strokes with lost and found edges, strong value shapes, exaggerated silhouettes, sharp detail only at the focal point, ground and foliage as quick layered slabs, unfinished rough margins, a swept atmospheric sky with cinematic light.",
+  "hidden": true
+ },
+ {
+  "id": "personnage-anime-gouache",
+  "family": {
+   "fr": "Animation japonaise",
+   "en": "Japanese animation",
+   "es": "Animación japonesa",
+   "it": "Animazione giapponese"
+  },
+  "name": {
+   "fr": "Personnage animé doux sur fond à la gouache",
+   "en": "Gentle Animated Character on Gouache",
+   "es": "Personaje animado suave sobre fondo en gouache",
+   "it": "Personaggio animato morbido su fondo a guazzo"
+  },
+  "desc": {
+   "fr": "Trait fin souple, ombre unique, visages expressifs, gouache",
+   "en": "Soft fine line, single shadow, expressive faces, gouache",
+   "es": "Línea fina suave, una sombra, caras expresivas, gouache",
+   "it": "Tratto fine morbido, una sola ombra, visi espressivi, guazzo"
+  },
+  "refs": "Studio Ghibli (personnages)",
+  "years": "1980 à aujourd'hui",
+  "clause": "hand-drawn japanese animation cel, thin soft clean linework, flat gentle colors with a single soft shadow tone, simple rounded shapes, painted poster colour rendering, quiet warm daylight",
+  "figure": "rounded expressive face, warm eye highlights, tiny nose, natural proportions",
+  "grid": null,
+  "colors": null,
+  "scene": "Buildings are soft hand-painted poster color, rounded slightly irregular cottages or facades, warm wood and pastel plaster, simple round tree clumps with dabbed leaves, gentle winding paths, quiet daylight, wide blue sky with plump clouds, calm storybook simplicity.",
+  "hidden": true
+ }
+]

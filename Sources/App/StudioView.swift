@@ -34,7 +34,10 @@ struct TopBarView: View {
 
             Spacer(minLength: 8)
 
+            ModeSwitch(state: state, p: p)
+
             HStack(spacing: 6) {
+              if state.uiMode == .expert {
                 // Accès au Catalogue des modules
                 Button {
                     state.screen = (state.screen == .catalog) ? .studio : .catalog
@@ -75,6 +78,11 @@ struct TopBarView: View {
                 .fixedSize()
 
                 // Historique & Bible
+                Pill(title: L.t(state.adventureMode ? "av.classic" : "av.adventure"), on: state.adventureMode, p: p) {
+                    state.adventureMode.toggle()
+                    state.screen = .studio
+                }
+
                 Button {
                     state.screen = (state.screen == .history) ? .studio : .history
                 } label: {
@@ -105,6 +113,8 @@ struct TopBarView: View {
                     .background(Capsule().fill(state.screen == .audit ? p.accent : p.control))
                 }
                 .buttonStyle(.plain)
+
+              }
 
                 // Réglages (icône vectorielle 2 curseurs)
                 Button {
@@ -185,6 +195,11 @@ struct StudioView: View {
                 }
                 Divider()
                 Button {
+                    state.screen = .lab
+                } label: {
+                    Label(L.t("lab.menu"), systemImage: "flask")
+                }
+                Button {
                     state.screen = .catalog
                 } label: {
                     Label(L.t("mod.picker.catalog"), systemImage: "square.grid.2x2")
@@ -214,386 +229,375 @@ struct StudioView: View {
             .buttonStyle(.plain)
             .menuIndicator(.hidden)
 
-            // Étape 1 : Quoi créer ? + Recette
-            VStack(alignment: .leading, spacing: 8) {
-                HStack(spacing: 8) {
-                    stepBadge(1)
-                    Text(L.t("step1.title"))
-                        .font(.system(size: 12.5, weight: .semibold))
-                        .foregroundColor(p.text)
-                        .lineLimit(1)
-                    Spacer()
-                    Menu {
-                        Button(L.t("step1.recipe.none")) { state.activeRecipeName = nil }
-                        if !state.activeProject.presets.isEmpty {
-                            Divider()
-                            ForEach(state.activeProject.presets) { pr in
-                                Button(pr.name) { state.applyPreset(pr) }
-                            }
-                        }
-                        Divider()
-                        Button(L.t("adv.save_recipe")) { showSaveRecipeAlert = true }
-                    } label: {
-                        HStack(spacing: 4) {
-                            Text("\(L.t("step1.recipe")) : \(state.activeRecipeName ?? L.t("step1.recipe.none"))")
-                                .font(.system(size: 11, weight: .medium))
-                                .lineLimit(1)
-                            Image(systemName: "chevron.down").font(.system(size: 8.5, weight: .semibold))
-                        }
-                        .foregroundColor(p.textMuted)
-                        .padding(.horizontal, 9)
-                        .frame(height: 22)
-                        .background(Capsule().fill(p.control))
-                    }
-                    .menuStyle(.button)
-                    .buttonStyle(.plain)
-                    .menuIndicator(.hidden)
-                    .fixedSize()
-                }
+            SchoolButton(state: state, p: p)
 
-                LazyVGrid(columns: [GridItem(.flexible(), spacing: 8), GridItem(.flexible(), spacing: 8)], spacing: 8) {
-                    ForEach(AssetType.allCases) { t in
-                        let isOn = state.assetType == t
-                        let (fill, ink) = p.assetTypeColors(t)
-                        Button {
-                            state.assetType = t
-                            state.syncCustomDimensions()
-                        } label: {
-                            Text(state.activeModule.assetTypeTitle(t))
-                                .font(.system(size: 12, weight: isOn ? .semibold : .medium))
-                                .lineLimit(1)
-                                .foregroundColor(isOn ? ink : p.text)
-                                .frame(maxWidth: .infinity)
-                                .frame(height: 32)
-                                .background(RoundedRectangle(cornerRadius: p.rControl, style: .continuous).fill(isOn ? fill : p.control))
-                        }
-                        .buttonStyle(.plain)
-                    }
-                }
-
-                // Contrôles dédiés Fiche Personnage : Mode Rapide/Production + Style de rendu (ou rendu d'un autre module)
-                if state.activeModule.supportsCharacterSheet {
-                    VStack(spacing: 6) {
-                        HStack(spacing: 2) {
-                            ForEach(CharacterSheetMode.allCases) { m in
-                                let on = state.sheetMode == m
-                                Button {
-                                    state.sheetMode = m
-                                } label: {
-                                    Text(m.title)
-                                        .font(.system(size: 11.5, weight: on ? .semibold : .medium))
-                                        .lineLimit(1)
-                                        .foregroundColor(on ? p.onAccent : p.textMuted)
-                                        .frame(maxWidth: .infinity)
-                                        .frame(height: 24)
-                                        .background(Capsule().fill(on ? p.accent : Color.clear))
-                                }
-                                .buttonStyle(.plain)
-                            }
-                        }
-                        .padding(3)
-                        .background(Capsule().fill(p.control))
-
+            // Les étapes défilent quand la fenêtre est basse : la barre du haut et « Créer » restent visibles
+            ScrollView(showsIndicators: false) {
+              VStack(alignment: .leading, spacing: 13) {
+                // Étape 1 : Quoi créer ? + Recette
+                VStack(alignment: .leading, spacing: 8) {
+                    HStack(spacing: 8) {
+                        stepBadge(1)
+                        Text(L.t("step1.title"))
+                            .font(.system(size: 12.5, weight: .semibold))
+                            .foregroundColor(p.text)
+                            .lineLimit(1)
+                        Spacer()
                         Menu {
-                            ForEach(CharacterSheetStyle.allCases) { st in
-                                Button {
-                                    state.sheetStyle = st
-                                    state.styleOverlayModuleId = nil
-                                } label: {
-                                    let on = state.styleOverlayModuleId == nil && state.sheetStyle == st
-                                    Text(on ? "\(st.title) ✓" : st.title)
+                            Button(L.t("step1.recipe.none")) { state.activeRecipeName = nil }
+                            if !state.activeProject.presets.isEmpty {
+                                Divider()
+                                ForEach(state.activeProject.presets) { pr in
+                                    Button(pr.name) { state.applyPreset(pr) }
                                 }
                             }
                             Divider()
-                            Section(L.t("sheet.render_module_sec")) {
-                                ForEach(state.modules.filter { $0.id != state.activeModuleId }) { other in
-                                    Button {
-                                        state.styleOverlayModuleId = other.id
-                                    } label: {
-                                        let on = state.styleOverlayModuleId == other.id
-                                        Text(on ? "\(other.name) ✓" : other.name)
-                                    }
-                                }
-                            }
+                            Button(L.t("adv.save_recipe")) { showSaveRecipeAlert = true }
                         } label: {
-                            HStack(spacing: 6) {
-                                Text("\(L.t("sheet.render_label")) :")
-                                    .font(.system(size: 11.5, weight: .medium))
-                                    .foregroundColor(state.styleOverlayModuleId != nil ? p.onAccent.opacity(0.8) : p.textMuted)
-                                Text(activeSheetRenderTitle)
-                                    .font(.system(size: 11.5, weight: .semibold))
+                            HStack(spacing: 4) {
+                                Text("\(L.t("step1.recipe")) : \(state.activeRecipeName ?? L.t("step1.recipe.none"))")
+                                    .font(.system(size: 11, weight: .medium))
                                     .lineLimit(1)
-                                Spacer()
-                                Image(systemName: "chevron.down").font(.system(size: 9, weight: .bold))
+                                Image(systemName: "chevron.down").font(.system(size: 8.5, weight: .semibold))
                             }
-                            .foregroundColor(state.styleOverlayModuleId != nil ? p.onAccent : p.text)
-                            .padding(.horizontal, 11)
-                            .frame(maxWidth: .infinity)
-                            .frame(height: 30)
-                            .background(RoundedRectangle(cornerRadius: p.rControl, style: .continuous).fill(state.styleOverlayModuleId != nil ? p.accent : p.control))
+                            .foregroundColor(p.textMuted)
+                            .padding(.horizontal, 9)
+                            .frame(height: 22)
+                            .background(Capsule().fill(p.control))
                         }
                         .menuStyle(.button)
                         .buttonStyle(.plain)
                         .menuIndicator(.hidden)
+                        .fixedSize()
                     }
-                }
-            }
 
-            // Étape 2 : Décrivez votre idée (prend naturellement la hauteur dispo, zéro vide inutile)
-            VStack(alignment: .leading, spacing: 8) {
-                HStack(spacing: 8) {
-                    stepBadge(2)
-                    Text(L.t("step2.title"))
-                        .font(.system(size: 12.5, weight: .semibold))
-                        .foregroundColor(p.text)
-                        .lineLimit(1)
-                    Spacer()
-                    Button {
-                        withAnimation(.easeInOut(duration: 0.15)) {
-                            state.promptExpanded.toggle()
-                        }
-                    } label: {
-                        HStack(spacing: 4) {
-                            Image(systemName: state.promptExpanded ? "arrow.down.right.and.arrow.up.left" : "arrow.up.left.and.arrow.down.right")
-                                .font(.system(size: 9.5, weight: .semibold))
-                            Text(state.promptExpanded ? L.t("step2.collapse") : L.t("step2.expand"))
-                                .font(.system(size: 11, weight: .medium))
-                        }
-                        .foregroundColor(state.promptExpanded ? p.onAccent : p.textMuted)
-                        .padding(.horizontal, 9)
-                        .frame(height: 22)
-                        .background(Capsule().fill(state.promptExpanded ? p.accent : p.control))
-                    }
-                    .buttonStyle(.plain)
-                }
-
-                ZStack(alignment: .topLeading) {
-                    RoundedRectangle(cornerRadius: p.rField, style: .continuous)
-                        .fill(p.fieldBg)
-                    TextEditor(text: $state.promptText)
-                        .font(.system(size: 12.5))
-                        .foregroundColor(p.text)
-                        .scrollContentBackground(.hidden)
-                        .padding(8)
-                    if state.promptText.isEmpty {
-                        Text(L.t("step2.placeholder"))
-                            .font(.system(size: 12.5))
-                            .foregroundColor(p.textMuted.opacity(0.75))
-                            .padding(.horizontal, 13)
-                            .padding(.vertical, 10)
-                            .allowsHitTesting(false)
-                    }
-                }
-                .frame(minHeight: state.promptExpanded ? 190 : 84, maxHeight: state.promptExpanded ? 240 : .infinity)
-                .onDrop(of: [.fileURL, .image], isTargeted: $isDroppingRef) { providers in
-                    ReferenceDropHelper.handleDrop(providers: providers, state: state, pinToBible: false)
-                }
-
-                // 3 raccourcis d'instructions contextuels (adaptés au type d'image + au module actif, ajout/retrait au clic sans écraser)
-                HStack(spacing: 6) {
-                    ForEach(contextualPromptShortcuts, id: \.title) { sc in
-                        instructionChip(sc.title, fragment: sc.fragment)
-                    }
-                }
-            }
-            .frame(maxHeight: .infinity)
-
-            // Étape 3 : Images d'inspiration
-            VStack(alignment: .leading, spacing: 8) {
-                HStack(spacing: 8) {
-                    stepBadge(3)
-                    Text(L.t("step3.title"))
-                        .font(.system(size: 12.5, weight: .semibold))
-                        .foregroundColor(p.text)
-                        .lineLimit(1)
-                    Spacer()
-                    Menu {
-                        Button("Aucun") { state.likeAssetPath = nil }
-                        ForEach(state.batches.prefix(8)) { b in
-                            if let v = b.variants.first(where: { $0.id == b.selectedVariantId }) ?? b.variants.first {
-                                Button("\(b.assetType.title) — \(String(b.prompt.prefix(28)))") {
-                                    state.likeAssetPath = v.masterPath
-                                }
-                            }
-                        }
-                    } label: {
-                        Text(state.likeAssetPath == nil ? L.t("step3.like") : "Style lié")
-                            .font(.system(size: 11, weight: .medium))
-                            .foregroundColor(state.likeAssetPath == nil ? p.textMuted : p.onAccent)
-                            .padding(.horizontal, 9)
-                            .frame(height: 22)
-                            .background(Capsule().fill(state.likeAssetPath == nil ? p.control : p.accent))
-                    }
-                    .menuStyle(.button)
-                    .buttonStyle(.plain)
-                    .menuIndicator(.hidden)
-                    .fixedSize()
-                }
-
-                LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 8), count: 4), spacing: 8) {
-                    ForEach(state.allActiveReferences.prefix(7)) { ref in
-                        referenceTile(ref)
-                    }
-                    Button {
-                        pickReferences(pinToBible: false)
-                    } label: {
-                        VStack(spacing: 3) {
-                            Image(systemName: "plus").font(.system(size: 14, weight: .medium))
-                            Text(L.t("step3.add")).font(.system(size: 10.5))
-                        }
-                        .foregroundColor(p.textMuted)
-                        .frame(maxWidth: .infinity)
-                        .frame(height: 68)
-                        .background(
-                            RoundedRectangle(cornerRadius: p.rControl, style: .continuous)
-                                .strokeBorder(p.borderStrong, style: StrokeStyle(lineWidth: 1, dash: [4, 3]))
-                        )
-                    }
-                    .buttonStyle(.plain)
-                }
-            }
-
-            // Étape 4 : Format de sortie (Transparent / Fond vert OU 4/3 / 16/9 + 512 / 1024 / 2048)
-            VStack(alignment: .leading, spacing: 8) {
-                HStack(spacing: 8) {
-                    stepBadge(4)
-                    Text(L.t("step4.title"))
-                        .font(.system(size: 12.5, weight: .semibold))
-                        .foregroundColor(p.text)
-                    Spacer()
-                    Text("\(state.customWidth) × \(state.customHeight) px")
-                        .font(.system(size: 11.5, weight: .medium).monospacedDigit())
-                        .foregroundColor(p.textMuted)
-                }
-
-                if state.assetType == .decor || state.activeModule.supportsCharacterSheet {
-                    HStack(spacing: 8) {
-                        ForEach(DecorRatio.allCases) { r in
-                            let isOn = state.decorRatio == r
+                    LazyVGrid(columns: [GridItem(.flexible(), spacing: 8), GridItem(.flexible(), spacing: 8)], spacing: 8) {
+                        ForEach(AssetType.allCases) { t in
+                            let isOn = state.assetType == t
+                            let (fill, ink) = p.assetTypeColors(t)
                             Button {
-                                state.decorRatio = r
+                                state.assetType = t
                                 state.syncCustomDimensions()
                             } label: {
-                                Text(r.title)
+                                Text(state.activeModule.assetTypeTitle(t))
                                     .font(.system(size: 12, weight: isOn ? .semibold : .medium))
-                                    .foregroundColor(isOn ? p.onAccent : p.text)
+                                    .lineLimit(1)
+                                    .foregroundColor(isOn ? ink : p.text)
                                     .frame(maxWidth: .infinity)
-                                    .frame(height: 30)
-                                    .background(RoundedRectangle(cornerRadius: p.rControl, style: .continuous).fill(isOn ? p.accent : p.control))
+                                    .frame(height: 32)
+                                    .background(RoundedRectangle(cornerRadius: p.rControl, style: .continuous).fill(isOn ? fill : p.control))
                             }
                             .buttonStyle(.plain)
                         }
                     }
-                } else {
-                    HStack(spacing: 8) {
-                        ForEach(OutputBackground.allCases) { bg in
-                            let isOn = state.background == bg
-                            Button {
-                                state.background = bg
-                                state.applyLiveFilter(state.activeFilterId)
-                            } label: {
-                                Text(bg.title)
-                                    .font(.system(size: 12, weight: isOn ? .semibold : .medium))
-                                    .foregroundColor(isOn ? p.onAccent : p.text)
-                                    .lineLimit(1)
-                                    .frame(maxWidth: .infinity)
-                                    .frame(height: 30)
-                                    .background(RoundedRectangle(cornerRadius: p.rControl, style: .continuous).fill(isOn ? p.accent : p.control))
+
+                    // Contrôles dédiés Fiche Personnage : Mode Rapide/Production + Style de rendu (ou rendu d'un autre module)
+                    if state.activeModule.supportsCharacterSheet {
+                        VStack(spacing: 6) {
+                            HStack(spacing: 2) {
+                                ForEach(CharacterSheetMode.allCases) { m in
+                                    let on = state.sheetMode == m
+                                    Button {
+                                        state.sheetMode = m
+                                    } label: {
+                                        Text(m.title)
+                                            .font(.system(size: 11.5, weight: on ? .semibold : .medium))
+                                            .lineLimit(1)
+                                            .foregroundColor(on ? p.onAccent : p.textMuted)
+                                            .frame(maxWidth: .infinity)
+                                            .frame(height: 24)
+                                            .background(Capsule().fill(on ? p.accent : Color.clear))
+                                    }
+                                    .buttonStyle(.plain)
+                                }
                             }
+                            .padding(3)
+                            .background(Capsule().fill(p.control))
+
+                            Menu {
+                                ForEach(CharacterSheetStyle.allCases) { st in
+                                    Button {
+                                        state.sheetStyle = st
+                                        state.styleOverlayModuleId = nil
+                                    } label: {
+                                        let on = state.styleOverlayModuleId == nil && state.sheetStyle == st
+                                        Text(on ? "\(st.title) ✓" : st.title)
+                                    }
+                                }
+                                Divider()
+                                Section(L.t("sheet.render_module_sec")) {
+                                    ForEach(state.modules.filter { $0.id != state.activeModuleId }) { other in
+                                        Button {
+                                            state.styleOverlayModuleId = other.id
+                                        } label: {
+                                            let on = state.styleOverlayModuleId == other.id
+                                            Text(on ? "\(other.name) ✓" : other.name)
+                                        }
+                                    }
+                                }
+                            } label: {
+                                HStack(spacing: 6) {
+                                    Text("\(L.t("sheet.render_label")) :")
+                                        .font(.system(size: 11.5, weight: .medium))
+                                        .foregroundColor(state.styleOverlayModuleId != nil ? p.onAccent.opacity(0.8) : p.textMuted)
+                                    Text(activeSheetRenderTitle)
+                                        .font(.system(size: 11.5, weight: .semibold))
+                                        .lineLimit(1)
+                                    Spacer()
+                                    Image(systemName: "chevron.down").font(.system(size: 9, weight: .bold))
+                                }
+                                .foregroundColor(state.styleOverlayModuleId != nil ? p.onAccent : p.text)
+                                .padding(.horizontal, 11)
+                                .frame(maxWidth: .infinity)
+                                .frame(height: 30)
+                                .background(RoundedRectangle(cornerRadius: p.rControl, style: .continuous).fill(state.styleOverlayModuleId != nil ? p.accent : p.control))
+                            }
+                            .menuStyle(.button)
                             .buttonStyle(.plain)
+                            .menuIndicator(.hidden)
                         }
                     }
                 }
 
-                HStack(spacing: 8) {
-                    ForEach([512, 1024, 2048], id: \.self) { res in
-                        let isOn = state.baseResolution == res
+                // Étape 2 : Décrivez votre idée (prend naturellement la hauteur dispo, zéro vide inutile)
+                VStack(alignment: .leading, spacing: 8) {
+                    HStack(spacing: 8) {
+                        stepBadge(2)
+                        Text(L.t("step2.title"))
+                            .font(.system(size: 12.5, weight: .semibold))
+                            .foregroundColor(p.text)
+                            .lineLimit(1)
+                        Spacer()
                         Button {
-                            state.baseResolution = res
-                            state.syncCustomDimensions()
+                            withAnimation(.easeInOut(duration: 0.15)) {
+                                state.promptExpanded.toggle()
+                            }
                         } label: {
-                            Text("\(res)")
-                                .font(.system(size: 12, weight: isOn ? .semibold : .medium).monospacedDigit())
-                                .foregroundColor(isOn ? p.onAccent : p.text)
-                                .frame(maxWidth: .infinity)
-                                .frame(height: 30)
-                                .background(RoundedRectangle(cornerRadius: p.rControl, style: .continuous).fill(isOn ? p.accent : p.control))
+                            HStack(spacing: 4) {
+                                Image(systemName: state.promptExpanded ? "arrow.down.right.and.arrow.up.left" : "arrow.up.left.and.arrow.down.right")
+                                    .font(.system(size: 9.5, weight: .semibold))
+                                Text(state.promptExpanded ? L.t("step2.collapse") : L.t("step2.expand"))
+                                    .font(.system(size: 11, weight: .medium))
+                            }
+                            .foregroundColor(state.promptExpanded ? p.onAccent : p.textMuted)
+                            .padding(.horizontal, 9)
+                            .frame(height: 22)
+                            .background(Capsule().fill(state.promptExpanded ? p.accent : p.control))
+                        }
+                        .buttonStyle(.plain)
+                    }
+
+                    ZStack(alignment: .topLeading) {
+                        RoundedRectangle(cornerRadius: p.rField, style: .continuous)
+                            .fill(p.fieldBg)
+                        TextEditor(text: $state.promptText)
+                            .font(.system(size: 12.5))
+                            .foregroundColor(p.text)
+                            .scrollContentBackground(.hidden)
+                            .padding(8)
+                        if state.promptText.isEmpty {
+                            Text(L.t("step2.placeholder"))
+                                .font(.system(size: 12.5))
+                                .foregroundColor(p.textMuted.opacity(0.75))
+                                .padding(.horizontal, 13)
+                                .padding(.vertical, 10)
+                                .allowsHitTesting(false)
+                        }
+                    }
+                    .frame(minHeight: state.promptExpanded ? 190 : 84, maxHeight: state.promptExpanded ? 240 : .infinity)
+                    .onDrop(of: [.fileURL, .image], isTargeted: $isDroppingRef) { providers in
+                        ReferenceDropHelper.handleDrop(providers: providers, state: state, pinToBible: false)
+                    }
+
+                    // 3 raccourcis d'instructions contextuels (adaptés au type d'image + au module actif, ajout/retrait au clic sans écraser)
+                    HStack(spacing: 6) {
+                        ForEach(contextualPromptShortcuts, id: \.title) { sc in
+                            instructionChip(sc.title, fragment: sc.fragment)
+                        }
+                    }
+
+                    PromptIdeaList(state: state, p: p)
+                }
+                .frame(maxHeight: .infinity)
+
+                // Étape 3 : Images d'inspiration
+                VStack(alignment: .leading, spacing: 8) {
+                    HStack(spacing: 8) {
+                        stepBadge(3)
+                        Text(L.t("step3.title"))
+                            .font(.system(size: 12.5, weight: .semibold))
+                            .foregroundColor(p.text)
+                            .lineLimit(1)
+                        Spacer()
+                        LikeAssetButton(state: state, p: p)
+                    }
+
+                    LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 8), count: 4), spacing: 8) {
+                        ForEach(state.allActiveReferences.prefix(7)) { ref in
+                            referenceTile(ref)
+                        }
+                        Button {
+                            pickReferences(pinToBible: false)
+                        } label: {
+                            VStack(spacing: 3) {
+                                Image(systemName: "plus").font(.system(size: 14, weight: .medium))
+                                Text(L.t("step3.add")).font(.system(size: 10.5))
+                            }
+                            .foregroundColor(p.textMuted)
+                            .frame(maxWidth: .infinity)
+                            .frame(height: 68)
+                            .background(
+                                RoundedRectangle(cornerRadius: p.rControl, style: .continuous)
+                                    .strokeBorder(p.borderStrong, style: StrokeStyle(lineWidth: 1, dash: [4, 3]))
+                            )
                         }
                         .buttonStyle(.plain)
                     }
                 }
-            }
 
-            // Options avancées repliées par défaut
-            VStack(alignment: .leading, spacing: 8) {
-                Button {
-                    withAnimation(.easeInOut(duration: 0.15)) { state.showAdvanced.toggle() }
-                } label: {
-                    HStack(spacing: 6) {
-                        Image(systemName: state.showAdvanced ? "chevron.down" : "chevron.right")
-                            .font(.system(size: 10, weight: .semibold))
-                        Text("\(L.t("adv.toggle")) (\(state.activeModule.shortName))")
-                            .font(.system(size: 12, weight: .medium))
+                // Étape 4 : Format de sortie (Transparent / Fond vert OU 4/3 / 16/9 + 512 / 1024 / 2048)
+                VStack(alignment: .leading, spacing: 8) {
+                    HStack(spacing: 8) {
+                        stepBadge(4)
+                        Text(L.t("step4.title"))
+                            .font(.system(size: 12.5, weight: .semibold))
+                            .foregroundColor(p.text)
+                        Spacer()
+                        Text("\(state.customWidth) × \(state.customHeight) px")
+                            .font(.system(size: 11.5, weight: .medium).monospacedDigit())
+                            .foregroundColor(p.textMuted)
                     }
-                    .foregroundColor(p.textMuted)
-                }
-                .buttonStyle(.plain)
 
-                if state.showAdvanced {
-                    VStack(spacing: 8) {
-                        HStack(spacing: 6) {
-                            Text(L.t("adv.custom_size")).font(.system(size: 11.5)).foregroundColor(p.textMuted)
-                            Spacer()
-                            TextField("L", text: $state.customWidth)
-                                .onChange(of: state.customWidth, initial: true) { _, value in
-                                    if let n = Int(value), n > GenerationEngine.maxOutputEdge { state.customWidth = String(GenerationEngine.maxOutputEdge) }
+                    if state.assetType == .decor || state.activeModule.supportsCharacterSheet {
+                        HStack(spacing: 8) {
+                            ForEach(DecorRatio.allCases) { r in
+                                let isOn = state.decorRatio == r
+                                Button {
+                                    state.decorRatio = r
+                                    state.syncCustomDimensions()
+                                } label: {
+                                    Text(r.title)
+                                        .font(.system(size: 12, weight: isOn ? .semibold : .medium))
+                                        .foregroundColor(isOn ? p.onAccent : p.text)
+                                        .frame(maxWidth: .infinity)
+                                        .frame(height: 30)
+                                        .background(RoundedRectangle(cornerRadius: p.rControl, style: .continuous).fill(isOn ? p.accent : p.control))
                                 }
-                                .textFieldStyle(.plain)
-                                .font(.system(size: 12, weight: .semibold).monospacedDigit())
-                                .foregroundColor(p.accentText)
-                                .multilineTextAlignment(.center)
-                                .frame(width: 58, height: 26)
-                                .background(RoundedRectangle(cornerRadius: p.rSmall).fill(p.fieldBg))
-                            Text("×").font(.system(size: 11)).foregroundColor(p.textMuted)
-                            TextField("H", text: $state.customHeight)
-                                .onChange(of: state.customHeight, initial: true) { _, value in
-                                    if let n = Int(value), n > GenerationEngine.maxOutputEdge { state.customHeight = String(GenerationEngine.maxOutputEdge) }
-                                }
-                                .textFieldStyle(.plain)
-                                .font(.system(size: 12, weight: .semibold).monospacedDigit())
-                                .foregroundColor(p.accentText)
-                                .multilineTextAlignment(.center)
-                                .frame(width: 58, height: 26)
-                                .background(RoundedRectangle(cornerRadius: p.rSmall).fill(p.fieldBg))
+                                .buttonStyle(.plain)
+                            }
                         }
-                        if state.activeModule.supportsCharacterSheet {
-                            HStack {
-                                Text(L.t("sheet.char_name")).font(.system(size: 11.5)).foregroundColor(p.textMuted)
+                    } else {
+                        HStack(spacing: 8) {
+                            ForEach(OutputBackground.allCases) { bg in
+                                let isOn = state.background == bg
+                                Button {
+                                    state.background = bg
+                                    state.applyLiveFilter(state.activeFilterId)
+                                } label: {
+                                    Text(bg.title)
+                                        .font(.system(size: 12, weight: isOn ? .semibold : .medium))
+                                        .foregroundColor(isOn ? p.onAccent : p.text)
+                                        .lineLimit(1)
+                                        .frame(maxWidth: .infinity)
+                                        .frame(height: 30)
+                                        .background(RoundedRectangle(cornerRadius: p.rControl, style: .continuous).fill(isOn ? p.accent : p.control))
+                                }
+                                .buttonStyle(.plain)
+                            }
+                        }
+                    }
+
+                    HStack(spacing: 8) {
+                        ForEach([512, 1024, 2048], id: \.self) { res in
+                            let isOn = state.baseResolution == res
+                            Button {
+                                state.baseResolution = res
+                                state.syncCustomDimensions()
+                            } label: {
+                                Text("\(res)")
+                                    .font(.system(size: 12, weight: isOn ? .semibold : .medium).monospacedDigit())
+                                    .foregroundColor(isOn ? p.onAccent : p.text)
+                                    .frame(maxWidth: .infinity)
+                                    .frame(height: 30)
+                                    .background(RoundedRectangle(cornerRadius: p.rControl, style: .continuous).fill(isOn ? p.accent : p.control))
+                            }
+                            .buttonStyle(.plain)
+                        }
+                    }
+                }
+
+                // Options avancées repliées par défaut
+                VStack(alignment: .leading, spacing: 8) {
+                    Button {
+                        withAnimation(.easeInOut(duration: 0.15)) { state.showAdvanced.toggle() }
+                    } label: {
+                        HStack(spacing: 6) {
+                            Image(systemName: state.showAdvanced ? "chevron.down" : "chevron.right")
+                                .font(.system(size: 10, weight: .semibold))
+                            Text("\(L.t("adv.toggle")) (\(state.activeModule.shortName))")
+                                .font(.system(size: 12, weight: .medium))
+                        }
+                        .foregroundColor(p.textMuted)
+                    }
+                    .buttonStyle(.plain)
+
+                    if state.showAdvanced {
+                        VStack(spacing: 8) {
+                            HStack(spacing: 6) {
+                                Text(L.t("adv.custom_size")).font(.system(size: 11.5)).foregroundColor(p.textMuted)
                                 Spacer()
-                                TextField("Elena Vance", text: $state.characterTitle)
+                                TextField("L", text: $state.customWidth)
+                                    .onChange(of: state.customWidth, initial: true) { _, value in
+                                        if let n = Int(value), n > GenerationEngine.maxOutputEdge { state.customWidth = String(GenerationEngine.maxOutputEdge) }
+                                    }
                                     .textFieldStyle(.plain)
-                                    .font(.system(size: 12, weight: .medium))
+                                    .font(.system(size: 12, weight: .semibold).monospacedDigit())
+                                    .foregroundColor(p.accentText)
+                                    .multilineTextAlignment(.center)
+                                    .frame(width: 58, height: 26)
+                                    .background(RoundedRectangle(cornerRadius: p.rSmall).fill(p.fieldBg))
+                                Text("×").font(.system(size: 11)).foregroundColor(p.textMuted)
+                                TextField("H", text: $state.customHeight)
+                                    .onChange(of: state.customHeight, initial: true) { _, value in
+                                        if let n = Int(value), n > GenerationEngine.maxOutputEdge { state.customHeight = String(GenerationEngine.maxOutputEdge) }
+                                    }
+                                    .textFieldStyle(.plain)
+                                    .font(.system(size: 12, weight: .semibold).monospacedDigit())
+                                    .foregroundColor(p.accentText)
+                                    .multilineTextAlignment(.center)
+                                    .frame(width: 58, height: 26)
+                                    .background(RoundedRectangle(cornerRadius: p.rSmall).fill(p.fieldBg))
+                            }
+                            if state.activeModule.supportsCharacterSheet {
+                                HStack {
+                                    Text(L.t("sheet.char_name")).font(.system(size: 11.5)).foregroundColor(p.textMuted)
+                                    Spacer()
+                                    TextField("Elena Vance", text: $state.characterTitle)
+                                        .textFieldStyle(.plain)
+                                        .font(.system(size: 12, weight: .medium))
+                                        .foregroundColor(p.text)
+                                        .padding(.horizontal, 8)
+                                        .frame(width: 145, height: 26)
+                                        .background(RoundedRectangle(cornerRadius: p.rSmall).fill(p.fieldBg))
+                                }
+                            }
+                            HStack {
+                                Text(L.t("adv.seed")).font(.system(size: 11.5)).foregroundColor(p.textMuted)
+                                Spacer()
+                                TextField("Auto", text: $state.baseSeed)
+                                    .textFieldStyle(.plain)
+                                    .font(.system(size: 12, weight: .semibold).monospacedDigit())
                                     .foregroundColor(p.text)
-                                    .padding(.horizontal, 8)
-                                    .frame(width: 145, height: 26)
+                                    .multilineTextAlignment(.center)
+                                    .frame(width: 88, height: 26)
                                     .background(RoundedRectangle(cornerRadius: p.rSmall).fill(p.fieldBg))
                             }
                         }
-                        HStack {
-                            Text(L.t("adv.seed")).font(.system(size: 11.5)).foregroundColor(p.textMuted)
-                            Spacer()
-                            TextField("Auto", text: $state.baseSeed)
-                                .textFieldStyle(.plain)
-                                .font(.system(size: 12, weight: .semibold).monospacedDigit())
-                                .foregroundColor(p.text)
-                                .multilineTextAlignment(.center)
-                                .frame(width: 88, height: 26)
-                                .background(RoundedRectangle(cornerRadius: p.rSmall).fill(p.fieldBg))
-                        }
+                        .padding(10)
+                        .background(RoundedRectangle(cornerRadius: p.rControl, style: .continuous).fill(p.subCard))
                     }
-                    .padding(10)
-                    .background(RoundedRectangle(cornerRadius: p.rControl, style: .continuous).fill(p.subCard))
                 }
+              }
             }
 
             // Bouton principal Créer
@@ -1224,6 +1228,24 @@ struct StudioView: View {
             .fixedSize()
             .disabled(actionsDisabled)
             .opacity(actionsDisabled ? 0.42 : 1)
+
+            if let kind = state.currentBatch?.assetType, kind == .portrait || kind == .sprite {
+                Button {
+                    state.showPoseSheet = true
+                } label: {
+                    Text(L.t("pose.button"))
+                        .font(.system(size: 11.5, weight: .medium))
+                        .lineLimit(1)
+                        .foregroundColor(p.text)
+                        .padding(.horizontal, 10)
+                        .frame(height: 32)
+                        .background(RoundedRectangle(cornerRadius: p.rControl, style: .continuous).fill(p.control))
+                }
+                .buttonStyle(.plain)
+                .fixedSize()
+                .disabled(actionsDisabled)
+                .opacity(actionsDisabled ? 0.42 : 1)
+            }
 
             if state.activeModule.supportsCharacterSheet {
                 Button {

@@ -1,0 +1,1066 @@
+{
+  "decor": [
+    {
+      "id": "decor-matin-de-serie",
+      "ref": "photo",
+      "title": {
+        "fr": "Générique du matin",
+        "en": "Opening credits morning",
+        "es": "Mañana de cabecera",
+        "it": "Mattina da sigla"
+      },
+      "desc": {
+        "fr": "Votre rue prête pour le générique",
+        "en": "Your street ready for the opening titles",
+        "es": "Tu calle lista para la cabecera",
+        "it": "La tua via pronta per la sigla"
+      },
+      "prompt": {
+        "fr": "Ce lieu par un matin éclatant de début d'épisode, ciel bleu franc, nuages ronds, boîtes aux lettres et pelouses impeccables, un camion de livraison qui passe, ambiance joyeuse.",
+        "en": "This place on a bright episode-opening morning, clear blue sky, round clouds, mailboxes and spotless lawns, a delivery truck passing by, cheerful mood.",
+        "es": "Este lugar en una mañana radiante de comienzo de episodio, cielo azul, nubes redondas, buzones y césped impecable, una furgoneta de reparto, ambiente alegre.",
+        "it": "Questo luogo in un mattino luminoso di inizio puntata, cielo azzurro, nuvole tonde, cassette della posta e prati curati, un furgone che passa, aria allegra."
+      }
+    },
+    {
+      "id": "decor-portail-ouvert",
+      "ref": "photo",
+      "title": {
+        "fr": "Portail ouvert",
+        "en": "Portal opened",
+        "es": "Portal abierto",
+        "it": "Portale aperto"
+      },
+      "desc": {
+        "fr": "Un passage s'ouvre chez vous",
+        "en": "A gateway opens at your place",
+        "es": "Se abre un paso en tu casa",
+        "it": "Si apre un varco da te"
+      },
+      "prompt": {
+        "fr": "Ce lieu avec un grand portail tourbillonnant vert ouvert sur un mur, objets aspirés en l'air, plantes étranges qui en débordent, lumière verte sur tout le reste.",
+        "en": "This place with a large swirling green portal open on one wall, objects lifting toward it, strange plants spilling out, green light on everything else.",
+        "es": "Este lugar con un gran portal verde en remolino abierto en una pared, objetos aspirados en el aire, plantas extrañas que salen, luz verde sobre todo.",
+        "it": "Questo luogo con un grande portale verde vorticoso su una parete, oggetti risucchiati in aria, strane piante che ne escono, luce verde su tutto."
+      }
+    },
+    {
+      "id": "decor-premiere-neige",
+      "ref": "photo",
+      "title": {
+        "fr": "Première neige",
+        "en": "First snow",
+        "es": "Primera nevada",
+        "it": "Prima neve"
+      },
+      "desc": {
+        "fr": "Votre lieu sous un manteau blanc",
+        "en": "Your place under a white blanket",
+        "es": "Tu lugar bajo un manto blanco",
+        "it": "Il tuo luogo sotto una coltre bianca"
+      },
+      "prompt": {
+        "fr": "Ce lieu recouvert de neige fraîche un soir d'hiver, fenêtres chaudes et jaunes, bonhomme de neige bancal, traces de pas, gros flocons lents dans un ciel bleu nuit.",
+        "en": "This place under fresh snow on a winter evening, warm yellow windows, a lopsided snowman, footprints, big slow flakes in a midnight blue sky.",
+        "es": "Este lugar cubierto de nieve fresca una tarde de invierno, ventanas cálidas, un muñeco de nieve torcido, huellas, copos lentos en un cielo azul noche.",
+        "it": "Questo luogo coperto di neve fresca in una sera d'inverno, finestre calde, un pupazzo di neve storto, impronte, fiocchi lenti in un cielo blu notte."
+      }
+    },
+    {
+      "id": "decor-jungle-salon",
+      "ref": "photo",
+      "title": {
+        "fr": "La jungle chez vous",
+        "en": "Jungle indoors",
+        "es": "La selva en casa",
+        "it": "La giungla in casa"
+      },
+      "desc": {
+        "fr": "La végétation a tout envahi",
+        "en": "Plants have taken over",
+        "es": "La vegetación lo ha invadido todo",
+        "it": "La vegetazione ha invaso tutto"
+      },
+      "prompt": {
+        "fr": "Ce lieu envahi par une jungle géante, lianes, feuilles immenses, fleurs colorées, papillons, rayons de soleil obliques, une petite cascade dans un coin.",
+        "en": "This place overrun by a giant jungle, vines, huge leaves, colorful flowers, butterflies, slanting sunbeams, a small waterfall in one corner.",
+        "es": "Este lugar invadido por una selva gigante, lianas, hojas enormes, flores de colores, mariposas, rayos de sol, una pequeña cascada en un rincón.",
+        "it": "Questo luogo invaso da una giungla gigante, liane, foglie enormi, fiori colorati, farfalle, raggi obliqui, una piccola cascata in un angolo."
+      }
+    },
+    {
+      "id": "decor-fete-nocturne",
+      "ref": "photo",
+      "title": {
+        "fr": "Soir de fête",
+        "en": "Festival night",
+        "es": "Noche de fiesta",
+        "it": "Sera di festa"
+      },
+      "desc": {
+        "fr": "Lampions et feux d'artifice",
+        "en": "Lanterns and fireworks",
+        "es": "Farolillos y fuegos",
+        "it": "Lanterne e fuochi"
+      },
+      "prompt": {
+        "fr": "Ce lieu transformé en fête d'été nocturne, guirlandes de lampions, stands de friandises, feux d'artifice dans le ciel, reflets chauds au sol.",
+        "en": "This place turned into a summer night festival, strings of paper lanterns, snack stalls, fireworks in the sky, warm reflections on the ground.",
+        "es": "Este lugar convertido en fiesta nocturna de verano, farolillos, puestos de golosinas, fuegos artificiales, reflejos cálidos en el suelo.",
+        "it": "Questo luogo trasformato in festa estiva notturna, file di lanterne, bancarelle di dolci, fuochi d'artificio, riflessi caldi a terra."
+      }
+    },
+    {
+      "id": "decor-futur-volant",
+      "ref": "photo",
+      "title": {
+        "fr": "Demain en volant",
+        "en": "Flying tomorrow",
+        "es": "El mañana volador",
+        "it": "Domani in volo"
+      },
+      "desc": {
+        "fr": "Votre quartier au futur optimiste",
+        "en": "Your block in a cheerful future",
+        "es": "Tu barrio en un futuro optimista",
+        "it": "Il tuo quartiere in un futuro allegro"
+      },
+      "prompt": {
+        "fr": "Ce lieu dans un futur joyeux, maisons sur pilotis en forme de soucoupes, voitures volantes à bulle, trottoirs roulants, ciel rose et turquoise.",
+        "en": "This place in a cheerful future, saucer-shaped houses on stilts, bubble-top flying cars, moving walkways, pink and turquoise sky.",
+        "es": "Este lugar en un futuro alegre, casas con forma de platillo sobre pilotes, coches voladores de burbuja, aceras móviles, cielo rosa y turquesa.",
+        "it": "Questo luogo in un futuro allegro, case a disco su pilastri, auto volanti con cupola, marciapiedi mobili, cielo rosa e turchese."
+      }
+    },
+    {
+      "id": "decor-cuisine-catastrophe",
+      "ref": "none",
+      "title": {
+        "fr": "Cuisine en chantier",
+        "en": "Kitchen disaster",
+        "es": "Cocina arrasada",
+        "it": "Cucina disastro"
+      },
+      "desc": {
+        "fr": "Après le petit déjeuner raté",
+        "en": "After the failed breakfast",
+        "es": "Tras el desayuno fallido",
+        "it": "Dopo la colazione fallita"
+      },
+      "prompt": {
+        "fr": "Cuisine familiale après un petit déjeuner catastrophe, crêpe collée au plafond, grille-pain fumant, lait renversé, chaises de travers, soleil à la fenêtre.",
+        "en": "Family kitchen after a breakfast disaster, a pancake stuck to the ceiling, smoking toaster, spilled milk, crooked chairs, sun at the window.",
+        "es": "Cocina familiar tras un desayuno desastroso, una crepe pegada al techo, tostadora humeante, leche derramada, sillas torcidas, sol en la ventana.",
+        "it": "Cucina di famiglia dopo una colazione disastrosa, una crêpe attaccata al soffitto, tostapane fumante, latte versato, sedie storte, sole alla finestra."
+      }
+    },
+    {
+      "id": "decor-garage-inventeur",
+      "ref": "none",
+      "title": {
+        "fr": "Garage à inventions",
+        "en": "Invention garage",
+        "es": "Garaje de inventos",
+        "it": "Garage delle invenzioni"
+      },
+      "desc": {
+        "fr": "Le repaire d'un bricoleur fou",
+        "en": "A mad tinkerer's den",
+        "es": "La guarida de un manitas loco",
+        "it": "Il covo di un inventore matto"
+      },
+      "prompt": {
+        "fr": "Garage encombré d'inventions, fusée à moitié montée, bocaux lumineux, plans punaisés sans texte, câbles emmêlés, robot débranché sur un tabouret.",
+        "en": "Garage crammed with inventions, a half-built rocket, glowing jars, pinned blueprints without lettering, tangled cables, an unplugged robot on a stool.",
+        "es": "Garaje repleto de inventos, un cohete a medio montar, frascos luminosos, planos sin texto, cables enredados, un robot apagado en un taburete.",
+        "it": "Garage pieno di invenzioni, un razzo a metà, barattoli luminosi, progetti senza scritte, cavi aggrovigliati, un robot spento su uno sgabello."
+      }
+    },
+    {
+      "id": "decor-village-champignons",
+      "ref": "none",
+      "title": {
+        "fr": "Village champignon",
+        "en": "Mushroom village",
+        "es": "Aldea de setas",
+        "it": "Villaggio dei funghi"
+      },
+      "desc": {
+        "fr": "Des maisons sous les chapeaux",
+        "en": "Homes under the caps",
+        "es": "Casas bajo los sombreros",
+        "it": "Case sotto i cappelli"
+      },
+      "prompt": {
+        "fr": "Village de maisons-champignons dans une clairière, petites portes rondes, fumée aux cheminées, pont de brindilles sur un ruisseau, lucioles au crépuscule.",
+        "en": "Village of mushroom houses in a clearing, small round doors, smoking chimneys, a twig bridge over a stream, fireflies at dusk.",
+        "es": "Aldea de casas seta en un claro, puertas redondas, chimeneas humeantes, un puente de ramitas sobre un arroyo, luciérnagas al anochecer.",
+        "it": "Villaggio di case fungo in una radura, porticine tonde, camini fumanti, un ponte di rametti su un ruscello, lucciole al crepuscolo."
+      }
+    },
+    {
+      "id": "decor-desert-canyon",
+      "ref": "none",
+      "title": {
+        "fr": "Canyon de poursuite",
+        "en": "Chase canyon",
+        "es": "Cañón de persecución",
+        "it": "Canyon degli inseguimenti"
+      },
+      "desc": {
+        "fr": "Route en lacets et rochers perchés",
+        "en": "Winding road and balanced rocks",
+        "es": "Carretera y rocas en equilibrio",
+        "it": "Strada a tornanti e massi in bilico"
+      },
+      "prompt": {
+        "fr": "Désert de canyons orange, route en lacets, rochers en équilibre impossible, cactus isolés, panneau vierge, ciel turquoise immense.",
+        "en": "Orange canyon desert, a winding road, impossibly balanced boulders, lone cacti, a blank signpost, vast turquoise sky.",
+        "es": "Desierto de cañones naranjas, carretera sinuosa, rocas en equilibrio imposible, cactus solitarios, un cartel en blanco, cielo turquesa inmenso.",
+        "it": "Deserto di canyon arancioni, strada a tornanti, massi in equilibrio impossibile, cactus solitari, un cartello vuoto, cielo turchese immenso."
+      }
+    },
+    {
+      "id": "decor-gare-nuages",
+      "ref": "none",
+      "title": {
+        "fr": "Gare dans les nuages",
+        "en": "Station in the clouds",
+        "es": "Estación en las nubes",
+        "it": "Stazione tra le nuvole"
+      },
+      "desc": {
+        "fr": "Un train qui roule sur le ciel",
+        "en": "A train riding the sky",
+        "es": "Un tren que va por el cielo",
+        "it": "Un treno che corre nel cielo"
+      },
+      "prompt": {
+        "fr": "Petite gare en bois posée sur les nuages, rails qui filent dans le ciel, vieille locomotive, lanterne allumée, valises sur le quai, lumière de fin d'après-midi.",
+        "en": "Little wooden station resting on the clouds, rails running across the sky, an old locomotive, a lit lantern, suitcases on the platform, late afternoon light.",
+        "es": "Pequeña estación de madera sobre las nubes, raíles en el cielo, una locomotora antigua, un farol encendido, maletas en el andén, luz de la tarde.",
+        "it": "Piccola stazione di legno sulle nuvole, binari nel cielo, una vecchia locomotiva, una lanterna accesa, valigie sulla banchina, luce del pomeriggio."
+      }
+    },
+    {
+      "id": "decor-ville-nuit-pluie",
+      "ref": "none",
+      "title": {
+        "fr": "Néons sous la pluie",
+        "en": "Rainy neon city",
+        "es": "Ciudad de neón",
+        "it": "Città al neon"
+      },
+      "desc": {
+        "fr": "Une ruelle qui brille",
+        "en": "A shining back street",
+        "es": "Un callejón que brilla",
+        "it": "Un vicolo che brilla"
+      },
+      "prompt": {
+        "fr": "Ruelle d'une grande ville la nuit sous la pluie, enseignes lumineuses sans lettres, distributeur de boissons, parapluie oublié, flaques aux reflets roses et bleus.",
+        "en": "Back street of a big city on a rainy night, glowing signs without lettering, a drink vending machine, a forgotten umbrella, pink and blue puddle reflections.",
+        "es": "Callejón de una gran ciudad de noche bajo la lluvia, letreros sin letras, una máquina de bebidas, un paraguas olvidado, charcos rosas y azules.",
+        "it": "Vicolo di una grande città di notte sotto la pioggia, insegne senza lettere, un distributore di bibite, un ombrello dimenticato, pozzanghere rosa e blu."
+      }
+    }
+  ],
+  "sprite": [
+    {
+      "id": "sprite-famille-canape",
+      "ref": "photo",
+      "title": {
+        "fr": "Héros de sitcom",
+        "en": "Sitcom hero",
+        "es": "Protagonista de comedia",
+        "it": "Protagonista da sitcom"
+      },
+      "desc": {
+        "fr": "Vous en vedette de série comique",
+        "en": "You as the star of a comedy show",
+        "es": "Tú como estrella de la serie",
+        "it": "Tu come star della serie"
+      },
+      "prompt": {
+        "fr": "Cette personne en héros de série comique, en pied, de face, tenue du quotidien bien reconnaissable, une tasse à la main, air blasé et attachant.",
+        "en": "This person as a comedy show lead, full body, front view, a signature everyday outfit, a mug in hand, weary and lovable look.",
+        "es": "Esta persona como protagonista de comedia, de cuerpo entero y de frente, ropa cotidiana reconocible, una taza en la mano, aire cansado y entrañable.",
+        "it": "Questa persona come protagonista di una serie comica, a figura intera di fronte, abiti quotidiani riconoscibili, una tazza in mano, aria stanca e simpatica."
+      }
+    },
+    {
+      "id": "sprite-savant-voyageur",
+      "ref": "photo",
+      "title": {
+        "fr": "Savant de l'espace",
+        "en": "Space scientist",
+        "es": "Científico espacial",
+        "it": "Scienziato spaziale"
+      },
+      "desc": {
+        "fr": "Blouse, gadgets et mondes parallèles",
+        "en": "Lab coat, gadgets, other worlds",
+        "es": "Bata, artilugios y otros mundos",
+        "it": "Camice, congegni e altri mondi"
+      },
+      "prompt": {
+        "fr": "Cette personne en savant voyageur, en pied, blouse blanche froissée, lunettes sur le front, pistolet à portails bricolé, sacoche pleine de fioles.",
+        "en": "This person as a travelling scientist, full body, crumpled white lab coat, goggles pushed up, a homemade portal gadget, a satchel full of vials.",
+        "es": "Esta persona como científico viajero, de cuerpo entero, bata arrugada, gafas en la frente, un aparato de portales casero, un bolso lleno de frascos.",
+        "it": "Questa persona come scienziato viaggiatore, a figura intera, camice stropicciato, occhiali sulla fronte, un aggeggio per portali fatto in casa, una borsa di fiale."
+      }
+    },
+    {
+      "id": "sprite-gardienne-etoiles",
+      "ref": "photo",
+      "title": {
+        "fr": "Gardien des étoiles",
+        "en": "Star guardian",
+        "es": "Guardián de las estrellas",
+        "it": "Custode delle stelle"
+      },
+      "desc": {
+        "fr": "Une transformation étincelante",
+        "en": "A sparkling transformation",
+        "es": "Una transformación brillante",
+        "it": "Una trasformazione scintillante"
+      },
+      "prompt": {
+        "fr": "Cette personne en protecteur magique, en pied, tenue à rubans et grand col pointu, sceptre surmonté d'une étoile, pose tournoyante, éclats de lumière autour.",
+        "en": "This person as a magical protector, full body, outfit with ribbons and wide pointed collar, a star-topped scepter, twirling pose, bursts of light around.",
+        "es": "Esta persona como protector mágico, de cuerpo entero, traje con lazos y cuello ancho en punta, cetro con estrella, pose giratoria, destellos alrededor.",
+        "it": "Questa persona come protettore magico, a figura intera, abito con nastri e ampio colletto a punta, scettro con stella, posa roteante, bagliori intorno."
+      }
+    },
+    {
+      "id": "sprite-pilote-course",
+      "ref": "photo",
+      "title": {
+        "fr": "As du volant",
+        "en": "Ace driver",
+        "es": "As del volante",
+        "it": "Asso del volante"
+      },
+      "desc": {
+        "fr": "Combinaison et casque de course",
+        "en": "Racing suit and helmet",
+        "es": "Mono y casco de carreras",
+        "it": "Tuta e casco da corsa"
+      },
+      "prompt": {
+        "fr": "Cette personne en pilote de course, en pied, combinaison blanche à bande rouge, casque sous le bras, foulard au vent, sourire décidé, pouce levé.",
+        "en": "This person as a race driver, full body, white suit with a red stripe, helmet under the arm, scarf in the wind, determined smile, thumbs up.",
+        "es": "Esta persona como piloto de carreras, de cuerpo entero, mono blanco con franja roja, casco bajo el brazo, pañuelo al viento, sonrisa decidida, pulgar arriba.",
+        "it": "Questa persona come pilota da corsa, a figura intera, tuta bianca con banda rossa, casco sotto il braccio, foulard al vento, sorriso deciso, pollice alzato."
+      }
+    },
+    {
+      "id": "sprite-aventurier-sac",
+      "ref": "photo",
+      "title": {
+        "fr": "Sac au dos",
+        "en": "Backpack explorer",
+        "es": "Explorador con mochila",
+        "it": "Esploratore zaino in spalla"
+      },
+      "desc": {
+        "fr": "Prêt pour le prochain royaume",
+        "en": "Ready for the next kingdom",
+        "es": "Listo para el próximo reino",
+        "it": "Pronto per il prossimo regno"
+      },
+      "prompt": {
+        "fr": "Cette personne en jeune aventurier, en pied, gros sac à dos vert, bonnet, bâton de marche, carte roulée, grand pas enjoué.",
+        "en": "This person as a young adventurer, full body, big green backpack, beanie, walking stick, rolled map, a big cheerful stride.",
+        "es": "Esta persona como joven aventurero, de cuerpo entero, mochila verde, gorro, bastón, mapa enrollado, gran zancada alegre.",
+        "it": "Questa persona come giovane avventuriero, a figura intera, grande zaino verde, berretto, bastone, mappa arrotolata, passo lungo e allegro."
+      }
+    },
+    {
+      "id": "sprite-capitaine-pirate",
+      "ref": "photo",
+      "title": {
+        "fr": "Capitaine pirate",
+        "en": "Pirate captain",
+        "es": "Capitán pirata",
+        "it": "Capitano pirata"
+      },
+      "desc": {
+        "fr": "Tricorne et perroquet bavard",
+        "en": "Tricorn and chatty parrot",
+        "es": "Tricornio y loro parlanchín",
+        "it": "Tricorno e pappagallo chiacchierone"
+      },
+      "prompt": {
+        "fr": "Cette personne en capitaine pirate comique, en pied, long manteau rouge, tricorne trop grand, perroquet sur l'épaule, longue-vue à la main.",
+        "en": "This person as a comic pirate captain, full body, long red coat, oversized tricorn, a parrot on the shoulder, spyglass in hand.",
+        "es": "Esta persona como capitán pirata cómico, de cuerpo entero, abrigo rojo largo, tricornio enorme, loro al hombro, catalejo en la mano.",
+        "it": "Questa persona come buffo capitano pirata, a figura intera, lungo cappotto rosso, tricorno troppo grande, pappagallo sulla spalla, cannocchiale in mano."
+      }
+    },
+    {
+      "id": "sprite-chat-facteur",
+      "ref": "none",
+      "title": {
+        "fr": "Chat facteur",
+        "en": "Mail cat",
+        "es": "Gato cartero",
+        "it": "Gatto postino"
+      },
+      "desc": {
+        "fr": "Un félin pressé et sa sacoche",
+        "en": "A hurried cat and his satchel",
+        "es": "Un gato con prisa y su cartera",
+        "it": "Un gatto di fretta con la borsa"
+      },
+      "prompt": {
+        "fr": "Chat facteur debout sur deux pattes, en pied, casquette bleue, sacoche débordant d'enveloppes vierges, queue en point d'interrogation, course affolée.",
+        "en": "A cat mail carrier on two legs, full body, blue cap, satchel overflowing with blank envelopes, question mark tail, frantic run.",
+        "es": "Un gato cartero a dos patas, de cuerpo entero, gorra azul, cartera llena de sobres en blanco, cola en interrogación, carrera alocada.",
+        "it": "Un gatto postino su due zampe, a figura intera, berretto blu, borsa colma di buste bianche, coda a punto interrogativo, corsa affannata."
+      }
+    },
+    {
+      "id": "sprite-robot-cuisinier",
+      "ref": "none",
+      "title": {
+        "fr": "Robot chef",
+        "en": "Robot chef",
+        "es": "Robot cocinero",
+        "it": "Robot cuoco"
+      },
+      "desc": {
+        "fr": "Toque, fouet et court-circuit",
+        "en": "Toque, whisk, short circuit",
+        "es": "Gorro, batidor y cortocircuito",
+        "it": "Cappello, frusta e cortocircuito"
+      },
+      "prompt": {
+        "fr": "Petit robot cuisinier rond, en pied, toque de travers, fouet à une main, poêle à l'autre, étincelle sur l'antenne, grands yeux lumineux.",
+        "en": "Small round robot chef, full body, tilted toque, whisk in one hand, pan in the other, a spark on the antenna, big glowing eyes.",
+        "es": "Pequeño robot cocinero redondo, de cuerpo entero, gorro torcido, batidor y sartén, una chispa en la antena, grandes ojos luminosos.",
+        "it": "Piccolo robot cuoco tondo, a figura intera, cappello storto, frusta e padella, una scintilla sull'antenna, grandi occhi luminosi."
+      }
+    },
+    {
+      "id": "sprite-sorciere-apprentie",
+      "ref": "none",
+      "title": {
+        "fr": "Apprentie sorcière",
+        "en": "Apprentice witch",
+        "es": "Aprendiza de bruja",
+        "it": "Apprendista strega"
+      },
+      "desc": {
+        "fr": "Un balai qui n'obéit pas",
+        "en": "A broom that won't obey",
+        "es": "Una escoba rebelde",
+        "it": "Una scopa ribelle"
+      },
+      "prompt": {
+        "fr": "Jeune apprentie sorcière, en pied, chapeau pointu rapiécé, robe violette, accrochée à un balai cabré, grimoire qui s'envole, petit crapaud dans la poche.",
+        "en": "Young apprentice witch, full body, patched pointed hat, purple dress, clinging to a bucking broom, spellbook flying off, a little toad in her pocket.",
+        "es": "Joven aprendiza de bruja, de cuerpo entero, sombrero remendado, vestido morado, agarrada a una escoba encabritada, grimorio volando, un sapo en el bolsillo.",
+        "it": "Giovane apprendista strega, a figura intera, cappello rattoppato, abito viola, aggrappata a una scopa impennata, grimorio in volo, un rospetto in tasca."
+      }
+    },
+    {
+      "id": "sprite-yeti-timide",
+      "ref": "none",
+      "title": {
+        "fr": "Yéti timide",
+        "en": "Shy yeti",
+        "es": "Yeti tímido",
+        "it": "Yeti timido"
+      },
+      "desc": {
+        "fr": "Géant doux avec une tasse minuscule",
+        "en": "Gentle giant with a tiny cup",
+        "es": "Gigante dulce con taza diminuta",
+        "it": "Gigante dolce con tazzina"
+      },
+      "prompt": {
+        "fr": "Yéti immense et timide, en pied, fourrure crème, bonnet tricoté minuscule, tient une toute petite tasse de chocolat, joues roses.",
+        "en": "Huge shy yeti, full body, cream fur, tiny knitted hat, holding a very small cup of hot chocolate, pink cheeks.",
+        "es": "Yeti enorme y tímido, de cuerpo entero, pelaje crema, gorrito de punto, sujeta una tacita de chocolate, mejillas rosadas.",
+        "it": "Yeti enorme e timido, a figura intera, pelliccia crema, berrettino di lana, regge una tazzina di cioccolata, guance rosa."
+      }
+    },
+    {
+      "id": "sprite-mamie-skate",
+      "ref": "none",
+      "title": {
+        "fr": "Mamie en planche",
+        "en": "Skating grandma",
+        "es": "Abuela en monopatín",
+        "it": "Nonna in skate"
+      },
+      "desc": {
+        "fr": "Soixante-dix ans et aucun frein",
+        "en": "Seventy and no brakes",
+        "es": "Setenta años sin frenos",
+        "it": "Settant'anni senza freni"
+      },
+      "prompt": {
+        "fr": "Grand-mère intrépide sur une planche à roulettes, en pied, chignon gris, gilet à fleurs, genouillères, sac à tricot qui flotte derrière elle.",
+        "en": "Fearless grandmother on a skateboard, full body, grey bun, floral cardigan, knee pads, knitting bag trailing behind.",
+        "es": "Abuela intrépida en monopatín, de cuerpo entero, moño gris, chaqueta de flores, rodilleras, bolsa de labores al vuelo.",
+        "it": "Nonna intrepida sullo skateboard, a figura intera, chignon grigio, golfino a fiori, ginocchiere, borsa del lavoro a maglia al vento."
+      }
+    },
+    {
+      "id": "sprite-mecha-rouge",
+      "ref": "none",
+      "title": {
+        "fr": "Colosse mécanique",
+        "en": "Mechanical colossus",
+        "es": "Coloso mecánico",
+        "it": "Colosso meccanico"
+      },
+      "desc": {
+        "fr": "Un robot géant en garde",
+        "en": "A giant robot on guard",
+        "es": "Un robot gigante en guardia",
+        "it": "Un robot gigante in guardia"
+      },
+      "prompt": {
+        "fr": "Robot géant rouge et bleu, en pied et en contre-plongée, ailerons dorsaux, poings énormes, cornes sur la tête, pose de combat, petits nuages à hauteur de genoux.",
+        "en": "Giant red and blue robot, full body from a low angle, back fins, huge fists, head horns, battle stance, small clouds at knee height.",
+        "es": "Robot gigante rojo y azul, de cuerpo entero en contrapicado, aletas, puños enormes, cuernos, pose de combate, nubecillas a la altura de las rodillas.",
+        "it": "Robot gigante rosso e blu, a figura intera dal basso, alette, pugni enormi, corna, posa da battaglia, nuvolette all'altezza delle ginocchia."
+      }
+    }
+  ],
+  "object": [
+    {
+      "id": "object-objet-vivant",
+      "ref": "photo",
+      "title": {
+        "fr": "Objet qui parle",
+        "en": "Talking object",
+        "es": "Objeto parlante",
+        "it": "Oggetto parlante"
+      },
+      "desc": {
+        "fr": "Votre objet prend vie",
+        "en": "Your object comes alive",
+        "es": "Tu objeto cobra vida",
+        "it": "Il tuo oggetto prende vita"
+      },
+      "prompt": {
+        "fr": "Cet objet devenu personnage vivant, deux yeux, une bouche souriante, petits bras et jambes avec des gants, pose sautillante.",
+        "en": "This object turned into a living character, two eyes, a smiling mouth, little gloved arms and legs, bouncy pose.",
+        "es": "Este objeto convertido en personaje vivo, dos ojos, boca sonriente, bracitos y piernas con guantes, pose saltarina.",
+        "it": "Questo oggetto diventato personaggio vivo, due occhi, bocca sorridente, braccine e gambine con guanti, posa saltellante."
+      }
+    },
+    {
+      "id": "object-gadget-savant",
+      "ref": "photo",
+      "title": {
+        "fr": "Gadget surpuissant",
+        "en": "Overpowered gadget",
+        "es": "Artilugio potente",
+        "it": "Congegno potentissimo"
+      },
+      "desc": {
+        "fr": "Des bobines et un voyant douteux",
+        "en": "Coils and a dubious warning light",
+        "es": "Bobinas y un piloto dudoso",
+        "it": "Bobine e una spia dubbia"
+      },
+      "prompt": {
+        "fr": "Cet objet transformé en invention de laboratoire, bobines de cuivre, tubes remplis de liquide vert, antennes, voyant rouge, ruban adhésif.",
+        "en": "This object turned into a lab invention, copper coils, tubes of green liquid, antennae, a red warning light, duct tape.",
+        "es": "Este objeto convertido en invento de laboratorio, bobinas de cobre, tubos con líquido verde, antenas, luz roja, cinta adhesiva.",
+        "it": "Questo oggetto trasformato in invenzione da laboratorio, bobine di rame, tubi di liquido verde, antenne, spia rossa, nastro adesivo."
+      }
+    },
+    {
+      "id": "object-tresor-magique",
+      "ref": "photo",
+      "title": {
+        "fr": "Artefact magique",
+        "en": "Magic artifact",
+        "es": "Artefacto mágico",
+        "it": "Manufatto magico"
+      },
+      "desc": {
+        "fr": "Votre objet en talisman rayonnant",
+        "en": "Your object as a glowing talisman",
+        "es": "Tu objeto como talismán",
+        "it": "Il tuo oggetto come talismano"
+      },
+      "prompt": {
+        "fr": "Cet objet devenu artefact magique flottant, gemme au centre, rubans, halo doré, petites étoiles en orbite.",
+        "en": "This object turned into a floating magic artifact, a central gem, ribbons, golden halo, small orbiting stars.",
+        "es": "Este objeto convertido en artefacto mágico flotante, gema central, cintas, halo dorado, estrellitas en órbita.",
+        "it": "Questo oggetto diventato manufatto magico fluttuante, gemma al centro, nastri, alone dorato, stelline in orbita."
+      }
+    },
+    {
+      "id": "object-version-geante",
+      "ref": "photo",
+      "title": {
+        "fr": "Version géante",
+        "en": "Giant version",
+        "es": "Versión gigante",
+        "it": "Versione gigante"
+      },
+      "desc": {
+        "fr": "Énorme et admiré de tous",
+        "en": "Huge and admired",
+        "es": "Enorme y admirado",
+        "it": "Enorme e ammirato"
+      },
+      "prompt": {
+        "fr": "Cet objet en version gigantesque posée sur une colline, échelle appuyée contre lui, oiseaux autour, ombre longue, ciel clair.",
+        "en": "This object at gigantic size sitting on a hill, a ladder leaning against it, birds around, a long shadow, clear sky.",
+        "es": "Este objeto a tamaño gigantesco sobre una colina, una escalera apoyada, pájaros alrededor, sombra larga, cielo claro.",
+        "it": "Questo oggetto in versione gigantesca su una collina, una scala appoggiata, uccelli intorno, ombra lunga, cielo limpido."
+      }
+    },
+    {
+      "id": "object-modele-futur",
+      "ref": "photo",
+      "title": {
+        "fr": "Modèle an 3000",
+        "en": "Year 3000 model",
+        "es": "Modelo año 3000",
+        "it": "Modello anno 3000"
+      },
+      "desc": {
+        "fr": "Chromé, arrondi, à réacteurs",
+        "en": "Chrome, curvy, jet powered",
+        "es": "Cromado, redondo, con reactores",
+        "it": "Cromato, tondo, a reazione"
+      },
+      "prompt": {
+        "fr": "Cet objet redessiné façon futur rétro, courbes chromées, dôme transparent, petits réacteurs, boutons ronds, lévitation au-dessus d'un socle.",
+        "en": "This object redesigned in retro-future fashion, chrome curves, clear dome, small thrusters, round buttons, hovering above a stand.",
+        "es": "Este objeto rediseñado al estilo retrofuturista, curvas cromadas, cúpula transparente, reactores pequeños, botones redondos, levitando sobre una base.",
+        "it": "Questo oggetto ridisegnato in chiave retrofuturista, curve cromate, cupola trasparente, piccoli reattori, pulsanti tondi, sospeso su un piedistallo."
+      }
+    },
+    {
+      "id": "object-abime-gag",
+      "ref": "photo",
+      "title": {
+        "fr": "Après la gaffe",
+        "en": "After the mishap",
+        "es": "Tras el porrazo",
+        "it": "Dopo il guaio"
+      },
+      "desc": {
+        "fr": "Cabossé avec des pansements",
+        "en": "Dented and bandaged",
+        "es": "Abollado y con tiritas",
+        "it": "Ammaccato e incerottato"
+      },
+      "prompt": {
+        "fr": "Cet objet après une gaffe monumentale, cabossé, pansements en croix, ressort qui dépasse, petites étoiles tournoyantes, fumée ronde.",
+        "en": "This object after a huge mishap, dented, crossed bandages, a spring sticking out, small spinning stars, round puffs of smoke.",
+        "es": "Este objeto tras un gran porrazo, abollado, tiritas en cruz, un muelle fuera, estrellitas girando, nubes de humo.",
+        "it": "Questo oggetto dopo un guaio colossale, ammaccato, cerotti a croce, una molla fuori, stelline che girano, sbuffi di fumo."
+      }
+    },
+    {
+      "id": "object-enclume-piege",
+      "ref": "none",
+      "title": {
+        "fr": "Piège à ressorts",
+        "en": "Spring trap",
+        "es": "Trampa de muelles",
+        "it": "Trappola a molle"
+      },
+      "desc": {
+        "fr": "Une machine à gag bien huilée",
+        "en": "A well-oiled gag machine",
+        "es": "Una máquina de bromas",
+        "it": "Una macchina da gag"
+      },
+      "prompt": {
+        "fr": "Piège burlesque fait d'un ressort géant, d'un gant de boxe, d'une corde, d'une poulie et d'une enclume suspendue, le tout sur une planche.",
+        "en": "Slapstick trap made of a giant spring, a boxing glove, a rope, a pulley and a hanging anvil, all on a wooden board.",
+        "es": "Trampa cómica con un muelle gigante, un guante de boxeo, cuerda, polea y un yunque colgante, sobre una tabla.",
+        "it": "Trappola comica con una molla gigante, un guantone, corda, carrucola e un'incudine sospesa, su un'asse."
+      }
+    },
+    {
+      "id": "object-beignet-geant",
+      "ref": "none",
+      "title": {
+        "fr": "Goûter de rêve",
+        "en": "Dream snack",
+        "es": "Merienda soñada",
+        "it": "Merenda da sogno"
+      },
+      "desc": {
+        "fr": "Beignet, lait et paillettes",
+        "en": "Donut, milk and sprinkles",
+        "es": "Rosquilla, leche y fideos",
+        "it": "Ciambella, latte e zuccherini"
+      },
+      "prompt": {
+        "fr": "Énorme beignet glacé rose aux vermicelles colorés sur une assiette, verre de lait, serviette à carreaux, une miette qui tombe.",
+        "en": "Huge pink glazed donut with rainbow sprinkles on a plate, glass of milk, checkered napkin, one falling crumb.",
+        "es": "Rosquilla enorme glaseada en rosa con fideos de colores en un plato, vaso de leche, servilleta a cuadros, una miga cayendo.",
+        "it": "Enorme ciambella glassata rosa con zuccherini colorati su un piatto, bicchiere di latte, tovagliolo a quadri, una briciola che cade."
+      }
+    },
+    {
+      "id": "object-vaisseau-cargo",
+      "ref": "none",
+      "title": {
+        "fr": "Vaisseau rafistolé",
+        "en": "Patched spaceship",
+        "es": "Nave remendada",
+        "it": "Astronave rattoppata"
+      },
+      "desc": {
+        "fr": "Un cargo qui tient par miracle",
+        "en": "A freighter held by miracle",
+        "es": "Un carguero que aguanta de milagro",
+        "it": "Un cargo che regge per miracolo"
+      },
+      "prompt": {
+        "fr": "Petit vaisseau cargo rafistolé, plaques dépareillées, hublots ronds, un réacteur qui tousse, linge accroché à une antenne.",
+        "en": "Small patched-up cargo ship, mismatched plates, round portholes, one coughing thruster, laundry hung on an antenna.",
+        "es": "Pequeña nave de carga remendada, placas desparejas, ojos de buey, un reactor que tose, ropa tendida en una antena.",
+        "it": "Piccola astronave cargo rattoppata, lamiere spaiate, oblò tondi, un reattore che tossisce, panni stesi su un'antenna."
+      }
+    },
+    {
+      "id": "object-lanterne-esprit",
+      "ref": "none",
+      "title": {
+        "fr": "Lanterne habitée",
+        "en": "Haunted lantern",
+        "es": "Farol habitado",
+        "it": "Lanterna abitata"
+      },
+      "desc": {
+        "fr": "Un petit esprit dort dedans",
+        "en": "A little spirit sleeps inside",
+        "es": "Un espíritu duerme dentro",
+        "it": "Dentro dorme uno spiritello"
+      },
+      "prompt": {
+        "fr": "Vieille lanterne de pierre moussue abritant un petit esprit rond endormi, lumière chaude, feuilles mortes, deux champignons à sa base.",
+        "en": "Old mossy stone lantern sheltering a small round sleeping spirit, warm light, fallen leaves, two mushrooms at its foot.",
+        "es": "Viejo farol de piedra con musgo que cobija un espíritu redondo dormido, luz cálida, hojas secas, dos setas a sus pies.",
+        "it": "Vecchia lanterna di pietra muschiosa con uno spiritello tondo addormentato, luce calda, foglie secche, due funghi alla base."
+      }
+    },
+    {
+      "id": "object-television-bombee",
+      "ref": "none",
+      "title": {
+        "fr": "Vieux poste",
+        "en": "Old TV set",
+        "es": "Tele antigua",
+        "it": "Vecchio televisore"
+      },
+      "desc": {
+        "fr": "Antennes en V et écran neigeux",
+        "en": "Rabbit ears and static",
+        "es": "Antenas en V y nieve",
+        "it": "Antenne a V ed effetto neve"
+      },
+      "prompt": {
+        "fr": "Vieux téléviseur bombé en bois, antennes en V, deux gros boutons, écran plein de neige, posé sur un napperon.",
+        "en": "Old curved wooden television set, rabbit-ear antennae, two big knobs, static on the screen, sitting on a doily.",
+        "es": "Viejo televisor de madera abombado, antenas en V, dos mandos grandes, pantalla con nieve, sobre un tapete.",
+        "it": "Vecchio televisore bombato in legno, antenne a V, due grosse manopole, schermo con effetto neve, su un centrino."
+      }
+    },
+    {
+      "id": "object-epee-heros",
+      "ref": "none",
+      "title": {
+        "fr": "Épée de l'aube",
+        "en": "Dawn blade",
+        "es": "Espada del alba",
+        "it": "Spada dell'alba"
+      },
+      "desc": {
+        "fr": "Plantée dans son rocher",
+        "en": "Stuck in its rock",
+        "es": "Clavada en su roca",
+        "it": "Conficcata nella roccia"
+      },
+      "prompt": {
+        "fr": "Épée héroïque plantée dans un rocher moussu, garde dorée ornée d'une pierre bleue, ruban rouge au vent, rayon de lumière.",
+        "en": "Heroic sword stuck in a mossy rock, golden guard set with a blue stone, red ribbon in the wind, a shaft of light.",
+        "es": "Espada heroica clavada en una roca con musgo, guarda dorada con piedra azul, cinta roja al viento, un rayo de luz.",
+        "it": "Spada eroica conficcata in una roccia muschiosa, elsa dorata con pietra blu, nastro rosso al vento, un raggio di luce."
+      }
+    }
+  ],
+  "portrait": [
+    {
+      "id": "portrait-avatar-serie",
+      "ref": "photo",
+      "title": {
+        "fr": "Mon avatar de série",
+        "en": "My show avatar",
+        "es": "Mi avatar de serie",
+        "it": "Il mio avatar da serie"
+      },
+      "desc": {
+        "fr": "Vous en personnage de série",
+        "en": "You as a series character",
+        "es": "Tú como personaje",
+        "it": "Tu come personaggio"
+      },
+      "prompt": {
+        "fr": "Cette personne en personnage de série animée, buste de face, mêmes cheveux, mêmes lunettes et vêtements, expression tranquille, fond uni coloré.",
+        "en": "This person as an animated series character, front-facing bust, same hair, glasses and clothes, calm expression, plain colored background.",
+        "es": "Esta persona como personaje de serie animada, busto de frente, mismo pelo, gafas y ropa, expresión tranquila, fondo liso de color.",
+        "it": "Questa persona come personaggio di una serie animata, busto di fronte, stessi capelli, occhiali e vestiti, espressione serena, sfondo colorato."
+      }
+    },
+    {
+      "id": "portrait-mine-ahurie",
+      "ref": "photo",
+      "title": {
+        "fr": "Stupeur totale",
+        "en": "Utter shock",
+        "es": "Estupor total",
+        "it": "Stupore totale"
+      },
+      "desc": {
+        "fr": "La réaction la plus exagérée",
+        "en": "The most exaggerated take",
+        "es": "La reacción más exagerada",
+        "it": "La reazione più esagerata"
+      },
+      "prompt": {
+        "fr": "Cette personne stupéfaite, gros plan, yeux écarquillés, bouche grande ouverte, cheveux dressés, fond à rayons.",
+        "en": "This person astonished, close-up, eyes wide open, mouth gaping, hair standing on end, radiating background lines.",
+        "es": "Esta persona estupefacta, primer plano, ojos como platos, boca abierta, pelo erizado, fondo con rayos.",
+        "it": "Questa persona sbalordita, primo piano, occhi spalancati, bocca aperta, capelli dritti, sfondo a raggi."
+      }
+    },
+    {
+      "id": "portrait-crepuscule-emotion",
+      "ref": "photo",
+      "title": {
+        "fr": "Regard au couchant",
+        "en": "Sunset gaze",
+        "es": "Mirada al atardecer",
+        "it": "Sguardo al tramonto"
+      },
+      "desc": {
+        "fr": "Un moment de film",
+        "en": "A movie moment",
+        "es": "Un momento de película",
+        "it": "Un momento da film"
+      },
+      "prompt": {
+        "fr": "Cette personne de trois quarts face au soleil couchant, vent dans les cheveux, regard ému, liseré de lumière orange, ciel immense.",
+        "en": "This person in three-quarter view facing the sunset, wind in the hair, moved gaze, orange rim light, vast sky.",
+        "es": "Esta persona de tres cuartos ante el atardecer, viento en el pelo, mirada emocionada, borde de luz naranja, cielo inmenso.",
+        "it": "Questa persona di tre quarti davanti al tramonto, vento tra i capelli, sguardo commosso, bordo di luce arancione, cielo immenso."
+      }
+    },
+    {
+      "id": "portrait-heros-determine",
+      "ref": "photo",
+      "title": {
+        "fr": "Regard déterminé",
+        "en": "Determined glare",
+        "es": "Mirada decidida",
+        "it": "Sguardo deciso"
+      },
+      "desc": {
+        "fr": "Avant le combat final",
+        "en": "Before the final fight",
+        "es": "Antes del combate final",
+        "it": "Prima dello scontro finale"
+      },
+      "prompt": {
+        "fr": "Cette personne en combattant déterminé, gros plan, sourcils froncés, une égratignure sur la joue, mèches au vent, aura lumineuse derrière.",
+        "en": "This person as a determined fighter, close-up, furrowed brows, a scratch on the cheek, strands in the wind, glowing aura behind.",
+        "es": "Esta persona como luchador decidido, primer plano, ceño fruncido, un rasguño en la mejilla, mechones al viento, aura luminosa detrás.",
+        "it": "Questa persona come combattente deciso, primo piano, sopracciglia aggrottate, un graffio sulla guancia, ciocche al vento, aura luminosa dietro."
+      }
+    },
+    {
+      "id": "portrait-photo-de-classe",
+      "ref": "photo",
+      "title": {
+        "fr": "Photo de classe",
+        "en": "School picture",
+        "es": "Foto escolar",
+        "it": "Foto di classe"
+      },
+      "desc": {
+        "fr": "Sourire forcé sur fond bleu",
+        "en": "Forced smile on blue",
+        "es": "Sonrisa forzada en azul",
+        "it": "Sorriso forzato su blu"
+      },
+      "prompt": {
+        "fr": "Cette personne sur sa photo de classe, buste de face, cheveux trop bien peignés, sourire crispé avec appareil dentaire, fond bleu dégradé.",
+        "en": "This person in a school picture, front bust, overly combed hair, stiff smile with braces, blue gradient backdrop.",
+        "es": "Esta persona en su foto escolar, busto de frente, pelo demasiado peinado, sonrisa tensa con aparato, fondo azul degradado.",
+        "it": "Questa persona nella foto di classe, busto di fronte, capelli troppo pettinati, sorriso tirato con apparecchio, sfondo blu sfumato."
+      }
+    },
+    {
+      "id": "portrait-noir-blanc-jazz",
+      "ref": "photo",
+      "title": {
+        "fr": "Vedette d'antan",
+        "en": "Old-time star",
+        "es": "Estrella de antaño",
+        "it": "Stella d'altri tempi"
+      },
+      "desc": {
+        "fr": "Comme aux premiers cartoons",
+        "en": "Like the earliest cartoons",
+        "es": "Como en los primeros cartoons",
+        "it": "Come nei primi cartoni"
+      },
+      "prompt": {
+        "fr": "Cette personne en vedette d'autrefois, buste, canotier, nœud papillon, clin d'œil, main gantée levée, notes de musique autour.",
+        "en": "This person as an old-time star, bust, straw boater, bow tie, a wink, a gloved hand raised, music notes around.",
+        "es": "Esta persona como estrella de antaño, busto, canotier, pajarita, un guiño, mano enguantada en alto, notas musicales.",
+        "it": "Questa persona come stella d'altri tempi, busto, paglietta, farfallino, occhiolino, mano guantata alzata, note musicali intorno."
+      }
+    },
+    {
+      "id": "portrait-patron-grognon",
+      "ref": "none",
+      "title": {
+        "fr": "Patron grognon",
+        "en": "Grumpy boss",
+        "es": "Jefe gruñón",
+        "it": "Capo brontolone"
+      },
+      "desc": {
+        "fr": "Cravate serrée, patience courte",
+        "en": "Tight tie, short fuse",
+        "es": "Corbata apretada, poca paciencia",
+        "it": "Cravatta stretta, poca pazienza"
+      },
+      "prompt": {
+        "fr": "Portrait d'un patron bougon, crâne dégarni, moustache en brosse, cravate serrée, visage qui rougit, mug ébréché à la main.",
+        "en": "Portrait of a grumpy boss, balding head, brush moustache, tight tie, face turning red, chipped mug in hand.",
+        "es": "Retrato de un jefe gruñón, calva, bigote de cepillo, corbata apretada, cara enrojecida, taza desportillada.",
+        "it": "Ritratto di un capo brontolone, calvizie, baffi a spazzola, cravatta stretta, viso che arrossisce, tazza scheggiata."
+      }
+    },
+    {
+      "id": "portrait-ado-blase",
+      "ref": "none",
+      "title": {
+        "fr": "Ado blasé",
+        "en": "Bored teen",
+        "es": "Adolescente hastiado",
+        "it": "Adolescente annoiato"
+      },
+      "desc": {
+        "fr": "Capuche, casque et soupir",
+        "en": "Hood, headphones, sigh",
+        "es": "Capucha, cascos y suspiro",
+        "it": "Cappuccio, cuffie e sospiro"
+      },
+      "prompt": {
+        "fr": "Portrait d'un adolescent blasé, mèche sur un œil, capuche violette, casque autour du cou, paupières lourdes, bulle de chewing-gum.",
+        "en": "Portrait of a bored teenager, fringe over one eye, purple hoodie, headphones around the neck, heavy eyelids, bubble gum bubble.",
+        "es": "Retrato de un adolescente hastiado, flequillo sobre un ojo, capucha morada, cascos al cuello, párpados pesados, pompa de chicle.",
+        "it": "Ritratto di un adolescente annoiato, ciuffo su un occhio, felpa viola, cuffie al collo, palpebre pesanti, bolla di gomma."
+      }
+    },
+    {
+      "id": "portrait-princesse-pirate",
+      "ref": "none",
+      "title": {
+        "fr": "Reine des corsaires",
+        "en": "Corsair queen",
+        "es": "Reina corsaria",
+        "it": "Regina corsara"
+      },
+      "desc": {
+        "fr": "Boucles rousses et sourire en coin",
+        "en": "Red curls and a smirk",
+        "es": "Rizos rojos y media sonrisa",
+        "it": "Ricci rossi e mezzo sorriso"
+      },
+      "prompt": {
+        "fr": "Portrait d'une jeune capitaine corsaire, boucles rousses, foulard vert, anneau d'or, taches de rousseur, sourire en coin, voiles derrière.",
+        "en": "Portrait of a young corsair captain, red curls, green bandana, gold hoop, freckles, a smirk, sails behind.",
+        "es": "Retrato de una joven capitana corsaria, rizos rojos, pañuelo verde, aro de oro, pecas, media sonrisa, velas detrás.",
+        "it": "Ritratto di una giovane capitana corsara, ricci rossi, bandana verde, orecchino d'oro, lentiggini, mezzo sorriso, vele dietro."
+      }
+    },
+    {
+      "id": "portrait-renard-detective",
+      "ref": "none",
+      "title": {
+        "fr": "Renard enquêteur",
+        "en": "Fox detective",
+        "es": "Zorro detective",
+        "it": "Volpe detective"
+      },
+      "desc": {
+        "fr": "Imperméable et regard las",
+        "en": "Trench coat and tired eyes",
+        "es": "Gabardina y mirada cansada",
+        "it": "Impermeabile e sguardo stanco"
+      },
+      "prompt": {
+        "fr": "Portrait d'un renard détective en imperméable beige, chapeau mou, paupières lasses, gobelet de café, fenêtre pluvieuse derrière lui.",
+        "en": "Portrait of a fox detective in a beige trench coat, fedora, weary eyelids, paper coffee cup, rainy window behind.",
+        "es": "Retrato de un zorro detective con gabardina beige, sombrero, párpados cansados, vaso de café, ventana con lluvia detrás.",
+        "it": "Ritratto di una volpe detective in impermeabile beige, cappello, palpebre stanche, bicchiere di caffè, finestra bagnata dietro."
+      }
+    },
+    {
+      "id": "portrait-savante-folle",
+      "ref": "none",
+      "title": {
+        "fr": "Chercheuse survoltée",
+        "en": "Wired researcher",
+        "es": "Investigadora acelerada",
+        "it": "Ricercatrice elettrica"
+      },
+      "desc": {
+        "fr": "Coiffure électrisée",
+        "en": "Electrified hairdo",
+        "es": "Peinado electrizado",
+        "it": "Capelli elettrizzati"
+      },
+      "prompt": {
+        "fr": "Portrait d'une chercheuse survoltée, cheveux turquoise électrisés, grosses lunettes rondes, joue noircie par une explosion, sourire triomphant, fiole fumante.",
+        "en": "Portrait of a wired researcher, electrified turquoise hair, big round glasses, soot-smudged cheek, triumphant grin, smoking flask.",
+        "es": "Retrato de una investigadora acelerada, pelo turquesa erizado, gafas redondas, mejilla tiznada, sonrisa triunfal, frasco humeante.",
+        "it": "Ritratto di una ricercatrice elettrica, capelli turchesi dritti, occhialoni tondi, guancia annerita, sorriso trionfante, ampolla fumante."
+      }
+    },
+    {
+      "id": "portrait-gardien-foret",
+      "ref": "none",
+      "title": {
+        "fr": "Esprit de la forêt",
+        "en": "Forest spirit",
+        "es": "Espíritu del bosque",
+        "it": "Spirito del bosco"
+      },
+      "desc": {
+        "fr": "Des bois fleuris et un calme ancien",
+        "en": "Blooming antlers, old calm",
+        "es": "Astas floridas y calma antigua",
+        "it": "Corna fiorite e calma antica"
+      },
+      "prompt": {
+        "fr": "Portrait d'un gardien de la forêt, visage rond et paisible, bois couverts de fleurs, cape de feuilles, petit oiseau posé, lumière filtrée.",
+        "en": "Portrait of a forest guardian, round peaceful face, flower-covered antlers, leaf cloak, a perched bird, dappled light.",
+        "es": "Retrato de un guardián del bosque, rostro redondo y sereno, astas con flores, capa de hojas, un pajarito, luz filtrada.",
+        "it": "Ritratto di un guardiano del bosco, viso tondo e sereno, corna fiorite, mantello di foglie, un uccellino, luce filtrata."
+      }
+    }
+  ]
+}

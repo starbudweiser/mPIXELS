@@ -22,6 +22,8 @@ public struct GenerationRequest {
     public var styleOverlayModule: LoadedRenderModule?
     public var characterTitle: String
     public var useFastDraft: Bool
+    /// Avec une école choisie : lire les traits de l'image puis redessiner le sujet (au lieu de la retoucher).
+    public var redesignSubject: Bool = false
 
     public init(
         module: LoadedRenderModule,
@@ -112,7 +114,7 @@ public enum GenerationEngine {
             id: "fibo-2-edit",
             folderName: "FIBO2-Edit-Turbo-MLX-4bit",
             name: "FIBO 2 Edit Turbo (MLX 4-bit)",
-            summary: "Retouches et variantes fidèles utilisées par fibo-image.",
+            summary: "Variantes rapides. Licence CC BY-NC 4.0 : usage non commercial seulement.",
             sizeLabel: "4,8 Go",
             ramLabel: "12 Go RAM",
             hfRepo: "Ouinche/FIBO2-Edit-Turbo-MLX-4bit",
@@ -568,6 +570,16 @@ public enum GenerationEngine {
             )
         }
 
+        var userPrompt = request.prompt
+        var redesigned = false
+        if request.redesignSubject, let subject = allRefs.last, StyleLab.isAvailable(.local) {
+            let traits = try StyleLab.describeSubject(image: subject, assetType: request.assetType)
+            let wanted = request.prompt.hasPrefix("Faithfully transform") ? "" : " \(request.prompt)"
+            userPrompt = "an original game \(request.assetType == .object ? "object" : request.assetType == .decor ? "location" : "character") \(request.assetType == .decor ? "with this layout" : "designed from this description"): \(traits) Full redesign in this art style, not a photograph. \(request.assetType == .decor ? "Colors, materials and shapes come only from this art style, not from reality. No people." : request.assetType == .object ? "The shape, proportions and surface detail come only from this art style, not from reality. The object alone on a plain background." : "")\(wanted)"
+            allRefs = []
+            redesigned = true
+        }
+
         let letters = ["A", "B", "C", "D", "E", "F", "G", "H"]
         let activeLetters = Array(letters.prefix(request.variantCount))
 
@@ -576,14 +588,14 @@ public enum GenerationEngine {
             ModuleRegistry.shared.composePrompt(
                 module: request.module,
                 assetType: request.assetType,
-                userPrompt: request.prompt,
+                userPrompt: userPrompt,
                 background: request.background,
                 decorRatio: request.decorRatio,
                 hasLikeAsset: request.likeAssetPath != nil,
                 referenceCount: allRefs.count,
                 sheetStyle: request.sheetStyle,
                 styleOverlayModule: request.styleOverlayModule,
-                variantIndex: request.variantCount > 1 ? idx : nil,
+                variantIndex: request.variantCount > 1 && !redesigned ? idx : nil,
                 variantCount: request.variantCount
             )
         }
@@ -601,6 +613,7 @@ public enum GenerationEngine {
         if request.execMode == .local,
            request.useFastDraft,
            request.variantCount > 1,
+           !redesigned,
            allRefs.isEmpty,
            let fastModelPath = HostAuditor.findFastDraftModelPath(),
            let mfluxPy = HostAuditor.findMfluxPython(),
@@ -622,7 +635,8 @@ public enum GenerationEngine {
         } else if request.execMode == .local,
                   request.useFastDraft,
                   request.variantCount > 1,
-                  let fiboDir = HostAuditor.findFiboModelPath(),
+                  !redesigned,
+                  let fiboDir = HostAuditor.fiboAllowed ? HostAuditor.findFiboModelPath() : nil,
                   let fiboPy = HostAuditor.bestWorkerPython().path,
                   FileManager.default.fileExists(atPath: Paths.fiboBatchWorkerScript.path) {
             variants = try runFastBatchFibo(
@@ -664,7 +678,7 @@ public enum GenerationEngine {
                     height: draftH,
                     seed: seed,
                     outputURL: masterURL,
-                    steps: 6
+                    steps: redesigned ? nil : 6
                 )
 
                 let variant = try postProcessVariant(
@@ -736,7 +750,7 @@ public enum GenerationEngine {
             selectedVariantId: variants.first?.id ?? "A",
             source: request.source,
             likeAssetId: request.likeAssetPath,
-            references: allRefs,
+            references: redesigned ? request.references : allRefs,
             variants: variants
         )
 
@@ -1264,6 +1278,10 @@ public enum GenerationEngine {
         case .agent:
             try runExternalCLI(command: externalCLI, prompt: prompt, references: references, width: width, height: height, seed: seed, outputURL: outputURL)
         }
+    }
+
+    public static func renderLocal(prompt: String, references: [String], width: Int, height: Int, seed: Int, outputURL: URL) throws {
+        try runLocalFlux(prompt: prompt, references: references, width: width, height: height, seed: seed, outputURL: outputURL)
     }
 
     private static func runLocalFlux(prompt: String, references: [String], width: Int, height: Int, seed: Int, outputURL: URL, steps: Int? = nil) throws {

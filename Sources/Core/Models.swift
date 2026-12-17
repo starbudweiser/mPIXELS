@@ -151,7 +151,7 @@ public struct LoadedRenderModule: Identifiable, Hashable {
     public var summary: String { L.moduleText(moduleDir: directory, key: manifest.summaryKey) }
 
     public func filterLabel(_ f: ModuleFilterSpec) -> String {
-        L.moduleText(moduleDir: directory, key: f.labelKey)
+        f.labelKey == "filter.era" ? L.t(f.labelKey) : L.moduleText(moduleDir: directory, key: f.labelKey)
     }
 
     public var supportsSVG: Bool { manifest.exports.contains("svg") }
@@ -240,6 +240,7 @@ public struct BatchRecord: Codable, Identifiable, Hashable {
     public var likeAssetId: String?
     public var references: [String]
     public var variants: [VariantRecord]
+    public var schoolId: String? = nil
 }
 
 public struct ProjectRecord: Codable, Identifiable, Hashable {

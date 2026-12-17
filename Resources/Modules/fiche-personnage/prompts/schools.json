@@ -1,0 +1,582 @@
+[
+ {
+  "id": "modele-crayon-classique",
+  "family": {
+   "fr": "Animation 2D",
+   "en": "2D animation",
+   "es": "Animación 2D",
+   "it": "Animazione 2D"
+  },
+  "name": {
+   "fr": "Feuille modèle au crayon, animation classique",
+   "en": "Classic Animation Pencil Model Sheet",
+   "es": "Hoja modelo a lápiz, animación clásica",
+   "it": "Model sheet a matita, animazione classica"
+  },
+  "desc": {
+   "fr": "Crayon de construction, sphères et axes, papier crème",
+   "en": "Construction pencil, spheres and axes, cream paper",
+   "es": "Lápiz de construcción, esferas y ejes, papel crema",
+   "it": "Matita di costruzione, sfere e assi, carta crema"
+  },
+  "refs": "Model sheets des grands studios hollywoodiens",
+  "years": "1930 à aujourd'hui",
+  "clause": "classical hand-drawn animation model sheet, graphite clean-up lines over light blue construction circles and axis guides, rounded squash-and-stretch volumes, warm cream animation paper, little or no colour, visible searching strokes",
+  "figure": "expressive gesture, rounded appealing proportions, large eyes, soft simple hands",
+  "grid": null,
+  "colors": null,
+  "scene": "Buildings are roughed out as squashed and stretched rounded volumes over light blue construction circles and vanishing guides, roofs as bent curves, leaning walls, trees as loose spiralling masses, graphite clean-up lines, searching strokes left visible, cream paper for sky.",
+  "object": "Sketch the object as a squashed pear-shaped volume built over light blue construction ovals and axis lines. Loose searching graphite strokes, double contours, stretched curving parts, details only suggested, little or no color, cream paper showing through."
+ },
+ {
+  "id": "settei-anime",
+  "family": {
+   "fr": "Animation 2D",
+   "en": "2D animation",
+   "es": "Animación 2D",
+   "it": "Animazione 2D"
+  },
+  "name": {
+   "fr": "Settei d'animation japonaise",
+   "en": "Japanese Animation Settei",
+   "es": "Settei de animación japonesa",
+   "it": "Settei di animazione giapponese"
+  },
+  "desc": {
+   "fr": "Trait fin régulier, aplats, ombre dure, nuancier",
+   "en": "Even thin line, flats, hard shadow, swatches",
+   "es": "Línea fina regular, colores planos, sombra dura, muestrario",
+   "it": "Tratto fine regolare, campiture, ombra dura, campionario"
+  },
+  "refs": "Documents « settei » de production",
+  "years": "1970 à aujourd'hui",
+  "clause": "japanese animation production design sheet, thin uniform clean linework, flat cel colours with one hard-edged shadow tone and small highlights, consistent construction across views, small colour swatches, plain white backdrop",
+  "figure": "anime proportions, large defined eyes, tiny nose, neutral standing pose",
+  "grid": null,
+  "colors": null,
+  "scene": "Buildings are clean production background drawings, thin uniform lines, simplified flat cel planes with one hard shadow, slightly idealized proportions, foliage in scalloped clumps, stylized ground with few marks, a smooth flat sky with hard-edged clouds, no photographic texture.",
+  "object": "Present the object with tidy, accurate, slightly elongated proportions on plain white, front view, with every strap, seam and fastener clearly described. Thin perfectly uniform lines, flat fills, one hard shadow shape, small crisp highlights, no texture, no perspective distortion."
+ },
+ {
+  "id": "rubber-hose-1930",
+  "family": {
+   "fr": "Animation 2D",
+   "en": "2D animation",
+   "es": "Animación 2D",
+   "it": "Animazione 2D"
+  },
+  "name": {
+   "fr": "Cartoon élastique années 30",
+   "en": "1930s Rubber Hose Cartoon",
+   "es": "Cartoon elástico de los años 30",
+   "it": "Cartoon elastico anni Trenta"
+  },
+  "desc": {
+   "fr": "Membres tuyaux, yeux en secteurs, gants, encre épaisse",
+   "en": "Noodle limbs, pie-cut eyes, gloves, thick ink",
+   "es": "Extremidades de goma, ojos en porción, guantes, tinta gruesa",
+   "it": "Arti a tubo, occhi a spicchio, guanti, inchiostro spesso"
+  },
+  "refs": "Cartoons noir et blanc, Cuphead",
+  "years": "1920-1935 ; reprise en 2017",
+  "clause": "1930s rubber hose cartoon drawing, bouncy circular construction, thick black ink outlines, boneless curves, grayscale or faded vintage colour, yellowed paper grain, cheerful lively rhythm",
+  "figure": "noodle limbs without joints, pie-cut eyes, rounded gloved hands, cheerful pose",
+  "grid": null,
+  "colors": null,
+  "scene": "Buildings bounce and bulge as boneless rounded forms, roofs flopping, chimneys curving like hoses, windows squashed circles, looping curly trees, undulating ground, thick black ink outlines, faded grayscale fills, yellowed grain, rhythmic repeating shapes, no rigid straight line.",
+  "hidden": true
+ },
+ {
+  "id": "modernisme-ligne-plate",
+  "family": {
+   "fr": "Animation 2D",
+   "en": "2D animation",
+   "es": "Animación 2D",
+   "it": "Animazione 2D"
+  },
+  "name": {
+   "fr": "Design moderniste en aplats",
+   "en": "Flat Modernist Design",
+   "es": "Diseño modernista de colores planos",
+   "it": "Design modernista a campiture"
+  },
+  "desc": {
+   "fr": "Formes géométriques, anatomie abstraite, trait décalé",
+   "en": "Geometric shapes, abstract anatomy, offset line",
+   "es": "Formas geométricas, anatomía abstracta, línea desplazada",
+   "it": "Forme geometriche, anatomia astratta, linea sfalsata"
+  },
+  "refs": "Studio UPA",
+  "years": "1945-1965",
+  "clause": "1950s modernist limited animation design, simple geometric shapes, asymmetrical flat forms, thin lines offset from solid colour blocks, muted retro palette, textured paper, strongly graphic silhouette",
+  "figure": "minimal facial features, dot eyes, angular nose line, stick-thin legs",
+  "grid": null,
+  "colors": null,
+  "scene": "Buildings are flat asymmetrical shapes, skinny trapezoids with tilted roofs, windows as offset squares, thin linework slipping away from solid color blocks, trees as ovals on wire stems, no perspective, muted retro palette, textured paper sky, bold graphic silhouettes.",
+  "hidden": true
+ },
+ {
+  "id": "cartoon-tv-geometrique",
+  "family": {
+   "fr": "Animation 2D",
+   "en": "2D animation",
+   "es": "Animación 2D",
+   "it": "Animazione 2D"
+  },
+  "name": {
+   "fr": "Cartoon TV géométrique",
+   "en": "Geometric TV Cartoon",
+   "es": "Cartoon televisivo geométrico",
+   "it": "Cartoon TV geometrico"
+  },
+  "desc": {
+   "fr": "Contour épais uniforme, formes primaires, aplats sans ombre",
+   "en": "Thick even outline, basic shapes, shadowless flats",
+   "es": "Contorno grueso uniforme, formas básicas, sin sombras",
+   "it": "Contorno spesso uniforme, forme elementari, campiture senza ombre"
+  },
+  "refs": "Séries télé américaines à formes simples (non recoupé en ligne)",
+  "years": "1995-2015",
+  "clause": "contemporary television cartoon design, very thick uniform vector outlines, bold primary shapes built from circles and rectangles, completely flat bright colours without shading, extremely simple readable construction",
+  "figure": "oversized head, dot eyes, minimal or no nose, stubby hands",
+  "grid": null,
+  "colors": null,
+  "scene": "Buildings are chunky circles and rectangles with very thick uniform vector outlines, oversized doors, round windows, cone and ball trees, ground as one flat stripe, completely flat bright colors, no shading or texture, extremely simple shallow space, plain sky.",
+  "hidden": true
+ },
+ {
+  "id": "cg-stylise-long-metrage",
+  "family": {
+   "fr": "3D et volume",
+   "en": "3D and volume",
+   "es": "3D y volumen",
+   "it": "3D e volume"
+  },
+  "name": {
+   "fr": "Personnage 3D stylisé de long métrage",
+   "en": "Stylized Feature Film 3D Character",
+   "es": "Personaje 3D estilizado de largometraje",
+   "it": "Personaggio 3D stilizzato da lungometraggio"
+  },
+  "desc": {
+   "fr": "Peau translucide, grands yeux, cheveux détaillés, studio",
+   "en": "Translucent skin, big eyes, detailed hair, studio light",
+   "es": "Piel translúcida, ojos grandes, pelo detallado, luz de estudio",
+   "it": "Pelle traslucida, grandi occhi, capelli dettagliati, luce da studio"
+  },
+  "refs": "Films d'animation en images de synthèse",
+  "years": "2000 à aujourd'hui",
+  "clause": "stylized 3D feature animation render, rounded appealing exaggeration, subsurface light scattering, fine groomed fibres and woven texture, soft three-point studio lighting, seamless neutral backdrop, polished cinematic finish",
+  "figure": "large glossy eyes, small soft nose, expressive hands, lively relaxed pose",
+  "grid": null,
+  "colors": null,
+  "scene": "Buildings are appealing exaggerated three-dimensional volumes, fat rounded corners, gently bowed walls, oversized curved roofs, plump fuzzy foliage, smooth pebbly ground, soft studio-like key and fill light with translucent glow, shallow depth, a clean gradient sky, toy-like charm.",
+  "hidden": true
+ },
+ {
+  "id": "asset-jeu-pbr",
+  "family": {
+   "fr": "3D et volume",
+   "en": "3D and volume",
+   "es": "3D y volumen",
+   "it": "3D e volume"
+  },
+  "name": {
+   "fr": "Asset de jeu réaliste, pose neutre",
+   "en": "Realistic Game Asset, Neutral Pose",
+   "es": "Asset de juego realista, pose neutra",
+   "it": "Asset di gioco realistico, posa neutra"
+  },
+  "desc": {
+   "fr": "Pose en A, éclairage plat, matériaux réalistes",
+   "en": "A-pose, flat lighting, realistic materials, no distortion",
+   "es": "Pose en A, luz plana, materiales realistas",
+   "it": "Posa ad A, luce piatta, materiali realistici"
+  },
+  "refs": "Production 3D de jeux AAA",
+  "years": "2010 à aujourd'hui",
+  "clause": "realistic real-time game asset render, physically based materials with clear roughness and metal contrast, orthographic camera without perspective distortion, flat even lighting, plain grey backdrop, technical presentation",
+  "figure": "realistic proportions, neutral relaxed A-pose, open hands",
+  "grid": null,
+  "colors": null,
+  "scene": "Buildings are realistic real-time models with crisp physically based materials, rough plaster, brushed metal and worn wood clearly separated, strict orthographic view without converging lines, modular repeated pieces, flat even lighting, isolated on a plain grey void, technical presentation.",
+  "hidden": true
+ },
+ {
+  "id": "maquette-sculptee-argile",
+  "family": {
+   "fr": "3D et volume",
+   "en": "3D and volume",
+   "es": "3D y volumen",
+   "it": "3D e volume"
+  },
+  "name": {
+   "fr": "Maquette sculptée en argile grise",
+   "en": "Grey Clay Sculpted Maquette",
+   "es": "Maqueta esculpida en arcilla gris",
+   "it": "Maquette scolpita in argilla grigia"
+  },
+  "desc": {
+   "fr": "Matière monochrome, volumes, marques d'outil, socle",
+   "en": "Monochrome clay, volumes, tool marks, base",
+   "es": "Materia monocroma, volúmenes, marcas de herramienta, peana",
+   "it": "Materia monocroma, volumi, segni di stecca, basetta"
+  },
+  "refs": "Character Model Department ; sculpts numériques",
+  "years": "1937 à aujourd'hui",
+  "clause": "monochrome sculpted maquette, uniform matte grey clay, visible sculpting tool marks, clearly defined planes and volumes, soft gallery studio lighting with gentle contact shadows, photographed on a simple round base",
+  "figure": "clearly planed features, blank sculpted eyes, simplified solid hands",
+  "grid": null,
+  "colors": null,
+  "scene": "The entire place is a matte grey clay maquette, buildings as hand-pressed blocks with tool gouges and soft uneven edges, trees as pinched clay lumps, ground as a sculpted round base, no color, soft studio light, gentle contact shadows, seamless backdrop.",
+  "object": "Model the object as a chunky monochrome grey maquette: thickened walls, fittings fused into the mass as raised lumps, planes broadly faceted by tool strokes, soft uneven edges. No outline, no color, gentle studio light, set on a plain round base."
+ },
+ {
+  "id": "marionnette-stop-motion",
+  "family": {
+   "fr": "3D et volume",
+   "en": "3D and volume",
+   "es": "3D y volumen",
+   "it": "3D e volume"
+  },
+  "name": {
+   "fr": "Marionnette de stop motion",
+   "en": "Stop Motion Puppet",
+   "es": "Marioneta de stop motion",
+   "it": "Pupazzo da stop motion"
+  },
+  "desc": {
+   "fr": "Matières miniatures, coutures, visages à pièces, macro",
+   "en": "Miniature materials, stitching, replaceable faces, macro",
+   "es": "Materiales en miniatura, costuras, caras intercambiables, macro",
+   "it": "Materiali in miniatura, cuciture, volti intercambiabili, macro"
+  },
+  "refs": "Laika ; films de marionnettes",
+  "years": "1990 à aujourd'hui",
+  "clause": "photograph of a handmade stop motion miniature, silicone and resin surfaces, tiny stitched fabric, individually glued fibres, fine seam lines, macro lens shallow focus, warm practical studio light, tactile craft",
+  "figure": "doll-like proportions, large head, glass-like eyes, jointed posable hands",
+  "grid": null,
+  "colors": null,
+  "scene": "The place is a handmade miniature set, slightly crooked cardboard and resin buildings with visible seams, uneven hand-cut windows, wire and foam trees, felt ground, a painted fabric sky, warm practical lamps, macro lens with very shallow focus, tactile imperfections.",
+  "object": "Build the object as a tiny handmade prop, slightly crooked and top-heavy, with oversized hand stitches, thick visible seams and fittings too large for its scale. Tactile fibres, fingerprints, macro photograph with very shallow focus, no drawn outline."
+ },
+ {
+  "id": "rpg-japonais-aquarelle",
+  "family": {
+   "fr": "Jeu vidéo",
+   "en": "Video games",
+   "es": "Videojuegos",
+   "it": "Videogiochi"
+  },
+  "name": {
+   "fr": "Design de RPG japonais, encre et aquarelle",
+   "en": "Japanese RPG Ink and Watercolor",
+   "es": "Diseño de RPG japonés, tinta y acuarela",
+   "it": "Design da RPG giapponese, china e acquerello"
+  },
+  "desc": {
+   "fr": "Traits fins sinueux, lavis pâles, figures allongées, ornements",
+   "en": "Fine flowing lines, pale washes, long figures, ornaments",
+   "es": "Líneas finas sinuosas, aguadas pálidas, figuras alargadas, adornos",
+   "it": "Linee sottili sinuose, velature pallide, figure allungate, ornamenti"
+  },
+  "refs": "Yoshitaka Amano",
+  "years": "1987 à aujourd'hui",
+  "clause": "ethereal japanese fantasy illustration, hair-thin flowing ink lines, translucent watercolour washes and splatters, intricate ornamental patterns, pale palette with metallic gold accents, white paper, delicate airy composition",
+  "figure": "elongated graceful figure, narrow delicate eyes, fine nose, slender hands",
+  "grid": null,
+  "colors": null,
+  "scene": "Buildings rise as slender ethereal pagoda-like forms and lacework arches, hair-thin flowing ink lines, ornamental patterns on roofs, trees as trailing tendrils, translucent washes and splatters, metallic gold accents, ground and sky fading into white paper, weightless airy depth.",
+  "hidden": true
+ },
+ {
+  "id": "combat-arcade-encrage",
+  "family": {
+   "fr": "Jeu vidéo",
+   "en": "Video games",
+   "es": "Videojuegos",
+   "it": "Videogiochi"
+  },
+  "name": {
+   "fr": "Illustration de jeu de combat arcade",
+   "en": "Arcade Fighting Game Art",
+   "es": "Ilustración de juego de lucha arcade",
+   "it": "Illustrazione da picchiaduro arcade"
+  },
+  "desc": {
+   "fr": "Encrage variable, anatomie exagérée, ombres marquées, hachures",
+   "en": "Variable inking, exaggerated anatomy, strong shadows, hatching",
+   "es": "Entintado variable, anatomía exagerada, sombras marcadas, tramado",
+   "it": "Inchiostrazione variabile, anatomia esagerata, ombre marcate, tratteggio"
+  },
+  "refs": "Art officiel des jeux de combat d'arcade (non recoupé en ligne)",
+  "years": "1990-2005",
+  "clause": "1990s arcade fighting game official art, energetic brush inking with strongly varying line weight, bold two-tone marker shading, dynamic foreshortening, vivid colours, rough speed hatching",
+  "figure": "exaggerated muscular anatomy, large hands and feet, combat stance",
+  "grid": null,
+  "colors": null,
+  "scene": "Buildings are energetically brushed with strongly varying line weight, steep dynamic foreshortening, leaning walls and jutting roofs, rough speed hatching, bold two-tone marker shadows, foliage as slashing strokes, cracked ground, a vivid streaked sky left partly unpainted.",
+  "hidden": true
+ },
+ {
+  "id": "cel-3d-combat",
+  "family": {
+   "fr": "Jeu vidéo",
+   "en": "Video games",
+   "es": "Videojuegos",
+   "it": "Videogiochi"
+  },
+  "name": {
+   "fr": "Cel shading 3D de jeu de combat",
+   "en": "3D Cel-Shaded Fighter",
+   "es": "Cel shading 3D de juego de lucha",
+   "it": "Cel shading 3D da picchiaduro"
+  },
+  "desc": {
+   "fr": "Volumes au rendu dessiné, ombres tranchées, liserés",
+   "en": "Drawn-look 3D, sharp shadows, rim light, banded metal",
+   "es": "Volúmenes de aspecto dibujado, sombras cortantes, ribetes",
+   "it": "Volumi dall'aspetto disegnato, ombre nette, bordi luminosi"
+  },
+  "refs": "Guilty Gear Xrd et Strive",
+  "years": "2014 à aujourd'hui",
+  "clause": "cel-shaded 3D render imitating hand-drawn animation, crisp dark outlines, sharp two-value shadow shapes, coloured rim lighting, striped metallic highlights, saturated palette, dramatic angular design, glossy high-definition finish",
+  "figure": "sharp angular features, narrow intense eyes, dramatic combat pose",
+  "grid": null,
+  "colors": null,
+  "scene": "Buildings are dramatic angular three-dimensional forms with cel shading, crisp dark outlines, exaggerated slanted roofs and tapered pillars, striped metallic highlights, two-value shadow shapes, coloured rim light, faceted rocks, a saturated gradient sky, deep perspective.",
+  "hidden": true
+ },
+ {
+  "id": "sprite-pixel-16-bits",
+  "family": {
+   "fr": "Jeu vidéo",
+   "en": "Video games",
+   "es": "Videojuegos",
+   "it": "Videogiochi"
+  },
+  "name": {
+   "fr": "Feuille de sprites 16 bits",
+   "en": "16-Bit Sprite Sheet",
+   "es": "Hoja de sprites de 16 bits",
+   "it": "Foglio sprite a 16 bit"
+  },
+  "desc": {
+   "fr": "Pixels nets, palette limitée, contour sombre, petite taille",
+   "en": "Crisp pixels, limited palette, dark outline, small size",
+   "es": "Píxeles nítidos, paleta limitada, contorno oscuro, tamaño pequeño",
+   "it": "Pixel netti, tavolozza limitata, contorno scuro, formato piccolo"
+  },
+  "refs": "Consoles et arcade 16 bits",
+  "years": "1988-2000",
+  "clause": "16-bit era pixel art sprite reference sheet, crisp square pixels with hard aliased edges, small limited colour palette, selective dark outline, clustered shading ramps, compact readable forms, flat plain backdrop",
+  "figure": "compact proportions, large head, eyes of a few pixels",
+  "grid": null,
+  "colors": null,
+  "scene": "Buildings are compact side-view pixel shapes with crisp square edges, stepped diagonal roofs, tiny windows, clustered shading ramps, foliage as dotted clumps, ground as repeating tiles, selective dark outline, very limited colors, a flat plain backdrop instead of sky.",
+  "hidden": true
+ },
+ {
+  "id": "planche-costume-gouache",
+  "family": {
+   "fr": "Cinéma",
+   "en": "Film",
+   "es": "Cine",
+   "it": "Cinema"
+  },
+  "name": {
+   "fr": "Planche de costume à la gouache",
+   "en": "Gouache Costume Plate",
+   "es": "Lámina de vestuario en gouache",
+   "it": "Tavola di costume a guazzo"
+  },
+  "desc": {
+   "fr": "Silhouette élancée, lavis, gouache, échantillons de tissu",
+   "en": "Slender figure, washes, gouache, fabric swatches",
+   "es": "Silueta esbelta, aguada, gouache, muestras de tela",
+   "it": "Figura slanciata, velature, guazzo, campioni di tessuto"
+  },
+  "refs": "Th. Aldredge, C. Beaton ; collections LACMA, V&A",
+  "years": "1920 à aujourd'hui",
+  "clause": "theatrical design plate, quick pencil drawing with watercolour and opaque gouache, rich rendering of fabric folds, loose tinted wash behind, pinned textile swatches, handwritten margin marks, toned paper",
+  "figure": "elongated elegant figure, lightly sketched face, slender hands, poised stance",
+  "grid": null,
+  "colors": null,
+  "scene": "Buildings are quick pencil drawings tinted with watercolor and opaque gouache, painted like theater scenery flats, slightly skewed, draped fabric-like foliage, loose washes spilling behind, floor as a few strokes, handwritten-style margin marks, toned paper showing through as sky.",
+  "hidden": true
+ },
+ {
+  "id": "concept-creature-realiste",
+  "family": {
+   "fr": "Cinéma",
+   "en": "Film",
+   "es": "Cine",
+   "it": "Cinema"
+  },
+  "name": {
+   "fr": "Concept art réaliste de créature et maquillage",
+   "en": "Realistic Creature and Makeup Concept",
+   "es": "Concept art realista de criatura y maquillaje",
+   "it": "Concept art realistico di creatura e trucco"
+  },
+  "desc": {
+   "fr": "Rendu photo, anatomie crédible, médaillons, fond neutre",
+   "en": "Photo finish, believable anatomy, inset details, neutral backdrop",
+   "es": "Acabado fotográfico, anatomía creíble, detalles insertados, fondo neutro",
+   "it": "Resa fotografica, anatomia credibile, riquadri di dettaglio, fondo neutro"
+  },
+  "refs": "Art departments de films (ILM, Framestore)",
+  "years": "1990 à aujourd'hui",
+  "clause": "photorealistic film concept design study, plausible structure, detailed organic scale and material textures, neutral grey backdrop, soft directional key light, inset close-up details, subtle painted-over 3D sculpt finish, high definition",
+  "figure": "anatomically plausible proportions, moist lifelike eyes, neutral presentation pose",
+  "grid": null,
+  "colors": null,
+  "scene": "Buildings are plausible but weathered design studies with detailed organic and mineral textures, eroded surfaces, knotted bark, lichen crusted stone, soft directional key light, painted-over sculpted finish, small inset close-ups of materials, a neutral grey backdrop without sky.",
+  "hidden": true
+ },
+ {
+  "id": "manga-nb-trame",
+  "family": {
+   "fr": "Manga et bande dessinée",
+   "en": "Manga and comics",
+   "es": "Manga y cómic",
+   "it": "Manga e fumetto"
+  },
+  "name": {
+   "fr": "Manga noir et blanc tramé",
+   "en": "Screentoned Black and White Manga",
+   "es": "Manga en blanco y negro tramado",
+   "it": "Manga in bianco e nero retinato"
+  },
+  "desc": {
+   "fr": "Encre à la plume, trames, noirs pleins, hachures",
+   "en": "Pen inking, screentones, solid blacks, hatching",
+   "es": "Tinta a plumilla, tramas, negros plenos, rayado",
+   "it": "Inchiostro a pennino, retini, neri pieni, tratteggio"
+  },
+  "refs": "Planches de présentation de mangaka",
+  "years": "1960 à aujourd'hui",
+  "clause": "black and white manga drawing, sharp tapered dip pen inking, mechanical screentone dot patterns, solid black fills, fine hatching and speed strokes, pure white paper, monochrome only",
+  "figure": "expressive large eyes, tiny nose, slim proportions, dynamic hair strands",
+  "grid": null,
+  "colors": null,
+  "scene": "Buildings are sharp dip-pen line work with solid black fills, windows as hatched slots, roofs in mechanical screentone dots, foliage as tapered pen flicks, forced perspective, speed strokes, sky as white paper or dot gradient, black and white only.",
+  "hidden": true
+ },
+ {
+  "id": "bd-ligne-claire",
+  "family": {
+   "fr": "Manga et bande dessinée",
+   "en": "Manga and comics",
+   "es": "Manga y cómic",
+   "it": "Manga e fumetto"
+  },
+  "name": {
+   "fr": "BD ligne claire",
+   "en": "Clear Line Comic",
+   "es": "Cómic de línea clara",
+   "it": "Fumetto a linea chiara"
+  },
+  "desc": {
+   "fr": "Trait d'épaisseur constante, aucune hachure, aplats",
+   "en": "Constant line weight, no hatching, flat colors",
+   "es": "Línea de grosor constante, sin rayado, colores planos",
+   "it": "Tratto di spessore costante, niente tratteggio, campiture"
+  },
+  "refs": "Hergé ; terme de Joost Swarte (1977)",
+  "years": "1930 à aujourd'hui",
+  "clause": "clear line european comic drawing, clean black outline of perfectly constant width, flat matte colours, almost no shading or hatching, precise detail, plain white page",
+  "figure": "simplified friendly face, dot eyes, simple nose, realistic proportions",
+  "grid": null,
+  "colors": null,
+  "scene": "Buildings are drawn with one clean black line of constant width, flat matte colors, almost no shading, precise simplified tiles and windows, rounded tidy trees, evenly clear foreground and distance, smooth plain sky with outlined clouds, orderly and uncluttered.",
+  "hidden": true
+ },
+ {
+  "id": "bd-franco-belge-dynamique",
+  "family": {
+   "fr": "Manga et bande dessinée",
+   "en": "Manga and comics",
+   "es": "Manga y cómic",
+   "it": "Manga e fumetto"
+  },
+  "name": {
+   "fr": "BD franco-belge dynamique, gros nez",
+   "en": "Dynamic Big-Nose Franco-Belgian Comic",
+   "es": "Cómic franco-belga dinámico de narices grandes",
+   "it": "Fumetto franco-belga dinamico a nasoni"
+  },
+  "desc": {
+   "fr": "Rondeurs, gros nez, trait nerveux, mouvement",
+   "en": "Round shapes, big noses, lively line, movement",
+   "es": "Redondeces, narices grandes, trazo nervioso, movimiento",
+   "it": "Rotondità, nasoni, tratto nervoso, movimento"
+  },
+  "refs": "École de Marcinelle (Jijé, Franquin)",
+  "years": "1945 à aujourd'hui",
+  "clause": "lively franco-belgian humorous comic drawing, supple brush line swelling and thinning, elastic exaggerated shapes, springy sense of movement, warm flat colours with light shadows, clean printed album finish",
+  "figure": "round bulbous nose, big shoes and hands, oval eyes, exaggerated gestures",
+  "grid": null,
+  "colors": null,
+  "scene": "Buildings are lively crooked shapes, bellying walls, bouncing tiled roofs, tilted chimneys and lopsided shutters, supple brush line swelling and thinning, mushroom-like trees, humped cobblestones, warm flat colors with light shadows, a cheerful sky with curly clouds.",
+  "hidden": true
+ },
+ {
+  "id": "comics-encrage-heroique",
+  "family": {
+   "fr": "Manga et bande dessinée",
+   "en": "Manga and comics",
+   "es": "Manga y cómic",
+   "it": "Manga e fumetto"
+  },
+  "name": {
+   "fr": "Comics américain à encrage dense",
+   "en": "Densely Inked American Comic",
+   "es": "Cómic estadounidense de entintado denso",
+   "it": "Fumetto americano a inchiostrazione densa"
+  },
+  "desc": {
+   "fr": "Anatomie musclée, aplats noirs, hachures croisées, dégradés",
+   "en": "Muscular anatomy, solid blacks, cross-hatching, gradients",
+   "es": "Anatomía musculosa, negros planos, tramado cruzado, degradados",
+   "it": "Anatomia muscolosa, neri pieni, tratteggio incrociato, sfumature"
+  },
+  "refs": "Model sheets de super-héros",
+  "years": "1960 à aujourd'hui",
+  "clause": "american action comic art, heavy black spot shadows, feathering and cross-hatching, confident variable ink line, saturated digital colour with hard rim light, dramatic contrast, crisp detail",
+  "figure": "muscular heroic proportions, strong jaw, narrowed eyes, powerful stance",
+  "grid": null,
+  "colors": null,
+  "scene": "Buildings loom with dramatic converging perspective, heavy black spot shadows, feathering and cross-hatching on brick and stone, shattered edges, gnarled branches, cracked ground, confident variable ink line, saturated digital color with hard rim light, a turbulent sky.",
+  "hidden": true
+ },
+ {
+  "id": "mecha-trait-technique",
+  "family": {
+   "fr": "Manga et bande dessinée",
+   "en": "Manga and comics",
+   "es": "Manga y cómic",
+   "it": "Manga e fumetto"
+  },
+  "name": {
+   "fr": "Dessin technique mecha et accessoires",
+   "en": "Technical Mecha and Props Drawing",
+   "es": "Dibujo técnico de mecha y accesorios",
+   "it": "Disegno tecnico di mecha e accessori"
+  },
+  "desc": {
+   "fr": "Trait fin à la règle, vues orthogonales, couleurs codées",
+   "en": "Ruled thin line, orthographic views, coded colors",
+   "es": "Línea fina a regla, vistas ortogonales, colores codificados",
+   "it": "Linea sottile a riga, viste ortogonali, colori codificati"
+  },
+  "refs": "Kunio Okawara, design mécanique",
+  "years": "1975 à aujourd'hui",
+  "clause": "mechanical design line sheet, precise ruled thin black linework, orthographic construction, visible panel seams and joints, inset detail callouts, flat colour coding with minimal hard shadow, white drafting paper",
+  "figure": "",
+  "grid": null,
+  "colors": null,
+  "scene": "Buildings become precise ruled orthographic drawings, flat front and side planes without perspective, visible panel seams, bolts and joints, small detail callout circles, plants as measured simplified symbols, flat color coding, minimal hard shadow, white drafting paper for sky.",
+  "hidden": true
+ }
+]

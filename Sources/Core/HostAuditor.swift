@@ -330,6 +330,9 @@ public enum HostAuditor {
     }
 
     /// Détecte le dossier local de FIBO 2.0 Edit Turbo (MLX 4-bit) s'il est installé sur ce Mac.
+    /// Poids FIBO sous CC BY-NC 4.0 : actif par défaut (mPIXELS vise le contenu non commercial), désactivable.
+    public static var fiboAllowed: Bool { UserDefaults.standard.object(forKey: "allowFibo") as? Bool ?? true }
+
     public static func findFiboModelPath(extraRoot: String? = nil) -> String? {
         let effectiveExtra = extraRoot ?? ProjectStore.shared.config.customModelsDir
         let fm = FileManager.default

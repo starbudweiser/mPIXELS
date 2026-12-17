@@ -1,0 +1,1 @@
+Hand-drawn animated cartoon frame, clean confident outlines, simple expressive character shapes, flat cel colors with one soft shadow tone, painted background, crisp high-definition finish. {asset_context} {background_clause} Subject: {prompt}

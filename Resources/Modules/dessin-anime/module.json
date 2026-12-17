@@ -1,0 +1,94 @@
+{
+  "schemaVersion": 1,
+  "id": "dessin-anime",
+  "version": "1.0.0",
+  "symbol": "tv.fill",
+  "colorHex": "#f9e58c",
+  "inkHex": "#4a3b06",
+  "nameKey": "module.name",
+  "shortNameKey": "module.short",
+  "summaryKey": "module.summary",
+  "assetTypes": [
+    "decor",
+    "sprite",
+    "object",
+    "portrait"
+  ],
+  "resolutions": [
+    512,
+    1024,
+    2048
+  ],
+  "decorRatios": [
+    "4:3",
+    "16:9"
+  ],
+  "backgrounds": [
+    "transparent",
+    "chroma-green"
+  ],
+  "chromaHex": "#22B562",
+  "previewOverlay": "none",
+  "compatibleBackends": [
+    "local-flux-cli",
+    "local-mlx",
+    "cloud-gemini",
+    "cloud-openai",
+    "cloud-fal",
+    "external-agent"
+  ],
+  "filters": [
+    {
+      "id": "hd",
+      "labelKey": "filter.hd",
+      "operations": []
+    },
+    {
+      "id": "cel",
+      "labelKey": "filter.cel",
+      "operations": [
+        {
+          "type": "quantize",
+          "colors": 24,
+          "dither": "none"
+        }
+      ]
+    },
+    {
+      "id": "ink",
+      "labelKey": "filter.ink",
+      "operations": [
+        {
+          "type": "ink_enhance",
+          "edgeStrength": 0.6,
+          "blackCrush": 0.08
+        }
+      ]
+    },
+    {
+      "id": "film",
+      "labelKey": "filter.film",
+      "operations": [
+        {
+          "type": "paper_grain",
+          "texture": "film90s",
+          "amount": 14
+        }
+      ]
+    },
+    {
+      "id": "bw",
+      "labelKey": "filter.bw",
+      "operations": [
+        {
+          "type": "bw_comic_ink",
+          "contrast": 1.25
+        }
+      ]
+    }
+  ],
+  "exports": [
+    "png-rgba",
+    "png-chroma-green"
+  ]
+}

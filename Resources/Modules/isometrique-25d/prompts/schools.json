@@ -1,0 +1,756 @@
+[
+ {
+  "id": "rouleau-toit-ouvert",
+  "family": {
+   "fr": "Racines dessinées",
+   "en": "Drawn roots",
+   "es": "Raíces dibujadas",
+   "it": "Radici disegnate"
+  },
+  "name": {
+   "fr": "Rouleau peint à toit ôté",
+   "en": "Roofless Painted Handscroll",
+   "es": "Rollo pintado sin tejados",
+   "it": "Rotolo dipinto senza tetti"
+  },
+  "desc": {
+   "fr": "Vue plongeante oblique, toits absents, nuages dorés, aplats",
+   "en": "Oblique top view, no roofs, golden clouds, flats",
+   "es": "Vista oblicua desde arriba, sin tejados, nubes doradas",
+   "it": "Vista obliqua dall'alto, niente tetti, nuvole dorate"
+  },
+  "refs": "Fukinuki yatai des rouleaux yamato-e",
+  "years": "XIe au XIXe siècle",
+  "clause": "Classical Japanese handscroll painting, high parallel oblique projection with upper coverings removed to reveal inside, fine ink outlines, flat mineral pigments, stylized golden hazy bands, woven silk texture, quiet narrative mood without vanishing point",
+  "figure": "tiny refined proportions, slit eyes, hooked nose stroke",
+  "grid": null,
+  "colors": null,
+  "scene": "Buildings are seen obliquely from high above with roofs removed, parallel slanted walls, inner rooms open with mats and sliding screens, no vanishing point, curling pines, stylized golden mist bands cutting across the ground, flat mineral pigments, no sky.",
+  "object": "Draw the object in high parallel oblique view, sides slanting at one angle with no vanishing point, top opened to show inside. Fine even ink outlines, flat mineral fills, no shading or cast shadow, sparse elegant patterning, long low proportions."
+ },
+ {
+  "id": "architecture-regle-chinoise",
+  "family": {
+   "fr": "Racines dessinées",
+   "en": "Drawn roots",
+   "es": "Raíces dibujadas",
+   "it": "Radici disegnate"
+  },
+  "name": {
+   "fr": "Peinture architecturale à la règle",
+   "en": "Ruled-Line Architectural Painting",
+   "es": "Pintura arquitectónica a regla",
+   "it": "Pittura architettonica a riga"
+  },
+  "desc": {
+   "fr": "Charpentes et tuiles fines, encre et lavis, foule minuscule",
+   "en": "Fine timbers and tiles, ink washes, tiny crowds",
+   "es": "Vigas y tejas finas, tinta y aguada, multitud diminuta",
+   "it": "Travi e tegole sottili, inchiostro e velature, folla minuscola"
+  },
+  "refs": "Jiehua, rouleaux de villes",
+  "years": "Xe au XVIIIe siècle",
+  "clause": "Chinese ruled-line painting technique, precise fine brush lines in consistent parallel projection, intricate repeated linear detail, pale ink washes with muted green and ochre, aged silk support, meticulous delicate draftsmanship, high viewpoint",
+  "figure": "minute slender proportions, face barely marked",
+  "grid": null,
+  "colors": null,
+  "scene": "Buildings are ruled in fine parallel lines from a high viewpoint, sweeping upturned tiled eaves, repeated brackets and lattice railings, twisted old pines, craggy stacked rocks, pale ink washes on aged silk, distance shown by stacking upward, no converging perspective.",
+  "hidden": true
+ },
+ {
+  "id": "planche-technique-eclatee",
+  "family": {
+   "fr": "Racines dessinées",
+   "en": "Drawn roots",
+   "es": "Raíces dibujadas",
+   "it": "Radici disegnate"
+  },
+  "name": {
+   "fr": "Vue éclatée technique",
+   "en": "Technical Exploded View",
+   "es": "Vista técnica despiezada",
+   "it": "Esploso tecnico"
+  },
+  "desc": {
+   "fr": "Pièces écartées sur leurs axes, traits noirs, fond blanc",
+   "en": "Parts spread along axes, black lines, white ground",
+   "es": "Piezas separadas en sus ejes, líneas negras, fondo blanco",
+   "it": "Pezzi separati lungo gli assi, linee nere, fondo bianco"
+  },
+  "refs": "Notices de montage, manuels d'atelier",
+  "years": "1940 à aujourd'hui",
+  "clause": "technical exploded-view drawing in true thirty degree isometric projection, components separated along assembly axes with thin guide lines, clean black ink of two weights, white paper, light grey flat shading, engineering manual precision, no labels",
+  "figure": "simplified diagrammatic mannequin, neutral pose",
+  "grid": null,
+  "colors": null,
+  "scene": "The place is pulled apart in thirty degree isometric, roofs floating above walls, walls above floors, windows and doors detached along thin guide lines, trees as separated trunk and crown parts, clean two-weight black ink, light grey planes, white paper.",
+  "object": "Show the object in thirty degree isometric, pulled apart: every flap, strap and fastener floating separately along thin guide lines. Precise clean ink in two weights, true straight edges and exact ellipses, white fills with light grey faces, no wear, no labels."
+ },
+ {
+  "id": "axonometrie-architecte",
+  "family": {
+   "fr": "Racines dessinées",
+   "en": "Drawn roots",
+   "es": "Raíces dibujadas",
+   "it": "Radici disegnate"
+  },
+  "name": {
+   "fr": "Axonométrie d'architecte",
+   "en": "Architect's Axonometry",
+   "es": "Axonometría de arquitecto",
+   "it": "Assonometria d'architetto"
+  },
+  "desc": {
+   "fr": "Volumes blancs, coupes, arbres en boules, un accent",
+   "en": "White volumes, cutaways, ball trees, one accent",
+   "es": "Volúmenes blancos, cortes, árboles esféricos, un acento",
+   "it": "Volumi bianchi, spaccati, alberi a palla, un accento"
+  },
+  "refs": "Van Doesburg, Bayer, maquettes d'agence",
+  "years": "1920 à aujourd'hui",
+  "clause": "architectural axonometric drawing, precise parallel projection with cutaway levels, fine uniform black lines, mostly white surfaces with one accent color, soft flat cast shadows, clean presentation-board clarity, ample white space",
+  "figure": "tiny plain silhouette, no facial features",
+  "grid": null,
+  "colors": null,
+  "scene": "Buildings are strict parallel-projection volumes with sliced cutaway levels, floors and stairs exposed, fine uniform black lines, mostly white faces, one accent color, trees as thin circles or plain spheres, flat cast shadows, white ground extending into empty space.",
+  "hidden": true
+ },
+ {
+  "id": "carte-picturale-vol-oiseau",
+  "family": {
+   "fr": "Racines dessinées",
+   "en": "Drawn roots",
+   "es": "Raíces dibujadas",
+   "it": "Radici disegnate"
+  },
+  "name": {
+   "fr": "Carte de ville en vol d'oiseau",
+   "en": "Bird's-Eye City Map",
+   "es": "Plano de ciudad a vista de pájaro",
+   "it": "Pianta di città a volo d'uccello"
+  },
+  "desc": {
+   "fr": "Façades toutes dessinées, rues élargies, arbres, papier",
+   "en": "Every facade drawn, widened streets, trees, paper",
+   "es": "Cada fachada dibujada, calles anchas, árboles, papel",
+   "it": "Ogni facciata disegnata, strade allargate, alberi, carta"
+  },
+  "refs": "Hermann Bollmann",
+  "years": "1945 à 1975",
+  "clause": "hand-drawn pictorial map style in axonometric bird's eye projection, every small element drawn individually, slightly widened spacing, dense repeated detail, fine ink lines with pale tinted fills, printed paper support, extremely detailed",
+  "figure": "minute simple proportions, no facial detail",
+  "grid": null,
+  "colors": null,
+  "scene": "Every building is individually drawn in high oblique axonometry, slightly enlarged and spaced apart, tiny repeated windows and roof tiles in fine ink, trees as small rounded tufts, streets widened and clear, pale tinted fills, no horizon, no sky.",
+  "hidden": true
+ },
+ {
+  "id": "arcade-isometrie-naissante",
+  "family": {
+   "fr": "Pixel art et premiers jeux",
+   "en": "Pixel art and early games",
+   "es": "Pixel art y primeros juegos",
+   "it": "Pixel art e primi giochi"
+  },
+  "name": {
+   "fr": "Arcade en blocs des débuts",
+   "en": "Early Block Arcade",
+   "es": "Arcade de bloques de los inicios",
+   "it": "Arcade a blocchi delle origini"
+  },
+  "desc": {
+   "fr": "Cubes en trois teintes, fond noir, couleurs primaires",
+   "en": "Three-tone cubes, black ground, primary colors",
+   "es": "Cubos de tres tonos, fondo negro, colores primarios",
+   "it": "Cubi a tre toni, fondo nero, colori primari"
+  },
+  "refs": "Zaxxon, Q*bert",
+  "years": "1982 à 1984",
+  "clause": "early arcade isometric pixel graphics, large chunky low resolution pixels, forms built of simple cubes with three flat tones per face, saturated primary colors on solid black, hard drop shadows, no anti aliasing",
+  "figure": "tiny blocky proportions, pixel dot eyes",
+  "grid": null,
+  "colors": null,
+  "scene": "Buildings are stacks of large chunky cubes with three flat tones per face, stepped roofs, windows as single dark blocks, trees as pixel pyramids, checkered diamond ground, hard drop shadows, saturated primary colors, everything floating on solid black.",
+  "hidden": true
+ },
+ {
+  "id": "micro-bichrome-salles",
+  "family": {
+   "fr": "Pixel art et premiers jeux",
+   "en": "Pixel art and early games",
+   "es": "Pixel art y primeros juegos",
+   "it": "Pixel art e primi giochi"
+  },
+  "name": {
+   "fr": "Salles monochromes sur micro 8 bits",
+   "en": "Monochrome Rooms on 8-Bit Computers",
+   "es": "Salas monocromas en ordenador de 8 bits",
+   "it": "Stanze monocrome su computer a 8 bit"
+  },
+  "desc": {
+   "fr": "Une couleur sur noir, contours, trames, losange",
+   "en": "One color on black, outlines, dithering, diamond floor",
+   "es": "Un color sobre negro, contornos, tramas, sala en rombo",
+   "it": "Un colore su nero, contorni, retini, sala a rombo"
+  },
+  "refs": "Filmation : Knight Lore, Head over Heels",
+  "years": "1983 à 1988",
+  "clause": "eight-bit home computer isometric graphics, a single bright ink color on black, one-bit pixel line drawing with dotted dither textures, diamond-shaped projection, stacked block forms, crisp aliased pixels, stark empty space",
+  "figure": "compact blocky proportions, large head, two pixel eyes",
+  "grid": null,
+  "colors": null,
+  "scene": "The place becomes a single room-like diamond screen drawn in one bright ink on black, blocky stacked walls, arched doorways, plants as dotted pixel clusters, floors in checker dither, crisp aliased one-bit lines, stark empty black instead of sky.",
+  "hidden": true
+ },
+ {
+  "id": "tuiles-strategie-16bits",
+  "family": {
+   "fr": "Pixel art et premiers jeux",
+   "en": "Pixel art and early games",
+   "es": "Pixel art y primeros juegos",
+   "it": "Pixel art e primi giochi"
+  },
+  "name": {
+   "fr": "Tuiles de terrain 16 bits",
+   "en": "16-Bit Terrain Tiles",
+   "es": "Baldosas de terreno de 16 bits",
+   "it": "Tasselli di terreno a 16 bit"
+  },
+  "desc": {
+   "fr": "Relief en gradins, petites tuiles, sprites minuscules",
+   "en": "Stepped terrain, small tiles, tiny sprites",
+   "es": "Relieve escalonado, baldosas pequeñas, sprites diminutos",
+   "it": "Rilievo a gradoni, piccoli tasselli, sprite minuscoli"
+  },
+  "refs": "Populous, jeux de dieu sur micro",
+  "years": "1989 à 1995",
+  "clause": "sixteen-bit strategy game pixel art, small repeating two-to-one diamond tiles forming stepped relief, limited palette of thirty-two colors, dithered textures, very tiny rendering, visible cut edge showing layered strata",
+  "figure": "a few pixels tall, no facial features",
+  "grid": null,
+  "colors": null,
+  "scene": "Buildings shrink to tiny sprites on repeating two to one diamond tiles, terraced relief with visible layered cliff edges, roofs as a few dithered pixels, forests as clustered identical trees, stepped water, limited colors, strict grid, no sky.",
+  "hidden": true
+ },
+ {
+  "id": "batisseur-ville-256",
+  "family": {
+   "fr": "Pixel art et premiers jeux",
+   "en": "Pixel art and early games",
+   "es": "Pixel art y primeros juegos",
+   "it": "Pixel art e primi giochi"
+  },
+  "name": {
+   "fr": "Ville de gestion en 256 couleurs",
+   "en": "256-Color City Builder",
+   "es": "Ciudad de gestión en 256 colores",
+   "it": "Gestionale cittadino a 256 colori"
+  },
+  "desc": {
+   "fr": "Bâtiments modulaires denses, fenêtres au pixel, couleurs sages",
+   "en": "Dense modular buildings, pixel windows, muted colors",
+   "es": "Edificios modulares densos, ventanas de píxel, colores sobrios",
+   "it": "Edifici modulari fitti, finestre a pixel, colori sobri"
+  },
+  "refs": "SimCity 2000, jeux de gestion et de parc",
+  "years": "1993 à 2002",
+  "clause": "nineties management game pixel art, dense modular grid on two-to-one diamonds, one-pixel surface details, muted 256-color palette, consistent upper left light, orderly alignment, readable miniature planning view",
+  "figure": "minute proportions, face of a few pixels",
+  "grid": null,
+  "colors": null,
+  "scene": "Buildings occupy a modular diamond grid, compact repeated blocks with tiled roofs and one-pixel windows, roads and pavements at strict two to one angles, identical small trees in rows, muted 256 colors, upper left light, orderly miniature planning view.",
+  "hidden": true
+ },
+ {
+  "id": "tactique-heros-sprites",
+  "family": {
+   "fr": "Pixel art et premiers jeux",
+   "en": "Pixel art and early games",
+   "es": "Pixel art y primeros juegos",
+   "it": "Pixel art e primi giochi"
+  },
+  "name": {
+   "fr": "Arène tactique à sprites trapus",
+   "en": "Tactical Arena with Stubby Sprites",
+   "es": "Arena táctica de sprites rechonchos",
+   "it": "Arena tattica a sprite tozzi"
+  },
+  "desc": {
+   "fr": "Plateau flottant en blocs, grosses têtes, textures peintes",
+   "en": "Floating block arena, big heads, painted textures",
+   "es": "Tablero flotante de bloques, cabezas grandes, texturas pintadas",
+   "it": "Plancia sospesa a blocchi, teste grosse, texture dipinte"
+  },
+  "refs": "Final Fantasy Tactics, Tactics Ogre",
+  "years": "1993 à 2000",
+  "clause": "Japanese tactical role-playing diorama, floating square block base with exposed cut sides, dark pixel outlines, hand-painted low resolution textures, warm parchment tones, dark gradient backdrop, three-quarter isometric camera",
+  "figure": "short proportions, large head, big eyes, tiny nose, small hands",
+  "grid": null,
+  "colors": null,
+  "scene": "The place becomes a floating square block with cut earth sides, stubby oversized-roof buildings, stepped terraces in height units, chunky painted stone textures, small round trees, dark pixel outlines, warm parchment tones, a dark gradient void instead of sky.",
+  "hidden": true
+ },
+ {
+  "id": "hotel-pixel-social",
+  "family": {
+   "fr": "Pixel art et premiers jeux",
+   "en": "Pixel art and early games",
+   "es": "Pixel art y primeros juegos",
+   "it": "Pixel art e primi giochi"
+  },
+  "name": {
+   "fr": "Pixel social aux contours nets",
+   "en": "Crisp Social Pixel Art",
+   "es": "Píxel social de contornos nítidos",
+   "it": "Pixel sociale dai contorni netti"
+  },
+  "desc": {
+   "fr": "Contour noir fin, aplats sans trame, mobilier en blocs",
+   "en": "Thin black outline, undithered flats, blocky furniture",
+   "es": "Contorno negro fino, colores sin trama, muebles en bloques",
+   "it": "Contorno nero sottile, campiture senza retino, mobili a blocchi"
+  },
+  "refs": "Habbo, mondes de discussion",
+  "years": "2000 à 2008",
+  "clause": "early social-world pixel art, clean one-pixel black outlines, flat fills with exactly two shade steps and no dithering, strict two-to-one diagonals, blocky volumes in an open cornered cutaway, bright candy colors",
+  "figure": "toy-like avatar proportions, square head, pixel dot eyes, stiff pose",
+  "grid": null,
+  "colors": null,
+  "scene": "Buildings become open-cornered cutaway rooms of clean blocky volumes, two walls only, strict two to one diagonals, black one-pixel outlines, exactly two shade steps, cube furniture, plants as simple pixel tufts, checkered floor, bright candy colors, blank surroundings.",
+  "hidden": true
+ },
+ {
+  "id": "pixorama-ville-dense",
+  "family": {
+   "fr": "Pixel art et premiers jeux",
+   "en": "Pixel art and early games",
+   "es": "Pixel art y primeros juegos",
+   "it": "Pixel art e primi giochi"
+  },
+  "name": {
+   "fr": "Grande fresque de pixels saturée",
+   "en": "Large Saturated Pixel Fresco",
+   "es": "Gran fresco de píxeles saturado",
+   "it": "Grande affresco di pixel saturo"
+  },
+  "desc": {
+   "fr": "Densité extrême, couleurs pures, véhicules, foule, netteté",
+   "en": "Extreme density, pure colors, vehicles, crowds, sharpness",
+   "es": "Densidad extrema, colores puros, vehículos, multitud, nitidez",
+   "it": "Densità estrema, colori puri, veicoli, folla, nitidezza"
+  },
+  "refs": "eBoy",
+  "years": "1997 à aujourd'hui",
+  "clause": "extremely dense isometric pixel panorama style, microscopic crisp detail packed edge to edge, pure saturated pop colors, hard one-pixel outlines, uniform sharpness everywhere, no atmosphere or depth fading, playful visual overload",
+  "figure": "minute blocky proportions, two pixel eyes",
+  "grid": null,
+  "colors": null,
+  "scene": "Buildings are crammed wall to wall in isometric pixel towers, countless tiny windows, rooftop clutter, pipes and balconies, cube trees, zigzag stairs, every inch equally sharp, pure saturated pop colors, hard outlines, no sky and no empty ground.",
+  "hidden": true
+ },
+ {
+  "id": "prerendu-3d-annees-90",
+  "family": {
+   "fr": "Prérendu et jeux peints",
+   "en": "Pre-rendered and painted games",
+   "es": "Prerrenderizado y juegos pintados",
+   "it": "Prerendering e giochi dipinti"
+  },
+  "name": {
+   "fr": "Sprites 3D précalculés",
+   "en": "Pre-Rendered 3D Sprites",
+   "es": "Sprites 3D precalculados",
+   "it": "Sprite 3D precalcolati"
+  },
+  "desc": {
+   "fr": "Volumes lisses réduits, ombres nettes, bruit de palette",
+   "en": "Small smooth volumes, sharp shadows, palette noise",
+   "es": "Volúmenes lisos reducidos, sombras nítidas, ruido de paleta",
+   "it": "Volumi lisci ridotti, ombre nette, rumore di tavolozza"
+  },
+  "refs": "Stratégie temps réel et gestion de la fin des années 90",
+  "years": "1995 à 2001",
+  "clause": "late nineties pre-rendered isometric game art, early three-dimensional models baked into small pixel images, smooth plasticky shading softened by palette dithering and slight pixel noise, sharp one-direction cast shadows, medium resolution",
+  "figure": "stiff modelled proportions, smooth simple face",
+  "grid": null,
+  "colors": null,
+  "scene": "Buildings are early rendered three-dimensional models baked small, smooth plasticky walls, rounded bevelled roofs, ball and cone trees, uniform textured ground tiles, sharp one-direction cast shadows, palette dithering and pixel noise, high fixed isometric angle, no horizon.",
+  "hidden": true
+ },
+ {
+  "id": "donjon-sombre-prerendu",
+  "family": {
+   "fr": "Prérendu et jeux peints",
+   "en": "Pre-rendered and painted games",
+   "es": "Prerrenderizado y juegos pintados",
+   "it": "Prerendering e giochi dipinti"
+  },
+  "name": {
+   "fr": "Donjon sombre à halo de torche",
+   "en": "Dark Torchlit Dungeon",
+   "es": "Mazmorra oscura con halo de antorcha",
+   "it": "Sotterraneo cupo con alone di torcia"
+  },
+  "desc": {
+   "fr": "Brun, rouille, noir, halo de torche, débris",
+   "en": "Brown, rust, black, torch halo, debris",
+   "es": "Marrón, óxido, negro, halo de antorcha, escombros",
+   "it": "Bruno, ruggine, nero, alone di torcia, detriti"
+  },
+  "refs": "Diablo, Fallout",
+  "years": "1996 à 2001",
+  "clause": "grim isometric crawler art, gritty pre-rendered weathering and corrosion textures, small pool of warm torch-like light fading quickly into black, desaturated brown palette, heavy shadows, oppressive mood, grainy medium resolution",
+  "figure": "lean realistic proportions, face lost in shadow, hunched stance",
+  "grid": null,
+  "colors": null,
+  "scene": "Buildings become ruined gothic stone blocks in isometric view, broken arched walls cut low, sagging timbers, rusted iron, dead twisted trunks, uneven cracked flagstones, a small warm torch pool fading into black, heavy desaturated browns, no sky at all.",
+  "hidden": true
+ },
+ {
+  "id": "fond-peint-jeu-de-role",
+  "family": {
+   "fr": "Prérendu et jeux peints",
+   "en": "Pre-rendered and painted games",
+   "es": "Prerrenderizado y juegos pintados",
+   "it": "Prerendering e giochi dipinti"
+  },
+  "name": {
+   "fr": "Décor peint de jeu de rôle",
+   "en": "Painted Role-Playing Background",
+   "es": "Escenario pintado de juego de rol",
+   "it": "Fondale dipinto da gioco di ruolo"
+  },
+  "desc": {
+   "fr": "Fond unique peint, textures riches, lumière naturelle",
+   "en": "Single painted scene, rich textures, natural light",
+   "es": "Fondo único pintado, texturas ricas, luz natural",
+   "it": "Unico fondale dipinto, texture ricche, luce naturale"
+  },
+  "refs": "Baldur's Gate, Pillars of Eternity",
+  "years": "1998 à 2020",
+  "clause": "painted classic computer role-playing art, one seamless richly detailed high-angle rendering with no tile repetition, realistic material textures, subtle painterly brushwork, natural warm light and cool shadows, lived-in weathering",
+  "figure": "small realistic proportions, barely detailed face",
+  "grid": null,
+  "colors": null,
+  "scene": "Buildings are painted from a high angle as one seamless unique backdrop, hand-weathered roofs, irregular stones, mossy stains, individually brushed trees and worn paths, roofs slightly uneven and sagging, warm natural light with cool shadows, lived-in detail, no horizon.",
+  "hidden": true
+ },
+ {
+  "id": "peint-main-contraste",
+  "family": {
+   "fr": "Prérendu et jeux peints",
+   "en": "Pre-rendered and painted games",
+   "es": "Prerrenderizado y juegos pintados",
+   "it": "Prerendering e giochi dipinti"
+  },
+  "name": {
+   "fr": "Isométrie peinte aux ombres d'encre",
+   "en": "Inked-Shadow Painted Isometric",
+   "es": "Isometría pintada con sombras de tinta",
+   "it": "Isometria dipinta con ombre a inchiostro"
+  },
+  "desc": {
+   "fr": "Contours épais, ombres noires, néons rouges et verts",
+   "en": "Thick outlines, black shadows, red and green glows",
+   "es": "Contornos gruesos, sombras negras, neones rojos y verdes",
+   "it": "Contorni spessi, ombre nere, neon rossi e verdi"
+  },
+  "refs": "Hades, Bastion",
+  "years": "2010 à aujourd'hui",
+  "clause": "hand-painted action game art from a high three-quarter angle, bold black ink shadow shapes, thick confident outlines, comic book rendering, glowing crimson and emerald accents against deep purple darkness, dramatic rim light",
+  "figure": "angular lean proportions, narrow glowing eyes, big hands, coiled stance",
+  "grid": null,
+  "colors": null,
+  "scene": "Buildings are bold inked shapes from a high three-quarter angle, thick confident outlines, solid black shadow wedges, jagged broken masonry, spiked bare trees, cracked slabs, glowing crimson and emerald accents, deep purple darkness replacing the sky, dramatic rim light.",
+  "hidden": true
+ },
+ {
+  "id": "hd2d-maquette-pixel",
+  "family": {
+   "fr": "Prérendu et jeux peints",
+   "en": "Pre-rendered and painted games",
+   "es": "Prerrenderizado y juegos pintados",
+   "it": "Prerendering e giochi dipinti"
+  },
+  "name": {
+   "fr": "Sprites pixel dans un décor 3D",
+   "en": "Pixel Sprites in a 3D Set",
+   "es": "Sprites pixel en un decorado 3D",
+   "it": "Sprite pixel in uno scenario 3D"
+  },
+  "desc": {
+   "fr": "Personnages en pixels, lumières volumétriques, flou de profondeur",
+   "en": "Pixel characters, volumetric light, depth blur",
+   "es": "Personajes en píxeles, luces volumétricas, desenfoque de profundidad",
+   "it": "Personaggi a pixel, luci volumetriche, sfocatura di profondità"
+  },
+  "refs": "HD-2D : Octopath Traveler, Triangle Strategy",
+  "years": "2018 à aujourd'hui",
+  "clause": "modern hybrid retro diorama, flat pixel art layered inside a three-dimensional world with pixel textures, shallow depth of field, glowing bloom, drifting motes, rich volumetric sunbeams, cinematic evening color grading",
+  "figure": "flat small proportions, large head, dot eyes",
+  "grid": null,
+  "colors": null,
+  "scene": "The place is a three-dimensional miniature set wrapped in chunky pixel textures, block-built houses with steep roofs, flat sprite-like trees, stepped terraces, high angled camera, shallow focus blur, glowing bloom, drifting motes, warm volumetric sunbeams at evening.",
+  "hidden": true
+ },
+ {
+  "id": "voxel-cubes",
+  "family": {
+   "fr": "Volume contemporain",
+   "en": "Contemporary 3D",
+   "es": "Volumen contemporáneo",
+   "it": "Volume contemporaneo"
+  },
+  "name": {
+   "fr": "Monde en voxels",
+   "en": "Voxel World",
+   "es": "Mundo de vóxeles",
+   "it": "Mondo in voxel"
+  },
+  "desc": {
+   "fr": "Tout en petits cubes, éclairage doux global",
+   "en": "Everything from tiny cubes, soft global light",
+   "es": "Todo en pequeños cubos, luz global suave",
+   "it": "Tutto a piccoli cubi, luce globale morbida"
+  },
+  "refs": "MagicaVoxel, jeux à cubes",
+  "years": "2009 à aujourd'hui",
+  "clause": "voxel art diorama, everything assembled from small identical cubes on a three-dimensional grid, stair-stepped curves, flat colored cube faces, soft global illumination and ambient occlusion, orthographic camera, floating square base",
+  "figure": "blocky cube proportions, square eyes, block hands",
+  "grid": null,
+  "colors": null,
+  "scene": "Everything is assembled from small identical cubes, stair-stepped roofs and arches, cube-cluster tree crowns, blocky water, flat colored faces, soft ambient occlusion, orthographic view, the whole place resting on a floating square base with plain empty surroundings.",
+  "object": "Rebuild the object entirely from small identical cubes, silhouette stair-stepped, curves turned into blocky terraces, straps one cube thick, fittings single cubes. Orthographic isometric view, flat colored faces, soft ambient occlusion, squat overall mass, no outline, no smooth edge."
+ },
+ {
+  "id": "low-poly-diorama",
+  "family": {
+   "fr": "Volume contemporain",
+   "en": "Contemporary 3D",
+   "es": "Volumen contemporáneo",
+   "it": "Volume contemporaneo"
+  },
+  "name": {
+   "fr": "Îlot en low poly",
+   "en": "Low Poly Island",
+   "es": "Isla en low poly",
+   "it": "Isolotto in low poly"
+  },
+  "desc": {
+   "fr": "Facettes visibles, couleurs unies, îlot flottant",
+   "en": "Visible facets, solid colors, floating island",
+   "es": "Facetas visibles, colores lisos, isla flotante",
+   "it": "Sfaccettature visibili, tinte unite, isola sospesa"
+  },
+  "refs": "Dioramas low poly de jeux et de réseaux d'artistes",
+  "years": "2013 à aujourd'hui",
+  "clause": "low polygon isometric diorama, visibly faceted surfaces with flat shading and solid untextured colors, angular simplified forms, orthographic camera, bright soft sunlight, clean pastel backdrop, floating base with layered cut underside",
+  "figure": "faceted simple proportions, minimal face, mitten-like hands",
+  "grid": null,
+  "colors": null,
+  "scene": "Everything is faceted low polygon geometry, buildings as angular wedges with slightly tapered walls, roofs as sharp pyramids, trees as jagged cones and icosahedral blobs, rocks as shards, flat untextured colors, floating base with layered cut underside, pastel backdrop.",
+  "object": "Reduce the object to a handful of large flat triangles, a tapered angular wedge with chamfered corners, straps as thin faceted ribbons. Solid untextured color per facet, visible hard edges, isometric orthographic view, no outline, stitches or small detail."
+ },
+ {
+  "id": "architecture-impossible-pastel",
+  "family": {
+   "fr": "Volume contemporain",
+   "en": "Contemporary 3D",
+   "es": "Volumen contemporáneo",
+   "it": "Volume contemporaneo"
+  },
+  "name": {
+   "fr": "Architecture impossible aux pastels",
+   "en": "Impossible Pastel Architecture",
+   "es": "Arquitectura imposible en pasteles",
+   "it": "Architettura impossibile a pastello"
+  },
+  "desc": {
+   "fr": "Tours, escaliers paradoxaux, aplats, grand vide",
+   "en": "Towers, paradoxical stairs, flats, vast emptiness",
+   "es": "Torres, escaleras paradójicas, colores planos, gran vacío",
+   "it": "Torri, scale paradossali, campiture, grande vuoto"
+  },
+  "refs": "Monument Valley, Escher",
+  "years": "2014 à aujourd'hui",
+  "clause": "serene impossible-geometry illustration in perfect isometric projection, paradoxical connections, smooth flat faces in soft coral, teal and sand, subtle gradients, very few details, slender vertical forms, vast empty space",
+  "figure": "tiny solitary silhouette proportions, conical shapes, faceless",
+  "grid": null,
+  "colors": null,
+  "scene": "Buildings become slender smooth towers, floating stairs looping back onto themselves, arches and domes joined in paradoxical isometric connections, flat coral, teal and sand faces, trees as tiny simple cones, almost no detail, vast empty gradient space.",
+  "hidden": true
+ },
+ {
+  "id": "maquette-tilt-shift",
+  "family": {
+   "fr": "Volume contemporain",
+   "en": "Contemporary 3D",
+   "es": "Volumen contemporáneo",
+   "it": "Volume contemporaneo"
+  },
+  "name": {
+   "fr": "Maquette photographiée en macro",
+   "en": "Macro-Photographed Scale Model",
+   "es": "Maqueta fotografiada en macro",
+   "it": "Plastico fotografato in macro"
+  },
+  "desc": {
+   "fr": "Flou haut et bas, matières de maquette, figurines",
+   "en": "Blurred top and bottom, model materials, figurines",
+   "es": "Desenfoque arriba y abajo, materiales de maqueta, figuritas",
+   "it": "Sfocatura sopra e sotto, materiali da plastico, figurine"
+  },
+  "refs": "Maquettes physiques, effet tilt-shift",
+  "years": "2010 à aujourd'hui",
+  "clause": "macro photograph of a handmade physical scale model from a high angle, strong tilt-shift blur above and below the focal band, painted resin and flocked texture, glossy highlights, sunny saturated colors, miniature feeling",
+  "figure": "tiny painted figurine proportions, dabbed face, rigid pose",
+  "grid": null,
+  "colors": null,
+  "scene": "The place is a handmade scale model seen from high up, slightly imperfect glued buildings, glossy painted resin, flocked sponge trees, textured card roads, strong tilt-shift blur above and below a narrow focal band, saturated sunny colors, toy proportions.",
+  "hidden": true
+ },
+ {
+  "id": "piece-cosy-rendu-doux",
+  "family": {
+   "fr": "Volume contemporain",
+   "en": "Contemporary 3D",
+   "es": "Volumen contemporáneo",
+   "it": "Volume contemporaneo"
+  },
+  "name": {
+   "fr": "Pièce douillette en coupe",
+   "en": "Cozy Cutaway Room",
+   "es": "Habitación acogedora en corte",
+   "it": "Stanza accogliente in spaccato"
+  },
+  "desc": {
+   "fr": "Deux murs, mobilier rond, lumière de lampe, pastel",
+   "en": "Two walls, rounded furniture, lamp glow, pastel",
+   "es": "Dos paredes, muebles redondos, luz de lámpara, pastel",
+   "it": "Due pareti, mobili tondi, luce di lampada, pastello"
+  },
+  "refs": "Tendance des chambres isométriques en 3D",
+  "years": "2019 à aujourd'hui",
+  "clause": "cozy cutaway render, open cube projection, rounded matte clay-like volumes, dense small detail, warm glow with soft bounced light and ambient occlusion, pastel palette, plain backdrop",
+  "figure": "rounded clay proportions, big head, dot eyes, tiny hands",
+  "grid": null,
+  "colors": null,
+  "scene": "The place becomes an open cube cutaway of rounded matte clay volumes, soft puffy walls, chubby furniture and plump plants, dense small props, arched windows, warm bounced glow with ambient occlusion, pastel palette, floating on a plain backdrop.",
+  "hidden": true
+ },
+ {
+  "id": "papier-plie-diorama",
+  "family": {
+   "fr": "Volume contemporain",
+   "en": "Contemporary 3D",
+   "es": "Volumen contemporáneo",
+   "it": "Volume contemporaneo"
+  },
+  "name": {
+   "fr": "Diorama en papier découpé et plié",
+   "en": "Folded Paper Diorama",
+   "es": "Diorama de papel recortado y plegado",
+   "it": "Diorama di carta ritagliata e piegata"
+  },
+  "desc": {
+   "fr": "Plis, tranches, grain du carton, ombres réelles",
+   "en": "Creases, cut edges, card grain, real shadows",
+   "es": "Pliegues, cantos, grano del cartón, sombras reales",
+   "it": "Pieghe, bordi tagliati, grana del cartone, ombre reali"
+  },
+  "refs": "Maquettes papier, pop-up",
+  "years": "2012 à aujourd'hui",
+  "clause": "isometric paper craft diorama, forms folded and glued from thick matte colored cardstock, crisp creases, white cut edges, visible paper fibers, layered flat shapes, small tabs, soft real shadows from a single studio light",
+  "figure": "flat folded-paper proportions, dot eyes",
+  "grid": null,
+  "colors": null,
+  "scene": "Buildings are folded from thick colored cardstock, crisp creases, white cut edges, small glue tabs, pleated paper trees, layered flat cut ground, triangular folded roofs, visible fibres, one studio light casting soft real shadows, plain paper surroundings.",
+  "object": "Construct the object as a folded, glued box form in isometric view: crisp creased edges, flat rectangular and triangular panels, white cut borders, small tabs, straps as flat bent strips. No rounded volume, visible fibres, real soft shadows between layers."
+ },
+ {
+  "id": "infographie-flat-iso",
+  "family": {
+   "fr": "Illustration vectorielle",
+   "en": "Vector illustration",
+   "es": "Ilustración vectorial",
+   "it": "Illustrazione vettoriale"
+  },
+  "name": {
+   "fr": "Infographie isométrique d'entreprise",
+   "en": "Corporate Isometric Infographic",
+   "es": "Infografía isométrica corporativa",
+   "it": "Infografica isometrica aziendale"
+  },
+  "desc": {
+   "fr": "Aplats sans contour, plateformes, petites personnes, bleu violet",
+   "en": "Outline-free flats, platforms, tiny people, blue violet",
+   "es": "Colores sin contorno, plataformas, personitas, azul y violeta",
+   "it": "Campiture senza contorni, piattaforme, omini, blu e viola"
+  },
+  "refs": "Illustrations de sites de services",
+  "years": "2014 à aujourd'hui",
+  "clause": "flat vector isometric infographic style, clean thirty degree geometry with three flat tones per volume and no outlines, floating platforms, blue and violet corporate palette with one warm accent, white backdrop",
+  "figure": "small simplified proportions, faceless round head",
+  "grid": null,
+  "colors": null,
+  "scene": "Buildings are clean flat thirty degree volumes with three tones per face and no outlines, identical window strips, trees as simple spheres on sticks, floating rounded platforms linked by thin paths, blue and violet palette, one warm accent, white void.",
+  "hidden": true
+ },
+ {
+  "id": "ligne-monochrome-iso",
+  "family": {
+   "fr": "Illustration vectorielle",
+   "en": "Vector illustration",
+   "es": "Ilustración vectorial",
+   "it": "Illustrazione vettoriale"
+  },
+  "name": {
+   "fr": "Trait isométrique monochrome",
+   "en": "Monoline Isometric",
+   "es": "Línea isométrica monocroma",
+   "it": "Linea isometrica monocroma"
+  },
+  "desc": {
+   "fr": "Trait seul constant, aucune ombre, fond uni",
+   "en": "Uniform line only, no shadows, plain ground",
+   "es": "Solo línea uniforme, sin sombras, fondo liso",
+   "it": "Solo tratto costante, nessuna ombra, fondo unito"
+  },
+  "refs": "Schémas de documentation technique et jeux au trait",
+  "years": "2015 à aujourd'hui",
+  "clause": "monoline isometric drawing, uniform thin strokes in a single dark ink on plain cream paper, strict thirty degree axes, no fills or shadows, sparse hatching on a few side faces, airy and diagrammatic, every edge clearly closed",
+  "figure": "simple outline proportions, dot eyes",
+  "grid": null,
+  "colors": null,
+  "scene": "Buildings are drawn purely as uniform thin strokes on cream paper in strict thirty degree axes, every edge closed, no fills or shadows, sparse hatching on a few sides, trees as outlined polygons, plenty of blank space, diagrammatic calm.",
+  "hidden": true
+ },
+ {
+  "id": "riso-isometrique",
+  "family": {
+   "fr": "Illustration vectorielle",
+   "en": "Vector illustration",
+   "es": "Ilustración vectorial",
+   "it": "Illustrazione vettoriale"
+  },
+  "name": {
+   "fr": "Isométrie en encres risographiques",
+   "en": "Risograph Isometric",
+   "es": "Isometría en tintas risográficas",
+   "it": "Isometria a inchiostri risografici"
+  },
+  "desc": {
+   "fr": "Deux encres, grain, décalage, papier",
+   "en": "Two inks, grain, misregistration, paper",
+   "es": "Dos tintas, grano, desajuste, papel",
+   "it": "Due inchiostri, grana, fuori registro, carta"
+  },
+  "refs": "Affiches de micro-édition",
+  "years": "2015 à aujourd'hui",
+  "clause": "isometric illustration printed by risograph, two spot inks in fluorescent orange and deep blue overprinting into dark brown, grainy stipple shading on side faces, slight misregistration, simple blocky geometry, uncoated off-white paper",
+  "figure": "simple blocky proportions, minimal face",
+  "grid": null,
+  "colors": null,
+  "scene": "Buildings are simple isometric blocks printed in fluorescent orange and deep blue, overlaps turning dark brown, grainy stipple on side faces, slightly offset outlines, trees as round spot-ink blobs, flat shapes, uncoated off-white paper showing as sky.",
+  "hidden": true
+ }
+]

@@ -9,22 +9,159 @@ func printJSON(_ obj: Any) {
     }
 }
 
+let usage = """
+Usage : mpixels-cli <commande> [options]
+
+Machine et modules
+  audit                                   Matériel, modèles locaux, Cloud et agents (JSON)
+  modules list                            Modules de rendu, filtres et formats d'export
+  modules validate <chemin>               Valide un paquet .mpixelsmod
+  presets [projet]                        Recettes du projet actif
+
+Styles et idées
+  schools [--module <id>]                 Styles proposés, par module
+  prompts --module <id> [--type <t>]      Idées de prompts prêtes à l'emploi
+
+Création
+  generate --module <id> --prompt <texte>
+           [--type portrait|decor|sprite|object] [--school <id>] [--idea <id>]
+           [--size 512|1024|2048] [--ratio 4:3|16:9] [--background transparent|chroma-green]
+           [--variants 1..8] [--ref <image>]... [--like <image>] [--preset <id>]
+           Avec --school et --ref, l'image est lue puis redessinée dans le style.
+  poses <image> [--out <dossier>] [--poses walk,run,...] [--module <id> --school <id>]
+                                          Planche de poses, découpée sur fond transparent
+  describe <image> [--type <t>]           Traits du sujet lus par le modèle de vision local
+
+Laboratoire
+  style read --ref <image>... [--reader local|claude]
+  style save --name <nom> --style <texte> [--ref <image>]...
+
+Lots et export
+  history [--limit 20]                    Derniers lots du projet actif
+  filter --batch <id> --variant <A..H> --filter <id>
+  export --batch <id> --variant <A..H> [--filter <id>] [--format png-rgba|png-chroma-green|png-indexed|svg] [--out <chemin>]
+
+  mcp                                     Serveur MCP sur stdio (JSON-RPC 2.0)
+  help                                    Cette liste
+"""
+
+func cliError(_ message: String) -> NSError {
+    NSError(domain: "mPIXELS", code: 15, userInfo: [NSLocalizedDescriptionKey: message])
+}
+
+// MARK: - Actions communes à la ligne de commande et au serveur MCP
+
+func requireModule(_ id: String?) throws -> LoadedRenderModule {
+    // L'appli se rabat sur le premier module ; en ligne de commande, un identifiant faux doit échouer
+    guard let id, let module = ModuleRegistry.shared.modules.first(where: { $0.id == id }) else {
+        throw cliError("Module introuvable : \(id ?? "(option --module manquante)")")
+    }
+    return module
+}
+
+func requireSchool(_ id: String, _ module: LoadedRenderModule) throws -> ArtSchool {
+    guard let school = SchoolCatalog.school(id, in: module) else {
+        throw cliError("Style introuvable dans \(module.id) : \(id)")
+    }
+    return school
+}
+
+func requireImage(_ path: String?) throws -> String {
+    guard let path, FileManager.default.fileExists(atPath: path) else {
+        throw cliError("Image introuvable : \(path ?? "(aucune)")")
+    }
+    return URL(fileURLWithPath: path).path
+}
+
+func listSchools(_ moduleId: String?) throws -> [String: Any] {
+    let modules = try moduleId.map { [try requireModule($0)] } ?? ModuleRegistry.shared.modules
+    return ["modules": modules.map { m -> [String: Any] in
+        ["module": m.id, "schools": SchoolCatalog.schools(for: m).map {
+            ["id": $0.id, "name": $0.localizedName, "family": $0.localizedFamily, "years": $0.years]
+        }]
+    }]
+}
+
+func listPrompts(_ moduleId: String?, type: String?) throws -> [String: Any] {
+    let module = try requireModule(moduleId)
+    let types = type.flatMap { AssetType(rawValue: $0) }.map { [$0] } ?? [.portrait, .sprite, .object, .decor]
+    return ["module": module.id, "prompts": types.flatMap { t in
+        PromptLibrary.ideas(for: module, type: t).map {
+            ["id": $0.id, "type": t.rawValue, "title": $0.localizedTitle, "needsPhoto": $0.needsPhoto, "prompt": $0.localizedPrompt] as [String: Any]
+        }
+    }]
+}
+
+func describeImage(_ path: String?, type: String?) throws -> [String: Any] {
+    let image = try requireImage(path)
+    guard StyleLab.isAvailable(.local) else { throw cliError("Modèle de vision local non installé") }
+    let kind = type.flatMap { AssetType(rawValue: $0) } ?? .portrait
+    return ["image": image, "description": try StyleLab.describeSubject(image: image, assetType: kind)]
+}
+
+func makePoseSheet(image: String?, out: String?, poses: [String], moduleId: String?, schoolId: String?) throws -> [String: Any] {
+    let reference = try requireImage(image)
+    let known = PoseSheet.poses.map(\.id)
+    let unknown = poses.filter { !known.contains($0) }
+    guard unknown.isEmpty else { throw cliError("Poses inconnues : \(unknown.joined(separator: ", ")). Disponibles : \(known.joined(separator: ", "))") }
+    let chosen = poses.isEmpty ? Array(PoseSheet.poses.prefix(8)) : PoseSheet.poses.filter { poses.contains($0.id) }
+    var style = ""
+    if let schoolId {
+        let school = try requireSchool(schoolId, try requireModule(moduleId))
+        style = [school.clause, school.figure].compactMap { $0 }.joined(separator: ", ")
+    }
+    let dir = out.map { URL(fileURLWithPath: $0) } ?? PoseSheet.folder(for: reference)
+    let traits = StyleLab.isAvailable(.local) ? try StyleLab.describeSubject(image: reference, assetType: .sprite) : ""
+    var files: [String] = []
+    for lot in PoseSheet.lots(chosen) {
+        files += try PoseSheet.draw(lot, reference: reference, style: style, traits: traits, seed: 5, into: dir).map(\.path)
+    }
+    return ["folder": dir.path, "files": files]
+}
+
+func readStyle(refs: [String], reader: String?) throws -> [String: Any] {
+    let images = try refs.map { try requireImage($0) }
+    guard !images.isEmpty else { throw cliError("Au moins une image --ref est nécessaire") }
+    let chosen = reader.flatMap { StyleLab.Reader(rawValue: $0) } ?? .local
+    guard StyleLab.isAvailable(chosen) else { throw cliError("Lecteur indisponible : \(chosen.rawValue)") }
+    return ["reader": chosen.rawValue, "style": try StyleLab.readStyle(images: images, reader: chosen)]
+}
+
+func saveStyle(name: String?, style: String?, refs: [String]) throws -> [String: Any] {
+    guard let name, !name.isEmpty, let style, !style.isEmpty else { throw cliError("--name et --style sont obligatoires") }
+    return ["module": try StyleLab.saveModule(name: name, style: style, examples: try refs.map { try requireImage($0) })]
+}
+
+func listHistory(_ limit: Int) -> [String: Any] {
+    let store = ProjectStore.shared
+    let proj = store.activeProject
+    let batches = store.loadBatches(for: proj.id).sorted { $0.createdAt > $1.createdAt }.prefix(max(1, limit))
+    return ["project": proj.name, "batches": batches.map { b -> [String: Any] in
+        ["id": b.id, "module": b.moduleId, "school": b.schoolId ?? "", "type": b.assetType.rawValue, "prompt": b.prompt,
+         "variants": b.variants.map { ["id": $0.id, "master": $0.masterPath] }]
+    }]
+}
+
+func applyFilter(opts: [String: [String]]) throws -> String {
+    guard let batch = opts["batch"]?.first, let filter = opts["filter"]?.first else { throw cliError("--batch et --filter sont obligatoires") }
+    var o = opts
+    if o["out"] == nil {
+        let store = ProjectStore.shared
+        let variant = opts["variant"]?.first ?? "A"
+        o["out"] = [store.projectDirectory(id: store.activeProject.id)
+            .appendingPathComponent("batches/\(ProjectStore.safePathComponent(batch, fallback: "lot"))/\(variant)_\(ProjectStore.safePathComponent(filter, fallback: "filtre")).png").path]
+        o["variant"] = [variant]
+    }
+    return try executeExport(opts: o)
+}
+
 func runCLI() {
     let args = Array(CommandLine.arguments.dropFirst())
     guard let cmd = args.first else {
-        print("""
-        Usage: mpixels-cli <command> [options]
-          audit [--json]                  Audit matériel, modèles locaux, Cloud et agents
-          modules list                    Liste les plugins .mpixelsmod installés
-          modules validate <path>         Valide un paquet .mpixelsmod
-          presets [projectId]             Liste les recettes du projet actif
-          generate --module <id> --prompt <txt> [--type portrait|decor|sprite|object] [--size 1024] [--ratio 16:9] [--background transparent|chroma-green] [--variants 4] [--ref <path>] [--like <path>] [--preset <id>]
-          filter --batch <id> --variant <A..H> --filter <id>
-          export --batch <id> --variant <A..H> [--filter <id>] [--format png-rgba|png-chroma-green|png-indexed|svg] --out <path>
-          mcp                             Démarre le serveur MCP sur stdio (JSON-RPC 2.0)
-        """)
+        print(usage)
         exit(0)
     }
+    if cmd == "help" || cmd == "--help" || cmd == "-h" { print(usage); return }
 
     switch cmd {
     case "audit":
@@ -74,6 +211,31 @@ func runCLI() {
                 "height": batch.height,
                 "variants": batch.variants.map { ["id": $0.id, "seed": $0.seed, "master": $0.masterPath, "preview": $0.previewPath] }
             ])
+        } catch {
+            printJSON(["ok": false, "error": error.localizedDescription])
+            exit(1)
+        }
+
+    case "schools", "prompts", "describe", "poses", "style", "history", "filter":
+        let rest = Array(args.dropFirst())
+        let opts = parseFlags(rest)
+        let first = rest.first.flatMap { $0.hasPrefix("--") ? nil : $0 }
+        do {
+            switch cmd {
+            case "schools": printJSON(try listSchools(opts["module"]?.first))
+            case "prompts": printJSON(try listPrompts(opts["module"]?.first, type: opts["type"]?.first))
+            case "describe": printJSON(try describeImage(first, type: opts["type"]?.first))
+            case "poses":
+                let poses = opts["poses"]?.first?.split(separator: ",").map { String($0) } ?? []
+                printJSON(try makePoseSheet(image: first, out: opts["out"]?.first, poses: poses,
+                                            moduleId: opts["module"]?.first, schoolId: opts["school"]?.first))
+            case "style":
+                if first == "read" { printJSON(try readStyle(refs: opts["ref"] ?? [], reader: opts["reader"]?.first)) }
+                else if first == "save" { printJSON(try saveStyle(name: opts["name"]?.first, style: opts["style"]?.first, refs: opts["ref"] ?? [])) }
+                else { throw cliError("Usage : mpixels-cli style read|save") }
+            case "history": printJSON(listHistory(Int(opts["limit"]?.first ?? "") ?? 20))
+            default: printJSON(["ok": true, "out": try applyFilter(opts: opts)])
+            }
         } catch {
             printJSON(["ok": false, "error": error.localizedDescription])
             exit(1)
@@ -137,10 +299,16 @@ func executeGenerate(opts: [String: [String]], source: String) throws -> BatchRe
         bg = preset.background
     }
 
-    guard let module = ModuleRegistry.shared.module(id: modId) else {
-        throw NSError(domain: "mPIXELS", code: 10, userInfo: [NSLocalizedDescriptionKey: "Module introuvable : \(modId)"])
+    let module = try requireModule(modId)
+    var rawPrompt = (opts["prompt"]?.first ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
+    if let ideaId = opts["idea"]?.first {
+        guard let idea = PromptLibrary.ideas(for: module, type: assetType).first(where: { $0.id == ideaId }) else {
+            throw cliError("Idée introuvable pour \(module.id) / \(assetType.rawValue) : \(ideaId)")
+        }
+        rawPrompt = [idea.localizedPrompt, rawPrompt].filter { !$0.isEmpty }.joined(separator: " ")
     }
-    let rawPrompt = (opts["prompt"]?.first ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
+    let schoolId = opts["school"]?.first
+    if let schoolId { _ = try requireSchool(schoolId, module) }
     let variants = Int(opts["variants"]?.first ?? "4") ?? 4
     var refs = proj.bibleReferences.map { $0.path }
     refs.append(contentsOf: opts["ref"] ?? [])
@@ -151,8 +319,8 @@ func executeGenerate(opts: [String: [String]], source: String) throws -> BatchRe
         ? "Faithfully transform the provided reference image into this visual style while preserving identity and pose."
         : rawPrompt
 
-    let req = GenerationRequest(
-        module: module,
+    var req = GenerationRequest(
+        module: module.applying(schoolId, type: assetType),
         assetType: assetType,
         prompt: prompt,
         references: refs,
@@ -166,7 +334,12 @@ func executeGenerate(opts: [String: [String]], source: String) throws -> BatchRe
         externalCLICommand: store.config.externalCLICommand,
         source: source
     )
-    let batch = try GenerationEngine.generateBatch(request: req, projectDir: store.projectDirectory(id: proj.id))
+    req.redesignSubject = schoolId != nil && opts["like"] == nil && !(opts["ref"] ?? []).isEmpty
+    var batch = try GenerationEngine.generateBatch(request: req, projectDir: store.projectDirectory(id: proj.id))
+    if let schoolId {
+        batch.schoolId = schoolId
+        try store.saveBatch(batch, projectId: proj.id)
+    }
     store.notifyChange()
     return batch
 }
@@ -187,7 +360,7 @@ func executeExport(opts: [String: [String]]) throws -> String {
         throw NSError(domain: "mPIXELS", code: 14, userInfo: [NSLocalizedDescriptionKey: "Module introuvable"])
     }
     let filterId = opts["filter"]?.first ?? batch.activeFilterId
-    let ops = mod.manifest.filters.first(where: { $0.id == filterId })?.operations ?? []
+    let ops = mod.applying(batch.schoolId, type: batch.assetType).manifest.filters.first(where: { $0.id == filterId })?.operations ?? []
     let outPath = opts["out"]?.first ?? URL(fileURLWithPath: proj.exportFolderPath).appendingPathComponent("\(batch.id)_\(vid).png").path
     let fmt = opts["format"]?.first ?? (outPath.hasSuffix(".svg") ? "svg" : (batch.background == .chromaGreen ? "png-chroma-green" : "png-rgba"))
     let src = (batch.background == .transparent && batch.assetType != .decor) ? variant.alphaPath : variant.masterPath
@@ -212,8 +385,29 @@ func writeMCP(_ obj: [String: Any]) {
     }
 }
 
+func mcpTool(_ name: String, _ description: String, _ properties: [String: Any] = [:], required: [String] = []) -> [String: Any] {
+    ["name": name, "description": description,
+     "inputSchema": ["type": "object", "properties": properties, "required": required]]
+}
+
 func mcpToolList() -> [[String: Any]] {
-    [
+    let text: [String: Any] = ["type": "string"]
+    let images: [String: Any] = ["type": "array", "items": ["type": "string"]]
+    let type: [String: Any] = ["type": "string", "enum": ["decor", "sprite", "object", "portrait"]]
+    return [
+        mcpTool("mpixels_list_schools", "List the art styles offered by each render plugin.", ["module": text]),
+        mcpTool("mpixels_list_prompts", "List the ready-made prompt ideas of a plugin.", ["module": text, "type": type], required: ["module"]),
+        mcpTool("mpixels_describe_subject", "Describe an image (character, object or place layout) with the local vision model.",
+                ["image": text, "type": type], required: ["image"]),
+        mcpTool("mpixels_pose_sheet", "Draw a validated character in several poses and cut each one out on a transparent background. Poses: walk, run, back, sit, pickup, push, point, surprise, angry, sad, happy, think.",
+                ["image": text, "out": text, "poses": images, "module": text, "school": text], required: ["image"]),
+        mcpTool("mpixels_read_style", "Read the art style of example images.",
+                ["references": images, "reader": ["type": "string", "enum": ["local", "claude"]]], required: ["references"]),
+        mcpTool("mpixels_save_style", "Save a style description as a new user render plugin.",
+                ["name": text, "style": text, "references": images], required: ["name", "style"]),
+        mcpTool("mpixels_list_history", "List the latest generated batches of the active project.", ["limit": ["type": "integer"]]),
+        mcpTool("mpixels_apply_filter", "Apply a plugin filter to a variant and write the result, leaving the master untouched.",
+                ["batch": text, "variant": text, "filter": text, "out": text], required: ["batch", "filter"]),
         [
             "name": "mpixels_audit_host",
             "description": "Audit Mac hardware, local models, Cloud keys, and installed mPIXELS plugins.",
@@ -234,9 +428,9 @@ func mcpToolList() -> [[String: Any]] {
             "description": "Generate 2 to 8 Master HD graphic asset variants using a chosen mPIXELS render plugin.",
             "inputSchema": [
                 "type": "object",
-                "required": ["prompt"],
+                "required": [],
                 "properties": [
-                    "module": ["type": "string", "description": "Plugin id: pixel-art-90s, fiche-personnage, ligne-claire, vecteur-plat, isometrique-25d, peinture-matte-90s, comics-moderne"],
+                    "module": ["type": "string", "description": "Plugin id, see mpixels_list_modules"],
                     "prompt": ["type": "string", "description": "Description of the asset to create"],
                     "type": ["type": "string", "enum": ["decor", "sprite", "object", "portrait"]],
                     "size": ["type": "integer", "enum": [512, 1024, 2048]],
@@ -245,7 +439,9 @@ func mcpToolList() -> [[String: Any]] {
                     "variants": ["type": "integer", "minimum": 1, "maximum": 8],
                     "references": ["type": "array", "items": ["type": "string"]],
                     "like_asset": ["type": "string"],
-                    "preset": ["type": "string"]
+                    "preset": ["type": "string"],
+                    "school": ["type": "string", "description": "Art style id, see mpixels_list_schools. With references, the subject is redrawn in that style."],
+                    "idea": ["type": "string", "description": "Ready-made prompt id, see mpixels_list_prompts"]
                 ]
             ]
         ],
@@ -352,6 +548,8 @@ func handleMCPTool(name: String, args: [String: Any]) -> [String: Any] {
         if let v = args["references"] as? [String] { opts["ref"] = v }
         if let v = args["like_asset"] as? String { opts["like"] = [v] }
         if let v = args["preset"] as? String { opts["preset"] = [v] }
+        if let v = args["school"] as? String { opts["school"] = [v] }
+        if let v = args["idea"] as? String { opts["idea"] = [v] }
         do {
             let batch = try executeGenerate(opts: opts, source: "mcp")
             return textResult([
@@ -373,6 +571,32 @@ func handleMCPTool(name: String, args: [String: Any]) -> [String: Any] {
         do {
             let out = try executeExport(opts: opts)
             return textResult(["exported": out])
+        } catch {
+            return textResult(error.localizedDescription, isError: true)
+        }
+
+    case "mpixels_list_schools", "mpixels_list_prompts", "mpixels_describe_subject", "mpixels_pose_sheet",
+         "mpixels_read_style", "mpixels_save_style", "mpixels_list_history", "mpixels_apply_filter":
+        ModuleRegistry.shared.reload()
+        ProjectStore.shared.reloadProjects()
+        let str = { (key: String) -> String? in args[key] as? String }
+        let refs = args["references"] as? [String] ?? []
+        do {
+            switch name {
+            case "mpixels_list_schools": return textResult(try listSchools(str("module")))
+            case "mpixels_list_prompts": return textResult(try listPrompts(str("module"), type: str("type")))
+            case "mpixels_describe_subject": return textResult(try describeImage(str("image"), type: str("type")))
+            case "mpixels_pose_sheet":
+                return textResult(try makePoseSheet(image: str("image"), out: str("out"), poses: args["poses"] as? [String] ?? [],
+                                                    moduleId: str("module"), schoolId: str("school")))
+            case "mpixels_read_style": return textResult(try readStyle(refs: refs, reader: str("reader")))
+            case "mpixels_save_style": return textResult(try saveStyle(name: str("name"), style: str("style"), refs: refs))
+            case "mpixels_list_history": return textResult(listHistory(args["limit"] as? Int ?? 20))
+            default:
+                var opts: [String: [String]] = [:]
+                for key in ["batch", "variant", "filter", "out"] { if let v = str(key) { opts[key] = [v] } }
+                return textResult(["filtered": try applyFilter(opts: opts)])
+            }
         } catch {
             return textResult(error.localizedDescription, isError: true)
         }

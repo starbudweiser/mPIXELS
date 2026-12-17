@@ -1,0 +1,10 @@
+{
+  "module.name": "Cartone animato",
+  "module.short": "Cartoni",
+  "module.summary": "Dai cartoon degli anni '30 all'animazione di oggi: sitcom, serie, anime e film europei, con campiture piatte, tratto marcato, pellicola e bianco e nero.",
+  "filter.hd": "Master HD",
+  "filter.cel": "Campiture cel",
+  "filter.ink": "Tratto marcato",
+  "filter.film": "Pellicola TV",
+  "filter.bw": "Bianco e nero"
+}

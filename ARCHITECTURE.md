@@ -70,7 +70,7 @@ Chaque module est un bundle autonome chargé depuis `Resources/Modules/<id>/` ou
 }
 ```
 
-### Les 6 plugins livrés dès la version 1.0 (`.mpixelsmod`)
+### Les 7 plugins livrés dès la version 1.0 (`.mpixelsmod`)
 1. **`pixel-art-90s` — Pixel Art 90–2000** : Master HD fin + filtres rétro temps réel (`Master HD` · `SVGA 98` · `VGA 92` · `8-bit`), détourage alpha natif + *despill* / fond vert chroma, décors `4/3` & `16/9`, export PNG RGBA / indexé / fond vert.
 2. **`ligne-claire` — Ligne claire & BD** : encrage noir régulier, aplats mats, filtres temps réel (`Original HD` · `Encrage fin` · `Trame BD` · `Papier journal`).
 3. **`vecteur-plat` — Vecteur plat & Icônes** : aplats géométriques nets, filtres (`Original HD` · `Aplats 12c` · `Aplats 6c` · `Monochrome`) et export **SVG vectoriel natif** + PNG RGBA.
@@ -83,6 +83,14 @@ Pour chaque plugin, la génération produit **toujours** un Master HD très fin 
 ### Passerelle inter-modules & extensibilité
 - Toute proposition validée peut être envoyée d'un clic comme image d'inspiration vers un autre module (`Ligne claire`, `Vecteur plat`, etc.) sans quitter la fenêtre.
 - Les modules futurs implémentent le même protocole Swift `AssetRenderModule` (constructeur de prompt + filtres post-traitement + exporteurs).
+
+---
+
+### Bibliothèque et Laboratoire
+- `Sources/Core/PromptLibrary.swift` lit `prompts/library.json` et les vignettes de chaque module.
+- `Sources/Core/StyleLab.swift` lit un style (`worker/style_reader.py` en local, ou `claude -p`), l'essaie avec FLUX et l'enregistre comme module utilisateur.
+- `Sources/App/LibraryViews.swift`, `LabView.swift` : galerie, liste, choix d'une création à imiter, Laboratoire.
+- `tools/gen_thumbs.py` génère les vignettes manquantes.
 
 ---
 

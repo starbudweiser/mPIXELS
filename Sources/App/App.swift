@@ -12,22 +12,52 @@ struct RootContentView: View {
             Group {
                 switch state.screen {
                 case .studio:
-                    StudioView(state: state, p: p)
+                    if state.uiMode == .leisure {
+                        LeisureView(state: state, p: p)
+                            .transition(.asymmetric(insertion: .iris, removal: .opacity))
+                    } else if state.adventureMode {
+                        AdventureView(state: state, p: p)
+                    } else {
+                        StudioView(state: state, p: p)
+                    }
                 case .audit:
                     AuditView(state: state, p: p)
                 case .history:
                     HistoryBibleView(state: state, p: p)
+                case .lab:
+                    LabView(state: state, p: p)
                 case .catalog:
                     CatalogView(state: state, p: p)
                 }
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .animation(.easeInOut(duration: 0.55), value: state.uiMode)
+        }
+        .overlay {
+            if state.showSplash {
+                SplashView { withAnimation(.easeInOut(duration: 0.55)) { state.showSplash = false } }
+                    .transition(.asymmetric(insertion: .identity, removal: .scale(scale: 1.15).combined(with: .opacity)))
+            }
         }
         .id(state.languageVersion)
         .background(p.bg)
         .ignoresSafeArea(.container, edges: .top)
+        .sheet(isPresented: $state.showSchoolPicker) {
+            SchoolPickerSheet(state: state, p: p)
+        }
+        .sheet(isPresented: $state.showPoseSheet) {
+            PoseSheetView(state: state, p: p)
+        }
+        .sheet(isPresented: $state.showPromptGallery) {
+            PromptGallerySheet(state: state, p: p)
+        }
         .sheet(isPresented: $state.showSettingsSheet) {
             SettingsSheetView(state: state, p: p)
+        }
+        .alert(L.t("lic.title"), isPresented: $state.showLicenceNotice) {
+            Button(L.t("lic.ok")) { UserDefaults.standard.set(true, forKey: "licenceRead") }
+        } message: {
+            Text(L.t("lic.body"))
         }
         .alert(L.t("cloud.confirm.title"), isPresented: $state.pendingCloudConfirm) {
             Button(L.t("cloud.confirm.ok")) { state.confirmCloudAndGenerate() }
@@ -71,9 +101,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         // Capture automatique de contrôle visuel (--capture /chemin.png), sans prendre le focus
         if let idx = CommandLine.arguments.firstIndex(of: "--capture"), idx + 1 < CommandLine.arguments.count {
             let outPath = CommandLine.arguments[idx + 1]
-            DispatchQueue.main.asyncAfter(deadline: .now() + 0.9) { [weak self] in
+            DispatchQueue.main.asyncAfter(deadline: .now() + (CommandLine.arguments.contains("--splash") ? 2.4 : 0.9)) { [weak self] in
                 self?.captureWindow(to: outPath)
-                NSApp.terminate(nil)
+                exit(0)
             }
         } else {
             Updater.shared.tick(busy: false)
@@ -102,10 +132,13 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
                 AppState.shared.screen = s
             }
         }
+        if let i = args.firstIndex(of: "--ui"), i + 1 < args.count, let m = UIMode(rawValue: args[i + 1]) {
+            AppState.shared.uiMode = m
+        }
         if let i = args.firstIndex(of: "--module"), i + 1 < args.count {
             AppState.shared.selectModule(args[i + 1])
         }
-        if args.contains("--settings-engines") {
+        if args.contains("--settings-engines") || args.contains("--settings") {
             AppState.shared.showSettingsSheet = true
         }
         if args.contains("--waiting-preview") || args.contains("--waiting-preview-particles") || args.contains("--waiting-preview-game") || args.contains("--waiting-preview-live") {
@@ -202,9 +235,15 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
 
     /// Capture la fenêtre réelle y compris les boutons de fenêtre (`contentView.superview`).
     private func captureWindow(to path: String) {
-        guard let rootView = mainWindow?.contentView?.superview else { return }
+        // Une feuille ouverte (galerie, réglages) est capturée à la place, puis fermée pour pouvoir quitter
+        let sheet = mainWindow?.attachedSheet
+        defer { if let sheet { mainWindow?.endSheet(sheet) } }
+        guard let rootView = (sheet ?? mainWindow)?.contentView?.superview else { return }
         rootView.layoutSubtreeIfNeeded()
-        guard let rep = rootView.bitmapImageRepForCachingDisplay(in: rootView.bounds) else { return }
+        // Toujours en double résolution, pour les documents PDF
+        let size = rootView.bounds.size
+        guard let rep = NSBitmapImageRep(bitmapDataPlanes: nil, pixelsWide: Int(size.width * 2), pixelsHigh: Int(size.height * 2), bitsPerSample: 8, samplesPerPixel: 4, hasAlpha: true, isPlanar: false, colorSpaceName: .deviceRGB, bytesPerRow: 0, bitsPerPixel: 0) else { return }
+        rep.size = size
         rootView.cacheDisplay(in: rootView.bounds, to: rep)
         if let png = rep.representation(using: .png, properties: [:]) {
             try? png.write(to: URL(fileURLWithPath: path), options: .atomic)

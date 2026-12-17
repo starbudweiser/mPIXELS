@@ -1,0 +1,872 @@
+[
+ {
+  "id": "histoires-en-images-1900",
+  "family": {
+   "fr": "Franco-belge classique",
+   "en": "Classic Franco-Belgian",
+   "es": "Franco-belga clásico",
+   "it": "Franco-belga classico"
+  },
+  "name": {
+   "fr": "Histoires en images, gravure coloriée",
+   "en": "Picture Stories, Hand-Colored Engraving",
+   "es": "Historias en imágenes, grabado coloreado",
+   "it": "Storie per immagini, incisione colorata"
+  },
+  "desc": {
+   "fr": "Plume fine, pochoir, papier crème, cadrage frontal",
+   "en": "Fine pen, stencil color, cream paper, frontal staging",
+   "es": "Pluma fina, color a plantilla, papel crema",
+   "it": "Penna sottile, colore a stampino, carta crema"
+  },
+  "refs": "Histoire de M. Vieux Bois (Töpffer), La Famille Fenouillard (Christophe), Bécassine, Les Pieds Nickelés",
+  "years": "1830–1930",
+  "clause": "Early twentieth-century illustrated print, fine pen contour with sparse hatching, pale stencilled washes of ochre, brick and faded blue, slightly misregistered color, frontal theatre-like staging, yellowed cream paper with letterpress grain",
+  "figure": "full-length proportions, small neat features, dot eyes, stiff theatrical pose",
+  "grid": null,
+  "colors": null,
+  "scene": "Buildings are flat theatre scenery seen straight on, thin pen outlines and sparse hatching, slightly wrong naive perspective, neat toy-like windows, trees as curly engraved clumps, floorboard-like ground, pale stencil washes slipping outside lines, cream paper sky with letterpress grain.",
+  "hidden": true
+ },
+ {
+  "id": "ligne-claire-classique",
+  "family": {
+   "fr": "Franco-belge classique",
+   "en": "Classic Franco-Belgian",
+   "es": "Franco-belga clásico",
+   "it": "Franco-belga classico"
+  },
+  "name": {
+   "fr": "Ligne claire, aplats et décors précis",
+   "en": "Clear Line, Flat Colors and Precise Backgrounds",
+   "es": "Línea clara, colores planos y fondos precisos",
+   "it": "Linea chiara, campiture e sfondi precisi"
+  },
+  "desc": {
+   "fr": "Contour constant, aplats, ombres absentes, décors précis",
+   "en": "Even outline, flat color, no shadows, precise settings",
+   "es": "Contorno uniforme, colores planos, sin sombras, fondos precisos",
+   "it": "Contorno uniforme, campiture piatte, niente ombre, sfondi precisi"
+  },
+  "refs": "Les Aventures de Tintin ; Joost Swarte nomme le style en 1977",
+  "years": "1929–1976",
+  "clause": "Clear-line European comic drawing, uniform-weight black outline around every shape, flat unshaded local colors, almost no cast shadows, sharp focus at every depth, accurate draftsmanship, calm balanced daylight composition",
+  "figure": "simplified rounded face, dot eyes, simple rounded nose, realistic proportions",
+  "grid": null,
+  "colors": null,
+  "scene": "Buildings are redrawn with one even black line around every tile, shutter and stone, flat unshaded colors, sharp at every depth, clean simplified geometry, rounded outlined tree masses, tidy pavement, a smooth flat sky with firmly contoured clouds, no texture or gradient.",
+  "object": "Draw the object with exact realistic proportions in calm three-quarter view, crisp and tidy. One uniform black line of identical weight around every part, each seam and fastener neatly enclosed, completely flat color, no hatching, no shadow, no wear."
+ },
+ {
+  "id": "marcinelle-dynamique",
+  "family": {
+   "fr": "Franco-belge classique",
+   "en": "Classic Franco-Belgian",
+   "es": "Franco-belga clásico",
+   "it": "Franco-belga classico"
+  },
+  "name": {
+   "fr": "Humour dynamique à gros nez",
+   "en": "Dynamic Big-Nose Humor",
+   "es": "Humor dinámico de narices grandes",
+   "it": "Umorismo dinamico a nasoni"
+  },
+  "desc": {
+   "fr": "Trait souple, formes rondes, gros nez, mouvement exagéré",
+   "en": "Springy line, round shapes, big noses, exaggerated motion",
+   "es": "Trazo flexible, formas redondas, narices grandes, movimiento exagerado",
+   "it": "Tratto morbido, forme tonde, nasoni, movimento esagerato"
+  },
+  "refs": "Spirou de Franquin, Gaston, Les Schtroumpfs, Lucky Luke",
+  "years": "1946–1970",
+  "clause": "Lively Belgian humor comic drawing, springy brush line swelling and tapering, rounded elastic shapes, leaning diagonal composition full of motion, bright cheerful flat colors, small solid shadows, curved speed strokes and dust puffs",
+  "figure": "big round nose, oval eyes, large shoes and hands, leaning dynamic pose",
+  "grid": null,
+  "colors": null,
+  "scene": "Buildings are elastic and rounded, walls bulging, roofs humped and leaning, chimneys askew, shutters lopsided, trees like bouncing puffs, ground rising diagonally, springy swelling brush line, bright flat colors with small solid shadows, puffy clouds and dust curls.",
+  "object": "Make the object springy and pot-bellied, leaning diagonally as if mid-bounce, flap flying open, straps curling like whips. A supple brush line swelling and thinning, fat oversized buckles, bright flat fills with small solid shadows, curved motion strokes."
+ },
+ {
+  "id": "style-atome",
+  "family": {
+   "fr": "Franco-belge classique",
+   "en": "Classic Franco-Belgian",
+   "es": "Franco-belga clásico",
+   "it": "Franco-belga classico"
+  },
+  "name": {
+   "fr": "Style atome, rétro-design 1950",
+   "en": "Atom Style, 1950s Retro Design",
+   "es": "Estilo átomo, retrodiseño de los 50",
+   "it": "Stile atomo, retro design anni Cinquanta"
+  },
+  "desc": {
+   "fr": "Ligne élégante, design aérodynamique années 50, pastels rabattus",
+   "en": "Elegant line, streamlined fifties design, muted pastels",
+   "es": "Línea elegante, diseño aerodinámico años 50, pasteles apagados",
+   "it": "Linea elegante, design aerodinamico anni Cinquanta, pastelli smorzati"
+  },
+  "refs": "Freddy Lombard, Bob Fish (Chaland), Serge Clerc, Ted Benoit",
+  "years": "1977–1995",
+  "clause": "Retro-modernist nineteen-fifties revival comic drawing, sleek tapered ink line, streamlined curves, limited palette of mint, salmon, mustard and black, crisp geometric shadow shapes, glossy chrome accents, ironic advertising-poster composition",
+  "figure": "stylish elongated silhouette, pointed nose, slim tapering limbs, poised stance",
+  "grid": null,
+  "colors": null,
+  "scene": "Buildings become streamlined fifties curves, kidney-shaped windows, cantilevered slanted roofs, spindly tapered supports, boomerang shapes, trees as sleek teardrops on thin stems, glossy chrome accents, crisp geometric shadows, mint, salmon, mustard and black, a poster-flat sky.",
+  "hidden": true
+ },
+ {
+  "id": "western-realiste-hachure",
+  "family": {
+   "fr": "Franco-belge adulte et moderne",
+   "en": "Adult and modern Franco-Belgian",
+   "es": "Franco-belga adulto y moderno",
+   "it": "Franco-belga adulto e moderno"
+  },
+  "name": {
+   "fr": "Réalisme d'aventure au pinceau",
+   "en": "Realist Brush Adventure",
+   "es": "Realismo de aventuras a pincel",
+   "it": "Realismo d'avventura a pennello"
+  },
+  "desc": {
+   "fr": "Pinceau nerveux, hachures, visages burinés, ocres",
+   "en": "Nervous brush, hatching, weathered faces, ochres",
+   "es": "Pincel nervioso, tramados, rostros curtidos, ocres",
+   "it": "Pennello nervoso, tratteggi, volti segnati, ocre"
+  },
+  "refs": "Blueberry, Comanche, Jeremiah",
+  "years": "1963–2000",
+  "clause": "Gritty realistic European adventure comic drawing, expressive brush inking with feathered hatching and solid blacks, rough tactile textures, harsh raking sunlight, earthy ochre, rust and dusty blue coloring, wide cinematic composition",
+  "figure": "weathered realistic face, narrowed eyes, rugged hands, tense stance",
+  "grid": null,
+  "colors": null,
+  "scene": "Buildings are rugged weathered timber and adobe or stone with slightly sagging lines, expressive brush inking, feathered hatching and solid blacks, splintered textures, dry twisted shrubs, rutted ground, harsh raking sunlight, wide cinematic distance, a dusty ochre and blue sky.",
+  "hidden": true
+ },
+ {
+  "id": "sf-onirique-fines-hachures",
+  "family": {
+   "fr": "Franco-belge adulte et moderne",
+   "en": "Adult and modern Franco-Belgian",
+   "es": "Franco-belga adulto y moderno",
+   "it": "Franco-belga adulto e moderno"
+  },
+  "name": {
+   "fr": "Science-fiction onirique à la plume",
+   "en": "Dreamlike Fine-Pen Science Fiction",
+   "es": "Ciencia ficción onírica a pluma",
+   "it": "Fantascienza onirica a penna"
+  },
+  "desc": {
+   "fr": "Plume très fine, grands vides, architectures impossibles, pastels",
+   "en": "Very fine pen, vast space, impossible architecture, pastels",
+   "es": "Pluma finísima, grandes vacíos, arquitecturas imposibles, pasteles",
+   "it": "Penna finissima, grandi vuoti, architetture impossibili, pastelli"
+  },
+  "refs": "Arzach, L'Incal (Mœbius) ; revue Métal Hurlant",
+  "years": "1975–1990",
+  "clause": "Visionary European science-fiction comic art, very fine even pen line, tiny parallel dashes and stippling to model form, vast empty space, organic flowing shapes, luminous pastel gradients of rose, turquoise and sand, immense sense of scale",
+  "figure": "slim realistic proportions, serene fine features, small calm eyes",
+  "grid": null,
+  "colors": null,
+  "scene": "Buildings become flowing organic towers, shell-like domes and needle spires drawn in very fine even line, tiny parallel dashes and stippling, mushroom-shaped rocks, endless smooth desert-like ground, huge rose, turquoise and sand gradient sky, immense emptiness, tiny scale.",
+  "object": "Reshape the object into an elongated organic shell form, slender, asymmetrical, flowing into tapered tips, strangely weightless. Extremely fine even pen line, volume built from tiny parallel dashes and stipples, smooth pale gradients, small organic ornaments, no heavy black."
+ },
+ {
+  "id": "couleur-directe-peinte",
+  "family": {
+   "fr": "Franco-belge adulte et moderne",
+   "en": "Adult and modern Franco-Belgian",
+   "es": "Franco-belga adulto y moderno",
+   "it": "Franco-belga adulto e moderno"
+  },
+  "name": {
+   "fr": "Couleur directe peinte",
+   "en": "Painted Direct Color",
+   "es": "Color directo pintado",
+   "it": "Colore diretto dipinto"
+  },
+  "desc": {
+   "fr": "Couleur peinte, contour dissous, matière, palette dense",
+   "en": "Painted color, dissolving outlines, texture, dense palette",
+   "es": "Color pintado, contorno disuelto, materia, paleta densa",
+   "it": "Colore dipinto, contorni dissolti, materia, tavolozza densa"
+  },
+  "refs": "La Trilogie Nikopol (Bilal), albums de Loustal, De Crécy (Foligatto)",
+  "years": "1980–2010",
+  "clause": "Painted European graphic novel page, acrylic, gouache and pastel applied directly, outlines dissolving into brushwork, scratched chalky textures, cold grey-blue palette with a few raw red accents, heavy melancholic atmosphere",
+  "figure": "realistic heavy anatomy, weary shadowed eyes, rough hands, still pose",
+  "grid": null,
+  "colors": null,
+  "scene": "Buildings are thick strokes of acrylic and pastel with outlines dissolving, leaning scratched walls, chalky textures, windows as smeared dark patches, skeletal scraped trees, heaving muddy ground, a cold grey-blue sky with raw red accents, heavy melancholy.",
+  "hidden": true
+ },
+ {
+  "id": "heroic-fantasy-detaillee",
+  "family": {
+   "fr": "Franco-belge adulte et moderne",
+   "en": "Adult and modern Franco-Belgian",
+   "es": "Franco-belga adulto y moderno",
+   "it": "Franco-belga adulto e moderno"
+  },
+  "name": {
+   "fr": "Heroic fantasy semi-réaliste numérique",
+   "en": "Semi-Realistic Digital Heroic Fantasy",
+   "es": "Fantasía heroica semirrealista digital",
+   "it": "Heroic fantasy semirealistica digitale"
+  },
+  "desc": {
+   "fr": "Semi-réalisme rond, détail foisonnant, ciels riches",
+   "en": "Rounded semi-realism, abundant detail, rich skies",
+   "es": "Semirrealismo redondeado, gran detalle, cielos ricos",
+   "it": "Semirealismo morbido, dettagli abbondanti, cieli ricchi"
+  },
+  "refs": "La Quête de l'oiseau du temps, Lanfeust de Troy",
+  "years": "1983–aujourd'hui",
+  "clause": "Lush European fantasy album art, lively semi-realistic drawing with fine dark contour, generous curves, richly detailed textures, volumetric digital coloring with warm rim light, saturated luminous hues, adventurous storybook depth",
+  "figure": "expressive face, large bright eyes, small upturned nose, curvy dynamic proportions",
+  "grid": null,
+  "colors": null,
+  "scene": "Buildings are lush fantasy architecture with generous curves, swollen crooked timber framing, steep wavy shingled roofs, stone arches, giant knotted roots and ferns, winding cobbles, fine dark contour, volumetric color with warm rim light, a luminous adventurous sky.",
+  "hidden": true
+ },
+ {
+  "id": "roman-graphique-noir-blanc",
+  "family": {
+   "fr": "Franco-belge adulte et moderne",
+   "en": "Adult and modern Franco-Belgian",
+   "es": "Franco-belga adulto y moderno",
+   "it": "Franco-belga adulto e moderno"
+  },
+  "name": {
+   "fr": "Autobiographie en aplats noirs",
+   "en": "Solid Black Autobiography",
+   "es": "Autobiografía en tintas negras planas",
+   "it": "Autobiografia a campiture nere"
+  },
+  "desc": {
+   "fr": "Noir et blanc pur, masses noires, perspective plate",
+   "en": "Pure black and white, black masses, flat perspective",
+   "es": "Blanco y negro puro, masas negras, perspectiva plana",
+   "it": "Bianco e nero puro, masse nere, prospettiva piatta"
+  },
+  "refs": "Persepolis, L'Ascension du Haut Mal ; éditeur L'Association",
+  "years": "1990–2010",
+  "clause": "Stark black and white autobiographical graphic novel drawing, pure solid ink without grey, large black masses against white, simple naive shapes, flattened folk-art perspective, ornamental repeating patterns, symbolic dreamlike mood, thick steady brush contour",
+  "figure": "naive simple face, almond eyes, one-line nose, small simple hands",
+  "grid": null,
+  "colors": null,
+  "scene": "Buildings flatten into naive folk-art shapes in pure black and white, no perspective, walls filled with repeating ornamental patterns, windows as white squares in black masses, stylized symmetrical trees, patterned ground, a solid black or white sky, thick steady contour.",
+  "hidden": true
+ },
+ {
+  "id": "nouvelle-bd-trait-libre",
+  "family": {
+   "fr": "Franco-belge adulte et moderne",
+   "en": "Adult and modern Franco-Belgian",
+   "es": "Franco-belga adulto y moderno",
+   "it": "Franco-belga adulto e moderno"
+  },
+  "name": {
+   "fr": "Nouvelle BD au trait libre",
+   "en": "New Wave Loose Line",
+   "es": "Nueva BD de trazo libre",
+   "it": "Nuovo fumetto a tratto libero"
+  },
+  "desc": {
+   "fr": "Trait tremblé, animaux humanisés, aquarelle sourde, décors esquissés",
+   "en": "Shaky line, humanized animals, muted washes, sketched settings",
+   "es": "Trazo tembloroso, animales humanizados, acuarela apagada",
+   "it": "Tratto tremolante, animali umanizzati, acquerello smorzato"
+  },
+  "refs": "Donjon, Lapinot (Trondheim), Sfar, Blain, Blutch",
+  "years": "1996–2015",
+  "clause": "Loose contemporary French indie comic drawing, shaky lively nib line, leaning wobbling construction, thin watercolor washes spilling past outlines, warm muted palette, visible spontaneity of a travel notebook",
+  "figure": "elongated limbs, small dot eyes, long nose, casual slouched pose",
+  "grid": null,
+  "colors": null,
+  "scene": "Buildings lean and wobble, drawn with a shaky nib, uneven windows, roofs sketched off-square, scribbled foliage, loose pavement lines, thin watercolor washes spilling past outlines, warm muted tones, unfinished white patches, the spontaneity of a travel notebook.",
+  "hidden": true
+ },
+ {
+  "id": "tebeo-humour-espagnol",
+  "family": {
+   "fr": "Europe et Amérique latine hors franco-belge",
+   "en": "Other European and Latin American",
+   "es": "Resto de Europa y Latinoamérica",
+   "it": "Resto d'Europa e America Latina"
+  },
+  "name": {
+   "fr": "Humour espagnol burlesque",
+   "en": "Spanish Slapstick Humor",
+   "es": "Humor español disparatado",
+   "it": "Umorismo spagnolo burlesco"
+  },
+  "desc": {
+   "fr": "Trait épais, personnages schématiques, aplats criards, gags",
+   "en": "Thick line, schematic characters, loud flats, slapstick",
+   "es": "Trazo grueso, personajes esquemáticos, colores chillones, batacazos",
+   "it": "Tratto spesso, personaggi schematici, colori sgargianti, gag"
+  },
+  "refs": "Mortadelo y Filemón, Zipi y Zape (école Bruguera)",
+  "years": "1947–1985",
+  "clause": "Mid-century Spanish slapstick weekly comic drawing, thick simple outline, loud flat primaries on cheap newsprint, bare stage-like composition, exaggerated impact bursts, flying stars, frantic comic energy",
+  "figure": "squat schematic proportions, huge nose, huge shoes, dot eyes",
+  "grid": null,
+  "colors": null,
+  "scene": "Buildings are bare simple boxes with thick outlines, crooked plain windows, a stage-like shallow set, a lone ball-shaped tree, flat ground line, cracks and impact stars exaggerated on walls, loud flat primaries on cheap newsprint, an empty flat sky.",
+  "hidden": true
+ },
+ {
+  "id": "aventure-encre-contrastee",
+  "family": {
+   "fr": "Europe et Amérique latine hors franco-belge",
+   "en": "Other European and Latin American",
+   "es": "Resto de Europa y Latinoamérica",
+   "it": "Resto d'Europa e America Latina"
+  },
+  "name": {
+   "fr": "Aventure en grands noirs et aquarelle",
+   "en": "Black Ink and Watercolor Adventure",
+   "es": "Aventura en grandes negros y acuarela",
+   "it": "Avventura in neri pieni e acquerello"
+  },
+  "desc": {
+   "fr": "Trait économe, grands noirs, horizons dégagés, aquarelle diluée",
+   "en": "Sparing line, bold blacks, open horizons, thin washes",
+   "es": "Trazo económico, negros amplios, horizontes abiertos, acuarela",
+   "it": "Tratto essenziale, grandi neri, orizzonti aperti, acquerello"
+  },
+  "refs": "La Ballade de la mer salée (Corto Maltese, Pratt), Attilio Micheluzzi",
+  "years": "1967–1990",
+  "clause": "Poetic Italian adventure comic drawing, economical loose brush line, bold solid black shadow shapes, wide open horizon composition, occasional diluted watercolor in sand and ultramarine, generous blank paper, quiet romantic mood",
+  "figure": "lean elongated proportions, features suggested in few strokes, relaxed poised stance",
+  "grid": null,
+  "colors": null,
+  "scene": "Buildings are few economical brush strokes and bold solid black shadow shapes, weathered walls suggested rather than drawn, sparse grasses, a very low wide horizon, occasional sand and ultramarine dilute washes, vast blank paper for ground and sky.",
+  "hidden": true
+ },
+ {
+  "id": "fumetti-populaire-noir-blanc",
+  "family": {
+   "fr": "Europe et Amérique latine hors franco-belge",
+   "en": "Other European and Latin American",
+   "es": "Resto de Europa y Latinoamérica",
+   "it": "Resto d'Europa e America Latina"
+  },
+  "name": {
+   "fr": "Fumetti populaire noir et blanc",
+   "en": "Popular Black and White Fumetti",
+   "es": "Fumetto popular en blanco y negro",
+   "it": "Fumetto popolare in bianco e nero"
+  },
+  "desc": {
+   "fr": "Noir et blanc réaliste, hachures régulières, cadrages de film",
+   "en": "Realistic black and white, regular hatching, film angles",
+   "es": "Blanco y negro realista, tramado regular, encuadres cinematográficos",
+   "it": "Bianco e nero realistico, tratteggio regolare, inquadrature da film"
+  },
+  "refs": "Tex, Dylan Dog, Diabolik",
+  "years": "1948–aujourd'hui",
+  "clause": "Italian pocket-size genre comic drawing, clean realistic black and white inking, regular hatching and solid shadows, film-noir angles, tidy detailed rendering, cheap uncoated paper, sober cinematic staging",
+  "figure": "photographic realistic features, intense eyes, straight nose, restrained pose",
+  "grid": null,
+  "colors": null,
+  "scene": "Buildings are sober realistic black and white ink, film-noir low and high angles, regular parallel hatching on walls, solid shadow blocks, neat windows, inked foliage masses, crisp paving lines, cheap rough paper, a sky in flat lines or black.",
+  "hidden": true
+ },
+ {
+  "id": "clair-obscur-experimental",
+  "family": {
+   "fr": "Europe et Amérique latine hors franco-belge",
+   "en": "Other European and Latin American",
+   "es": "Resto de Europa y Latinoamérica",
+   "it": "Resto d'Europa e America Latina"
+  },
+  "name": {
+   "fr": "Clair-obscur expressionniste",
+   "en": "Expressionist Chiaroscuro",
+   "es": "Claroscuro expresionista",
+   "it": "Chiaroscuro espressionista"
+  },
+  "desc": {
+   "fr": "Noir et blanc extrême, lavis, collage, visages grotesques",
+   "en": "Extreme black and white, washes, collage, grotesque faces",
+   "es": "Blanco y negro extremo, aguadas, collage, rostros grotescos",
+   "it": "Bianco e nero estremo, velature, collage, volti grotteschi"
+  },
+  "refs": "Mort Cinder (A. Breccia), Alack Sinner (Muñoz)",
+  "years": "1962–1990",
+  "clause": "Expressionist black and white comic art, violent chiaroscuro, ink splashed, scraped and rolled with a blade, grimy washes and collage textures, forms half swallowed by darkness, stark white highlights, oppressive nocturnal mood",
+  "figure": "deeply lined distorted face, hollow eyes, knotted hands",
+  "grid": null,
+  "colors": null,
+  "scene": "Buildings are half swallowed by darkness, splashed and scraped ink, blade-scratched white edges, warped walls, collage grime, windows as harsh white gashes, trees as violent blots, smeared uneven ground, roiling black sky, brutal chiaroscuro, no clean line.",
+  "hidden": true
+ },
+ {
+  "id": "ornemental-graphique",
+  "family": {
+   "fr": "Europe et Amérique latine hors franco-belge",
+   "en": "Other European and Latin American",
+   "es": "Resto de Europa y Latinoamérica",
+   "it": "Resto d'Europa e America Latina"
+  },
+  "name": {
+   "fr": "Illustration ornementale à la plume",
+   "en": "Ornamental Pen Illustration",
+   "es": "Ilustración ornamental a pluma",
+   "it": "Illustrazione ornamentale a penna"
+  },
+  "desc": {
+   "fr": "Compositions verticales sans cases, motifs, hachures décoratives",
+   "en": "Tall unframed layouts, patterns, decorative hatching",
+   "es": "Composiciones verticales sin viñetas, motivos, tramado decorativo",
+   "it": "Composizioni verticali senza vignette, motivi, tratteggi decorativi"
+  },
+  "refs": "Sharaz-De (Sergio Toppi)",
+  "years": "1965–2000",
+  "clause": "Ornamental pen-and-ink graphic narrative, tall unframed composition, forms merging into one another, intricate patterns of parallel strokes, engraved textures beside large untouched white, sepia and black with sparse jewel-toned accents",
+  "figure": "sculptural face, heavy-lidded eyes, long straight nose, elongated hands",
+  "grid": null,
+  "colors": null,
+  "scene": "Buildings merge into one another in tall unframed stacks, endless towers, stairs and arches, walls filled with parallel pen strokes and engraved patterns, trees flowing into architecture, large untouched white areas, sepia and black with sparse jewel accents.",
+  "hidden": true
+ },
+ {
+  "id": "britannique-peint-futuriste",
+  "family": {
+   "fr": "Europe et Amérique latine hors franco-belge",
+   "en": "Other European and Latin American",
+   "es": "Resto de Europa y Latinoamérica",
+   "it": "Resto d'Europa e America Latina"
+  },
+  "name": {
+   "fr": "Futurisme britannique peint",
+   "en": "Painted British Futurism",
+   "es": "Futurismo británico pintado",
+   "it": "Futurismo britannico dipinto"
+  },
+  "desc": {
+   "fr": "Gouache, fusées, maquettes, lumière réaliste, optimisme",
+   "en": "Gouache, rockets, models, realistic light, optimism",
+   "es": "Gouache, cohetes, maquetas, luz realista, optimismo",
+   "it": "Guazzo, razzi, modellini, luce realistica, ottimismo"
+  },
+  "refs": "Dan Dare (Eagle, Hampson puis Bellamy)",
+  "years": "1950–1969",
+  "clause": "Fifties British painted science-fiction strip art, smooth gouache with fine ink detail, crisp model-like precision, clear airy atmosphere, saturated photogravure color, optimistic aviation-era heroism, low heroic viewpoint",
+  "figure": "square jaw, realistic face, clear steady eyes, upright heroic posture",
+  "grid": null,
+  "colors": null,
+  "scene": "Buildings are crisp painted futurist structures like polished models, curved glass domes, finned towers, elevated walkways, smooth gouache with fine ink detail, clipped stylized greenery, low heroic viewpoint, a bright clear sky in saturated photogravure color.",
+  "hidden": true
+ },
+ {
+  "id": "manga-avant-guerre",
+  "family": {
+   "fr": "Manga, des origines aux années 1970",
+   "en": "Manga, origins to the 1970s",
+   "es": "Manga, de los orígenes a los 70",
+   "it": "Manga, dalle origini agli anni 70"
+  },
+  "name": {
+   "fr": "Manga d'avant-guerre",
+   "en": "Prewar Manga",
+   "es": "Manga de preguerra",
+   "it": "Manga d'anteguerra"
+  },
+  "desc": {
+   "fr": "Contour rond, personnages animaux, bandes, deux tons passés",
+   "en": "Round outline, animal characters, strips, two faded tones",
+   "es": "Contorno redondo, personajes animales, tiras, dos tonos apagados",
+   "it": "Contorno tondo, personaggi animali, strisce, due toni sbiaditi"
+  },
+  "refs": "Norakuro (Tagawa), Kitazawa Rakuten",
+  "years": "1905–1945",
+  "clause": "Prewar Japanese children's cartoon drawing, simple rounded ink outline, side-view stage composition, flat faded orange, olive and indigo, plain backdrop, aged coarse paper, gentle early-animation charm",
+  "figure": "doll-like proportions, dot eyes, button nose, stubby limbs",
+  "grid": null,
+  "colors": null,
+  "scene": "Buildings are toy-simple with rounded ink outlines, side-view stage arrangement, flat curved roofs, square windows, trees as scalloped balls, hills as smooth humps, faded orange, olive and indigo fills, plain backdrop sky, coarse aged paper.",
+  "hidden": true
+ },
+ {
+  "id": "manga-rond-apres-guerre",
+  "family": {
+   "fr": "Manga, des origines aux années 1970",
+   "en": "Manga, origins to the 1970s",
+   "es": "Manga, de los orígenes a los 70",
+   "it": "Manga, dalle origini agli anni 70"
+  },
+  "name": {
+   "fr": "Manga rond de l'après-guerre",
+   "en": "Rounded Postwar Manga",
+   "es": "Manga redondo de posguerra",
+   "it": "Manga tondo del dopoguerra"
+  },
+  "desc": {
+   "fr": "Formes en cercles, grands yeux, mouvement de cinéma",
+   "en": "Circular shapes, big eyes, cinematic movement",
+   "es": "Formas circulares, ojos grandes, movimiento cinematográfico",
+   "it": "Forme circolari, grandi occhi, movimento cinematografico"
+  },
+  "refs": "La Nouvelle Île au trésor, Astro Boy (Tezuka)",
+  "years": "1947–1965",
+  "clause": "Postwar Japanese story comic drawing, circular bouncy forms, clean smooth pen line, black and white with minimal tone, cinematic angles and speed lines, rounded retro-futurist design curves, lively panel energy",
+  "figure": "large glossy oval eyes, tiny nose, rounded hands, short proportions",
+  "grid": null,
+  "colors": null,
+  "scene": "Buildings are circular bouncy retro-futurist forms, domes, bubble windows, curved tubes and ramps, clean smooth pen line, round lollipop trees, dramatic cinematic angle with speed lines, black and white with minimal tone, a sky of simple swirls.",
+  "object": "Construct the object from circles: a ball-like body, domed flap, ring handles and big round studs, retro streamlined curves. Smooth clean pen line, black and white with one flat tone, glossy curved highlight, dynamic tilted angle, almost no small detail."
+ },
+ {
+  "id": "gekiga",
+  "family": {
+   "fr": "Manga, des origines aux années 1970",
+   "en": "Manga, origins to the 1970s",
+   "es": "Manga, de los orígenes a los 70",
+   "it": "Manga, dalle origini agli anni 70"
+  },
+  "name": {
+   "fr": "Gekiga réaliste et dramatique",
+   "en": "Realistic Dramatic Gekiga",
+   "es": "Gekiga realista y dramático",
+   "it": "Gekiga realistico e drammatico"
+  },
+  "desc": {
+   "fr": "Pinceau dur, hachures, visages adultes, ombres lourdes",
+   "en": "Harsh brush, hatching, adult faces, heavy shadows",
+   "es": "Pincel duro, tramados, rostros adultos, sombras pesadas",
+   "it": "Pennello duro, tratteggi, volti adulti, ombre pesanti"
+  },
+  "refs": "Golgo 13 (Saito), Une vie dans les marges (Tatsumi)",
+  "years": "1957–1980",
+  "clause": "Japanese dramatic adult comic of the sixties, harsh realistic inking, dense hatching and heavy solid blacks, gritty textures, diagonal rain-like streaks, tense tight framing, monochrome newsprint grain",
+  "figure": "stern mature face, narrow eyes, defined nose, realistic adult proportions",
+  "grid": null,
+  "colors": null,
+  "scene": "Buildings are harsh dense ink, sagging wooden eaves, stained walls, tangled wires, coarse cross-hatching, heavy solid black shadows, slashing diagonal rain streaks, tight oppressive framing, muddy ground, monochrome newsprint grain, a lowering hatched sky.",
+  "hidden": true
+ },
+ {
+  "id": "manga-alternatif-folklorique",
+  "family": {
+   "fr": "Manga, des origines aux années 1970",
+   "en": "Manga, origins to the 1970s",
+   "es": "Manga, de los orígenes a los 70",
+   "it": "Manga, dalle origini agli anni 70"
+  },
+  "name": {
+   "fr": "Fantastique folklorique au pointillé",
+   "en": "Stippled Folk Fantasy",
+   "es": "Fantástico folclórico punteado",
+   "it": "Fantastico folclorico a puntinato"
+  },
+  "desc": {
+   "fr": "Personnages simples, décors fouillés, pointillés, nature oppressante",
+   "en": "Simple figures, intricate backgrounds, stippling, brooding nature",
+   "es": "Personajes simples, fondos minuciosos, puntillismo, naturaleza opresiva",
+   "it": "Personaggi semplici, sfondi minuziosi, puntinato, natura opprimente"
+  },
+  "refs": "Kitaro le repoussant (Mizuki), Tsuge, revue Garo",
+  "years": "1960–1980",
+  "clause": "Japanese folkloric alternative comic drawing, simple cartoon shapes set against extraordinarily detailed rendering, obsessive stippling and hatching of weathered grain and mist, black and white, eerie still nostalgic silence",
+  "figure": "simple cartoon face, small round eyes, stubby proportions",
+  "grid": null,
+  "colors": null,
+  "scene": "Buildings are extraordinarily detailed with weathered wood grain, rotting thatch and mossy stones in obsessive stippling and hatching, gently irregular leaning structures, dense ancient trees, drifting mist, eerie still empty ground, black and white only, silent heavy sky.",
+  "hidden": true
+ },
+ {
+  "id": "shojo-decoratif-1970",
+  "family": {
+   "fr": "Manga, des origines aux années 1970",
+   "en": "Manga, origins to the 1970s",
+   "es": "Manga, de los orígenes a los 70",
+   "it": "Manga, dalle origini agli anni 70"
+  },
+  "name": {
+   "fr": "Shojo lyrique et floral",
+   "en": "Lyrical Floral Shojo",
+   "es": "Shojo lírico y floral",
+   "it": "Shojo lirico e floreale"
+  },
+  "desc": {
+   "fr": "Yeux étoilés, cheveux flottants, fleurs, cases sans bords",
+   "en": "Starry eyes, flowing hair, flowers, borderless panels",
+   "es": "Ojos estrellados, cabello al viento, flores, viñetas abiertas",
+   "it": "Occhi stellati, capelli fluenti, fiori, vignette aperte"
+  },
+  "refs": "La Rose de Versailles, Le Clan des Poe, Le Cœur de Thomas",
+  "years": "1970–1985",
+  "clause": "Nineteen-seventies Japanese romantic comic drawing, gossamer pen lines, drifting petals and sparkles, soft screentone gradients, overlapping borderless layout, ornate European decorative motifs, dreamy emotion, fine paper grain",
+  "figure": "huge starry eyes, flowing curls, slender elongated silhouette, tiny nose, delicate hands",
+  "grid": null,
+  "colors": null,
+  "scene": "Buildings are delicate European-style arches, tall windows and curling ironwork in gossamer pen lines, borderless overlapping vignettes, climbing flowers framing walls, drifting petals and sparkles, soft screentone gradients, architecture fading into white, a dreamy ornamental sky.",
+  "object": "Make the object slim, graceful and tall, narrow waist and curling scalloped edges, straps flowing like ribbons. Hair-thin delicate pen lines, ornate filigree on fittings, soft dotted screentone gradients, sparkles and petals, edges fading into white."
+ },
+ {
+  "id": "sf-hyperdetaillee-1980",
+  "family": {
+   "fr": "Manga, des années 1980 à aujourd'hui",
+   "en": "Manga, 1980s to today",
+   "es": "Manga, de los 80 a hoy",
+   "it": "Manga, dagli anni 80 a oggi"
+  },
+  "name": {
+   "fr": "Science-fiction hyper-détaillée",
+   "en": "Hyper-Detailed Science Fiction",
+   "es": "Ciencia ficción hiperdetallada",
+   "it": "Fantascienza iperdettagliata"
+  },
+  "desc": {
+   "fr": "Plume régulière, perspective exacte, débris, câbles, urbanisme",
+   "en": "Even pen, exact perspective, debris, cables, megacity",
+   "es": "Pluma regular, perspectiva exacta, escombros, cables, ciudad",
+   "it": "Penna regolare, prospettiva esatta, macerie, cavi, metropoli"
+  },
+  "refs": "Akira (Otomo), Appleseed, Gunm",
+  "years": "1982–1995",
+  "clause": "Eighties Japanese cyberpunk comic drawing, precise thin mechanical pen line, rigorous perspective, obsessive technical and fractured detail, restrained screentone, crisp speed lines, monumental scale in clean monochrome",
+  "figure": "realistic proportions, small eyes, defined nose, grounded posture",
+  "grid": null,
+  "colors": null,
+  "scene": "Buildings are monumental dense megastructures in rigorous deep perspective, precise thin mechanical line, countless pipes, cables and panels, fractured concrete slabs and flying debris, restrained screentone, speed lines, overwhelming scale, clean monochrome sky crowded with structures.",
+  "hidden": true
+ },
+ {
+  "id": "romcom-retro-1980",
+  "family": {
+   "fr": "Manga, des années 1980 à aujourd'hui",
+   "en": "Manga, 1980s to today",
+   "es": "Manga, de los 80 a hoy",
+   "it": "Manga, dagli anni 80 a oggi"
+  },
+  "name": {
+   "fr": "Comédie pop des années 1980",
+   "en": "Eighties Pop Comedy",
+   "es": "Comedia pop de los 80",
+   "it": "Commedia pop anni Ottanta"
+  },
+  "desc": {
+   "fr": "Contour net, cheveux volumineux, yeux brillants, mode 80",
+   "en": "Clean outline, big hair, shiny eyes, eighties fashion",
+   "es": "Contorno limpio, pelo voluminoso, ojos brillantes, moda ochentera",
+   "it": "Contorno pulito, capelli voluminosi, occhi lucidi, moda anni Ottanta"
+  },
+  "refs": "Urusei Yatsura, Maison Ikkoku, City Hunter",
+  "years": "1978–1992",
+  "clause": "Eighties Japanese pop comedy illustration, clean rounded line, airy watercolor and marker colors in coral, aqua and lemon, bright sunny light, breezy nostalgic optimism, period graphic design flair",
+  "figure": "big feathered hair, glossy highlighted eyes, tiny nose, slim proportions",
+  "grid": null,
+  "colors": null,
+  "scene": "Buildings are clean rounded graphic shapes like period album art, pastel facades, awnings, big simple windows, flat stylized palms, crisp diagonal shadows, airy watercolor and marker in coral, aqua and lemon, a bright sunny sky with simple clouds.",
+  "hidden": true
+ },
+ {
+  "id": "shonen-action-moderne",
+  "family": {
+   "fr": "Manga, des années 1980 à aujourd'hui",
+   "en": "Manga, 1980s to today",
+   "es": "Manga, de los 80 a hoy",
+   "it": "Manga, dagli anni 80 a oggi"
+  },
+  "name": {
+   "fr": "Shonen d'action à trait franc",
+   "en": "Bold-Line Action Shonen",
+   "es": "Shonen de acción de trazo firme",
+   "it": "Shonen d'azione a tratto deciso"
+  },
+  "desc": {
+   "fr": "Contour épais, déformations, perspective forcée, impacts",
+   "en": "Thick outline, distortion, forced perspective, impact bursts",
+   "es": "Contorno grueso, deformaciones, perspectiva forzada, impactos",
+   "it": "Contorno spesso, deformazioni, prospettiva forzata, impatti"
+  },
+  "refs": "Dragon Ball, One Piece, Naruto",
+  "years": "1984–2010",
+  "clause": "Modern Japanese adventure comic drawing, bold confident outline with varied weight, angular dynamic shapes, forced perspective and foreshortening, impact bursts and speed lines, sparse flat screentone, high-contrast monochrome",
+  "figure": "spiky hair, wide grin, sharp large eyes, big fists, explosive pose",
+  "grid": null,
+  "colors": null,
+  "scene": "Buildings plunge in forced perspective, walls converging sharply, bold angular outline of varied weight, cracked ground erupting, windswept jagged foliage, speed lines and impact bursts, sparse flat screentone, high-contrast monochrome, a sky slashed with dynamic strokes.",
+  "hidden": true
+ },
+ {
+  "id": "shojo-brillant-1990",
+  "family": {
+   "fr": "Manga, des années 1980 à aujourd'hui",
+   "en": "Manga, 1980s to today",
+   "es": "Manga, de los 80 a hoy",
+   "it": "Manga, dagli anni 80 a oggi"
+  },
+  "name": {
+   "fr": "Magical girl et shojo brillant",
+   "en": "Sparkling Magical Girl Shojo",
+   "es": "Shojo brillante de chicas mágicas",
+   "it": "Shojo scintillante e maghette"
+  },
+  "desc": {
+   "fr": "Silhouettes longues, yeux immenses, rubans, étoiles, pastels",
+   "en": "Long limbs, huge eyes, ribbons, stars, pastels",
+   "es": "Siluetas largas, ojos enormes, lazos, estrellas, pasteles",
+   "it": "Figure slanciate, occhi immensi, nastri, stelle, pastelli"
+  },
+  "refs": "Sailor Moon, Card Captor Sakura",
+  "years": "1990–2005",
+  "clause": "Nineties Japanese magical romance art, fine sleek line, ribbon-like curves, crystalline and crescent ornaments, iridescent pastel pink, lavender and blue gradients, starbursts, light airy glittering composition",
+  "figure": "long slim limbs, enormous jewel-like eyes, tiny nose, pointed chin",
+  "grid": null,
+  "colors": null,
+  "scene": "Buildings are slender crystalline palaces and ribbon-like curves, crescent ornaments, fine sleek lines, iridescent pink, lavender and blue gradients, starbursts on every edge, floating blossoms and sparkles, weightless steps, a glittering airy sky, nothing heavy or plain.",
+  "hidden": true
+ },
+ {
+  "id": "seinen-encre-realiste",
+  "family": {
+   "fr": "Manga, des années 1980 à aujourd'hui",
+   "en": "Manga, 1980s to today",
+   "es": "Manga, de los 80 a hoy",
+   "it": "Manga, dagli anni 80 a oggi"
+  },
+  "name": {
+   "fr": "Seinen réaliste à l'encre",
+   "en": "Realistic Ink Seinen",
+   "es": "Seinen realista a tinta",
+   "it": "Seinen realistico a china"
+  },
+  "desc": {
+   "fr": "Anatomie réaliste, hachures denses, pinceau calligraphique, textures",
+   "en": "Realistic anatomy, dense hatching, calligraphic brush, textures",
+   "es": "Anatomía realista, tramado denso, pincel caligráfico, texturas",
+   "it": "Anatomia realistica, tratteggio fitto, pennello calligrafico, texture"
+  },
+  "refs": "Berserk, Vagabond, L'Habitant de l'infini",
+  "years": "1989–aujourd'hui",
+  "clause": "Mature Japanese historical fantasy drawing style, extremely dense fine cross-hatching mixed with calligraphic brush strokes, tactile rough textures, dramatic modeled light, deep blacks, monumental black and white illustration",
+  "figure": "anatomically rigorous proportions, piercing eyes, strong nose, sinewy hands",
+  "grid": null,
+  "colors": null,
+  "scene": "Buildings are monumental ancient timber and stone rendered with extremely dense fine cross-hatching and calligraphic brush strokes, warped eaves, deeply knotted bark, rough earth, dramatic modeled light and deep blacks, a brushed stormy or vast white sky.",
+  "hidden": true
+ },
+ {
+  "id": "horreur-manga",
+  "family": {
+   "fr": "Manga, des années 1980 à aujourd'hui",
+   "en": "Manga, 1980s to today",
+   "es": "Manga, de los 80 a hoy",
+   "it": "Manga, dagli anni 80 a oggi"
+  },
+  "name": {
+   "fr": "Horreur à la plume obsessionnelle",
+   "en": "Obsessive Pen Horror",
+   "es": "Terror a pluma obsesiva",
+   "it": "Horror a penna ossessiva"
+  },
+  "desc": {
+   "fr": "Trait mince, spirales organiques, yeux cernés, calme inquiétant",
+   "en": "Thin line, organic spirals, ringed eyes, eerie calm",
+   "es": "Trazo fino, espirales orgánicas, ojeras, calma inquietante",
+   "it": "Tratto sottile, spirali organiche, occhiaie, calma inquietante"
+  },
+  "refs": "Spirale (Junji Ito), Kazuo Umezu",
+  "years": "1975–aujourd'hui",
+  "clause": "Japanese horror comic drawing, meticulous thin pen line, obsessive concentric textures and organic deformations spreading across surfaces, mundane quiet precision, flat grey tone and abrupt black voids",
+  "figure": "pale face, dark-ringed staring eyes, thin nose, rigid pose",
+  "grid": null,
+  "colors": null,
+  "scene": "Buildings look precisely mundane yet wrong, meticulous thin lines, walls warping into concentric spirals, obsessive organic textures spreading across roofs and ground, contorted trees, windows as abrupt black voids, flat grey tone, a swirling suffocating sky.",
+  "object": "Draw the object with plain exact proportions, seen head-on, then let one area warp into tight concentric spirals. Meticulous hair-thin line, obsessive stippled and ringed textures creeping over seams, flat grey tone, openings as solid black voids."
+ },
+ {
+  "id": "heta-uma",
+  "family": {
+   "fr": "Manga, des années 1980 à aujourd'hui",
+   "en": "Manga, 1980s to today",
+   "es": "Manga, de los 80 a hoy",
+   "it": "Manga, dagli anni 80 a oggi"
+  },
+  "name": {
+   "fr": "Heta-uma, faux maladroit",
+   "en": "Heta-Uma, Deliberately Clumsy",
+   "es": "Heta-uma, torpeza fingida",
+   "it": "Heta-uma, finto maldestro"
+  },
+  "desc": {
+   "fr": "Dessin maladroit, formes bancales, couleurs criardes, punk",
+   "en": "Clumsy drawing, wonky shapes, garish colors, punk",
+   "es": "Dibujo torpe, formas cojas, colores chillones, punk",
+   "it": "Disegno goffo, forme sbilenche, colori sgargianti, punk"
+  },
+  "refs": "Teruhiko Yumura (King Terry), Takashi Nemoto",
+  "years": "1975–1995",
+  "clause": "Japanese deliberately clumsy underground cartooning, crude wobbly marker outlines, lopsided perspective, childlike distorted shapes, garish clashing flat colors, visible overpainting, rough print texture, anarchic punk humor",
+  "figure": "crooked lopsided face, mismatched eyes, shapeless hands",
+  "grid": null,
+  "colors": null,
+  "scene": "Buildings are crude wobbly marker shapes, hopelessly lopsided perspective, floating doors, windows drifting off walls, childlike scribble trees, uneven ground, garish clashing flat colors overpainted messily, rough print texture, a sun-scrawled flat sky, anarchic clumsiness.",
+  "hidden": true
+ },
+ {
+  "id": "moe-numerique",
+  "family": {
+   "fr": "Manga, des années 1980 à aujourd'hui",
+   "en": "Manga, 1980s to today",
+   "es": "Manga, de los 80 a hoy",
+   "it": "Manga, dagli anni 80 a oggi"
+  },
+  "name": {
+   "fr": "Moe doux et numérique",
+   "en": "Soft Digital Moe",
+   "es": "Moe suave y digital",
+   "it": "Moe morbido e digitale"
+  },
+  "desc": {
+   "fr": "Proportions enfantines, visages ronds, trait net, trames douces",
+   "en": "Childlike proportions, round faces, tidy line, soft tones",
+   "es": "Proporciones infantiles, caras redondas, trazo limpio, tramas suaves",
+   "it": "Proporzioni infantili, visi tondi, tratto pulito, retini morbidi"
+  },
+  "refs": "K-On!, Azumanga Daioh, Yotsuba&!",
+  "years": "2000–aujourd'hui",
+  "clause": "Gentle contemporary Japanese slice-of-life art, thin tidy digital line, light cel shading, warm pastels, soft diffuse daylight, neat bright uncluttered finish, calm tender mood, gentle open composition",
+  "figure": "soft round face, large low-set eyes, tiny mouth, compact cute proportions",
+  "grid": null,
+  "colors": null,
+  "scene": "Buildings are softly simplified with thin tidy digital lines, rounded clean corners, small neat windows, fluffy trees, spotless paths, light cel shading in warm pastels, soft diffuse daylight, open gentle composition, a pale calm sky.",
+  "hidden": true
+ },
+ {
+  "id": "manga-actuel-brut",
+  "family": {
+   "fr": "Manga, des années 1980 à aujourd'hui",
+   "en": "Manga, 1980s to today",
+   "es": "Manga, de los 80 a hoy",
+   "it": "Manga, dagli anni 80 a oggi"
+  },
+  "name": {
+   "fr": "Manga contemporain nerveux",
+   "en": "Raw Contemporary Manga",
+   "es": "Manga contemporáneo nervioso",
+   "it": "Manga contemporaneo nervoso"
+  },
+  "desc": {
+   "fr": "Trait cassé, noirs texturés, cadrages de cinéma, grain",
+   "en": "Broken line, textured blacks, cinematic framing, grain",
+   "es": "Trazo quebrado, negros texturados, encuadres de cine, grano",
+   "it": "Tratto spezzato, neri materici, inquadrature da cinema, grana"
+  },
+  "refs": "Chainsaw Man, Jujutsu Kaisen, Dandadan",
+  "years": "2015–aujourd'hui",
+  "clause": "Current-generation Japanese action comic drawing, scratchy restless digital ink, broken outlines, textured dry-brush blacks and grain, cinematic wide-angle distortion, loose motion smears beside photographically detailed rendering",
+  "figure": "tired shadowed eyes, small nose, lanky proportions, slouched tense pose",
+  "grid": null,
+  "colors": null,
+  "scene": "Buildings distort in extreme wide-angle curves, scratchy restless broken outlines, dry-brush blacks and grain, loose motion smears, patches of photographically dense rubble and texture beside raw empty strokes, warped ground, a torn inky sky.",
+  "hidden": true
+ }
+]

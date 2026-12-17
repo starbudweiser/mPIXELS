@@ -16,8 +16,8 @@ for l in langs:
 for required in ["about.menu", "about.authors", "about.support", "upd.auto", "upd.check"]:
     assert required in ref, f"Clé obligatoire absente : {required}"
 
-# Vérification des 7 plugins .mpixelsmod
-expected = {"pixel-art-90s", "fiche-personnage", "ligne-claire", "vecteur-plat", "isometrique-25d", "peinture-matte-90s", "comics-moderne"}
+# Vérification des 8 plugins .mpixelsmod
+expected = {"pixel-art-90s", "fiche-personnage", "ligne-claire", "vecteur-plat", "isometrique-25d", "peinture-matte-90s", "comics-moderne", "dessin-anime"}
 found = set(os.listdir("Resources/Modules"))
 assert expected.issubset(found), f"Plugins manquants: {expected - found}"
 for mod in sorted(expected):
@@ -29,14 +29,14 @@ for mod in sorted(expected):
     m_ref = set(json.load(open(os.path.join(d, "lang/fr.json"))).keys())
     for l in langs:
         assert set(json.load(open(os.path.join(d, f"lang/{l}.json"))).keys()) == m_ref
-print(f"OK i18n ({len(ref)} clés × 4 langues) + 7 plugins complets")
+print(f"OK i18n ({len(ref)} clés × 4 langues) + 8 plugins complets")
 PY
 
 echo "=== 2. Vérification CLI & Serveur MCP (édition Dev) ==="
 CLI="./mPIXELS Dev.app/Contents/MacOS/mpixels-cli"
 [ -x "$CLI" ] || { echo "mPIXELS Dev.app introuvable — lancez DEV=1 ./build_app.sh d'abord"; exit 1; }
 
-MPIXELS_DEV=1 "$CLI" modules list | python3 -c "import sys,json; d=json.load(sys.stdin); assert len(d['modules'])==7; print('OK CLI modules list:', [m['id'] for m in d['modules']])"
+MPIXELS_DEV=1 "$CLI" modules list | python3 -c "import sys,json; d=json.load(sys.stdin); assert len(d['modules'])==8; print('OK CLI modules list:', [m['id'] for m in d['modules']])"
 MPIXELS_DEV=1 "$CLI" audit | python3 -c "import sys,json; d=json.load(sys.stdin); assert d['ramGB']>0; print('OK CLI audit:', d['chipName'], d['ramGB'], 'Go')"
 
 # Test MCP JSON-RPC initialize + tools/list + mpixels_list_modules
@@ -58,7 +58,7 @@ assert lines[0]["result"]["serverInfo"]["name"] == "mPIXELS"
 tools = [t["name"] for t in lines[1]["result"]["tools"]]
 assert "mpixels_generate_variants" in tools and "mpixels_export_asset" in tools
 mods_payload = json.loads(lines[2]["result"]["content"][0]["text"])
-assert len(mods_payload["modules"]) == 7
+assert len(mods_payload["modules"]) == 8
 print("OK MCP stdio server:", len(tools), "outils,", len(mods_payload["modules"]), "plugins")
 PY
 

@@ -1,6 +1,6 @@
 # État du développement de mPIXELS
 
-Suivi étape par étape de la réalisation de **mPIXELS** (macOS SwiftUI/AppKit, Flat Round Doux, accent ambre `#e8a257`, 6 plugins `.mpixelsmod`, `mpixels-cli` + serveur MCP, 4 langues).
+Suivi étape par étape de la réalisation de **mPIXELS** (macOS SwiftUI/AppKit, Flat Round Doux, accent ambre `#e8a257`, 7 plugins `.mpixelsmod`, `mpixels-cli` + serveur MCP, 4 langues).
 
 ## Plan et avancement
 
@@ -8,7 +8,7 @@ Suivi étape par étape de la réalisation de **mPIXELS** (macOS SwiftUI/AppKit,
   - [x] Maquettes comparatives (`maquettes/maquettes.html`) — design validé : **Flat Round Doux** (rayon `8`, réglable `0–24`, ambre `#e8a257`).
   - [x] Maquettes détaillées 5 écrans (`maquettes/maquettes-detaillees.html`).
   - [x] Architecture (`ARCHITECTURE.md`), documentation complète (`docs/DOCUMENTATION.md`, `docs/GUIDE_PLUGINS.md`) et 2 PDF illustrés (`docs/pdf/`).
-- [x] **1. Les 6 plugins `.mpixelsmod` réels & worker de traitement**
+- [x] **1. Les 7 plugins `.mpixelsmod` réels & worker de traitement**
   - [x] `Resources/Modules/pixel-art-90s/` (Master HD, SVGA 98, VGA 92, 8-bit)
   - [x] `Resources/Modules/ligne-claire/` (Original HD, Encrage fin, Trame BD, Papier journal)
   - [x] `Resources/Modules/vecteur-plat/` (Original HD, Aplats 12c, Aplats 6c, Monochrome + export SVG)
@@ -33,8 +33,12 @@ Suivi étape par étape de la réalisation de **mPIXELS** (macOS SwiftUI/AppKit,
 - [x] **4. Icônes, scripts de build & tests**
   - [x] Icône plate fond ambre `#e8a257` + motif blanc `#FFFFFF` → `assets/AppIcon.icns` + icône dossier bleu nuit (`assets/FolderIcon.png`)
   - [x] `build_app.sh` (`mPIXELS.app` + `mPIXELS Dev.app` isolé), `release.sh`, `.github/FUNDING.yml`, `README.md`, `LICENSE`
-  - [x] Tests automatisés (`tests/run_tests.sh`) : 4 langues, 6 plugins, worker filtres + SVG, CLI + serveur MCP
+  - [x] Tests automatisés (`tests/run_tests.sh`) : 4 langues, 7 plugins, worker filtres + SVG, CLI + serveur MCP
 - [x] **5. Essai `.dev`, contrôle visuel et installation locale**
   - [x] Compilation zéro warning + tests passants + contrôle visuel sur `mPIXELS Dev.app`
   - [x] Installation locale dans `~/Applications/Applications Personnelles/mPIXELS.app`
-  - [ ] Notarisation & push GitHub (en attente de validation utilisateur)
+  - [x] Notarisation & push GitHub (17/12/2026)
+- [x] **6. Version 1.3 (16/12/2026)** : pose et variantes, HD 2048 maximum, hologramme, bibliothèque de prompts, « Imiter une création », Laboratoire
+- [x] **7. Version 1.3.0 (17/12/2026)** : interfaces Leisure et Experte, styles par module, redessin, planche de poses, splash, CLI et MCP complétés, module Dessin animé
+- [ ] Guides PDF à regénérer (ils décrivent l'ancienne interface)
+- [ ] Nouvelle icône (trois pistes dans `maquettes/icones/`)

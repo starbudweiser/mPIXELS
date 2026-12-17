@@ -1,0 +1,10 @@
+{
+  "module.name": "Dibujos animados",
+  "module.short": "Dibujos",
+  "module.summary": "De los cartoons de los años 30 a la animación actual: comedias, series, anime y cine europeo, con colores planos, trazo reforzado, película y blanco y negro.",
+  "filter.hd": "Máster HD",
+  "filter.cel": "Colores planos",
+  "filter.ink": "Trazo reforzado",
+  "filter.film": "Película TV",
+  "filter.bw": "Blanco y negro"
+}

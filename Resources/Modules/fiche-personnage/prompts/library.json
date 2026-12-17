@@ -1,0 +1,1066 @@
+{
+ "decor": [
+  {
+   "id": "decor-gardien-phare",
+   "ref": "photo",
+   "title": {
+    "fr": "Gardien du phare",
+    "en": "Lighthouse keeper",
+    "es": "Guardián del faro",
+    "it": "Guardiano del faro"
+   },
+   "desc": {
+    "fr": "Votre personne veille dans la tempête",
+    "en": "Your person keeps watch through storms",
+    "es": "Tu persona vigila en la tormenta",
+    "it": "La tua persona veglia nella tempesta"
+   },
+   "prompt": {
+    "fr": "Cette personne en gardien de phare, debout de trois-quarts près de la grande lentille, ciré jaune usé, lampe à la main, pluie battant les vitres, lueur dorée tournant sur les cuivres et les cordages.",
+    "en": "This person as a lighthouse keeper, standing in three-quarter view beside the great lens, worn yellow oilskin, lantern in hand, rain lashing the panes, golden beam sweeping across brass fittings and coiled ropes.",
+    "es": "Esta persona como guardián de faro, de pie en tres cuartos junto a la gran lente, impermeable amarillo gastado, farol en la mano, lluvia contra los cristales, luz dorada girando sobre latón y cabos.",
+    "it": "Questa persona come guardiano del faro, in piedi di tre quarti accanto alla grande lente, cerata gialla consumata, lanterna in mano, pioggia sui vetri, luce dorata che ruota su ottoni e funi."
+   }
+  },
+  {
+   "id": "decor-cheffe-atelier",
+   "ref": "photo",
+   "title": {
+    "fr": "Maître horloger",
+    "en": "Master watchmaker",
+    "es": "Maestro relojero",
+    "it": "Maestro orologiaio"
+   },
+   "desc": {
+    "fr": "Au travail parmi ressorts et rouages",
+    "en": "At work among springs and gears",
+    "es": "Trabajando entre muelles y engranajes",
+    "it": "Al lavoro tra molle e ingranaggi"
+   },
+   "prompt": {
+    "fr": "Cette personne en maître horloger d'une ville ancienne, penchée de profil sur son établi, loupe à l'œil, tablier de cuir, pendules aux murs, rouages étalés, lumière chaude d'une fenêtre à petits carreaux.",
+    "en": "This person as a master watchmaker in an old town, bent over the workbench in side profile, loupe at the eye, leather apron, clocks on the walls, scattered gears, warm light through a small-paned window.",
+    "es": "Esta persona como maestro relojero de una ciudad antigua, inclinada de perfil sobre su banco, lupa en el ojo, delantal de cuero, relojes en las paredes, engranajes esparcidos, luz cálida de una ventana emplomada.",
+    "it": "Questa persona come maestro orologiaio di una città antica, china di profilo sul banco, lente all'occhio, grembiule di cuoio, pendole alle pareti, ingranaggi sparsi, luce calda da una finestra a piccoli riquadri."
+   }
+  },
+  {
+   "id": "decor-exploratrice-jungle",
+   "ref": "photo",
+   "title": {
+    "fr": "Expédition jungle",
+    "en": "Jungle expedition",
+    "es": "Expedición en la selva",
+    "it": "Spedizione nella giungla"
+   },
+   "desc": {
+    "fr": "Aventure humide près d'un temple oublié",
+    "en": "Humid adventure near a lost temple",
+    "es": "Aventura húmeda junto a un templo olvidado",
+    "it": "Avventura umida vicino a un tempio dimenticato"
+   },
+   "prompt": {
+    "fr": "Cette personne en chef d'expédition, en pied sur les marches d'un temple envahi de racines, chemise de toile, sacoche et machette au fourreau, brume verte, rayons de soleil perçant la canopée.",
+    "en": "This person as an expedition leader, full body on the steps of a root-covered temple, canvas shirt, satchel and sheathed machete, green mist, sunbeams breaking through the dense canopy.",
+    "es": "Esta persona como jefe de expedición, de cuerpo entero en las escaleras de un templo cubierto de raíces, camisa de lona, morral y machete enfundado, niebla verde, rayos de sol entre las copas.",
+    "it": "Questa persona come capo spedizione, a figura intera sui gradini di un tempio avvolto dalle radici, camicia di tela, borsa e machete nel fodero, foschia verde, raggi di sole tra le chiome."
+   }
+  },
+  {
+   "id": "decor-pilote-hangar",
+   "ref": "photo",
+   "title": {
+    "fr": "Pilote au hangar",
+    "en": "Hangar pilot",
+    "es": "Piloto en el hangar",
+    "it": "Pilota in hangar"
+   },
+   "desc": {
+    "fr": "Prêt à décoller à l'aube",
+    "en": "Ready for takeoff at dawn",
+    "es": "Listo para despegar al alba",
+    "it": "Pronto al decollo all'alba"
+   },
+   "prompt": {
+    "fr": "Cette personne en pilote des années 1930, casque de cuir et lunettes relevées, adossée à l'hélice d'un biplan dans un hangar ouvert, contre-plongée, aube orangée, taches d'huile et caisses en bois.",
+    "en": "This person as a 1930s pilot, leather helmet with goggles pushed up, leaning on a biplane propeller inside an open hangar, low angle, orange dawn, oil stains and wooden crates.",
+    "es": "Esta persona como piloto de los años 1930, casco de cuero y gafas subidas, apoyada en la hélice de un biplano en un hangar abierto, contrapicado, alba anaranjada, manchas de aceite y cajas.",
+    "it": "Questa persona come pilota degli anni 1930, casco di cuoio e occhialoni alzati, appoggiata all'elica di un biplano in un hangar aperto, dal basso, alba arancione, macchie d'olio e casse."
+   }
+  },
+  {
+   "id": "decor-astronaute-serre",
+   "ref": "photo",
+   "title": {
+    "fr": "Jardinier orbital",
+    "en": "Orbital gardener",
+    "es": "Jardinero orbital",
+    "it": "Giardiniere orbitale"
+   },
+   "desc": {
+    "fr": "Cultiver des plantes loin de la Terre",
+    "en": "Growing plants far from Earth",
+    "es": "Cultivar plantas lejos de la Tierra",
+    "it": "Coltivare piante lontano dalla Terra"
+   },
+   "prompt": {
+    "fr": "Cette personne en botaniste d'une station spatiale, combinaison souple aux manches retroussées, agenouillée de trois-quarts entre des bacs de tomates, grande baie sur une planète bleue, lumière violette des lampes horticoles.",
+    "en": "This person as a space station botanist, soft jumpsuit with rolled sleeves, kneeling in three-quarter view between tomato trays, wide window onto a blue planet, violet glow from grow lamps.",
+    "es": "Esta persona como botánico de una estación espacial, mono flexible con mangas remangadas, de rodillas en tres cuartos entre bandejas de tomates, ventanal sobre un planeta azul, luz violeta de cultivo.",
+    "it": "Questa persona come botanico di una stazione spaziale, tuta morbida con maniche arrotolate, in ginocchio di tre quarti tra vasche di pomodori, grande vetrata su un pianeta blu, luce viola delle lampade."
+   }
+  },
+  {
+   "id": "decor-boulangere-nuit",
+   "ref": "photo",
+   "title": {
+    "fr": "Fournil avant l'aube",
+    "en": "Bakery before dawn",
+    "es": "Obrador antes del alba",
+    "it": "Forno prima dell'alba"
+   },
+   "desc": {
+    "fr": "Un métier tranquille et chaleureux",
+    "en": "A quiet and warm trade",
+    "es": "Un oficio tranquilo y cálido",
+    "it": "Un mestiere quieto e caldo"
+   },
+   "prompt": {
+    "fr": "Cette personne en artisan boulanger dans son fournil, manches relevées, sortant des miches d'un four à bois avec une longue pelle, farine en suspension, braises rouges, rue bleue derrière la vitre.",
+    "en": "This person as a village baker in the bakehouse, sleeves rolled up, drawing loaves from a wood oven with a long peel, flour drifting in the air, red embers, blue street beyond the window.",
+    "es": "Esta persona como panadero de pueblo en su obrador, mangas subidas, sacando hogazas de un horno de leña con una pala larga, harina en el aire, brasas rojas, calle azul tras el cristal.",
+    "it": "Questa persona come fornaio di paese nel suo laboratorio, maniche rimboccate, mentre sforna pagnotte dal forno a legna con una lunga pala, farina nell'aria, braci rosse, strada blu oltre il vetro."
+   }
+  },
+  {
+   "id": "decor-chevaliere-col",
+   "ref": "none",
+   "title": {
+    "fr": "Chevalière au col",
+    "en": "Knight at the pass",
+    "es": "Caballera en el paso",
+    "it": "La dama del valico"
+   },
+   "desc": {
+    "fr": "Halte solitaire sur un col enneigé",
+    "en": "Lone halt on a snowy pass",
+    "es": "Alto solitario en un puerto nevado",
+    "it": "Sosta solitaria su un passo innevato"
+   },
+   "prompt": {
+    "fr": "Une chevalière d'âge mûr, tresse grise et armure cabossée, en pied près d'un cairn sur un col enneigé, cape rouge sombre gonflée par le vent, cheval bai derrière elle, ciel d'acier.",
+    "en": "A middle-aged woman knight with a grey braid and dented armor, full body beside a cairn on a snowy pass, dark red cloak billowing, bay horse behind her, steel-colored sky.",
+    "es": "Una caballera madura de trenza gris y armadura abollada, de cuerpo entero junto a un hito en un puerto nevado, capa granate hinchada por el viento, caballo bayo detrás, cielo de acero.",
+    "it": "Una cavaliera matura con treccia grigia e armatura ammaccata, a figura intera accanto a un ometto di pietre su un passo innevato, mantello rosso scuro gonfiato dal vento, cavallo baio dietro, cielo d'acciaio."
+   }
+  },
+  {
+   "id": "decor-detective-bureau",
+   "ref": "none",
+   "title": {
+    "fr": "Détective de nuit",
+    "en": "Night detective",
+    "es": "Detective nocturno",
+    "it": "Detective di notte"
+   },
+   "desc": {
+    "fr": "Bureau enfumé, enquête qui piétine",
+    "en": "Dim office, stalled investigation",
+    "es": "Despacho en penumbra, caso atascado",
+    "it": "Ufficio in penombra, indagine ferma"
+   },
+   "prompt": {
+    "fr": "Un détective fatigué, barbe de trois jours et cravate desserrée, assis de trois-quarts à son bureau encombré, stores rayant son visage, néon bleu dehors, lampe verte, dossiers et café froid.",
+    "en": "A weary detective with stubble and a loosened tie, seated in three-quarter view at a cluttered desk, blinds striping his face, blue neon outside, green lamp, case files and cold coffee.",
+    "es": "Un detective cansado, barba de tres días y corbata floja, sentado en tres cuartos ante su mesa abarrotada, persianas rayando su cara, neón azul fuera, lámpara verde, expedientes y café frío.",
+    "it": "Un detective stanco, barba di tre giorni e cravatta allentata, seduto di tre quarti alla scrivania ingombra, veneziane che gli rigano il viso, neon blu fuori, lampada verde, fascicoli e caffè freddo."
+   }
+  },
+  {
+   "id": "decor-nomade-desert",
+   "ref": "none",
+   "title": {
+    "fr": "Caravanière des dunes",
+    "en": "Dune caravaneer",
+    "es": "Caravanera de las dunas",
+    "it": "Carovaniera delle dune"
+   },
+   "desc": {
+    "fr": "Campement au coucher du soleil",
+    "en": "Camp at sunset",
+    "es": "Campamento al atardecer",
+    "it": "Accampamento al tramonto"
+   },
+   "prompt": {
+    "fr": "Une caravanière du désert, voile indigo et bijoux d'argent, debout de profil au sommet d'une dune, longe d'un dromadaire en main, tentes et feu en contrebas, ciel cuivre virant au violet.",
+    "en": "A desert caravan leader in an indigo veil and silver jewelry, standing in side profile atop a dune, holding a camel's lead, tents and campfire below, copper sky fading to violet.",
+    "es": "Una guía de caravana con velo índigo y joyas de plata, de pie de perfil en lo alto de una duna, sujetando un dromedario, tiendas y hoguera abajo, cielo cobrizo que se vuelve violeta.",
+    "it": "Una guida carovaniera con velo indaco e gioielli d'argento, in piedi di profilo in cima a una duna, con la corda di un dromedario, tende e fuoco in basso, cielo ramato che vira al viola."
+   }
+  },
+  {
+   "id": "decor-mecanicienne-neon",
+   "ref": "none",
+   "title": {
+    "fr": "Réparatrice de robots",
+    "en": "Robot repairer",
+    "es": "Reparadora de robots",
+    "it": "Riparatrice di robot"
+   },
+   "desc": {
+    "fr": "Échoppe futuriste sous les néons",
+    "en": "Futuristic stall under neon light",
+    "es": "Taller futurista bajo neones",
+    "it": "Bottega futuristica sotto i neon"
+   },
+   "prompt": {
+    "fr": "Une jeune réparatrice de robots aux cheveux turquoise rasés d'un côté, bleu de travail taché, accroupie dans son échoppe étroite, bras mécanique sur l'établi, néons roses, câbles pendants, ruelle mouillée.",
+    "en": "A young robot repairer with half-shaved turquoise hair and stained overalls, crouching in her narrow stall, mechanical arm on the bench, pink neon, hanging cables, wet alley behind.",
+    "es": "Una joven reparadora de robots con pelo turquesa rapado a un lado y mono manchado, agachada en su estrecho puesto, brazo mecánico en el banco, neones rosas, cables colgando, callejón mojado.",
+    "it": "Una giovane riparatrice di robot con capelli turchesi rasati da un lato e tuta macchiata, accovacciata nella bottega stretta, braccio meccanico sul banco, neon rosa, cavi penzolanti, vicolo bagnato."
+   }
+  },
+  {
+   "id": "decor-herboriste-foret",
+   "ref": "none",
+   "title": {
+    "fr": "Herboriste des bois",
+    "en": "Forest herbalist",
+    "es": "Herbolaria del bosque",
+    "it": "Erborista del bosco"
+   },
+   "desc": {
+    "fr": "Cabane pleine de bocaux et plantes",
+    "en": "Cabin full of jars and herbs",
+    "es": "Cabaña llena de tarros y hierbas",
+    "it": "Capanna piena di barattoli ed erbe"
+   },
+   "prompt": {
+    "fr": "Une vieille herboriste voûtée, châle moutarde et lunettes rondes, triant des racines dans sa cabane, bouquets séchant aux poutres, bocaux ambrés, chat roux endormi, lumière verte venue de la forêt.",
+    "en": "A stooped old herbalist in a mustard shawl and round glasses, sorting roots in her cabin, bunches drying from the beams, amber jars, sleeping ginger cat, green light from the forest.",
+    "es": "Una vieja herbolaria encorvada con chal mostaza y gafas redondas, clasificando raíces en su cabaña, ramos secándose en las vigas, tarros ámbar, gato pelirrojo dormido, luz verde del bosque.",
+    "it": "Un'anziana erborista curva, scialle senape e occhiali tondi, che sceglie radici nella capanna, mazzi appesi alle travi, barattoli ambrati, gatto rosso addormentato, luce verde dal bosco."
+   }
+  },
+  {
+   "id": "decor-musicien-metro",
+   "ref": "none",
+   "title": {
+    "fr": "Saxophoniste du métro",
+    "en": "Subway saxophonist",
+    "es": "Saxofonista del metro",
+    "it": "Sassofonista in metro"
+   },
+   "desc": {
+    "fr": "Mélancolie urbaine en fin de soirée",
+    "en": "Late evening city melancholy",
+    "es": "Melancolía urbana a última hora",
+    "it": "Malinconia urbana a tarda sera"
+   },
+   "prompt": {
+    "fr": "Un saxophoniste âgé, feutre brun et long manteau élimé, jouant de trois-quarts sur un quai carrelé presque désert, étui ouvert à ses pieds, rame floue, lumière jaunâtre et reflets verts.",
+    "en": "An elderly saxophonist in a brown felt hat and frayed long coat, playing in three-quarter view on a nearly empty tiled platform, open case at his feet, blurred train, yellowish light.",
+    "es": "Un saxofonista anciano, sombrero marrón y abrigo raído, tocando en tres cuartos en un andén de azulejos casi vacío, estuche abierto a sus pies, tren borroso, luz amarillenta y reflejos verdes.",
+    "it": "Un sassofonista anziano, cappello di feltro e cappotto liso, che suona di tre quarti su una banchina piastrellata quasi deserta, custodia aperta ai piedi, treno sfocato, luce giallastra e riflessi verdi."
+   }
+  }
+ ],
+ "sprite": [
+  {
+   "id": "sprite-rodeur-elfique",
+   "ref": "photo",
+   "title": {
+    "fr": "Rôdeur sylvestre",
+    "en": "Woodland ranger",
+    "es": "Explorador del bosque",
+    "it": "Ramingo dei boschi"
+   },
+   "desc": {
+    "fr": "Héros de fantasy en trois vues",
+    "en": "Fantasy hero in three views",
+    "es": "Héroe fantástico en tres vistas",
+    "it": "Eroe fantasy in tre viste"
+   },
+   "prompt": {
+    "fr": "Cette personne en rôdeur des forêts, en pied, vues de face, de profil et de dos, cape vert mousse à capuche, cuir brun lacé, arc long en bandoulière, bottes souples, posture calme.",
+    "en": "This person as a woodland ranger, full body in front view, side profile and back view, moss green hooded cloak, laced brown leather, longbow across the back, soft boots, calm stance.",
+    "es": "Esta persona como explorador del bosque, de cuerpo entero, de frente, de perfil y de espaldas, capa verde musgo con capucha, cuero marrón anudado, arco largo cruzado, botas blandas, postura serena.",
+    "it": "Questa persona come ramingo dei boschi, a figura intera, frontale, di profilo e di schiena, mantello verde muschio con cappuccio, cuoio marrone allacciato, arco lungo a tracolla, stivali morbidi, posa calma."
+   }
+  },
+  {
+   "id": "sprite-secouriste-montagne",
+   "ref": "photo",
+   "title": {
+    "fr": "Secouriste en montagne",
+    "en": "Mountain rescuer",
+    "es": "Rescatista de montaña",
+    "it": "Soccorso alpino"
+   },
+   "desc": {
+    "fr": "Tenue technique prête à l'action",
+    "en": "Technical gear ready for action",
+    "es": "Equipo técnico listo para actuar",
+    "it": "Attrezzatura tecnica pronta all'azione"
+   },
+   "prompt": {
+    "fr": "Cette personne en secouriste de haute montagne, en pied de face, veste rouge à bandes réfléchissantes, baudrier chargé de mousquetons, corde en travers du torse, casque blanc, chaussures à crampons.",
+    "en": "This person as a high mountain rescuer, full body front view, red jacket with reflective bands, harness loaded with carabiners, rope across the chest, white helmet, boots fitted with crampons.",
+    "es": "Esta persona como rescatista de alta montaña, de cuerpo entero y de frente, chaqueta roja con bandas reflectantes, arnés con mosquetones, cuerda cruzada al pecho, casco blanco, botas con crampones.",
+    "it": "Questa persona come soccorritore d'alta montagna, a figura intera e frontale, giacca rossa con bande riflettenti, imbrago carico di moschettoni, corda sul petto, casco bianco, scarponi con ramponi."
+   }
+  },
+  {
+   "id": "sprite-dandy-1920",
+   "ref": "photo",
+   "title": {
+    "fr": "Élégance années folles",
+    "en": "Roaring twenties style",
+    "es": "Elegancia de los veinte",
+    "it": "Eleganza anni venti"
+   },
+   "desc": {
+    "fr": "Silhouette chic des années 1920",
+    "en": "Chic 1920s silhouette",
+    "es": "Silueta elegante de 1920",
+    "it": "Figura elegante del 1920"
+   },
+   "prompt": {
+    "fr": "Cette personne en costume des années 1920, en pied de trois-quarts, veste croisée à fines rayures couleur prune, gilet crème, chaussures bicolores, chapeau incliné, canne légère, attitude désinvolte et souriante.",
+    "en": "This person dressed in 1920s fashion, full body three-quarter view, plum pinstriped double-breasted jacket, cream waistcoat, two-tone shoes, tilted hat, slim cane, relaxed and amused attitude.",
+    "es": "Esta persona vestida al estilo de 1920, de cuerpo entero en tres cuartos, chaqueta cruzada ciruela de raya fina, chaleco crema, zapatos bicolores, sombrero ladeado, bastón fino, actitud relajada y risueña.",
+    "it": "Questa persona in abiti anni 1920, a figura intera di tre quarti, giacca doppiopetto prugna a righe sottili, gilet crema, scarpe bicolori, cappello inclinato, bastone leggero, aria disinvolta e divertita."
+   }
+  },
+  {
+   "id": "sprite-samourai-pluie",
+   "ref": "photo",
+   "title": {
+    "fr": "Guerrier sous la pluie",
+    "en": "Rain warrior",
+    "es": "Guerrero bajo la lluvia",
+    "it": "Guerriero sotto la pioggia"
+   },
+   "desc": {
+    "fr": "Armure japonaise ancienne et sobre",
+    "en": "Austere old Japanese armor",
+    "es": "Armadura japonesa antigua y sobria",
+    "it": "Antica armatura giapponese sobria"
+   },
+   "prompt": {
+    "fr": "Cette personne en samouraï errant, en pied de face, armure de lamelles laquées bleu nuit, cordons orangés, hakama gris usé, chapeau de paille à la main, sabre au fourreau, sandales nouées.",
+    "en": "This person as a wandering samurai, full body front view, midnight blue lacquered lamellar armor, orange cords, worn grey hakama, straw hat in hand, sheathed sword, tied sandals.",
+    "es": "Esta persona como samurái errante, de cuerpo entero y de frente, armadura de láminas lacadas azul noche, cordones naranjas, hakama gris gastado, sombrero de paja en la mano, sable envainado, sandalias atadas.",
+    "it": "Questa persona come samurai errante, a figura intera e frontale, armatura a lamelle laccate blu notte, cordini arancioni, hakama grigio consunto, cappello di paglia in mano, spada nel fodero, sandali legati."
+   }
+  },
+  {
+   "id": "sprite-scaphandrier",
+   "ref": "photo",
+   "title": {
+    "fr": "Scaphandrier ancien",
+    "en": "Vintage deep diver",
+    "es": "Buzo de escafandra",
+    "it": "Palombaro d'epoca"
+   },
+   "desc": {
+    "fr": "Lourd équipement des profondeurs",
+    "en": "Heavy gear for the deep",
+    "es": "Pesado equipo de las profundidades",
+    "it": "Pesante attrezzatura da profondità"
+   },
+   "prompt": {
+    "fr": "Cette personne en scaphandrier d'autrefois, en pied de trois-quarts, toile beige renforcée, pèlerine de cuivre, casque à hublots tenu sous le bras, semelles de plomb, tuyau enroulé, traces de sel.",
+    "en": "This person as an old-time deep sea diver, full body three-quarter view, reinforced beige canvas, copper breastplate, round-windowed helmet held under one arm, lead-soled boots, coiled hose, salt stains.",
+    "es": "Esta persona como buzo de antaño, de cuerpo entero en tres cuartos, lona beige reforzada, peto de cobre, escafandra bajo el brazo, suelas de plomo, manguera enrollada, rastros de sal.",
+    "it": "Questa persona come palombaro d'altri tempi, a figura intera di tre quarti, tela beige rinforzata, pettorale di rame, casco a oblò sotto il braccio, suole di piombo, tubo arrotolato, tracce di sale."
+   }
+  },
+  {
+   "id": "sprite-hockeyeur",
+   "ref": "photo",
+   "title": {
+    "fr": "Capitaine sur glace",
+    "en": "Ice team captain",
+    "es": "Capitán sobre hielo",
+    "it": "Capitano sul ghiaccio"
+   },
+   "desc": {
+    "fr": "Athlète équipé, posture décidée",
+    "en": "Geared athlete, determined stance",
+    "es": "Atleta equipado, postura decidida",
+    "it": "Atleta attrezzato, posa decisa"
+   },
+   "prompt": {
+    "fr": "Cette personne en capitaine de hockey sur glace, en pied de face, maillot ample turquoise et blanc sans inscription, épaulières, jambières, patins lacés, casque sous le bras, crosse plantée devant.",
+    "en": "This person as an ice hockey captain, full body front view, loose turquoise and white jersey with no lettering, shoulder pads, shin guards, laced skates, helmet under arm, stick planted ahead.",
+    "es": "Esta persona como capitán de hockey sobre hielo, de cuerpo entero y de frente, camiseta amplia turquesa y blanca lisa, hombreras, espinilleras, patines atados, casco bajo el brazo, palo apoyado delante.",
+    "it": "Questa persona come capitano di hockey su ghiaccio, a figura intera e frontale, maglia ampia turchese e bianca senza scritte, paraspalle, parastinchi, pattini allacciati, casco sottobraccio, mazza davanti."
+   }
+  },
+  {
+   "id": "sprite-pirate-cartographe",
+   "ref": "none",
+   "title": {
+    "fr": "Pirate cartographe",
+    "en": "Pirate mapmaker",
+    "es": "Pirata cartógrafa",
+    "it": "Piratessa cartografa"
+   },
+   "desc": {
+    "fr": "Navigatrice malicieuse aux cartes roulées",
+    "en": "Sly navigator with rolled charts",
+    "es": "Navegante pícara con mapas enrollados",
+    "it": "Navigatrice scaltra con mappe arrotolate"
+   },
+   "prompt": {
+    "fr": "Une jeune pirate cartographe, peau hâlée et boucles noires sous un foulard corail, en pied, vues de face et de dos, long manteau bleu canard, tubes à cartes, compas, bottes à revers.",
+    "en": "A young pirate mapmaker with tanned skin and black curls under a coral scarf, full body in front view and back view, long teal coat, map tubes, dividers, cuffed boots.",
+    "es": "Una joven pirata cartógrafa de piel tostada y rizos negros bajo un pañuelo coral, de cuerpo entero, de frente y de espaldas, abrigo azul petróleo, tubos de mapas, compás, botas vueltas.",
+    "it": "Una giovane piratessa cartografa, pelle abbronzata e riccioli neri sotto un foulard corallo, a figura intera, frontale e di schiena, lungo cappotto ottanio, tubi per mappe, compasso, stivali risvoltati."
+   }
+  },
+  {
+   "id": "sprite-golem-jardinier",
+   "ref": "none",
+   "title": {
+    "fr": "Golem jardinier",
+    "en": "Gardener golem",
+    "es": "Gólem jardinero",
+    "it": "Golem giardiniere"
+   },
+   "desc": {
+    "fr": "Créature de pierre douce et moussue",
+    "en": "Gentle mossy stone creature",
+    "es": "Criatura de piedra mansa y musgosa",
+    "it": "Mite creatura di pietra e muschio"
+   },
+   "prompt": {
+    "fr": "Un grand golem jardinier de pierre grise, épaules couvertes de mousse et de petites fleurs, yeux ambrés, en pied de trois-quarts, arrosoir de cuivre minuscule entre ses doigts, posture penchée et tendre.",
+    "en": "A tall gardener golem of grey stone, shoulders covered in moss and tiny flowers, amber eyes, full body three-quarter view, tiny copper watering can between its fingers, tender stooped posture.",
+    "es": "Un gran gólem jardinero de piedra gris, hombros cubiertos de musgo y florecillas, ojos ámbar, de cuerpo entero en tres cuartos, diminuta regadera de cobre entre los dedos, postura inclinada y tierna.",
+    "it": "Un grande golem giardiniere di pietra grigia, spalle coperte di muschio e fiorellini, occhi ambrati, a figura intera di tre quarti, minuscolo annaffiatoio di rame tra le dita, posa china e tenera."
+   }
+  },
+  {
+   "id": "sprite-androide-majordome",
+   "ref": "none",
+   "title": {
+    "fr": "Majordome androïde",
+    "en": "Android butler",
+    "es": "Mayordomo androide",
+    "it": "Maggiordomo androide"
+   },
+   "desc": {
+    "fr": "Robot poli à l'allure rétro",
+    "en": "Polite robot with retro charm",
+    "es": "Robot cortés de aire retro",
+    "it": "Robot cortese dal gusto rétro"
+   },
+   "prompt": {
+    "fr": "Un androïde majordome élancé, coque ivoire et articulations de laiton, visage lisse aux deux optiques bleues, queue-de-pie noire, gants blancs, en pied, vues de face et de profil, dos droit.",
+    "en": "A slender android butler with an ivory shell and brass joints, smooth face with two blue optics, black tailcoat, white gloves, full body in front view and side profile, upright back.",
+    "es": "Un esbelto mayordomo androide de carcasa marfil y articulaciones de latón, rostro liso con dos ópticas azules, frac negro, guantes blancos, de cuerpo entero, de frente y de perfil, espalda recta.",
+    "it": "Uno snello maggiordomo androide, scocca avorio e snodi d'ottone, volto liscio con due ottiche blu, frac nero, guanti bianchi, a figura intera, frontale e di profilo, schiena dritta."
+   }
+  },
+  {
+   "id": "sprite-gamin-inventeur",
+   "ref": "none",
+   "title": {
+    "fr": "Petit inventeur",
+    "en": "Young inventor",
+    "es": "Pequeño inventor",
+    "it": "Piccolo inventore"
+   },
+   "desc": {
+    "fr": "Enfant bricoleur au sac débordant",
+    "en": "Tinkering child with overflowing backpack",
+    "es": "Niño manitas con mochila repleta",
+    "it": "Bambino ingegnoso con zaino stracolmo"
+   },
+   "prompt": {
+    "fr": "Un garçon inventeur de dix ans, tignasse rousse et genoux écorchés, en pied de face, salopette kaki aux poches pleines, lunettes de soudeur trop grandes, sac à dos hérissé d'antennes, sourire fier.",
+    "en": "A ten-year-old inventor boy with a ginger mop and scraped knees, full body front view, khaki dungarees with stuffed pockets, oversized welding goggles, backpack bristling with antennas, proud grin.",
+    "es": "Un niño inventor de diez años, melena pelirroja y rodillas raspadas, de cuerpo entero y de frente, peto caqui con bolsillos llenos, gafas de soldador enormes, mochila erizada de antenas, sonrisa orgullosa.",
+    "it": "Un bambino inventore di dieci anni, zazzera rossa e ginocchia sbucciate, a figura intera e frontale, salopette kaki con tasche piene, occhialoni da saldatore troppo grandi, zaino irto di antenne, sorriso fiero."
+   }
+  },
+  {
+   "id": "sprite-sorciere-des-marais",
+   "ref": "none",
+   "title": {
+    "fr": "Sorcière des marais",
+    "en": "Swamp witch",
+    "es": "Bruja del pantano",
+    "it": "Strega della palude"
+   },
+   "desc": {
+    "fr": "Magicienne âgée, drôle et inquiétante",
+    "en": "Old witch, funny and eerie",
+    "es": "Bruja anciana, graciosa e inquietante",
+    "it": "Vecchia maga, buffa e inquietante"
+   },
+   "prompt": {
+    "fr": "Une sorcière des marais petite et ronde, nez pointu et cheveux de lichen, en pied de trois-quarts, robe rapiécée brun et vert, chapeau affaissé, bâton noueux, fioles à la ceinture, crapaud sur l'épaule.",
+    "en": "A short round swamp witch with a pointed nose and lichen-like hair, full body three-quarter view, patched brown and green dress, sagging hat, gnarled staff, vials on belt, toad on shoulder.",
+    "es": "Una bruja del pantano bajita y redonda, nariz puntiaguda y pelo de liquen, de cuerpo entero en tres cuartos, vestido remendado pardo y verde, sombrero caído, bastón nudoso, frascos, sapo al hombro.",
+    "it": "Una strega di palude bassa e tonda, naso a punta e capelli di lichene, a figura intera di tre quarti, veste rattoppata marrone e verde, cappello floscio, bastone nodoso, fiale alla cintura, rospo sulla spalla."
+   }
+  },
+  {
+   "id": "sprite-coursiere-futur",
+   "ref": "none",
+   "title": {
+    "fr": "Coursière aérienne",
+    "en": "Sky courier",
+    "es": "Mensajera aérea",
+    "it": "Corriera dei cieli"
+   },
+   "desc": {
+    "fr": "Livreuse sportive d'une ville verticale",
+    "en": "Athletic courier from a vertical city",
+    "es": "Repartidora atlética de una ciudad vertical",
+    "it": "Fattorina sportiva di una città verticale"
+   },
+   "prompt": {
+    "fr": "Une coursière d'une ville verticale, crâne rasé et peau brune, en pied, vues de face et de dos, combinaison orange et anthracite, genouillères, sac cubique, planche magnétique sous le bras, posture alerte.",
+    "en": "A courier from a vertical city with shaved head and brown skin, full body in front view and back view, orange and charcoal suit, knee pads, cube backpack, magnetic board under arm, alert stance.",
+    "es": "Una mensajera de una ciudad vertical, cabeza rapada y piel morena, de cuerpo entero, de frente y de espaldas, traje naranja y antracita, rodilleras, mochila cúbica, tabla magnética bajo el brazo, alerta.",
+    "it": "Una corriera di una città verticale, testa rasata e pelle bruna, a figura intera, frontale e di schiena, tuta arancione e antracite, ginocchiere, zaino cubico, tavola magnetica sottobraccio, posa vigile."
+   }
+  }
+ ],
+ "object": [
+  {
+   "id": "object-relique-enchantee",
+   "ref": "photo",
+   "title": {
+    "fr": "Relique enchantée",
+    "en": "Enchanted relic",
+    "es": "Reliquia encantada",
+    "it": "Reliquia incantata"
+   },
+   "desc": {
+    "fr": "Votre objet devient artefact magique",
+    "en": "Your object becomes a magic artifact",
+    "es": "Tu objeto se vuelve un artefacto mágico",
+    "it": "Il tuo oggetto diventa un artefatto magico"
+   },
+   "prompt": {
+    "fr": "Cet objet devenu le talisman d'une mage, monté dans un ouvrage d'argent patiné, gravures de feuillages, lacet de cuir pour le porter, gemme pâle qui luit, vu de trois-quarts.",
+    "en": "This object turned into a mage's talisman, set in tarnished silver work, engraved foliage, leather cord for wearing it, pale glowing gem, seen in three-quarter view.",
+    "es": "Este objeto convertido en el talismán de una maga, montado en plata envejecida, grabados de hojas, cordón de cuero para llevarlo, gema pálida que brilla, visto en tres cuartos.",
+    "it": "Questo oggetto diventato il talismano di una maga, incastonato in argento brunito, incisioni di foglie, laccio di cuoio per portarlo, gemma pallida che brilla, visto di tre quarti."
+   }
+  },
+  {
+   "id": "object-gadget-espion",
+   "ref": "photo",
+   "title": {
+    "fr": "Gadget d'agent",
+    "en": "Agent gadget",
+    "es": "Artilugio de agente",
+    "it": "Gadget da agente"
+   },
+   "desc": {
+    "fr": "Un objet banal aux fonctions cachées",
+    "en": "Everyday item with hidden functions",
+    "es": "Objeto corriente con funciones ocultas",
+    "it": "Oggetto comune con funzioni nascoste"
+   },
+   "prompt": {
+    "fr": "Cet objet devenu gadget d'un agent secret des années 1960, boîtier de métal brossé, molette discrète, compartiment entrouvert, petite antenne télescopique, cuir noir, reflets nets, vue de trois-quarts.",
+    "en": "This object turned into a 1960s secret agent gadget, brushed metal casing, discreet dial, half-open compartment, small telescopic antenna, black leather trim, crisp reflections, three-quarter view.",
+    "es": "Este objeto convertido en artilugio de un agente secreto de 1960, carcasa de metal cepillado, ruedecilla discreta, compartimento entreabierto, pequeña antena telescópica, cuero negro, vista en tres cuartos.",
+    "it": "Questo oggetto diventato gadget di un agente segreto anni 1960, involucro in metallo spazzolato, rotellina discreta, scomparto socchiuso, piccola antenna telescopica, cuoio nero, vista di tre quarti."
+   }
+  },
+  {
+   "id": "object-equipement-orbital",
+   "ref": "photo",
+   "title": {
+    "fr": "Équipement spatial",
+    "en": "Space gear",
+    "es": "Equipo espacial",
+    "it": "Dotazione spaziale"
+   },
+   "desc": {
+    "fr": "Version astronaute de votre objet",
+    "en": "An astronaut version of your object",
+    "es": "Versión astronauta de tu objeto",
+    "it": "Versione da astronauta del tuo oggetto"
+   },
+   "prompt": {
+    "fr": "Cet objet devenu pièce d'équipement d'un astronaute, coque composite blanche, joints orange, mousqueton d'attache, voyants cyan, micro-rayures d'usage, présenté de trois-quarts avec sa sangle enroulée.",
+    "en": "This object turned into an astronaut's equipment piece, white composite shell, orange seals, tether clip, cyan indicator lights, fine wear scratches, shown in three-quarter view with its coiled strap.",
+    "es": "Este objeto convertido en equipo de un astronauta, carcasa blanca de material compuesto, juntas naranjas, mosquetón de sujeción, luces cian, arañazos de uso, en tres cuartos con su correa enrollada.",
+    "it": "Questo oggetto diventato dotazione di un astronauta, scocca bianca in composito, guarnizioni arancioni, moschettone di aggancio, spie ciano, graffi d'uso, mostrato di tre quarti con la cinghia arrotolata."
+   }
+  },
+  {
+   "id": "object-accessoire-steampunk",
+   "ref": "photo",
+   "title": {
+    "fr": "Invention à vapeur",
+    "en": "Steam invention",
+    "es": "Invento de vapor",
+    "it": "Invenzione a vapore"
+   },
+   "desc": {
+    "fr": "Cuivre, cuir et petits cadrans",
+    "en": "Copper, leather and little dials",
+    "es": "Cobre, cuero y pequeños diales",
+    "it": "Rame, cuoio e piccoli quadranti"
+   },
+   "prompt": {
+    "fr": "Cet objet devenu accessoire d'un ingénieur à vapeur, habillage de cuivre riveté, petits manomètres, tubes courbés, sangles de cuir fauve à boucles, traces de suie, vu de face et légèrement ouvert.",
+    "en": "This object turned into a steam engineer's accessory, riveted copper casing, small pressure gauges, bent tubes, tan leather straps with buckles, soot marks, front view and slightly open.",
+    "es": "Este objeto convertido en accesorio de un ingeniero de vapor, revestimiento de cobre remachado, pequeños manómetros, tubos curvos, correas de cuero con hebillas, hollín, visto de frente y algo abierto.",
+    "it": "Questo oggetto diventato accessorio di un ingegnere a vapore, rivestimento di rame rivettato, piccoli manometri, tubi curvi, cinghie di cuoio con fibbie, fuliggine, visto di fronte e leggermente aperto."
+   }
+  },
+  {
+   "id": "object-trophee-chasseur",
+   "ref": "photo",
+   "title": {
+    "fr": "Bagage d'aventurier",
+    "en": "Adventurer's kit",
+    "es": "Bártulo de aventurero",
+    "it": "Bagaglio d'avventuriero"
+   },
+   "desc": {
+    "fr": "Objet patiné par mille voyages",
+    "en": "Weathered by countless journeys",
+    "es": "Curtido por muchos viajes",
+    "it": "Segnato da molti viaggi"
+   },
+   "prompt": {
+    "fr": "Cet objet devenu compagnon de route d'un aventurier, renforts de cuir cousu, coins de laiton, couverture roulée attachée dessus, petit fanion rouge, poussière et éraflures, posé de trois-quarts.",
+    "en": "This object turned into an adventurer's travel companion, stitched leather reinforcements, brass corners, rolled blanket strapped on top, small red pennant, dust and scuffs, resting in three-quarter view.",
+    "es": "Este objeto convertido en compañero de ruta de un aventurero, refuerzos de cuero cosido, cantoneras de latón, manta enrollada encima, banderín rojo, polvo y rozaduras, apoyado en tres cuartos.",
+    "it": "Questo oggetto diventato compagno di strada di un avventuriero, rinforzi di cuoio cucito, angoli d'ottone, coperta arrotolata sopra, piccola bandierina rossa, polvere e graffi, posato di tre quarti."
+   }
+  },
+  {
+   "id": "object-jouet-heros",
+   "ref": "photo",
+   "title": {
+    "fr": "Doudou de héros",
+    "en": "Hero's keepsake",
+    "es": "Amuleto del héroe",
+    "it": "Ricordo dell'eroe"
+   },
+   "desc": {
+    "fr": "Le souvenir que le personnage garde",
+    "en": "The memento your character keeps",
+    "es": "El recuerdo que guarda tu personaje",
+    "it": "Il ricordo che il personaggio conserva"
+   },
+   "prompt": {
+    "fr": "Cet objet devenu porte-bonheur d'un jeune héros, rafistolé avec du fil rouge, pièce de tissu à carreaux, ruban délavé, petite clochette accrochée, usure tendre, présenté de face.",
+    "en": "This object turned into a young hero's lucky charm, mended with red thread, plaid fabric patch, faded ribbon, small bell attached, tender wear, shown in front view.",
+    "es": "Este objeto convertido en amuleto de un joven héroe, remendado con hilo rojo, parche de cuadros, cinta descolorida, cascabel colgado, desgaste entrañable, presentado de frente.",
+    "it": "Questo oggetto diventato portafortuna di un giovane eroe, rammendato con filo rosso, toppa a quadri, nastro sbiadito, campanellino appeso, usura affettuosa, presentato di fronte."
+   }
+  },
+  {
+   "id": "object-grimoire-mage",
+   "ref": "none",
+   "title": {
+    "fr": "Grimoire de mage",
+    "en": "Mage's grimoire",
+    "es": "Grimorio de mago",
+    "it": "Grimorio del mago"
+   },
+   "desc": {
+    "fr": "Livre à sangles porté à la ceinture",
+    "en": "Strapped book worn on the belt",
+    "es": "Libro con correas para el cinturón",
+    "it": "Libro con cinghie da cintura"
+   },
+   "prompt": {
+    "fr": "Un grimoire de mage voyageur, épaisse reliure de cuir violet sombre, coins d'argent, fermoir en forme de lune, marque-pages de soie, chaîne pour la ceinture, tranche roussie, vu de trois-quarts.",
+    "en": "A traveling mage's grimoire, thick dark purple leather binding, silver corners, crescent moon clasp, silk bookmarks, belt chain, scorched page edges, three-quarter view.",
+    "es": "Un grimorio de mago viajero, gruesa encuadernación de cuero morado, cantoneras de plata, broche de media luna, marcadores de seda, cadena para el cinturón, cantos chamuscados, en tres cuartos.",
+    "it": "Un grimorio da mago viandante, spessa rilegatura in cuoio viola scuro, angoli d'argento, fermaglio a mezzaluna, segnalibri di seta, catena da cintura, tagli bruciacchiati, di tre quarti."
+   }
+  },
+  {
+   "id": "object-casque-pilote-course",
+   "ref": "none",
+   "title": {
+    "fr": "Casque de course",
+    "en": "Racing helmet",
+    "es": "Casco de carreras",
+    "it": "Casco da corsa"
+   },
+   "desc": {
+    "fr": "Protection rétro d'un pilote intrépide",
+    "en": "Retro protection for a bold driver",
+    "es": "Protección retro de un piloto audaz",
+    "it": "Protezione rétro di un pilota audace"
+   },
+   "prompt": {
+    "fr": "Un casque de pilote des années 1970, coque crème à bande orange et brune, visière fumée relevée, jugulaire de cuir, éclats de peinture, intérieur matelassé visible, posé de trois-quarts.",
+    "en": "A 1970s racing driver's helmet, cream shell with orange and brown stripe, smoked visor raised, leather chin strap, chipped paint, visible quilted lining, resting in three-quarter view.",
+    "es": "Un casco de piloto de los años 1970, carcasa crema con franja naranja y marrón, visera ahumada levantada, correa de cuero, pintura saltada, forro acolchado visible, apoyado en tres cuartos.",
+    "it": "Un casco da pilota anni 1970, calotta crema con fascia arancione e marrone, visiera fumé alzata, sottogola di cuoio, vernice scheggiata, imbottitura trapuntata visibile, posato di tre quarti."
+   }
+  },
+  {
+   "id": "object-prothese-bras",
+   "ref": "none",
+   "title": {
+    "fr": "Bras mécanique",
+    "en": "Mechanical arm",
+    "es": "Brazo mecánico",
+    "it": "Braccio meccanico"
+   },
+   "desc": {
+    "fr": "Prothèse de héros, précise et usée",
+    "en": "A hero's prosthesis, precise and worn",
+    "es": "Prótesis de héroe, precisa y gastada",
+    "it": "Protesi da eroe, precisa e usurata"
+   },
+   "prompt": {
+    "fr": "Un bras prothétique d'héroïne, plaques vert olive mat, vérins apparents, câbles gainés, emboîture de cuir à sangles, doigts articulés au repos, réparations de fortune, présenté seul de profil.",
+    "en": "A heroine's prosthetic arm, matte olive green plates, exposed pistons, sheathed cables, strapped leather socket, jointed fingers at rest, makeshift repairs, shown alone in side profile.",
+    "es": "Un brazo protésico de heroína, placas verde oliva mate, pistones a la vista, cables forrados, encaje de cuero con correas, dedos articulados en reposo, reparaciones improvisadas, solo y de perfil.",
+    "it": "Un braccio protesico da eroina, piastre verde oliva opaco, pistoni a vista, cavi inguainati, invaso di cuoio con cinghie, dita snodate a riposo, riparazioni di fortuna, da solo di profilo."
+   }
+  },
+  {
+   "id": "object-masque-carnaval",
+   "ref": "none",
+   "title": {
+    "fr": "Masque de voleuse",
+    "en": "Thief's mask",
+    "es": "Antifaz de ladrona",
+    "it": "Maschera da ladra"
+   },
+   "desc": {
+    "fr": "Accessoire élégant d'une monte-en-l'air",
+    "en": "An elegant cat burglar accessory",
+    "es": "Accesorio elegante de una ladrona",
+    "it": "Accessorio elegante di una ladra"
+   },
+   "prompt": {
+    "fr": "Un loup de voleuse élégante, velours noir brodé de fil d'or, pointes relevées comme des ailes de hibou, longs rubans bordeaux, petite plume grise, doublure satinée, vu de face.",
+    "en": "An elegant thief's domino mask, black velvet embroidered with gold thread, tips raised like owl wings, long burgundy ribbons, small grey feather, satin lining, front view.",
+    "es": "Un antifaz de ladrona elegante, terciopelo negro bordado en oro, puntas alzadas como alas de búho, largas cintas burdeos, pluma gris pequeña, forro de raso, visto de frente.",
+    "it": "Una mascherina da ladra elegante, velluto nero ricamato d'oro, punte sollevate come ali di gufo, lunghi nastri bordeaux, piccola piuma grigia, fodera di raso, vista di fronte."
+   }
+  },
+  {
+   "id": "object-bouclier-clan",
+   "ref": "none",
+   "title": {
+    "fr": "Bouclier de clan",
+    "en": "Clan shield",
+    "es": "Escudo del clan",
+    "it": "Scudo del clan"
+   },
+   "desc": {
+    "fr": "Bois peint marqué par les combats",
+    "en": "Painted wood scarred by battle",
+    "es": "Madera pintada marcada por combates",
+    "it": "Legno dipinto segnato dalle battaglie"
+   },
+   "prompt": {
+    "fr": "Un bouclier rond de guerrière du nord, planches peintes en bleu et ocre, motif de renard stylisé, umbo de fer, bord cerclé de cuir, entailles profondes, vu de face.",
+    "en": "A northern warrior's round shield, planks painted blue and ochre, stylized fox motif, iron boss, leather-bound rim, deep notches, front view.",
+    "es": "Un escudo redondo de guerrera del norte, tablas pintadas de azul y ocre, motivo de zorro estilizado, umbo de hierro, borde forrado en cuero, muescas profundas, visto de frente.",
+    "it": "Uno scudo tondo da guerriera del nord, assi dipinte di blu e ocra, motivo di volpe stilizzata, umbone di ferro, bordo rivestito di cuoio, tacche profonde, visto di fronte."
+   }
+  },
+  {
+   "id": "object-sacoche-medecin",
+   "ref": "none",
+   "title": {
+    "fr": "Trousse de médecin",
+    "en": "Doctor's bag",
+    "es": "Maletín de médico",
+    "it": "Borsa del dottore"
+   },
+   "desc": {
+    "fr": "L'équipement d'une soignante de campagne",
+    "en": "A country healer's equipment",
+    "es": "El equipo de una médica rural",
+    "it": "La dotazione di una dottoressa di campagna"
+   },
+   "prompt": {
+    "fr": "Une sacoche de médecin de campagne vers 1900, cuir brun craquelé, fermoir de laiton, ouverte sur des flacons ambrés, un stéthoscope ancien et des bandages roulés, vue en plongée.",
+    "en": "A country doctor's bag from around 1900, cracked brown leather, brass clasp, open on amber bottles, an old stethoscope and rolled bandages, high angle view.",
+    "es": "Un maletín de médico rural de hacia 1900, cuero marrón agrietado, cierre de latón, abierto con frascos ámbar, un estetoscopio antiguo y vendas enrolladas, visto en picado.",
+    "it": "Una borsa da medico di campagna del 1900 circa, cuoio marrone screpolato, chiusura d'ottone, aperta su flaconi ambrati, un vecchio stetoscopio e bende arrotolate, vista dall'alto."
+   }
+  }
+ ],
+ "portrait": [
+  {
+   "id": "portrait-six-emotions",
+   "ref": "photo",
+   "title": {
+    "fr": "Six émotions",
+    "en": "Six emotions",
+    "es": "Seis emociones",
+    "it": "Sei emozioni"
+   },
+   "desc": {
+    "fr": "Planche d'expressions de base",
+    "en": "Basic expression sheet",
+    "es": "Hoja de expresiones básicas",
+    "it": "Tavola delle espressioni base"
+   },
+   "prompt": {
+    "fr": "Cette personne en six portraits de face, têtes et épaules alignées sur deux rangées : joie franche, tristesse, colère, surprise, peur, calme. Même coiffure, même col, même lumière douce.",
+    "en": "This person in six front view head and shoulders portraits on two rows: open joy, sadness, anger, surprise, fear, calm. Same hairstyle, same collar, same soft light throughout.",
+    "es": "Esta persona en seis retratos de frente, cabeza y hombros en dos filas: alegría franca, tristeza, ira, sorpresa, miedo, calma. Mismo peinado, mismo cuello, misma luz suave.",
+    "it": "Questa persona in sei ritratti frontali, testa e spalle su due file: gioia aperta, tristezza, rabbia, sorpresa, paura, calma. Stessa pettinatura, stesso colletto, stessa luce morbida."
+   }
+  },
+  {
+   "id": "portrait-angles-tete",
+   "ref": "photo",
+   "title": {
+    "fr": "Tête sous angles",
+    "en": "Head turnaround",
+    "es": "Giro de cabeza",
+    "it": "Testa a più angoli"
+   },
+   "desc": {
+    "fr": "Un visage étudié sous plusieurs vues",
+    "en": "A face studied from several views",
+    "es": "Un rostro visto desde varios ángulos",
+    "it": "Un volto studiato da più angoli"
+   },
+   "prompt": {
+    "fr": "Cette personne en aventurier, tête et épaules montrées de face, de trois-quarts, de profil et de dos, foulard kaki noué, col de cuir, expression neutre et attentive, éclairage identique.",
+    "en": "This person as an adventurer, head and shoulders shown in front view, three-quarter, side profile and back view, knotted khaki scarf, leather collar, neutral attentive expression, identical lighting.",
+    "es": "Esta persona como aventurero, cabeza y hombros de frente, en tres cuartos, de perfil y de espaldas, pañuelo caqui anudado, cuello de cuero, expresión neutra y atenta, luz idéntica.",
+    "it": "Questa persona come avventuriero, testa e spalle in vista frontale, di tre quarti, di profilo e di schiena, foulard kaki annodato, colletto di cuoio, espressione neutra e attenta, luce identica."
+   }
+  },
+  {
+   "id": "portrait-vilain-theatral",
+   "ref": "photo",
+   "title": {
+    "fr": "Antagoniste théâtral",
+    "en": "Theatrical villain",
+    "es": "Villano teatral",
+    "it": "Antagonista teatrale"
+   },
+   "desc": {
+    "fr": "Sourires en coin et regards noirs",
+    "en": "Smirks and dark stares",
+    "es": "Sonrisas torcidas y miradas sombrías",
+    "it": "Ghigni e sguardi cupi"
+   },
+   "prompt": {
+    "fr": "Cette personne en antagoniste de conte, haut col noir brodé d'argent, quatre expressions de trois-quarts : sourire en coin, mépris, fureur contenue, rire triomphant, lumière froide venant d'en bas.",
+    "en": "This person as a storybook villain, high black collar embroidered in silver, four three-quarter expressions: sly smirk, disdain, held back fury, triumphant laugh, cold light from below.",
+    "es": "Esta persona como villano de cuento, cuello alto negro bordado en plata, cuatro expresiones en tres cuartos: sonrisa torcida, desdén, furia contenida, risa triunfal, luz fría desde abajo.",
+    "it": "Questa persona come antagonista da fiaba, alto colletto nero ricamato d'argento, quattro espressioni di tre quarti: ghigno, disprezzo, furia trattenuta, risata trionfante, luce fredda dal basso."
+   }
+  },
+  {
+   "id": "portrait-ages-vie",
+   "ref": "photo",
+   "title": {
+    "fr": "Les quatre âges",
+    "en": "Four ages",
+    "es": "Las cuatro edades",
+    "it": "Le quattro età"
+   },
+   "desc": {
+    "fr": "Le personnage au fil du temps",
+    "en": "The character across a lifetime",
+    "es": "El personaje a lo largo del tiempo",
+    "it": "Il personaggio nel tempo"
+   },
+   "prompt": {
+    "fr": "Cette personne représentée à quatre âges, enfant, jeune adulte, maturité et vieillesse, têtes et épaules de face, même regard reconnaissable, vêtements simples assortis à chaque époque, lumière douce.",
+    "en": "This person shown at four ages, child, young adult, middle age and old age, front view head and shoulders, same recognizable gaze, simple clothes suited to each stage, soft light.",
+    "es": "Esta persona representada en cuatro edades, niñez, juventud, madurez y vejez, cabeza y hombros de frente, la misma mirada reconocible, ropa sencilla acorde a cada etapa, luz suave.",
+    "it": "Questa persona ritratta a quattro età, infanzia, giovinezza, maturità e vecchiaia, testa e spalle di fronte, stesso sguardo riconoscibile, abiti semplici adatti a ogni fase, luce morbida."
+   }
+  },
+  {
+   "id": "portrait-coiffures",
+   "ref": "photo",
+   "title": {
+    "fr": "Essais de coiffure",
+    "en": "Hairstyle tests",
+    "es": "Pruebas de peinado",
+    "it": "Prove di acconciatura"
+   },
+   "desc": {
+    "fr": "Quatre coupes pour un rôle",
+    "en": "Four cuts for one role",
+    "es": "Cuatro cortes para un papel",
+    "it": "Quattro tagli per un ruolo"
+   },
+   "prompt": {
+    "fr": "Cette personne en quatre essais de coiffure pour un film d'époque, chignon tressé, cheveux lâchés, coupe courte gominée, perruque poudrée, têtes et épaules de trois-quarts, expression posée.",
+    "en": "This person in four hairstyle tests for a period film, braided bun, loose hair, slicked short cut, powdered wig, head and shoulders in three-quarter view, composed expression.",
+    "es": "Esta persona en cuatro pruebas de peinado para una película de época, moño trenzado, melena suelta, corte corto engominado, peluca empolvada, cabeza y hombros en tres cuartos, gesto sereno.",
+    "it": "Questa persona in quattro prove di acconciatura per un film in costume, chignon intrecciato, capelli sciolti, taglio corto impomatato, parrucca incipriata, testa e spalle di tre quarti, espressione composta."
+   }
+  },
+  {
+   "id": "portrait-phonemes",
+   "ref": "photo",
+   "title": {
+    "fr": "Bouches qui parlent",
+    "en": "Talking mouth shapes",
+    "es": "Bocas que hablan",
+    "it": "Bocche che parlano"
+   },
+   "desc": {
+    "fr": "Positions de lèvres pour l'animation",
+    "en": "Lip positions for animation",
+    "es": "Posiciones de labios para animar",
+    "it": "Posizioni delle labbra per animare"
+   },
+   "prompt": {
+    "fr": "Cette personne en planche de synchronisation labiale, six gros plans de face : bouche fermée, grand A, sourire en I, lèvres en O, moue en OU, dents sur la lèvre pour F.",
+    "en": "This person as a lip sync chart, six front view close-ups: closed mouth, wide open A, smiling E, rounded O, pursed OO lips, upper teeth on lower lip for F.",
+    "es": "Esta persona en una hoja de sincronización labial, seis primeros planos de frente: boca cerrada, gran A, sonrisa en I, labios en O, morro en U, dientes sobre labio para F.",
+    "it": "Questa persona in una tavola di labiale, sei primi piani frontali: bocca chiusa, grande A, sorriso a I, labbra a O, broncio a U, denti sul labbro per la F."
+   }
+  },
+  {
+   "id": "portrait-forgeron-bourru",
+   "ref": "none",
+   "title": {
+    "fr": "Forgeron bourru",
+    "en": "Gruff blacksmith",
+    "es": "Herrero gruñón",
+    "it": "Fabbro burbero"
+   },
+   "desc": {
+    "fr": "Du grognement au rire sonore",
+    "en": "From grumbling to booming laughter",
+    "es": "Del gruñido a la carcajada",
+    "it": "Dal grugnito alla risata fragorosa"
+   },
+   "prompt": {
+    "fr": "Un forgeron massif, crâne chauve, barbe rousse tressée et sourcil fendu, quatre portraits de face : grognement, concentration, rire sonore, émotion retenue, tablier de cuir, reflets chauds de braise.",
+    "en": "A burly blacksmith, bald head, braided red beard and split eyebrow, four front view portraits: grumble, focus, booming laugh, held back emotion, leather apron, warm ember glints.",
+    "es": "Un herrero fornido, calvo, barba pelirroja trenzada y ceja partida, cuatro retratos de frente: gruñido, concentración, carcajada, emoción contenida, delantal de cuero, reflejos cálidos de brasa.",
+    "it": "Un fabbro massiccio, testa calva, barba rossa intrecciata e sopracciglio spaccato, quattro ritratti frontali: grugnito, concentrazione, risata fragorosa, commozione trattenuta, grembiule di cuoio, riflessi di brace."
+   }
+  },
+  {
+   "id": "portrait-reine-vieillissante",
+   "ref": "none",
+   "title": {
+    "fr": "Reine vieillissante",
+    "en": "Aging queen",
+    "es": "Reina anciana",
+    "it": "Regina anziana"
+   },
+   "desc": {
+    "fr": "Autorité, lassitude et douceur",
+    "en": "Authority, weariness and tenderness",
+    "es": "Autoridad, cansancio y ternura",
+    "it": "Autorità, stanchezza e dolcezza"
+   },
+   "prompt": {
+    "fr": "Une reine âgée à la peau ébène, cheveux blancs relevés sous un fin diadème de jade, col plissé ivoire, trois portraits de trois-quarts : autorité froide, lassitude, tendresse discrète, lumière latérale.",
+    "en": "An elderly queen with ebony skin, white hair pinned beneath a slim jade diadem, pleated ivory collar, three three-quarter portraits: cold authority, weariness, quiet tenderness, side light.",
+    "es": "Una reina anciana de piel ébano, pelo blanco recogido bajo una fina diadema de jade, cuello plisado marfil, tres retratos en tres cuartos: autoridad fría, cansancio, ternura discreta, luz lateral.",
+    "it": "Una regina anziana dalla pelle d'ebano, capelli bianchi raccolti sotto un sottile diadema di giada, colletto plissettato avorio, tre ritratti di tre quarti: autorità fredda, stanchezza, dolcezza discreta, luce laterale."
+   }
+  },
+  {
+   "id": "portrait-alien-diplomate",
+   "ref": "none",
+   "title": {
+    "fr": "Diplomate extraterrestre",
+    "en": "Alien diplomat",
+    "es": "Diplomático alienígena",
+    "it": "Diplomatico alieno"
+   },
+   "desc": {
+    "fr": "Émotions d'un visage non humain",
+    "en": "Emotions on a nonhuman face",
+    "es": "Emociones en un rostro no humano",
+    "it": "Emozioni su un volto non umano"
+   },
+   "prompt": {
+    "fr": "Un diplomate extraterrestre à peau lilas, quatre yeux ambrés, crêtes lisses et col montant gris perle, portraits de face : accueil, perplexité, vexation, joie avec crêtes déployées, lumière douce.",
+    "en": "An alien diplomat with lilac skin, four amber eyes, smooth crests and a pearl grey high collar, front view portraits: welcome, puzzlement, offense, joy with crests spread, soft light.",
+    "es": "Un diplomático alienígena de piel lila, cuatro ojos ámbar, crestas lisas y cuello alto gris perla, retratos de frente: bienvenida, desconcierto, ofensa, alegría con crestas desplegadas, luz suave.",
+    "it": "Un diplomatico alieno dalla pelle lilla, quattro occhi ambrati, creste lisce e colletto alto grigio perla, ritratti frontali: benvenuto, perplessità, offesa, gioia a creste spiegate, luce morbida."
+   }
+  },
+  {
+   "id": "portrait-renarde-messagere",
+   "ref": "none",
+   "title": {
+    "fr": "Renarde messagère",
+    "en": "Fox messenger",
+    "es": "Zorra mensajera",
+    "it": "Volpe messaggera"
+   },
+   "desc": {
+    "fr": "Héroïne animale très expressive",
+    "en": "Highly expressive animal heroine",
+    "es": "Heroína animal muy expresiva",
+    "it": "Eroina animale molto espressiva"
+   },
+   "prompt": {
+    "fr": "Une renarde messagère anthropomorphe, pelage cuivré, oreilles mobiles, casquette de feutre et écharpe moutarde, cinq expressions de trois-quarts : curiosité, malice, inquiétude, bouderie, éclat de rire.",
+    "en": "An anthropomorphic fox courier with copper fur, mobile ears, felt cap and mustard scarf, five three-quarter expressions: curiosity, mischief, worry, sulking, burst of laughter.",
+    "es": "Una zorra mensajera antropomorfa, pelaje cobrizo, orejas móviles, gorra de fieltro y bufanda mostaza, cinco expresiones en tres cuartos: curiosidad, picardía, inquietud, enfurruñamiento, carcajada.",
+    "it": "Una volpe messaggera antropomorfa, pelo ramato, orecchie mobili, berretto di feltro e sciarpa senape, cinque espressioni di tre quarti: curiosità, malizia, preoccupazione, broncio, scoppio di risa."
+   }
+  },
+  {
+   "id": "portrait-soldat-veteran",
+   "ref": "none",
+   "title": {
+    "fr": "Vétéran discret",
+    "en": "Quiet veteran",
+    "es": "Veterano callado",
+    "it": "Veterano taciturno"
+   },
+   "desc": {
+    "fr": "Visage marqué, émotions retenues",
+    "en": "Weathered face, restrained emotions",
+    "es": "Rostro curtido, emociones contenidas",
+    "it": "Volto segnato, emozioni trattenute"
+   },
+   "prompt": {
+    "fr": "Une ancienne soldate d'une cinquantaine d'années, cheveux poivre et sel ras, cicatrice fine sur la joue, col de vareuse usé, portraits de face et de profil, fatigue, vigilance, rare sourire.",
+    "en": "A former soldier in her fifties, cropped salt and pepper hair, thin scar on the cheek, worn tunic collar, portraits in front view and side profile, fatigue, alertness, rare smile.",
+    "es": "Una antigua soldado cincuentona, pelo canoso rapado, fina cicatriz en la mejilla, cuello de guerrera gastado, retratos de frente y de perfil, cansancio, alerta, una sonrisa poco frecuente.",
+    "it": "Un'ex soldatessa sulla cinquantina, capelli brizzolati rasati, sottile cicatrice sulla guancia, colletto di giubba consunto, ritratti di fronte e di profilo, stanchezza, vigilanza, un raro sorriso."
+   }
+  },
+  {
+   "id": "portrait-mime-lunaire",
+   "ref": "none",
+   "title": {
+    "fr": "Clown lunaire",
+    "en": "Moonlit clown",
+    "es": "Payaso lunar",
+    "it": "Clown lunare"
+   },
+   "desc": {
+    "fr": "Poésie et grimaces délicates",
+    "en": "Poetry and delicate faces",
+    "es": "Poesía y muecas delicadas",
+    "it": "Poesia e smorfie delicate"
+   },
+   "prompt": {
+    "fr": "Un clown poète, visage fardé de blanc, petite larme bleue, bonnet noir et collerette froissée, six mimiques de face : rêverie, étonnement, chagrin, espièglerie, timidité, émerveillement, lumière argentée.",
+    "en": "A poet clown with white face paint, small blue tear, black skullcap and crumpled ruff, six front view expressions: daydreaming, astonishment, sorrow, mischief, shyness, wonder, silvery light.",
+    "es": "Un payaso poeta, rostro maquillado de blanco, lagrimita azul, gorro negro y gorguera arrugada, seis gestos de frente: ensueño, asombro, pena, travesura, timidez, maravilla, luz plateada.",
+    "it": "Un clown poeta, viso truccato di bianco, piccola lacrima blu, calotta nera e gorgiera spiegazzata, sei mimiche frontali: fantasticheria, stupore, dispiacere, birichineria, timidezza, meraviglia, luce argentea."
+   }
+  }
+ ]
+}

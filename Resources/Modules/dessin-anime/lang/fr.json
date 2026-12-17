@@ -1,0 +1,10 @@
+{
+  "module.name": "Dessin animé",
+  "module.short": "Dessin animé",
+  "module.summary": "Des cartoons des années 1930 à l'animation d'aujourd'hui : sitcoms, séries, anime et films européens, avec aplats, trait renforcé, pellicule et noir et blanc.",
+  "filter.hd": "Master HD",
+  "filter.cel": "Aplats cel",
+  "filter.ink": "Trait renforcé",
+  "filter.film": "Pellicule TV",
+  "filter.bw": "Noir & Blanc"
+}

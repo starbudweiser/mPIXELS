@@ -1,0 +1,1066 @@
+{
+ "decor": [
+  {
+   "id": "decor-port-expedition",
+   "ref": "photo",
+   "title": {
+    "fr": "Port des expéditions",
+    "en": "Expedition Harbour",
+    "es": "Puerto de expediciones",
+    "it": "Porto delle spedizioni"
+   },
+   "desc": {
+    "fr": "Votre lieu devient un départ en mer",
+    "en": "Your place becomes a sea departure",
+    "es": "Tu lugar se convierte en puerto",
+    "it": "Il tuo luogo diventa un porto"
+   },
+   "prompt": {
+    "fr": "Ce lieu transformé en port des années 1930, cargos à quai, grues peintes, caisses en bois et mouettes, matin clair, eau turquoise en aplats, ombres nettes et ciel bleu pâle.",
+    "en": "This place turned into a 1930s harbour, moored cargo ships, painted cranes, wooden crates and seagulls, clear morning light, flat turquoise water, crisp shadows and a pale blue sky.",
+    "es": "Este lugar convertido en un puerto de los años treinta, cargueros atracados, grúas pintadas, cajas de madera y gaviotas, mañana clara, agua turquesa plana, sombras nítidas y cielo azul pálido.",
+    "it": "Questo luogo trasformato in un porto degli anni Trenta, mercantili ormeggiati, gru dipinte, casse di legno e gabbiani, mattina limpida, acqua turchese a campiture, ombre nette e cielo azzurro pallido."
+   }
+  },
+  {
+   "id": "decor-village-neige",
+   "ref": "photo",
+   "title": {
+    "fr": "Village sous neige",
+    "en": "Snowbound Village",
+    "es": "Pueblo nevado",
+    "it": "Paese sotto la neve"
+   },
+   "desc": {
+    "fr": "Votre lieu un soir d'hiver",
+    "en": "Your place on a winter evening",
+    "es": "Tu lugar una tarde de invierno",
+    "it": "Il tuo luogo in una sera d'inverno"
+   },
+   "prompt": {
+    "fr": "Ce lieu sous une neige épaisse au crépuscule, fenêtres allumées jaune chaud, toits blancs, traces de pas vers la porte, fumée des cheminées, ombres bleu lavande et flocons réguliers.",
+    "en": "This place under thick snow at dusk, warm yellow windows, white roofs, footprints leading to the door, chimney smoke, lavender blue shadows and evenly spaced snowflakes.",
+    "es": "Este lugar bajo una nieve espesa al atardecer, ventanas encendidas en amarillo cálido, tejados blancos, huellas hacia la puerta, humo de chimeneas, sombras azul lavanda y copos regulares.",
+    "it": "Questo luogo sotto una neve spessa al crepuscolo, finestre accese di giallo caldo, tetti bianchi, impronte verso la porta, fumo dai camini, ombre azzurro lavanda e fiocchi regolari."
+   }
+  },
+  {
+   "id": "decor-cite-futur",
+   "ref": "photo",
+   "title": {
+    "fr": "Demain vu d'hier",
+    "en": "Yesterday's Tomorrow",
+    "es": "El mañana de ayer",
+    "it": "Il domani di ieri"
+   },
+   "desc": {
+    "fr": "Votre lieu en ville futuriste rétro",
+    "en": "Your place as a retro future city",
+    "es": "Tu lugar como ciudad futurista retro",
+    "it": "Il tuo luogo come città futuribile"
+   },
+   "prompt": {
+    "fr": "Ce lieu réinventé comme une ville du futur imaginée en 1958, passerelles suspendues, voitures volantes rondes, tours à coupoles, passants pressés, ciel orangé, verts menthe et crème.",
+    "en": "This place reimagined as a future city dreamed up in 1958, hanging walkways, rounded flying cars, domed towers, hurrying passers-by, orange sky, mint green and cream.",
+    "es": "Este lugar reinventado como una ciudad del futuro soñada en 1958, pasarelas colgantes, coches voladores redondeados, torres con cúpulas, peatones con prisa, cielo anaranjado, verde menta y crema.",
+    "it": "Questo luogo reinventato come una città del futuro immaginata nel 1958, passerelle sospese, auto volanti bombate, torri a cupola, passanti di fretta, cielo aranciato, verde menta e crema."
+   }
+  },
+  {
+   "id": "decor-jungle-temple",
+   "ref": "photo",
+   "title": {
+    "fr": "Jungle retrouvée",
+    "en": "Reclaimed by Jungle",
+    "es": "Devorado por la selva",
+    "it": "Ripreso dalla giungla"
+   },
+   "desc": {
+    "fr": "Votre lieu envahi par la végétation",
+    "en": "Your place overgrown with vegetation",
+    "es": "Tu lugar invadido por la vegetación",
+    "it": "Il tuo luogo invaso dalla vegetazione"
+   },
+   "prompt": {
+    "fr": "Ce lieu abandonné depuis des siècles au fond de la jungle, lianes, grandes feuilles découpées, pierres moussues, perroquets rouges, rayons obliques, verts profonds et une tente d'explorateur au premier plan.",
+    "en": "This place abandoned for centuries deep in the jungle, lianas, large cut-out leaves, mossy stones, red parrots, slanting sunbeams, deep greens and an explorer's tent in the foreground.",
+    "es": "Este lugar abandonado desde hace siglos en plena selva, lianas, grandes hojas recortadas, piedras con musgo, loros rojos, rayos oblicuos, verdes intensos y una tienda de explorador en primer plano.",
+    "it": "Questo luogo abbandonato da secoli nel cuore della giungla, liane, grandi foglie frastagliate, pietre muschiose, pappagalli rossi, raggi obliqui, verdi intensi e una tenda da esploratore in primo piano."
+   }
+  },
+  {
+   "id": "decor-fete-foraine",
+   "ref": "photo",
+   "title": {
+    "fr": "Soir de fête",
+    "en": "Fairground Night",
+    "es": "Noche de feria",
+    "it": "Sera di festa"
+   },
+   "desc": {
+    "fr": "Votre lieu avec manèges et lampions",
+    "en": "Your place with rides and lanterns",
+    "es": "Tu lugar con atracciones y farolillos",
+    "it": "Il tuo luogo con giostre e lanterne"
+   },
+   "prompt": {
+    "fr": "Ce lieu pendant une fête foraine à la nuit tombée, grande roue, chevaux de bois, guirlandes d'ampoules, familles avec ballons, ciel bleu encre, rouges vifs et lumières dorées en aplats.",
+    "en": "This place during a funfair at nightfall, a Ferris wheel, wooden horses, strings of bulbs, families with balloons, ink blue sky, bright reds and flat golden lights.",
+    "es": "Este lugar durante una feria al caer la noche, noria, caballitos de madera, guirnaldas de bombillas, familias con globos, cielo azul tinta, rojos vivos y luces doradas planas.",
+    "it": "Questo luogo durante un luna park al calar della sera, ruota panoramica, cavalli di legno, file di lampadine, famiglie con palloncini, cielo blu inchiostro, rossi vivi e luci dorate piatte."
+   }
+  },
+  {
+   "id": "decor-inondation-barque",
+   "ref": "photo",
+   "title": {
+    "fr": "Rues en barque",
+    "en": "Streets by Boat",
+    "es": "Calles en barca",
+    "it": "Strade in barca"
+   },
+   "desc": {
+    "fr": "Votre lieu transformé en canal paisible",
+    "en": "Your place turned into a calm canal",
+    "es": "Tu lugar convertido en canal tranquilo",
+    "it": "Il tuo luogo diventato un canale"
+   },
+   "prompt": {
+    "fr": "Ce lieu envahi par une crue paisible, barques colorées entre les murs, linge aux balcons, un chat sur une gouttière, reflets découpés en bandes, ciel lavé d'après-pluie et tons pastel.",
+    "en": "This place covered by a gentle flood, colourful rowing boats between the walls, laundry on balconies, a cat on a gutter, reflections cut into bands, rain-washed sky and pastel tones.",
+    "es": "Este lugar cubierto por una crecida tranquila, barcas de colores entre los muros, ropa en los balcones, un gato en un canalón, reflejos en franjas, cielo lavado tras la lluvia y tonos pastel.",
+    "it": "Questo luogo invaso da una piena tranquilla, barche colorate tra i muri, panni ai balconi, un gatto su una grondaia, riflessi a strisce, cielo lavato dalla pioggia e toni pastello."
+   }
+  },
+  {
+   "id": "decor-gare-vapeur",
+   "ref": "none",
+   "title": {
+    "fr": "Gare à vapeur",
+    "en": "Steam Station",
+    "es": "Estación de vapor",
+    "it": "Stazione a vapore"
+   },
+   "desc": {
+    "fr": "Grand départ sous la verrière",
+    "en": "Big departure under the glass roof",
+    "es": "Gran partida bajo la cristalera",
+    "it": "Partenza sotto la vetrata"
+   },
+   "prompt": {
+    "fr": "Grande gare de 1925 vue en plongée, verrière en acier, locomotive noire à vapeur, porteurs chargés de malles, voyageurs en chapeaux, panaches blancs, sol ocre et ombres géométriques.",
+    "en": "Grand 1925 railway station in high angle view, steel glass roof, black steam locomotive, porters loaded with trunks, travellers in hats, white plumes, ochre floor and geometric shadows.",
+    "es": "Gran estación de 1925 en picado, cristalera de acero, locomotora negra de vapor, mozos cargados de baúles, viajeros con sombrero, penachos blancos, suelo ocre y sombras geométricas.",
+    "it": "Grande stazione del 1925 vista in plongée, vetrata d'acciaio, locomotiva nera a vapore, facchini carichi di bauli, viaggiatori col cappello, sbuffi bianchi, pavimento ocra e ombre geometriche."
+   }
+  },
+  {
+   "id": "decor-base-lunaire",
+   "ref": "none",
+   "title": {
+    "fr": "Base sur la Lune",
+    "en": "Moon Outpost",
+    "es": "Base en la Luna",
+    "it": "Base sulla Luna"
+   },
+   "desc": {
+    "fr": "Station spatiale rétro et cratères",
+    "en": "Retro space base among craters",
+    "es": "Base espacial retro entre cráteres",
+    "it": "Base spaziale rétro tra i crateri"
+   },
+   "prompt": {
+    "fr": "Base lunaire rétro au bord d'un cratère, dômes blancs, une navette argentée et effilée posée sur trois pieds, un véhicule à chenilles, des astronautes en combinaisons orange, ciel noir étoilé et Terre bleue à l'horizon.",
+    "en": "Retro moon base on the edge of a crater, white domes, a slim silver shuttle on three legs, a tracked vehicle, astronauts in orange suits, starry black sky and blue Earth on the horizon.",
+    "es": "Base lunar retro al borde de un cráter, cúpulas blancas, una esbelta lanzadera plateada sobre tres patas, un vehículo con orugas, astronautas con trajes naranjas, cielo negro estrellado y la Tierra azul en el horizonte.",
+    "it": "Base lunare rétro sul bordo di un cratere, cupole bianche, una slanciata navetta argentata su tre zampe, un veicolo cingolato, astronauti in tute arancioni, cielo nero stellato e la Terra blu all'orizzonte."
+   }
+  },
+  {
+   "id": "decor-marche-medina",
+   "ref": "none",
+   "title": {
+    "fr": "Marché aux épices",
+    "en": "Spice Market",
+    "es": "Mercado de especias",
+    "it": "Mercato delle spezie"
+   },
+   "desc": {
+    "fr": "Ruelle animée sous les auvents",
+    "en": "Busy alley under striped awnings",
+    "es": "Callejón animado bajo toldos",
+    "it": "Vicolo animato sotto i tendoni"
+   },
+   "prompt": {
+    "fr": "Ruelle de marché au soleil de midi, cônes d'épices safran et paprika, auvents rayés, marchands qui discutent, âne chargé de paniers, murs blanchis, portes bleues et ombres franches.",
+    "en": "Market alley in the midday sun, cones of saffron and paprika, striped awnings, chatting merchants, a donkey laden with baskets, whitewashed walls, blue doors and sharp shadows.",
+    "es": "Callejón de mercado al sol del mediodía, conos de azafrán y pimentón, toldos a rayas, vendedores charlando, un burro cargado de cestas, paredes encaladas, puertas azules y sombras marcadas.",
+    "it": "Vicolo di mercato sotto il sole di mezzogiorno, coni di zafferano e paprica, tende a righe, mercanti che chiacchierano, un asino carico di ceste, muri imbiancati, porte blu e ombre decise."
+   }
+  },
+  {
+   "id": "decor-manoir-orage",
+   "ref": "none",
+   "title": {
+    "fr": "Manoir sous orage",
+    "en": "Manor in Storm",
+    "es": "Mansión bajo tormenta",
+    "it": "Villa nella tempesta"
+   },
+   "desc": {
+    "fr": "Mystère, éclair et fenêtre allumée",
+    "en": "Mystery, lightning and a lit window",
+    "es": "Misterio, rayo y ventana encendida",
+    "it": "Mistero, fulmine e finestra accesa"
+   },
+   "prompt": {
+    "fr": "Vieux manoir en haut d'une colline en contre-plongée, éclair en zigzag, une seule fenêtre allumée, grille entrouverte, arbres tordus, voiture ancienne aux phares jaunes, pluie en traits fins et ciel violet.",
+    "en": "Old manor on a hilltop in low angle view, zigzag lightning, a single lit window, half-open gate, twisted trees, vintage car with yellow headlights, fine streaks of rain and violet sky.",
+    "es": "Vieja mansión en lo alto de una colina en contrapicado, rayo en zigzag, una sola ventana encendida, verja entreabierta, árboles retorcidos, coche antiguo con faros amarillos, lluvia en trazos finos y cielo violeta.",
+    "it": "Vecchia villa in cima a una collina in contre-plongée, fulmine a zigzag, una sola finestra accesa, cancello socchiuso, alberi contorti, auto d'epoca con fari gialli, pioggia a tratti sottili e cielo viola."
+   }
+  },
+  {
+   "id": "decor-atelier-inventeur",
+   "ref": "none",
+   "title": {
+    "fr": "Atelier d'inventeur",
+    "en": "Inventor's Workshop",
+    "es": "Taller de inventor",
+    "it": "Officina dell'inventore"
+   },
+   "desc": {
+    "fr": "Machines bricolées et plans épinglés",
+    "en": "Homemade machines and pinned blueprints",
+    "es": "Máquinas caseras y planos clavados",
+    "it": "Macchine artigianali e progetti appesi"
+   },
+   "prompt": {
+    "fr": "Atelier encombré d'un inventeur, machine à engrenages à moitié montée, plans bleus sans texte au mur, fioles, outils rangés, hélice au plafond, lucarne ensoleillée, bois miel et cuivre.",
+    "en": "Cluttered inventor's workshop, half-built gear machine, blank blueprints with drawings on the wall, flasks, tidy tools, a propeller hanging from the ceiling, sunny skylight, honey wood and copper.",
+    "es": "Taller abarrotado de un inventor, máquina de engranajes a medio montar, planos azules dibujados en la pared, frascos, herramientas ordenadas, una hélice en el techo, claraboya soleada, madera miel y cobre.",
+    "it": "Officina affollata di un inventore, macchina a ingranaggi montata a metà, disegni tecnici blu alle pareti, ampolle, attrezzi ordinati, un'elica al soffitto, lucernario assolato, legno color miele e rame."
+   }
+  },
+  {
+   "id": "decor-col-montagne",
+   "ref": "none",
+   "title": {
+    "fr": "Refuge du col",
+    "en": "Mountain Pass Hut",
+    "es": "Refugio del puerto",
+    "it": "Rifugio del valico"
+   },
+   "desc": {
+    "fr": "Sommets, lacets et air vif",
+    "en": "Peaks, hairpin bends and crisp air",
+    "es": "Cumbres, curvas y aire fresco",
+    "it": "Vette, tornanti e aria fresca"
+   },
+   "prompt": {
+    "fr": "Col alpin en été, route en lacets, petit autocar rouge, refuge en pierre aux volets verts, vaches, névés découpés sur les sommets, ciel bleu franc et prairies fleuries.",
+    "en": "Alpine pass in summer, winding road, little red coach, stone hut with green shutters, cows, sharply drawn snow patches on the peaks, clear blue sky and flowering meadows.",
+    "es": "Puerto alpino en verano, carretera con curvas, pequeño autocar rojo, refugio de piedra con contraventanas verdes, vacas, neveros bien perfilados en las cumbres, cielo azul limpio y praderas en flor.",
+    "it": "Valico alpino d'estate, strada a tornanti, piccola corriera rossa, rifugio in pietra con persiane verdi, mucche, nevai ben disegnati sulle vette, cielo azzurro terso e prati fioriti."
+   }
+  }
+ ],
+ "sprite": [
+  {
+   "id": "sprite-grand-reporter",
+   "ref": "photo",
+   "title": {
+    "fr": "Grand reporter",
+    "en": "Roving Reporter",
+    "es": "Reportero de mundo",
+    "it": "Inviato speciale"
+   },
+   "desc": {
+    "fr": "En route pour le scoop",
+    "en": "Off to chase a story",
+    "es": "En busca de la exclusiva",
+    "it": "A caccia dello scoop"
+   },
+   "prompt": {
+    "fr": "Cette personne en reporter des années 1930, en pied, trench beige, appareil photo à soufflet autour du cou, carnet en main, pas décidé, lumière de matin et ombre nette.",
+    "en": "This person as a 1930s reporter, full body, beige trench coat, folding camera around the neck, notebook in hand, determined stride, morning light and a crisp shadow.",
+    "es": "Esta persona como reportero de los años treinta, cuerpo entero, gabardina beige, cámara de fuelle al cuello, libreta en mano, paso decidido, luz de mañana y sombra nítida.",
+    "it": "Questa persona come cronista degli anni Trenta, figura intera, trench beige, macchina fotografica a soffietto al collo, taccuino in mano, passo deciso, luce del mattino e ombra netta."
+   }
+  },
+  {
+   "id": "sprite-aviateur",
+   "ref": "photo",
+   "title": {
+    "fr": "Pionnier du ciel",
+    "en": "Sky Pioneer",
+    "es": "Pionero del cielo",
+    "it": "Pioniere del cielo"
+   },
+   "desc": {
+    "fr": "Tenue d'aviation des débuts",
+    "en": "Early aviation flying gear",
+    "es": "Equipo de los primeros aviadores",
+    "it": "Divisa dei primi aviatori"
+   },
+   "prompt": {
+    "fr": "Cette personne en pionnier de l'aviation, en pied, de trois-quarts, blouson de cuir fauve, lunettes relevées sur le casque, écharpe claire qui flotte, gants épais, pose fière, lumière dorée.",
+    "en": "This person as an aviation pioneer, full body, three-quarter view, tan leather jacket, goggles pushed up on the helmet, pale scarf fluttering, thick gloves, proud pose, golden light.",
+    "es": "Esta persona como pionero de la aviación, cuerpo entero, en tres cuartos, cazadora de cuero leonado, gafas subidas sobre el casco, bufanda clara al viento, guantes gruesos, pose orgullosa, luz dorada.",
+    "it": "Questa persona come pioniere dell'aviazione, figura intera, di tre quarti, giubbotto di cuoio fulvo, occhialoni alzati sul casco, sciarpa chiara al vento, guanti spessi, posa fiera, luce dorata."
+   }
+  },
+  {
+   "id": "sprite-detective-nuit",
+   "ref": "photo",
+   "title": {
+    "fr": "Détective de nuit",
+    "en": "Night Detective",
+    "es": "Detective nocturno",
+    "it": "Detective notturno"
+   },
+   "desc": {
+    "fr": "Filature sous un réverbère",
+    "en": "Tailing someone under a streetlamp",
+    "es": "Seguimiento bajo una farola",
+    "it": "Pedinamento sotto un lampione"
+   },
+   "prompt": {
+    "fr": "Cette personne en détective privé, en pied, long imperméable bleu nuit, chapeau mou, lampe torche baissée, posture aux aguets, lumière jaune d'un réverbère d'un côté et aplats d'ombre.",
+    "en": "This person as a private detective, full body, long midnight blue raincoat, soft felt hat, torch pointed down, watchful posture, yellow streetlamp light on one side and flat shadows.",
+    "es": "Esta persona como detective privado, cuerpo entero, gabardina azul noche, sombrero de fieltro, linterna apuntando abajo, postura al acecho, luz amarilla de farola por un lado y sombras planas.",
+    "it": "Questa persona come detective privato, figura intera, lungo impermeabile blu notte, cappello floscio, torcia rivolta in basso, postura guardinga, luce gialla di un lampione da un lato e ombre piatte."
+   }
+  },
+  {
+   "id": "sprite-explorateur-polaire",
+   "ref": "photo",
+   "title": {
+    "fr": "Expédition polaire",
+    "en": "Polar Expedition",
+    "es": "Expedición polar",
+    "it": "Spedizione polare"
+   },
+   "desc": {
+    "fr": "Parka, raquettes et grand froid",
+    "en": "Parka, snowshoes and bitter cold",
+    "es": "Parka, raquetas y mucho frío",
+    "it": "Parka, ciaspole e gran freddo"
+   },
+   "prompt": {
+    "fr": "Cette personne en membre d'expédition polaire, en pied, parka rouge à capuche fourrée, moufles, raquettes aux pieds, corde enroulée à l'épaule, buée, lumière blanche et ombres bleutées.",
+    "en": "This person as a polar expedition member, full body, red parka with fur-lined hood, mittens, snowshoes, coiled rope over the shoulder, misty breath, white light and bluish shadows.",
+    "es": "Esta persona como miembro de una expedición polar, cuerpo entero, parka roja con capucha de pelo, manoplas, raquetas de nieve, cuerda enrollada al hombro, vaho, luz blanca y sombras azuladas.",
+    "it": "Questa persona come membro di una spedizione polare, figura intera, parka rosso con cappuccio di pelliccia, muffole, ciaspole ai piedi, corda arrotolata in spalla, vapore del respiro, luce bianca e ombre azzurrine."
+   }
+  },
+  {
+   "id": "sprite-astronaute-retro",
+   "ref": "photo",
+   "title": {
+    "fr": "Cosmonaute de 1950",
+    "en": "Fifties Spaceman",
+    "es": "Astronauta de 1950",
+    "it": "Astronauta del 1950"
+   },
+   "desc": {
+    "fr": "Combinaison spatiale rétro et casque",
+    "en": "Retro spacesuit and helmet",
+    "es": "Traje espacial retro y casco",
+    "it": "Tuta spaziale rétro e casco"
+   },
+   "prompt": {
+    "fr": "Cette personne en astronaute rétro, en pied, de face, combinaison orange matelassée, casque bulle tenu sous le bras, bottes épaisses, bouteilles dans le dos, sourire confiant, lumière claire et uniforme.",
+    "en": "This person as a retro astronaut, full body, front view, quilted orange spacesuit, bubble helmet held under the arm, chunky boots, air tanks on the back, confident smile, clear even light.",
+    "es": "Esta persona como astronauta retro, cuerpo entero, de frente, traje naranja acolchado, casco burbuja bajo el brazo, botas gruesas, botellas a la espalda, sonrisa confiada, luz clara y uniforme.",
+    "it": "Questa persona come astronauta rétro, figura intera, frontale, tuta arancione imbottita, casco a bolla sotto il braccio, stivali massicci, bombole sulla schiena, sorriso sicuro, luce chiara e uniforme."
+   }
+  },
+  {
+   "id": "sprite-cycliste-course",
+   "ref": "photo",
+   "title": {
+    "fr": "Forçat de course",
+    "en": "Vintage Bike Racer",
+    "es": "Ciclista de antaño",
+    "it": "Corridore d'epoca"
+   },
+   "desc": {
+    "fr": "Coureur d'époque et boyau en bandoulière",
+    "en": "Old-time racer with spare tyre",
+    "es": "Corredor antiguo con tubular cruzado",
+    "it": "Ciclista d'altri tempi col tubolare"
+   },
+   "prompt": {
+    "fr": "Cette personne en coureur cycliste de 1920, en pied, de profil, poussant un vélo à guidon courbé, maillot rayé, boyau croisé sur le torse, mollets poussiéreux, soleil bas et ombre allongée.",
+    "en": "This person as a 1920 racing cyclist, full body, side profile, pushing a drop-handlebar bicycle, striped jersey, spare tyre across the chest, dusty calves, low sun and long shadow.",
+    "es": "Esta persona como ciclista de carreras de 1920, cuerpo entero, de perfil, empujando una bici de manillar curvo, maillot a rayas, tubular cruzado al pecho, piernas polvorientas, sol bajo y sombra larga.",
+    "it": "Questa persona come corridore del 1920, figura intera, di profilo, spinge una bici col manubrio curvo, maglia a righe, tubolare a tracolla, polpacci impolverati, sole basso e ombra lunga."
+   }
+  },
+  {
+   "id": "sprite-capitaine-marin",
+   "ref": "none",
+   "title": {
+    "fr": "Vieux capitaine",
+    "en": "Old Sea Captain",
+    "es": "Viejo capitán",
+    "it": "Vecchio capitano"
+   },
+   "desc": {
+    "fr": "Loup de mer jovial et pipe",
+    "en": "Jolly sea dog with pipe",
+    "es": "Lobo de mar risueño con pipa",
+    "it": "Lupo di mare allegro con pipa"
+   },
+   "prompt": {
+    "fr": "Vieux capitaine rondouillard en pied, barbe blanche taillée, casquette marine, pull à col roulé crème, caban, pipe éteinte, poings sur les hanches, rire franc, couleurs chaudes et ombre posée au sol.",
+    "en": "Plump old sea captain, full body, trimmed white beard, navy cap, cream roll-neck jumper, pea coat, unlit pipe, fists on hips, hearty laugh, warm colours and a shadow on the ground.",
+    "es": "Viejo capitán rechoncho de cuerpo entero, barba blanca recortada, gorra marinera, jersey crema de cuello alto, chaquetón, pipa apagada, puños en las caderas, risa franca, colores cálidos y sombra en el suelo.",
+    "it": "Vecchio capitano rotondetto a figura intera, barba bianca curata, berretto blu, maglione crema a collo alto, giaccone da marinaio, pipa spenta, pugni sui fianchi, risata aperta, colori caldi e ombra a terra."
+   }
+  },
+  {
+   "id": "sprite-savante-fusee",
+   "ref": "none",
+   "title": {
+    "fr": "Savante distraite",
+    "en": "Absent-minded Scientist",
+    "es": "Científica despistada",
+    "it": "Scienziata distratta"
+   },
+   "desc": {
+    "fr": "Blouse, lunettes rondes et maquette",
+    "en": "Lab coat, round glasses, model rocket",
+    "es": "Bata, gafas redondas y maqueta",
+    "it": "Camice, occhiali tondi e modellino"
+   },
+   "prompt": {
+    "fr": "Femme savante âgée en pied, chignon gris traversé d'un crayon, lunettes rondes, blouse blanche aux poches pleines, chaussettes dépareillées, maquette de fusée dans les bras, air absorbé.",
+    "en": "Elderly woman scientist, full body, grey bun with a pencil through it, round glasses, white lab coat with bulging pockets, mismatched socks, model rocket in her arms, absorbed expression.",
+    "es": "Científica anciana de cuerpo entero, moño gris atravesado por un lápiz, gafas redondas, bata blanca con bolsillos llenos, calcetines desparejados, maqueta de cohete en brazos, aire absorto.",
+    "it": "Anziana scienziata a figura intera, chignon grigio trafitto da una matita, occhiali tondi, camice bianco con tasche piene, calzini spaiati, modellino di razzo tra le braccia, aria assorta."
+   }
+  },
+  {
+   "id": "sprite-espion-fuite",
+   "ref": "none",
+   "title": {
+    "fr": "Espion maladroit",
+    "en": "Clumsy Spy",
+    "es": "Espía torpe",
+    "it": "Spia maldestra"
+   },
+   "desc": {
+    "fr": "Il fuit sur la pointe des pieds",
+    "en": "Sneaking off on tiptoe",
+    "es": "Huye de puntillas",
+    "it": "Fugge in punta di piedi"
+   },
+   "prompt": {
+    "fr": "Espion longiligne en pied, de profil, marchant sur la pointe des pieds, pardessus vert olive au col relevé, moustache fine, lunettes noires, mallette serrée contre lui, goutte de sueur.",
+    "en": "Lanky spy, full body, side profile, creeping on tiptoe, olive green overcoat with turned-up collar, thin moustache, dark glasses, briefcase clutched to his chest, a bead of sweat.",
+    "es": "Espía larguirucho de cuerpo entero, de perfil, caminando de puntillas, abrigo verde oliva con el cuello subido, bigote fino, gafas oscuras, maletín apretado contra el pecho, gota de sudor.",
+    "it": "Spia allampanata a figura intera, di profilo, cammina in punta di piedi, soprabito verde oliva col bavero alzato, baffi sottili, occhiali scuri, valigetta stretta al petto, una goccia di sudore."
+   }
+  },
+  {
+   "id": "sprite-chevaliere",
+   "ref": "none",
+   "title": {
+    "fr": "Jeune chevalière",
+    "en": "Young Knight",
+    "es": "Joven caballera",
+    "it": "Giovane cavaliera"
+   },
+   "desc": {
+    "fr": "Armure claire et heaume sous bras",
+    "en": "Bright armour, helmet under arm",
+    "es": "Armadura clara y yelmo en mano",
+    "it": "Armatura chiara ed elmo sottobraccio"
+   },
+   "prompt": {
+    "fr": "Jeune femme chevalier en pied, de trois-quarts, armure gris perle, tabard jaune uni, cape rouge, cheveux courts, heaume sous le bras, main sur la garde, regard déterminé, ombres en deux tons.",
+    "en": "Young woman knight, full body, three-quarter view, pearl grey armour, plain yellow tabard, red cape, short hair, helmet under her arm, hand on the hilt, determined gaze, two-tone shading.",
+    "es": "Joven caballera de cuerpo entero, en tres cuartos, armadura gris perla, sobreveste amarilla lisa, capa roja, pelo corto, yelmo bajo el brazo, mano en la empuñadura, mirada decidida, sombras en dos tonos.",
+    "it": "Giovane cavaliera a figura intera, di tre quarti, armatura grigio perla, sopravveste gialla a tinta unita, mantello rosso, capelli corti, elmo sottobraccio, mano sull'elsa, sguardo risoluto, ombre a due toni."
+   }
+  },
+  {
+   "id": "sprite-facteur-velo",
+   "ref": "none",
+   "title": {
+    "fr": "Facteur pressé",
+    "en": "Hurried Postman",
+    "es": "Cartero con prisa",
+    "it": "Postino di corsa"
+   },
+   "desc": {
+    "fr": "Il court après une lettre envolée",
+    "en": "Chasing a runaway letter",
+    "es": "Persigue una carta voladora",
+    "it": "Rincorre una lettera volata via"
+   },
+   "prompt": {
+    "fr": "Facteur de campagne en pied, en pleine course, uniforme bleu, képi qui s'envole, sacoche en cuir débordant d'enveloppes vierges, bras tendu vers une lettre emportée par le vent, mouvement vif.",
+    "en": "Country postman, full body, running flat out, blue uniform, cap flying off, leather satchel overflowing with blank envelopes, arm stretched toward a windblown letter, lively motion.",
+    "es": "Cartero rural de cuerpo entero, a toda carrera, uniforme azul, gorra que sale volando, cartera de cuero rebosante de sobres en blanco, brazo extendido hacia una carta que se lleva el viento.",
+    "it": "Postino di campagna a figura intera, in piena corsa, divisa blu, berretto che vola via, borsa di cuoio traboccante di buste bianche, braccio teso verso una lettera portata via dal vento."
+   }
+  },
+  {
+   "id": "sprite-robot-majordome",
+   "ref": "none",
+   "title": {
+    "fr": "Robot majordome",
+    "en": "Butler Robot",
+    "es": "Robot mayordomo",
+    "it": "Robot maggiordomo"
+   },
+   "desc": {
+    "fr": "Serviteur de métal très digne",
+    "en": "A very dignified metal servant",
+    "es": "Un sirviente metálico muy digno",
+    "it": "Un servitore di metallo molto dignitoso"
+   },
+   "prompt": {
+    "fr": "Robot majordome en pied, de face, corps en tonneau vert d'eau, rivets réguliers, nœud papillon rouge, yeux ronds lumineux, bras en accordéon, plateau avec théière, maintien très digne.",
+    "en": "Butler robot, full body, front view, seafoam green barrel body, neat rivets, red bow tie, round glowing eyes, accordion arms, tray with a teapot, very dignified bearing.",
+    "es": "Robot mayordomo de cuerpo entero, de frente, cuerpo de tonel verde agua, remaches regulares, pajarita roja, ojos redondos luminosos, brazos de acordeón, bandeja con tetera, porte muy digno.",
+    "it": "Robot maggiordomo a figura intera, frontale, corpo a botte verde acqua, rivetti regolari, papillon rosso, occhi tondi luminosi, braccia a fisarmonica, vassoio con teiera, portamento molto dignitoso."
+   }
+  }
+ ],
+ "object": [
+  {
+   "id": "object-maquette-collection",
+   "ref": "photo",
+   "title": {
+    "fr": "Jouet en tôle",
+    "en": "Tin Toy",
+    "es": "Juguete de hojalata",
+    "it": "Giocattolo di latta"
+   },
+   "desc": {
+    "fr": "Votre objet en jouet ancien",
+    "en": "Your object as a vintage toy",
+    "es": "Tu objeto como juguete antiguo",
+    "it": "Il tuo oggetto come giocattolo antico"
+   },
+   "prompt": {
+    "fr": "Cet objet devenu un jouet en tôle des années 1950, clé de remontage sur le côté, rivets et languettes visibles, peinture rouge et crème, vue de trois-quarts, reflets en aplats nets.",
+    "en": "This object turned into a 1950s tin toy, wind-up key on the side, visible rivets and tabs, red and cream paint, three-quarter view, reflections as clean flat shapes.",
+    "es": "Este objeto convertido en juguete de hojalata de los años cincuenta, llave de cuerda al costado, remaches y lengüetas visibles, pintura roja y crema, en tres cuartos, reflejos planos y nítidos.",
+    "it": "Questo oggetto diventato un giocattolo di latta degli anni Cinquanta, chiavetta di carica sul fianco, rivetti e linguette visibili, vernice rossa e crema, di tre quarti, riflessi a campiture nette."
+   }
+  },
+  {
+   "id": "object-plan-eclate",
+   "ref": "photo",
+   "title": {
+    "fr": "Vue éclatée",
+    "en": "Exploded View",
+    "es": "Vista despiezada",
+    "it": "Vista esplosa"
+   },
+   "desc": {
+    "fr": "Votre objet démonté pièce par pièce",
+    "en": "Your object taken apart piece by piece",
+    "es": "Tu objeto desmontado pieza a pieza",
+    "it": "Il tuo oggetto smontato pezzo per pezzo"
+   },
+   "prompt": {
+    "fr": "Cet objet en vue éclatée, chaque pièce flottant à sa place le long d'un même axe, vis, ressorts et engrenages imaginés, traits précis, couleurs mates, de trois-quarts, sans aucune légende.",
+    "en": "This object in an exploded view, each part floating in place along one axis, imagined screws, springs and gears, precise linework, matte colours, three-quarter view, no captions at all.",
+    "es": "Este objeto en vista despiezada, cada pieza flotando en su sitio a lo largo de un eje, tornillos, muelles y engranajes imaginados, trazo preciso, colores mates, en tres cuartos, sin leyendas.",
+    "it": "Questo oggetto in vista esplosa, ogni pezzo sospeso al suo posto lungo un unico asse, viti, molle e ingranaggi immaginati, tratto preciso, colori opachi, di tre quarti, senza didascalie."
+   }
+  },
+  {
+   "id": "object-relique-ancienne",
+   "ref": "photo",
+   "title": {
+    "fr": "Relique mystérieuse",
+    "en": "Mysterious Relic",
+    "es": "Reliquia misteriosa",
+    "it": "Reliquia misteriosa"
+   },
+   "desc": {
+    "fr": "Votre objet en trésor d'archéologue",
+    "en": "Your object as an archaeologist's find",
+    "es": "Tu objeto como hallazgo arqueológico",
+    "it": "Il tuo oggetto come reperto"
+   },
+   "prompt": {
+    "fr": "Cet objet devenu une relique antique sortie de fouilles, pierre ocre et bronze vert-de-gris, gravures géométriques, petite fêlure, grains de sable, posé sur un socle en bois, lumière rasante.",
+    "en": "This object turned into an ancient relic fresh from a dig, ochre stone and verdigris bronze, geometric carvings, a small crack, grains of sand, on a wooden stand, raking light.",
+    "es": "Este objeto convertido en reliquia antigua recién excavada, piedra ocre y bronce con pátina verde, grabados geométricos, una pequeña grieta, granos de arena, sobre una peana de madera, luz rasante.",
+    "it": "Questo oggetto diventato un'antica reliquia appena scavata, pietra ocra e bronzo col verderame, incisioni geometriche, una piccola crepa, granelli di sabbia, su un piedistallo di legno, luce radente."
+   }
+  },
+  {
+   "id": "object-version-futur",
+   "ref": "photo",
+   "title": {
+    "fr": "Gadget de l'an 2000",
+    "en": "Year 2000 Gadget",
+    "es": "Invento del año 2000",
+    "it": "Aggeggio del Duemila"
+   },
+   "desc": {
+    "fr": "Votre objet vu par 1955",
+    "en": "Your object as imagined in 1955",
+    "es": "Tu objeto imaginado en 1955",
+    "it": "Il tuo oggetto immaginato nel 1955"
+   },
+   "prompt": {
+    "fr": "Cet objet redessiné comme une invention futuriste de 1955, formes aérodynamiques, antennes à boules, cadrans ronds, chromes stylisés, bleu canard et orange, de trois-quarts, légère ombre portée.",
+    "en": "This object redesigned as a 1955 futuristic invention, streamlined shapes, ball-tipped antennae, round dials, stylised chrome, teal and orange, three-quarter view, soft drop shadow.",
+    "es": "Este objeto rediseñado como un invento futurista de 1955, formas aerodinámicas, antenas con bolas, diales redondos, cromados estilizados, azul petróleo y naranja, en tres cuartos, ligera sombra.",
+    "it": "Questo oggetto ridisegnato come un'invenzione futuribile del 1955, forme aerodinamiche, antenne a pallina, quadranti tondi, cromature stilizzate, ottanio e arancione, di tre quarti, ombra leggera."
+   }
+  },
+  {
+   "id": "object-colis-voyageur",
+   "ref": "photo",
+   "title": {
+    "fr": "Grand voyageur",
+    "en": "World Traveller",
+    "es": "Gran viajero",
+    "it": "Gran viaggiatore"
+   },
+   "desc": {
+    "fr": "Votre objet prêt pour l'expédition",
+    "en": "Your object packed for adventure",
+    "es": "Tu objeto listo para la aventura",
+    "it": "Il tuo oggetto pronto a partire"
+   },
+   "prompt": {
+    "fr": "Cet objet calé dans une malle d'expédition ouverte, paille dorée, sangles de cuir, étiquettes colorées sans écriture, carte pliée et boussole à côté, vue en plongée, ombres franches.",
+    "en": "This object nestled in an open expedition trunk, golden straw, leather straps, coloured luggage labels left blank, folded map and compass beside it, high angle view, sharp shadows.",
+    "es": "Este objeto encajado en un baúl de expedición abierto, paja dorada, correas de cuero, etiquetas de colores sin escritura, mapa doblado y brújula al lado, en picado, sombras marcadas.",
+    "it": "Questo oggetto sistemato in un baule da spedizione aperto, paglia dorata, cinghie di cuoio, etichette colorate senza scritte, mappa piegata e bussola accanto, vista in plongée, ombre decise."
+   }
+  },
+  {
+   "id": "object-icone-embleme",
+   "ref": "photo",
+   "title": {
+    "fr": "Icône ronde",
+    "en": "Round Badge Icon",
+    "es": "Icono redondo",
+    "it": "Icona rotonda"
+   },
+   "desc": {
+    "fr": "Votre objet en pictogramme lisible",
+    "en": "Your object as a readable icon",
+    "es": "Tu objeto como icono legible",
+    "it": "Il tuo oggetto come icona leggibile"
+   },
+   "prompt": {
+    "fr": "Cet objet simplifié en icône dans un médaillon rond, silhouette immédiatement lisible, contour épais et régulier, trois teintes mates dont un rouge brique, centré, de face, petit reflet blanc.",
+    "en": "This object simplified into an icon inside a round medallion, instantly readable silhouette, thick even outline, three matte tones including brick red, centred, front view, small white highlight.",
+    "es": "Este objeto simplificado en icono dentro de un medallón redondo, silueta legible al instante, contorno grueso y regular, tres tonos mates con un rojo ladrillo, centrado, de frente, brillo blanco.",
+    "it": "Questo oggetto semplificato in icona dentro un medaglione tondo, sagoma subito leggibile, contorno spesso e regolare, tre tinte opache tra cui rosso mattone, centrato, frontale, piccolo riflesso bianco."
+   }
+  },
+  {
+   "id": "object-hydravion",
+   "ref": "none",
+   "title": {
+    "fr": "Hydravion rouge",
+    "en": "Red Seaplane",
+    "es": "Hidroavión rojo",
+    "it": "Idrovolante rosso"
+   },
+   "desc": {
+    "fr": "Appareil d'aventure à deux flotteurs",
+    "en": "Adventure plane on two floats",
+    "es": "Avión de aventuras con flotadores",
+    "it": "Aereo d'avventura su galleggianti"
+   },
+   "prompt": {
+    "fr": "Hydravion monomoteur rouge vif à deux flotteurs crème, hélice en bois, hublots ronds, haubans fins, gouttes d'eau tombant des flotteurs, vu de trois-quarts en légère contre-plongée.",
+    "en": "Bright red single-engine seaplane with two cream floats, wooden propeller, round portholes, thin struts, water dripping from the floats, three-quarter view from a slight low angle.",
+    "es": "Hidroavión monomotor rojo vivo con dos flotadores crema, hélice de madera, ojos de buey redondos, tirantes finos, gotas cayendo de los flotadores, en tres cuartos y ligero contrapicado.",
+    "it": "Idrovolante monomotore rosso vivo con due galleggianti crema, elica di legno, oblò tondi, tiranti sottili, gocce che cadono dai galleggianti, di tre quarti in leggera contre-plongée."
+   }
+  },
+  {
+   "id": "object-scaphandre-casque",
+   "ref": "none",
+   "title": {
+    "fr": "Casque de scaphandre",
+    "en": "Diving Helmet",
+    "es": "Casco de buzo",
+    "it": "Elmo da palombaro"
+   },
+   "desc": {
+    "fr": "Cuivre, hublots et boulons",
+    "en": "Copper, portholes and bolts",
+    "es": "Cobre, ojos de buey y tornillos",
+    "it": "Rame, oblò e bulloni"
+   },
+   "prompt": {
+    "fr": "Ancien casque de scaphandrier en cuivre, trois hublots grillagés, boulons alignés, tuyau enroulé, une étoile de mer accrochée au col, vu de trois-quarts, reflets turquoise et ombres brunes.",
+    "en": "Old copper diving helmet, three barred portholes, a row of bolts, coiled hose, a starfish clinging to the collar, three-quarter view, turquoise reflections and brown shadows.",
+    "es": "Antiguo casco de buzo de cobre, tres ojos de buey con rejilla, tornillos alineados, manguera enrollada, una estrella de mar pegada al cuello, en tres cuartos, reflejos turquesa y sombras marrones.",
+    "it": "Antico elmo da palombaro in rame, tre oblò con grata, bulloni allineati, tubo arrotolato, una stella marina attaccata al collare, di tre quarti, riflessi turchesi e ombre brune."
+   }
+  },
+  {
+   "id": "object-phonographe",
+   "ref": "none",
+   "title": {
+    "fr": "Phonographe à pavillon",
+    "en": "Horn Gramophone",
+    "es": "Gramófono de bocina",
+    "it": "Grammofono a tromba"
+   },
+   "desc": {
+    "fr": "Musique d'antan et notes dessinées",
+    "en": "Old music with drawn notes",
+    "es": "Música antigua y notas dibujadas",
+    "it": "Musica d'altri tempi e note"
+   },
+   "prompt": {
+    "fr": "Phonographe à grand pavillon vert bouteille, caisse en noyer, manivelle en laiton, disque noir qui tourne, quelques notes de musique dessinées qui s'échappent, vu de profil, ombre nette.",
+    "en": "Gramophone with a large bottle green horn, walnut case, brass crank, spinning black record, a few drawn musical notes drifting out, side profile, crisp shadow.",
+    "es": "Gramófono con gran bocina verde botella, caja de nogal, manivela de latón, disco negro girando, unas notas musicales dibujadas que se escapan, de perfil, sombra nítida.",
+    "it": "Grammofono con grande tromba verde bottiglia, cassa di noce, manovella d'ottone, disco nero che gira, qualche nota musicale disegnata che esce, di profilo, ombra netta."
+   }
+  },
+  {
+   "id": "object-coffre-pirate",
+   "ref": "none",
+   "title": {
+    "fr": "Coffre au trésor",
+    "en": "Treasure Chest",
+    "es": "Cofre del tesoro",
+    "it": "Forziere del tesoro"
+   },
+   "desc": {
+    "fr": "Pièces, perles et serrure forcée",
+    "en": "Coins, pearls and a broken lock",
+    "es": "Monedas, perlas y cerradura rota",
+    "it": "Monete, perle e serratura forzata"
+   },
+   "prompt": {
+    "fr": "Coffre en bois ouvert cerclé de fer, débordant de pièces d'or, colliers de perles, rubis et longue-vue, serrure forcée, algues séchées, vu en plongée, or franc et bois acajou.",
+    "en": "Open iron-bound wooden chest overflowing with gold coins, pearl necklaces, rubies and a spyglass, broken lock, dried seaweed, high angle view, bold gold and mahogany.",
+    "es": "Cofre de madera abierto con herrajes, rebosante de monedas de oro, collares de perlas, rubíes y un catalejo, cerradura forzada, algas secas, en picado, oro intenso y caoba.",
+    "it": "Forziere di legno aperto e cerchiato di ferro, traboccante di monete d'oro, collane di perle, rubini e un cannocchiale, serratura forzata, alghe secche, in plongée, oro vivo e mogano."
+   }
+  },
+  {
+   "id": "object-gateau-banquet",
+   "ref": "none",
+   "title": {
+    "fr": "Pièce montée",
+    "en": "Towering Cake",
+    "es": "Tarta de pisos",
+    "it": "Torta a piani"
+   },
+   "desc": {
+    "fr": "Gâteau géant légèrement penché",
+    "en": "A giant cake leaning slightly",
+    "es": "Un pastel gigante algo inclinado",
+    "it": "Una torta gigante un po' storta"
+   },
+   "prompt": {
+    "fr": "Gâteau à cinq étages qui penche dangereusement, glaçage rose et pistache, cerises brillantes, bougies allumées, coulures de chocolat bien dessinées, sur un présentoir bleu, vu de face, ambiance joyeuse.",
+    "en": "Five-tier cake leaning dangerously, pink and pistachio icing, glossy cherries, lit candles, neatly drawn chocolate drips, on a blue stand, front view, cheerful mood.",
+    "es": "Pastel de cinco pisos que se inclina peligrosamente, glaseado rosa y pistacho, cerezas brillantes, velas encendidas, chorretones de chocolate bien dibujados, sobre una fuente azul, de frente, ambiente alegre.",
+    "it": "Torta a cinque piani che pende pericolosamente, glassa rosa e pistacchio, ciliegie lucide, candeline accese, colature di cioccolato ben disegnate, su un'alzata blu, frontale, atmosfera allegra."
+   }
+  },
+  {
+   "id": "object-lanterne-fantome",
+   "ref": "none",
+   "title": {
+    "fr": "Lanterne hantée",
+    "en": "Haunted Lantern",
+    "es": "Farol encantado",
+    "it": "Lanterna stregata"
+   },
+   "desc": {
+    "fr": "Un petit esprit dans la lampe",
+    "en": "A little spirit inside the lamp",
+    "es": "Un pequeño espíritu en la lámpara",
+    "it": "Uno spiritello dentro la lampada"
+   },
+   "prompt": {
+    "fr": "Lanterne en fer forgé abritant un petit esprit lumineux au sourire malicieux, vitres teintées, poignée torsadée, halo vert pâle en anneaux nets, quelques papillons de nuit, vue de face.",
+    "en": "Wrought iron lantern holding a small glowing spirit with a mischievous smile, tinted panes, twisted handle, pale green halo in crisp rings, a few moths, front view.",
+    "es": "Farol de hierro forjado con un pequeño espíritu luminoso de sonrisa traviesa, cristales tintados, asa retorcida, halo verde pálido en anillos nítidos, algunas polillas, de frente.",
+    "it": "Lanterna in ferro battuto con dentro uno spiritello luminoso dal sorriso malizioso, vetri colorati, manico ritorto, alone verde pallido ad anelli netti, qualche falena, frontale."
+   }
+  }
+ ],
+ "portrait": [
+  {
+   "id": "portrait-heros-aventure",
+   "ref": "photo",
+   "title": {
+    "fr": "Héros d'album",
+    "en": "Comic Book Hero",
+    "es": "Héroe de álbum",
+    "it": "Eroe da album"
+   },
+   "desc": {
+    "fr": "Vous en héros d'aventure",
+    "en": "You as an adventure hero",
+    "es": "Tú como héroe de aventuras",
+    "it": "Tu come eroe d'avventura"
+   },
+   "prompt": {
+    "fr": "Cette personne en héros d'aventure, tête et épaules, de trois-quarts, saharienne kaki, foulard rouge au cou, regard vif vers l'horizon, mèche au vent, fond de ciel bleu et dunes.",
+    "en": "This person as an adventure hero, head and shoulders, three-quarter view, khaki field jacket, red neckerchief, keen gaze toward the horizon, windblown lock, blue sky and dunes behind.",
+    "es": "Esta persona como héroe de aventuras, cabeza y hombros, en tres cuartos, sahariana caqui, pañuelo rojo al cuello, mirada viva al horizonte, mechón al viento, cielo azul y dunas.",
+    "it": "Questa persona come eroe d'avventura, testa e spalle, di tre quarti, sahariana cachi, fazzoletto rosso al collo, sguardo vivo all'orizzonte, ciuffo al vento, cielo azzurro e dune."
+   }
+  },
+  {
+   "id": "portrait-pilote-cockpit",
+   "ref": "photo",
+   "title": {
+    "fr": "Aux commandes",
+    "en": "At the Controls",
+    "es": "A los mandos",
+    "it": "Ai comandi"
+   },
+   "desc": {
+    "fr": "Vous dans un petit cockpit",
+    "en": "You in a small cockpit",
+    "es": "Tú en una pequeña cabina",
+    "it": "Tu in un piccolo abitacolo"
+   },
+   "prompt": {
+    "fr": "Cette personne en pilote dans un cockpit ouvert, tête et épaules, casque de cuir, lunettes sur le front, écharpe qui claque au vent, grand sourire, nuages ronds et bleu profond derrière.",
+    "en": "This person as a pilot in an open cockpit, head and shoulders, leather flying helmet, goggles on the forehead, scarf snapping in the wind, broad smile, round clouds and deep blue behind.",
+    "es": "Esta persona como piloto en una cabina abierta, cabeza y hombros, casco de cuero, gafas en la frente, bufanda ondeando al viento, gran sonrisa, nubes redondas y azul intenso detrás.",
+    "it": "Questa persona come pilota in un abitacolo aperto, testa e spalle, casco di cuoio, occhialoni sulla fronte, sciarpa che sbatte al vento, gran sorriso, nuvole tonde e blu intenso dietro."
+   }
+  },
+  {
+   "id": "portrait-noble-renaissance",
+   "ref": "photo",
+   "title": {
+    "fr": "Portrait de cour",
+    "en": "Court Portrait",
+    "es": "Retrato de corte",
+    "it": "Ritratto di corte"
+   },
+   "desc": {
+    "fr": "Vous en noble de la Renaissance",
+    "en": "You as a Renaissance noble",
+    "es": "Tú como noble del Renacimiento",
+    "it": "Tu come nobile del Rinascimento"
+   },
+   "prompt": {
+    "fr": "Cette personne en noble de la Renaissance, tête et épaules, de profil, col à fraise blanc, pourpoint bordeaux brodé, béret à plume, expression digne, fond vert sombre uni et lumière douce.",
+    "en": "This person as a Renaissance noble, head and shoulders, side profile, white ruff collar, embroidered burgundy doublet, feathered cap, dignified expression, plain dark green background and soft light.",
+    "es": "Esta persona como noble del Renacimiento, cabeza y hombros, de perfil, gorguera blanca, jubón burdeos bordado, gorra con pluma, expresión digna, fondo verde oscuro liso y luz suave.",
+    "it": "Questa persona come nobile del Rinascimento, testa e spalle, di profilo, gorgiera bianca, farsetto bordeaux ricamato, berretto piumato, espressione dignitosa, sfondo verde scuro uniforme e luce morbida."
+   }
+  },
+  {
+   "id": "portrait-suspect-enigme",
+   "ref": "photo",
+   "title": {
+    "fr": "Témoin troublé",
+    "en": "Shaken Witness",
+    "es": "Testigo inquieto",
+    "it": "Testimone turbato"
+   },
+   "desc": {
+    "fr": "Vous au cœur d'une enquête",
+    "en": "You in the middle of a case",
+    "es": "Tú en plena investigación",
+    "it": "Tu al centro di un'indagine"
+   },
+   "prompt": {
+    "fr": "Cette personne en témoin d'une énigme, tête et épaules, de face, yeux écarquillés, une goutte de sueur, col de soirée, lumière de lampe venant du bas, fond prune avec une ombre inquiétante.",
+    "en": "This person as a witness in a mystery, head and shoulders, front view, wide eyes, a bead of sweat, evening collar, lamplight from below, plum background with a looming shadow.",
+    "es": "Esta persona como testigo de un enigma, cabeza y hombros, de frente, ojos muy abiertos, una gota de sudor, cuello de gala, luz de lámpara desde abajo, fondo ciruela con sombra inquietante.",
+    "it": "Questa persona come testimone di un enigma, testa e spalle, frontale, occhi sgranati, una goccia di sudore, colletto da sera, luce di lampada dal basso, sfondo prugna con un'ombra inquietante."
+   }
+  },
+  {
+   "id": "portrait-plongeur-fond",
+   "ref": "photo",
+   "title": {
+    "fr": "Sous la mer",
+    "en": "Under the Sea",
+    "es": "Bajo el mar",
+    "it": "Sotto il mare"
+   },
+   "desc": {
+    "fr": "Vous en explorateur des fonds",
+    "en": "You exploring the sea floor",
+    "es": "Tú explorando el fondo marino",
+    "it": "Tu esplori i fondali"
+   },
+   "prompt": {
+    "fr": "Cette personne en plongeur des abysses, tête et épaules dans un casque de cuivre au grand hublot, bulles rondes, poissons rayés curieux, eau turquoise en bandes, expression émerveillée.",
+    "en": "This person as a deep sea diver, head and shoulders inside a copper helmet with a wide porthole, round bubbles, curious striped fish, banded turquoise water, amazed expression.",
+    "es": "Esta persona como buzo de las profundidades, cabeza y hombros dentro de un casco de cobre con gran visor, burbujas redondas, peces rayados curiosos, agua turquesa en franjas, expresión maravillada.",
+    "it": "Questa persona come palombaro degli abissi, testa e spalle in un elmo di rame dal grande oblò, bolle tonde, pesci a righe curiosi, acqua turchese a fasce, espressione meravigliata."
+   }
+  },
+  {
+   "id": "portrait-bal-annees-folles",
+   "ref": "photo",
+   "title": {
+    "fr": "Soirée 1920",
+    "en": "Jazz Age Evening",
+    "es": "Velada de 1920",
+    "it": "Serata del 1920"
+   },
+   "desc": {
+    "fr": "Vous aux années folles",
+    "en": "You in the roaring twenties",
+    "es": "Tú en los años veinte",
+    "it": "Tu negli anni ruggenti"
+   },
+   "prompt": {
+    "fr": "Cette personne invitée d'un bal des années folles, tête et épaules, de trois-quarts, tenue de soirée à sequins géométriques, bandeau ou nœud papillon, confettis, lampions, noir, or et vert jade.",
+    "en": "This person as a guest at a roaring twenties ball, head and shoulders, three-quarter view, evening wear with geometric sequins, headband or bow tie, confetti, lanterns, black, gold and jade.",
+    "es": "Esta persona como invitada a un baile de los años veinte, cabeza y hombros, en tres cuartos, traje de noche con lentejuelas geométricas, diadema o pajarita, confeti, farolillos, negro, oro y jade.",
+    "it": "Questa persona come ospite di un ballo degli anni ruggenti, testa e spalle, di tre quarti, abito da sera con paillettes geometriche, fascia o papillon, coriandoli, lanterne, nero, oro e giada."
+   }
+  },
+  {
+   "id": "portrait-professeur-hirsute",
+   "ref": "none",
+   "title": {
+    "fr": "Professeur ébouriffé",
+    "en": "Frazzled Professor",
+    "es": "Profesor despeinado",
+    "it": "Professore arruffato"
+   },
+   "desc": {
+    "fr": "Savant après une petite explosion",
+    "en": "Scientist after a small blast",
+    "es": "Sabio tras una pequeña explosión",
+    "it": "Scienziato dopo un piccolo scoppio"
+   },
+   "prompt": {
+    "fr": "Vieux professeur, tête et épaules, cheveux blancs dressés, visage noirci de suie autour de lunettes rondes, nœud papillon de travers, sourire ravi, petites volutes de fumée, fond jaune pâle.",
+    "en": "Old professor, head and shoulders, white hair standing on end, sooty face with clean rings around round glasses, crooked bow tie, delighted grin, little curls of smoke, pale yellow background.",
+    "es": "Viejo profesor, cabeza y hombros, pelo blanco de punta, cara tiznada de hollín alrededor de unas gafas redondas, pajarita torcida, sonrisa encantada, volutas de humo, fondo amarillo pálido.",
+    "it": "Vecchio professore, testa e spalle, capelli bianchi dritti, viso annerito di fuliggine attorno agli occhiali tondi, papillon storto, sorriso estasiato, piccole volute di fumo, sfondo giallo pallido."
+   }
+  },
+  {
+   "id": "portrait-cantatrice",
+   "ref": "none",
+   "title": {
+    "fr": "Grande cantatrice",
+    "en": "Grand Diva",
+    "es": "Gran soprano",
+    "it": "Grande soprano"
+   },
+   "desc": {
+    "fr": "Voix puissante et plumes roses",
+    "en": "Powerful voice and pink feathers",
+    "es": "Voz potente y plumas rosas",
+    "it": "Voce potente e piume rosa"
+   },
+   "prompt": {
+    "fr": "Cantatrice majestueuse, tête et épaules, en plein contre-ut, bouche grande ouverte, yeux fermés, chignon monumental, boa de plumes roses, collier de perles, rideau rouge et projecteur blanc.",
+    "en": "Majestic opera singer, head and shoulders, hitting a high note, mouth wide open, eyes closed, monumental bun, pink feather boa, pearl necklace, red curtain and white spotlight.",
+    "es": "Soprano majestuosa, cabeza y hombros, en pleno agudo, boca muy abierta, ojos cerrados, moño monumental, boa de plumas rosas, collar de perlas, telón rojo y foco blanco.",
+    "it": "Soprano maestosa, testa e spalle, nel pieno di un acuto, bocca spalancata, occhi chiusi, chignon monumentale, boa di piume rosa, collana di perle, sipario rosso e riflettore bianco."
+   }
+  },
+  {
+   "id": "portrait-gamin-debrouillard",
+   "ref": "none",
+   "title": {
+    "fr": "Gamin débrouillard",
+    "en": "Street-smart Kid",
+    "es": "Chaval espabilado",
+    "it": "Ragazzino sveglio"
+   },
+   "desc": {
+    "fr": "Casquette, taches de rousseur et malice",
+    "en": "Cap, freckles and mischief",
+    "es": "Gorra, pecas y picardía",
+    "it": "Berretto, lentiggini e furbizia"
+   },
+   "prompt": {
+    "fr": "Garçon d'une dizaine d'années, tête et épaules, casquette à carreaux trop grande, taches de rousseur, dent manquante, sourire malin, lance-pierre dépassant de la poche, ruelle de briques et matin clair.",
+    "en": "Boy of about ten, head and shoulders, oversized checked cap, freckles, a missing tooth, crafty grin, slingshot poking from his pocket, brick alley and bright morning.",
+    "es": "Niño de unos diez años, cabeza y hombros, gorra a cuadros demasiado grande, pecas, un diente de menos, sonrisa pícara, tirachinas asomando del bolsillo, callejón de ladrillo y mañana clara.",
+    "it": "Bambino sui dieci anni, testa e spalle, berretto a quadri troppo grande, lentiggini, un dente mancante, sorriso furbo, fionda che spunta dalla tasca, vicolo di mattoni e mattina chiara."
+   }
+  },
+  {
+   "id": "portrait-majordome-impassible",
+   "ref": "none",
+   "title": {
+    "fr": "Majordome impassible",
+    "en": "Unflappable Butler",
+    "es": "Mayordomo impasible",
+    "it": "Maggiordomo impassibile"
+   },
+   "desc": {
+    "fr": "Flegme total et perroquet perché",
+    "en": "Total calm with a perched parrot",
+    "es": "Flema total con un loro",
+    "it": "Flemma assoluta con pappagallo"
+   },
+   "prompt": {
+    "fr": "Majordome, tête et épaules, de face, crâne lisse, long nez, paupières mi-closes, col cassé impeccable, un perroquet vert perché sur l'épaule qui lui tire l'oreille, fond rayé crème.",
+    "en": "Butler, head and shoulders, front view, bald head, long nose, half-closed eyes, immaculate wing collar, a green parrot on his shoulder tugging his ear, cream striped background.",
+    "es": "Mayordomo, cabeza y hombros, de frente, calva lisa, nariz larga, párpados entornados, cuello de pajarita impecable, un loro verde en el hombro que le tira de la oreja, fondo crema a rayas.",
+    "it": "Maggiordomo, testa e spalle, frontale, testa calva, naso lungo, palpebre socchiuse, colletto impeccabile, un pappagallo verde sulla spalla che gli tira l'orecchio, sfondo crema a righe."
+   }
+  },
+  {
+   "id": "portrait-navigatrice",
+   "ref": "none",
+   "title": {
+    "fr": "Navigatrice solitaire",
+    "en": "Solo Sailor",
+    "es": "Navegante solitaria",
+    "it": "Navigatrice solitaria"
+   },
+   "desc": {
+    "fr": "Ciré jaune face aux embruns",
+    "en": "Yellow oilskin facing the spray",
+    "es": "Chubasquero amarillo entre salpicaduras",
+    "it": "Cerata gialla tra gli spruzzi"
+   },
+   "prompt": {
+    "fr": "Femme marin d'âge mûr, tête et épaules, de trois-quarts, ciré jaune et suroît, mèches grises mouillées, joues rougies, regard calme, grande vague stylisée derrière, bleu outremer et écume blanche.",
+    "en": "Middle-aged woman sailor, head and shoulders, three-quarter view, yellow oilskin and sou'wester, wet grey strands, ruddy cheeks, calm gaze, stylised big wave behind, ultramarine and white foam.",
+    "es": "Marinera madura, cabeza y hombros, en tres cuartos, chubasquero amarillo y sueste, mechones grises mojados, mejillas enrojecidas, mirada serena, gran ola estilizada detrás, azul ultramar y espuma blanca.",
+    "it": "Marinaia di mezza età, testa e spalle, di tre quarti, cerata gialla e cappello da pioggia, ciocche grigie bagnate, guance arrossate, sguardo calmo, grande onda stilizzata dietro, blu oltremare e schiuma."
+   }
+  },
+  {
+   "id": "portrait-roi-enrhume",
+   "ref": "none",
+   "title": {
+    "fr": "Roi enrhumé",
+    "en": "King with a Cold",
+    "es": "Rey resfriado",
+    "it": "Re raffreddato"
+   },
+   "desc": {
+    "fr": "Couronne penchée et nez rouge",
+    "en": "Tilted crown and red nose",
+    "es": "Corona torcida y nariz roja",
+    "it": "Corona storta e naso rosso"
+   },
+   "prompt": {
+    "fr": "Petit roi grognon, tête et épaules, couronne dorée de travers, nez tout rouge, grand mouchoir à pois, col d'hermine, écharpe de laine tricotée, sourcils froncés, fond bleu roi uni.",
+    "en": "Grumpy little king, head and shoulders, golden crown askew, bright red nose, big polka dot handkerchief, ermine collar, knitted wool scarf, furrowed brows, plain royal blue background.",
+    "es": "Pequeño rey gruñón, cabeza y hombros, corona dorada torcida, nariz muy roja, gran pañuelo de lunares, cuello de armiño, bufanda de lana tejida, ceño fruncido, fondo azul real liso.",
+    "it": "Piccolo re brontolone, testa e spalle, corona dorata di traverso, naso rossissimo, grande fazzoletto a pois, collo d'ermellino, sciarpa di lana ai ferri, sopracciglia aggrottate, sfondo blu reale."
+   }
+  }
+ ]
+}

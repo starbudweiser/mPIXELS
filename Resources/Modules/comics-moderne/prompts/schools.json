@@ -1,0 +1,872 @@
+[
+ {
+  "id": "super-heros-age-dor",
+  "family": {
+   "fr": "Âge d'or (1938–1955)",
+   "en": "Golden Age (1938–1955)",
+   "es": "Edad de oro (1938–1955)",
+   "it": "Età dell'oro (1938–1955)"
+  },
+  "name": {
+   "fr": "Super-héros primitif de l'âge d'or",
+   "en": "Primitive Golden Age Superhero",
+   "es": "Superhéroe primitivo de la edad de oro",
+   "it": "Supereroe primitivo dell'età dell'oro"
+  },
+  "desc": {
+   "fr": "Trait épais, anatomie raide, primaires, papier journal",
+   "en": "Thick line, stiff anatomy, primary colors, newsprint",
+   "es": "Trazo grueso, anatomía rígida, colores primarios, papel prensa",
+   "it": "Tratto spesso, anatomia rigida, colori primari, carta di giornale"
+  },
+  "refs": "Action Comics #1, Captain America Comics",
+  "years": "1938–1946",
+  "clause": "Late nineteen-thirties American comic drawing, blunt heavy ink outline, stiff blocky construction, flat primary red, blue and yellow, coarse halftone dots, off-register printing on yellowed newsprint, sparse simple composition, naive energetic staging",
+  "figure": "barrel-chested anatomy, square jaw, simple small eyes, thick mitten-like hands, stiff heroic pose",
+  "grid": null,
+  "colors": null,
+  "scene": "Buildings are stiff tilted boxes drawn with thick blunt outlines, windows as crude identical rectangles, roofs as flat wedges, trees as lumpy blobs, ground a bare slab, naive wrong perspective, flat primary sky, coarse dots, shapes slipping outside their lines.",
+  "object": "Draw the object as a stiff, squared block, front face flat and slightly tilted, sides barely hinted in wrong perspective. One very thick blunt contour, only three or four crude inner lines, flat primary fills, coarse dots, no small fittings."
+ },
+ {
+  "id": "strip-illustration-classique",
+  "family": {
+   "fr": "Âge d'or (1938–1955)",
+   "en": "Golden Age (1938–1955)",
+   "es": "Edad de oro (1938–1955)",
+   "it": "Età dell'oro (1938–1955)"
+  },
+  "name": {
+   "fr": "Illustration d'aventure élégante",
+   "en": "Elegant Adventure Illustration",
+   "es": "Ilustración de aventuras elegante",
+   "it": "Elegante illustrazione d'avventura"
+  },
+  "desc": {
+   "fr": "Anatomie académique, pinceau sec, drapés, paysages grandioses",
+   "en": "Academic anatomy, dry brush, drapery, grand landscapes",
+   "es": "Anatomía académica, pincel seco, drapeados, paisajes grandiosos",
+   "it": "Anatomia accademica, pennello secco, drappeggi, paesaggi grandiosi"
+  },
+  "refs": "Flash Gordon (Raymond), Prince Valiant (Foster)",
+  "years": "1929–1970",
+  "clause": "Classical American Sunday-page illustration, graceful dry-brush and fine pen rendering, flowing sweeping curves, delicate contours, rich painterly print colors, refined storybook realism, grand theatrical composition with deep atmosphere",
+  "figure": "academic anatomy, refined straight nose, calm noble gaze, elegant hands, heroic composed pose",
+  "grid": null,
+  "colors": null,
+  "scene": "Buildings rise as graceful elongated architecture with tapering towers and sweeping curved roofs, trees writhe in flowing dry-brush strokes, rocks ripple like waves, deep theatrical layers, towering sculpted clouds, every contour a supple fine pen curve, grander and taller than real life.",
+  "hidden": true
+ },
+ {
+  "id": "noir-urbain-1940",
+  "family": {
+   "fr": "Âge d'or (1938–1955)",
+   "en": "Golden Age (1938–1955)",
+   "es": "Edad de oro (1938–1955)",
+   "it": "Età dell'oro (1938–1955)"
+  },
+  "name": {
+   "fr": "Polar urbain graphique",
+   "en": "Graphic Urban Crime",
+   "es": "Policíaco urbano gráfico",
+   "it": "Poliziesco urbano grafico"
+  },
+  "desc": {
+   "fr": "Angles extrêmes, pluie, ombres de stores, architecture",
+   "en": "Extreme angles, rain, blind shadows, architecture",
+   "es": "Ángulos extremos, lluvia, sombras de persianas, arquitectura",
+   "it": "Angoli estremi, pioggia, ombre di veneziane, architettura"
+  },
+  "refs": "The Spirit (Eisner)",
+  "years": "1940–1952",
+  "clause": "Forties American crime comic drawing, tilted dramatic camera angles, fluid expressive brushwork, diagonal rain-like streak hatching, slatted stripe shadows, wet glossy reflections, warm pools of light, muted four-color palette with inky blacks",
+  "figure": "caricatured expressive features, strong nose, heavy-lidded eyes, loose dynamic stance",
+  "grid": null,
+  "colors": null,
+  "scene": "Buildings loom in a steeply tilted camera angle, walls converge sharply, fire escapes and wires slash diagonally, windows as black brush slots, slatted shadow stripes, slanting hatched rain, glossy wet ground mirroring warped shapes, inky masses swallowing corners, smoky sky.",
+  "hidden": true
+ },
+ {
+  "id": "animaux-droles",
+  "family": {
+   "fr": "Âge d'or (1938–1955)",
+   "en": "Golden Age (1938–1955)",
+   "es": "Edad de oro (1938–1955)",
+   "it": "Età dell'oro (1938–1955)"
+  },
+  "name": {
+   "fr": "Animaux comiques",
+   "en": "Funny Animals",
+   "es": "Animales cómicos",
+   "it": "Animali buffi"
+  },
+  "desc": {
+   "fr": "Formes d'animation, contour souple, aplats gais, décors lisibles",
+   "en": "Animation shapes, supple outline, cheerful flats, clear settings",
+   "es": "Formas de animación, contorno flexible, colores alegres",
+   "it": "Forme da cartone, contorno morbido, colori allegri, sfondi chiari"
+  },
+  "refs": "Donald Duck de Carl Barks, Pogo",
+  "years": "1942–1965",
+  "clause": "Classic mid-century American all-ages comic drawing, supple smooth animation-style outline, rounded bouncy shapes, clean cheerful flat colors, simple solid forms, clear readable composition, gentle mid-century newsprint softness",
+  "figure": "rounded soft proportions, big oval eyes, button nose, gloved-looking four-fingered hands, expressive gestures",
+  "grid": null,
+  "colors": null,
+  "scene": "Buildings become bouncy rounded dollhouses with bulging walls, floppy curved roofs, plump crooked chimneys and round-cornered windows, trees like soft green puffs, gently rolling ground, a clean flat sky with scalloped clouds, supple bold outlines, nothing sharp or realistic.",
+  "hidden": true
+ },
+ {
+  "id": "humour-ado-maison",
+  "family": {
+   "fr": "Âge d'or (1938–1955)",
+   "en": "Golden Age (1938–1955)",
+   "es": "Edad de oro (1938–1955)",
+   "it": "Età dell'oro (1938–1955)"
+  },
+  "name": {
+   "fr": "Humour adolescent lisse",
+   "en": "Clean Teen Humor",
+   "es": "Humor adolescente pulido",
+   "it": "Umorismo adolescenziale levigato"
+  },
+  "desc": {
+   "fr": "Trait rond et net, visages réguliers, aplats clairs",
+   "en": "Round clean line, even faces, light flat colors",
+   "es": "Trazo redondo y limpio, rostros regulares, colores claros",
+   "it": "Tratto tondo e pulito, visi regolari, colori chiari"
+  },
+  "refs": "Archie (DeCarlo)",
+  "years": "1941–1990",
+  "clause": "Mid-century American teen humor comic drawing, very clean rounded even line, bright unshaded flat colors, tidy orderly composition, breezy sitcom staging, wholesome uniform look, crisp newsprint finish",
+  "figure": "pretty simplified features, dot-and-lash eyes, tiny upturned nose, neat glossy hairstyle, lively poses",
+  "grid": null,
+  "colors": null,
+  "scene": "Buildings become tidy simplified flat facades with clean rounded lines, perfectly smooth roofs, evenly spaced plain windows, lollipop trees, neat clipped lawns and straight curving paths, shallow stage-like depth, bright unshaded color, almost no texture or clutter anywhere.",
+  "hidden": true
+ },
+ {
+  "id": "romance-1950",
+  "family": {
+   "fr": "Âge d'or (1938–1955)",
+   "en": "Golden Age (1938–1955)",
+   "es": "Edad de oro (1938–1955)",
+   "it": "Età dell'oro (1938–1955)"
+  },
+  "name": {
+   "fr": "Romance mélodramatique",
+   "en": "Melodramatic Romance",
+   "es": "Romance melodramático",
+   "it": "Romanzo rosa melodrammatico"
+  },
+  "desc": {
+   "fr": "Gros plans, larmes, pinceau fin, trames agrandies",
+   "en": "Close-ups, tears, fine brush, enlarged dots",
+   "es": "Primeros planos, lágrimas, pincel fino, tramas ampliadas",
+   "it": "Primi piani, lacrime, pennello fine, retini ingranditi"
+  },
+  "refs": "Young Romance (Simon et Kirby)",
+  "years": "1947–1965",
+  "clause": "Fifties American romance comic drawing, glamorous tight framing, sleek feathered brush inking, soft warm tones and solid pink, teal and yellow fields, enlarged halftone dots, glistening highlights, melodramatic emotion",
+  "figure": "long lashes, glistening tearful eyes, small refined nose, full lips, wavy glossy hair",
+  "grid": null,
+  "colors": null,
+  "scene": "Buildings are sleek feather-brushed shapes with slender columns, sweeping curtains of foliage and elegant curved stairs, simplified into soft pink, teal and yellow fields, a tight framed view, enlarged dot patterns across a glowing sky, glossy highlights, dreamy stylized softness.",
+  "hidden": true
+ },
+ {
+  "id": "horreur-precode",
+  "family": {
+   "fr": "Âge d'or (1938–1955)",
+   "en": "Golden Age (1938–1955)",
+   "es": "Edad de oro (1938–1955)",
+   "it": "Età dell'oro (1938–1955)"
+  },
+  "name": {
+   "fr": "Horreur et crime avant censure",
+   "en": "Pre-Code Horror and Crime",
+   "es": "Terror y crimen antes de la censura",
+   "it": "Horror e crimine prima della censura"
+  },
+  "desc": {
+   "fr": "Hachures denses, noirs lourds, sueur, couleurs maladives",
+   "en": "Dense hatching, heavy blacks, sweat, sickly colors",
+   "es": "Tramado denso, negros pesados, sudor, colores enfermizos",
+   "it": "Tratteggio fitto, neri pesanti, sudore, colori malati"
+  },
+  "refs": "Tales from the Crypt, Crime SuspenStories",
+  "years": "1950–1955",
+  "clause": "Early fifties American horror comic drawing, dense wet brush feathering and cross-hatching, deep solid blacks, rotting grainy textures, sickly green, purple and orange flat coloring, lurid underlighting, crowded claustrophobic composition on pulp paper",
+  "figure": "sweating contorted expression, bulging wide eyes, gnarled clawed hands, hunched pose",
+  "grid": null,
+  "colors": null,
+  "scene": "Buildings sag and lean like rotting stumps, peeling splintered boards, warped sagging roofs, crooked cracked windows, jagged bare branches, oozing uneven ground, dense cross-hatching and pooled solid blacks, claustrophobic close framing, sickly green and purple sky lit from below.",
+  "hidden": true
+ },
+ {
+  "id": "couverture-pulp-peinte",
+  "family": {
+   "fr": "Âge d'or (1938–1955)",
+   "en": "Golden Age (1938–1955)",
+   "es": "Edad de oro (1938–1955)",
+   "it": "Età dell'oro (1938–1955)"
+  },
+  "name": {
+   "fr": "Couverture peinte pulp",
+   "en": "Painted Pulp Cover",
+   "es": "Portada pulp pintada",
+   "it": "Copertina pulp dipinta"
+  },
+  "desc": {
+   "fr": "Peinture réaliste, lumière théâtrale, grain de toile",
+   "en": "Realistic paint, theatrical light, canvas grain",
+   "es": "Pintura realista, luz teatral, grano de lienzo",
+   "it": "Pittura realistica, luce teatrale, grana della tela"
+  },
+  "refs": "Couvertures Dell, Classics Illustrated, Turok",
+  "years": "1940–1975",
+  "clause": "Mid-century painted pulp cover art, realistic gouache and oil brushwork, theatrical warm-versus-cool lighting, frozen dramatic action, visible canvas grain, soft edges with a sharp focal point, slightly faded print colors",
+  "figure": "realistic anatomy, chiselled features, intense eyes, heroic mid-action pose",
+  "grid": null,
+  "colors": null,
+  "scene": "Buildings are thickly painted with loose oil strokes, exaggerated looming height, leaning dramatically under a low viewpoint, warm lamplight against cold shadow, wind-whipped foliage, broken ground, a churning painted sky, visible canvas weave, soft smeared edges away from the focus.",
+  "hidden": true
+ },
+ {
+  "id": "age-dargent-net",
+  "family": {
+   "fr": "Âges d'argent et de bronze (1956–1985)",
+   "en": "Silver and Bronze Ages (1956–1985)",
+   "es": "Edades de plata y bronce (1956–1985)",
+   "it": "Età dell'argento e del bronzo (1956–1985)"
+  },
+  "name": {
+   "fr": "Super-héros net de l'âge d'argent",
+   "en": "Clean Silver Age Superhero",
+   "es": "Superhéroe nítido de la edad de plata",
+   "it": "Supereroe pulito dell'età dell'argento"
+  },
+  "desc": {
+   "fr": "Contour propre, anatomie lisse, aplats vifs, trames",
+   "en": "Clean outline, smooth anatomy, bright flats, dots",
+   "es": "Contorno limpio, anatomía lisa, colores vivos, tramas",
+   "it": "Contorno pulito, anatomia liscia, colori vivaci, retini"
+  },
+  "refs": "Showcase (Flash), Superman de Curt Swan, Infantino",
+  "years": "1956–1970",
+  "clause": "Clean sixties American comic drawing, smooth controlled ink line, clear open shapes, bright flat colors with fine halftone dots, streamlined futuristic curves, optimistic daylight, uncluttered readable composition",
+  "figure": "handsome idealized anatomy, straight small nose, clear almond eyes, open confident pose",
+  "grid": null,
+  "colors": null,
+  "scene": "Buildings become sleek streamlined modern forms with curved corners, saucer-like roofs, slender fins and wide ribbon windows, smooth stylized trees, spotless ground planes, clear open perspective, flat bright sky, clean controlled ink line, fine dot shading, everything optimistic and uncluttered.",
+  "hidden": true
+ },
+ {
+  "id": "cosmique-puissant",
+  "family": {
+   "fr": "Âges d'argent et de bronze (1956–1985)",
+   "en": "Silver and Bronze Ages (1956–1985)",
+   "es": "Edades de plata y bronce (1956–1985)",
+   "it": "Età dell'argento e del bronzo (1956–1985)"
+  },
+  "name": {
+   "fr": "Puissance cosmique anguleuse",
+   "en": "Angular Cosmic Power",
+   "es": "Potencia cósmica angulosa",
+   "it": "Potenza cosmica spigolosa"
+  },
+  "desc": {
+   "fr": "Formes en blocs, machines monumentales, points d'énergie noirs",
+   "en": "Blocky forms, monumental machines, black energy dots",
+   "es": "Formas en bloques, máquinas monumentales, puntos negros de energía",
+   "it": "Forme a blocchi, macchine monumentali, punti neri di energia"
+  },
+  "refs": "Fantastic Four, New Gods (Kirby)",
+  "years": "1961–1978",
+  "clause": "Sixties American cosmic comic drawing, blocky angular construction, thick angular inking, bold black slashes marking metallic sheen, clusters of black energy dots, intricate dense patterning, extreme foreshortening, saturated flat colors",
+  "figure": "blocky muscular anatomy, squared fingers, broad jaw, slit eyes, explosive wide stance",
+  "grid": null,
+  "colors": null,
+  "scene": "Buildings become massive blocky monoliths with extreme foreshortening, thick angular ink, black slashes of metallic sheen, intricate machine-like patterning across walls, jagged rock slabs, clustered black energy dots boiling in the sky, everything squared off, heavy and exploding outward.",
+  "object": "Rebuild the object as a massive angular chunk, violently foreshortened so its nearest corner looms huge. Squared-off edges, oversized fittings like machine parts, deep grooved panel patterns, thick angular ink, hard black slashes of sheen, clusters of black dots around it."
+ },
+ {
+  "id": "surrealisme-etrange",
+  "family": {
+   "fr": "Âges d'argent et de bronze (1956–1985)",
+   "en": "Silver and Bronze Ages (1956–1985)",
+   "es": "Edades de plata y bronce (1956–1985)",
+   "it": "Età dell'argento e del bronzo (1956–1985)"
+  },
+  "name": {
+   "fr": "Surréalisme mystique",
+   "en": "Mystic Surrealism",
+   "es": "Surrealismo místico",
+   "it": "Surrealismo mistico"
+  },
+  "desc": {
+   "fr": "Dimensions flottantes, portes, silhouettes nerveuses, visages anguleux",
+   "en": "Floating dimensions, doorways, wiry figures, angular faces",
+   "es": "Dimensiones flotantes, puertas, siluetas nerviosas, rostros angulosos",
+   "it": "Dimensioni fluttuanti, porte, figure nervose, volti spigolosi"
+  },
+  "refs": "Doctor Strange et Spider-Man (Ditko)",
+  "years": "1962–1975",
+  "clause": "Early sixties American mystic comic drawing, thin crisp nervous inking, floating disconnected planes and ribbon-like curves in empty dimensionless space, abstract orbs and web patterns, strange flat purples, greens and oranges",
+  "figure": "wiry nervous proportions, narrowed eyes, sharp nose, expressive twisted fingers, tense pose",
+  "grid": null,
+  "colors": null,
+  "scene": "Buildings turn into thin floating planes, doorways and staircases adrift in dimensionless space, warped ribbon paths looping overhead, roofs as curled leaves, trees as nervous wiry spirals, orbs and web lines filling a flat purple and green void, no solid ground.",
+  "hidden": true
+ },
+ {
+  "id": "pop-psychedelique",
+  "family": {
+   "fr": "Âges d'argent et de bronze (1956–1985)",
+   "en": "Silver and Bronze Ages (1956–1985)",
+   "es": "Edades de plata y bronce (1956–1985)",
+   "it": "Età dell'argento e del bronzo (1956–1985)"
+  },
+  "name": {
+   "fr": "Pop et op art psychédélique",
+   "en": "Psychedelic Pop and Op Art",
+   "es": "Pop y op art psicodélico",
+   "it": "Pop e op art psichedelica"
+  },
+  "desc": {
+   "fr": "Motifs optiques, contrastes forts, photomontage, mise en page affiche",
+   "en": "Optical patterns, strong contrast, photomontage, poster layout",
+   "es": "Motivos ópticos, fuertes contrastes, fotomontaje, diseño de cartel",
+   "it": "Motivi ottici, forti contrasti, fotomontaggio, impaginazione da manifesto"
+  },
+  "refs": "Nick Fury, Agent of S.H.I.E.L.D. (Steranko)",
+  "years": "1966–1975",
+  "clause": "Late sixties psychedelic pop comic drawing, bold poster-like design, concentric op-art patterns, hypnotic stripes, photomontage-style inserts, sharp graphic silhouettes, vivid magenta, cyan and acid orange flat fields, dynamic split composition",
+  "figure": "sleek elongated proportions, heavy-lashed graphic eyes, minimal nose, stylish angled pose",
+  "grid": null,
+  "colors": null,
+  "scene": "Buildings become flat poster silhouettes that ripple and bend in waves, walls filled with concentric rings and hypnotic stripes, windows as op-art discs, swirling stylized plants, a checkered warping ground, vivid magenta, cyan and orange sky radiating bands, split graphic composition.",
+  "object": "Flatten the object into a sleek poster silhouette, one side swelling and the other pinched in a wave. No volume or texture: smooth sharp contour, interior filled with concentric rings and stripes, parts reduced to circles and bands, strict frontal view."
+ },
+ {
+  "id": "underground-comix",
+  "family": {
+   "fr": "Âges d'argent et de bronze (1956–1985)",
+   "en": "Silver and Bronze Ages (1956–1985)",
+   "es": "Edades de plata y bronce (1956–1985)",
+   "it": "Età dell'argento e del bronzo (1956–1985)"
+  },
+  "name": {
+   "fr": "Underground contre-culture",
+   "en": "Countercultural Underground Comix",
+   "es": "Underground contracultural",
+   "it": "Underground controculturale"
+  },
+  "desc": {
+   "fr": "Hachures laineuses, grosses chaussures, figures élastiques, grotesque",
+   "en": "Woolly hatching, big shoes, rubbery figures, grotesque",
+   "es": "Tramado lanoso, zapatones, figuras elásticas, grotesco",
+   "it": "Tratteggio lanoso, scarpone, figure elastiche, grottesco"
+  },
+  "refs": "Zap Comix, Freak Brothers (Crumb, Shelton)",
+  "years": "1967–1980",
+  "clause": "Late sixties American underground comix drawing, obsessive wobbly pen cross-hatching, rubbery grotesque distortion, cramped cluttered composition, black ink on cheap off-white paper, irreverent hand-made countercultural density",
+  "figure": "bulbous nose, oversized shoes, rubbery limbs, sweat beads, manic bulging eyes",
+  "grid": null,
+  "colors": null,
+  "scene": "Buildings bulge and droop like rubber, crammed against each other, roofs lumpy and patched, pipes wriggling, every brick and plank obsessively cross-hatched with wobbly pen, weeds sprouting everywhere, cracked heaving ground, a densely scratched sky, no straight edge.",
+  "object": "Draw the object sagging and overstuffed, bulging lopsidedly like rubber, parts drooping and drawn too fat or too long. Wobbly scratchy pen contour, every surface crowded with cross-hatching, patches, stitches, dents and grime, seen in cramped crooked three-quarter view."
+ },
+ {
+  "id": "realisme-bronze",
+  "family": {
+   "fr": "Âges d'argent et de bronze (1956–1985)",
+   "en": "Silver and Bronze Ages (1956–1985)",
+   "es": "Edades de plata y bronce (1956–1985)",
+   "it": "Età dell'argento e del bronzo (1956–1985)"
+  },
+  "name": {
+   "fr": "Réalisme dramatique de l'âge du bronze",
+   "en": "Bronze Age Dramatic Realism",
+   "es": "Realismo dramático de la edad de bronce",
+   "it": "Realismo drammatico dell'età del bronzo"
+  },
+  "desc": {
+   "fr": "Anatomie photographique, plume fine, rues réalistes, ombres",
+   "en": "Photographic anatomy, fine pen, real streets, shadows",
+   "es": "Anatomía fotográfica, pluma fina, calles realistas, sombras",
+   "it": "Anatomia fotografica, penna fine, strade realistiche, ombre"
+  },
+  "refs": "Green Lantern/Green Arrow (Neal Adams)",
+  "years": "1970–1985",
+  "clause": "Seventies American realistic comic drawing, fine feathered inking, dramatic low angles, photographic volume, gritty textures, moody graded flat colors in dusk orange and slate blue, urgent cinematic storytelling",
+  "figure": "lifelike anatomy, expressive photographic facial features, tense veined hands, dramatic pose",
+  "grid": null,
+  "colors": null,
+  "scene": "Buildings are dramatic low-angle masses with steep converging verticals, fine feathered ink on cracked brick and rusted metal, littered broken ground, twisted leafless branches, deep graded dusk orange and slate blue sky, long inked shadows, heavy gritty volume.",
+  "hidden": true
+ },
+ {
+  "id": "magazine-barbare-lavis",
+  "family": {
+   "fr": "Âges d'argent et de bronze (1956–1985)",
+   "en": "Silver and Bronze Ages (1956–1985)",
+   "es": "Edades de plata y bronce (1956–1985)",
+   "it": "Età dell'argento e del bronzo (1956–1985)"
+  },
+  "name": {
+   "fr": "Magazine noir et blanc au lavis",
+   "en": "Black and White Wash Magazine",
+   "es": "Revista en blanco y negro con aguadas",
+   "it": "Rivista in bianco e nero ad acquerello"
+  },
+  "desc": {
+   "fr": "Lavis gris, hachures riches, anatomie massive, gothique",
+   "en": "Grey washes, rich hatching, massive anatomy, gothic",
+   "es": "Aguadas grises, tramado rico, anatomía masiva, gótico",
+   "it": "Velature grigie, tratteggio ricco, anatomia massiccia, gotico"
+  },
+  "refs": "Savage Sword of Conan, Creepy, Eerie",
+  "years": "1964–1985",
+  "clause": "Seventies black and white fantasy magazine art, rich grey ink washes over detailed pen hatching, gnarled organic textures, drifting misty tones, dramatic torch-like light, gothic atmosphere, matte uncoated paper with tonal depth",
+  "figure": "massive muscular anatomy, heavy brow, fierce narrowed eyes, large knotted hands, coiled stance",
+  "grid": null,
+  "colors": null,
+  "scene": "Buildings emerge as ancient hulking ruins carved from grey ink washes, leaning eroded stones, gnarled roots strangling walls, moss and crevices in fine pen hatching, drifting mist dissolving distant shapes, torch-like light, brooding tonal sky, black and white only.",
+  "hidden": true
+ },
+ {
+  "id": "indie-noir-blanc-trame",
+  "family": {
+   "fr": "Âge moderne (1981–2000)",
+   "en": "Modern Age (1981–2000)",
+   "es": "Edad moderna (1981–2000)",
+   "it": "Età moderna (1981–2000)"
+  },
+  "name": {
+   "fr": "Indépendant noir et blanc",
+   "en": "Black and White Indie",
+   "es": "Independiente en blanco y negro",
+   "it": "Indipendente in bianco e nero"
+  },
+  "desc": {
+   "fr": "Pinceau net, trames mécaniques, grands noirs, quotidien",
+   "en": "Bold brush, mechanical tones, solid blacks, daily life",
+   "es": "Pincel firme, tramas mecánicas, grandes negros, vida cotidiana",
+   "it": "Pennello netto, retini meccanici, grandi neri, quotidianità"
+  },
+  "refs": "Love and Rockets, Teenage Mutant Ninja Turtles (début)",
+  "years": "1981–1995",
+  "clause": "Eighties American independent black and white comic drawing, confident bold brush line, large solid blacks, mechanical dot and crosshatch tones, grounded everyday staging, rough self-published photocopy energy",
+  "figure": "sturdy natural proportions, plain honest features, simple eyes, relaxed grounded posture",
+  "grid": null,
+  "colors": null,
+  "scene": "Buildings are confident brush shapes with thick contours and big solid black walls, slightly crooked ordinary facades, scribbled foliage, mechanical dot and crosshatch tones on roofs and sky, uneven pavement, rough photocopy contrast, black and white only, economical detail.",
+  "hidden": true
+ },
+ {
+  "id": "sombre-urbain-1986",
+  "family": {
+   "fr": "Âge moderne (1981–2000)",
+   "en": "Modern Age (1981–2000)",
+   "es": "Edad moderna (1981–2000)",
+   "it": "Età moderna (1981–2000)"
+  },
+  "name": {
+   "fr": "Sombre et mature des années 1980",
+   "en": "Dark Mature Eighties",
+   "es": "Sombrío y adulto de los 80",
+   "it": "Cupo e adulto anni Ottanta"
+  },
+  "desc": {
+   "fr": "Grille serrée, ombres lourdes, couleurs rabattues, ville délabrée",
+   "en": "Tight grid, heavy shadows, muted colors, decaying city",
+   "es": "Rejilla densa, sombras pesadas, colores apagados, ciudad decadente",
+   "it": "Griglia fitta, ombre pesanti, colori spenti, città degradata"
+  },
+  "refs": "The Dark Knight Returns, Watchmen, Batman: Year One",
+  "years": "1986–1995",
+  "clause": "Mid-eighties mature American comic drawing, dense rigid sense of composition, blunt scratchy shadows, subdued secondary palette of ochre, violet and murky green, colored glow reflections, streaking wet weathering, grim sober mood",
+  "figure": "weary heavy-set realistic anatomy, lined face, hooded tired eyes, slumped posture",
+  "grid": null,
+  "colors": null,
+  "scene": "Buildings are dense boxy blocks locked in rigid symmetrical framing, stained peeling walls, blunt scratchy shadows, dripping streaks, cluttered grimy ground, sickly colored glow on wet surfaces, a murky ochre and violet sky, everything heavy, worn and oppressive.",
+  "hidden": true
+ },
+ {
+  "id": "expressionnisme-mixte",
+  "family": {
+   "fr": "Âge moderne (1981–2000)",
+   "en": "Modern Age (1981–2000)",
+   "es": "Edad moderna (1981–2000)",
+   "it": "Età moderna (1981–2000)"
+  },
+  "name": {
+   "fr": "Expressionnisme en techniques mixtes",
+   "en": "Mixed-Media Expressionism",
+   "es": "Expresionismo en técnicas mixtas",
+   "it": "Espressionismo a tecnica mista"
+  },
+  "desc": {
+   "fr": "Peinture, collage, éclaboussures, déformations, photos",
+   "en": "Paint, collage, splatters, distortion, photos",
+   "es": "Pintura, collage, salpicaduras, deformaciones, fotos",
+   "it": "Pittura, collage, schizzi, deformazioni, foto"
+  },
+  "refs": "Elektra: Assassin (Sienkiewicz), Arkham Asylum (McKean)",
+  "years": "1984–2000",
+  "clause": "Experimental mixed-media graphic novel art, paint, scratched ink, collage scraps and photographic textures layered together, wildly distorted elongated shapes, splatters, smeared chalk, symbolic fragments, murky tones pierced by raw red, nightmarish mood",
+  "figure": "stretched warped anatomy, hollow smeared eyes, spindly fingers, contorted pose",
+  "grid": null,
+  "colors": null,
+  "scene": "Buildings stretch into wildly distorted elongated forms built from torn collage scraps, smeared chalk and scratched ink, windows bleeding down walls, roofs dissolving into splatters, skeletal trees as raw lines, unstable ground, a murky painted sky torn by raw red.",
+  "hidden": true
+ },
+ {
+  "id": "noir-blanc-absolu",
+  "family": {
+   "fr": "Âge moderne (1981–2000)",
+   "en": "Modern Age (1981–2000)",
+   "es": "Edad moderna (1981–2000)",
+   "it": "Età moderna (1981–2000)"
+  },
+  "name": {
+   "fr": "Néo-noir blanc sur noir",
+   "en": "White-on-Black Neo-Noir",
+   "es": "Neo-noir blanco sobre negro",
+   "it": "Neo-noir bianco su nero"
+  },
+  "desc": {
+   "fr": "Noir et blanc purs, silhouettes découpées, un accent coloré",
+   "en": "Pure black and white, cut-out silhouettes, one accent",
+   "es": "Blanco y negro puros, siluetas recortadas, un acento",
+   "it": "Bianco e nero puri, sagome ritagliate, un solo accento"
+  },
+  "refs": "Sin City (Miller)",
+  "years": "1991–2010",
+  "clause": "Extreme high-contrast neo-noir comic art, pure stark black and white, forms carved as negative space, razor-sharp silhouettes, slashing white streaks, slatted stripes, huge ink fields, occasionally one single saturated accent color",
+  "figure": "heavy angular anatomy, features carved by shadow, eyes as white slits, hard braced stance",
+  "grid": null,
+  "colors": null,
+  "scene": "Buildings exist only as stark black and white negative space, razor-edged silhouettes, windows as blinding white slits, slatted stripes across walls, slashing white streaks for rain or light, ground as a solid ink field, vast black sky, one saturated accent.",
+  "object": "Reduce the object to a razor-edged black mass seen low and sideways, with no outline. Only two or three slashes of pure white carve its rim and top; the rest vanishes into solid ink. Long sharp proportions, no midtones, almost no detail."
+ },
+ {
+  "id": "ombres-gothiques-aplats",
+  "family": {
+   "fr": "Âge moderne (1981–2000)",
+   "en": "Modern Age (1981–2000)",
+   "es": "Edad moderna (1981–2000)",
+   "it": "Età moderna (1981–2000)"
+  },
+  "name": {
+   "fr": "Aplats d'ombre gothiques",
+   "en": "Gothic Flat Shadows",
+   "es": "Sombras planas góticas",
+   "it": "Ombre gotiche a campiture"
+  },
+  "desc": {
+   "fr": "Ombres anguleuses, formes simplifiées, ruines, palette restreinte",
+   "en": "Angular shadows, simplified shapes, ruins, limited palette",
+   "es": "Sombras angulosas, formas simples, ruinas, paleta reducida",
+   "it": "Ombre spigolose, forme semplificate, rovine, tavolozza ridotta"
+  },
+  "refs": "Hellboy (Mignola)",
+  "years": "1993–aujourd'hui",
+  "clause": "Gothic occult comic drawing, angular simplified shapes, huge flat black shadow wedges, economical heavy outline, chunky carved-looking volumes, muted flat earth colors with one deep red accent, quiet monumental composition",
+  "figure": "square blocky anatomy, eyes lost in shadow, angular nose, huge blunt hands, still pose",
+  "grid": null,
+  "colors": null,
+  "scene": "Buildings are chunky angular blocks as if carved, simplified gothic arches and slanted roofs, huge flat black shadow wedges cutting across them, trees as jagged cutouts, ground as broad slabs, a monumental quiet sky in one muted earth tone, heavy outlines.",
+  "hidden": true
+ },
+ {
+  "id": "extreme-1990",
+  "family": {
+   "fr": "Âge moderne (1981–2000)",
+   "en": "Modern Age (1981–2000)",
+   "es": "Edad moderna (1981–2000)",
+   "it": "Età moderna (1981–2000)"
+  },
+  "name": {
+   "fr": "Surenchère des années 1990",
+   "en": "Nineties Excess",
+   "es": "Exceso de los 90",
+   "it": "Eccessi anni Novanta"
+  },
+  "desc": {
+   "fr": "Muscles hypertrophiés, hachures partout, sacoches, poses cambrées",
+   "en": "Huge muscles, hatching everywhere, pouches, arched poses",
+   "es": "Músculos hipertrofiados, tramado por todas partes, bolsillos, poses arqueadas",
+   "it": "Muscoli ipertrofici, tratteggi ovunque, tasche, pose inarcate"
+  },
+  "refs": "Spawn, WildC.A.T.s, Youngblood (débuts d'Image)",
+  "years": "1991–1999",
+  "clause": "Early nineties American extreme comic art, profuse fine hatching on every surface, contorted explosive layout, glossy digital gradients, lens glows, sharp jagged shapes, maximal detail",
+  "figure": "hypertrophied muscles, gritted teeth, narrow glaring eyes, tiny feet, contorted splash pose",
+  "grid": null,
+  "colors": null,
+  "scene": "Buildings explode in contorted fisheye perspective, cracked jagged walls, spikes and cables everywhere, debris flying, every surface covered in profuse fine hatching, sharp shard-like plants, shattered ground, glossy gradient sky with lens glows, maximal crowded detail, nothing calm or plumb.",
+  "object": "Stretch the object into an aggressive shard shape, wide jagged top tapering to points, seen in contorted fisheye. Multiply its straps, buckles and compartments, add sharp ridges, cover everything in dense fine hatching, with glossy gradient glints. Nothing plain or symmetrical."
+ },
+ {
+  "id": "peint-photorealiste",
+  "family": {
+   "fr": "Âge moderne (1981–2000)",
+   "en": "Modern Age (1981–2000)",
+   "es": "Edad moderna (1981–2000)",
+   "it": "Età moderna (1981–2000)"
+  },
+  "name": {
+   "fr": "Peinture photoréaliste",
+   "en": "Photorealistic Painting",
+   "es": "Pintura fotorrealista",
+   "it": "Pittura fotorealistica"
+  },
+  "desc": {
+   "fr": "Gouache, modèles vivants, lumière naturelle, héros monumentaux",
+   "en": "Gouache, live models, natural light, monumental heroes",
+   "es": "Gouache, modelos reales, luz natural, héroes monumentales",
+   "it": "Guazzo, modelli dal vivo, luce naturale, eroi monumentali"
+  },
+  "refs": "Marvels, Kingdom Come (Alex Ross)",
+  "years": "1994–aujourd'hui",
+  "clause": "Photorealistic painted comic art, gouache rendered as from live observation, real material folds and textures, warm golden backlight with cool shadows, reverent low viewpoint, soft atmospheric depth, nostalgic mid-century illustration dignity, soft painted edges",
+  "figure": "natural anatomy, lifelike features, calm clear eyes, dignified monumental pose",
+  "grid": null,
+  "colors": null,
+  "scene": "Buildings are painted as dignified monumental volumes seen from a reverent low viewpoint, real textures of wood and stone, slightly idealized tapering height, golden rim light against cool shadow, soft atmospheric foliage, a luminous painted sky with sculpted clouds, soft edges.",
+  "object": "Render the object with true, believable proportions and weight, seen from slightly below so it feels monumental. No outline at all: soft painted edges, natural folds, creases and wear, fully modelled volume under warm backlight and cool shadow, patient realistic detail."
+ },
+ {
+  "id": "style-anime-tv",
+  "family": {
+   "fr": "Âge moderne (1981–2000)",
+   "en": "Modern Age (1981–2000)",
+   "es": "Edad moderna (1981–2000)",
+   "it": "Età moderna (1981–2000)"
+  },
+  "name": {
+   "fr": "Style dessin animé anguleux",
+   "en": "Angular Cartoon Style",
+   "es": "Estilo de dibujos animados anguloso",
+   "it": "Stile cartone animato spigoloso"
+  },
+  "desc": {
+   "fr": "Formes géométriques, peu de traits, une seule ombre",
+   "en": "Geometric shapes, few lines, single shadow tone",
+   "es": "Formas geométricas, pocas líneas, una sola sombra",
+   "it": "Forme geometriche, poche linee, una sola ombra"
+  },
+  "refs": "The Batman Adventures (d'après Timm)",
+  "years": "1992–aujourd'hui",
+  "clause": "Streamlined animated-series comic style, few precise lines, bold geometric shapes, flat cel colors with one hard shadow tone, art-deco sense of design, deep red and black mood, clean elegant minimalism",
+  "figure": "wide shoulders, tapered legs, narrow angular eyes, one-line nose, square jaw",
+  "grid": null,
+  "colors": null,
+  "scene": "Buildings become tall art deco geometric slabs, narrowing toward the sky in clean angled cuts, tiny slit windows, trees as simple spiked shapes, flat ground planes, one hard shadow per form, a deep red sky, very few precise lines, bold minimalism.",
+  "object": "Redesign the object as a clean art deco shape, tall and tapered, wide squared top narrowing to a small base. Very few precise straight lines and one sweeping curve, fittings as plain geometric tabs, one hard shadow covering half, no texture."
+ },
+ {
+  "id": "alternatif-epure-precis",
+  "family": {
+   "fr": "Âge moderne (1981–2000)",
+   "en": "Modern Age (1981–2000)",
+   "es": "Edad moderna (1981–2000)",
+   "it": "Età moderna (1981–2000)"
+  },
+  "name": {
+   "fr": "Alternatif géométrique et mélancolique",
+   "en": "Geometric Melancholy Alternative",
+   "es": "Alternativo geométrico y melancólico",
+   "it": "Alternativo geometrico e malinconico"
+  },
+  "desc": {
+   "fr": "Contour mécanique, aplats sourds, frontalité, solitude",
+   "en": "Mechanical line, muted flats, frontal views, solitude",
+   "es": "Contorno mecánico, colores apagados, frontalidad, soledad",
+   "it": "Contorno meccanico, colori spenti, frontalità, solitudine"
+  },
+  "refs": "Jimmy Corrigan (Ware), Ghost World (Clowes)",
+  "years": "1993–2015",
+  "clause": "Precise alternative graphic novel art, ruler-straight uniform thin line, flat muted olive, dusty pink and pale blue, frontal and isometric projection, diagrammatic order, still lonely atmosphere",
+  "figure": "simplified deadpan face, small dot eyes, plain nose line, stiff frontal pose",
+  "grid": null,
+  "colors": null,
+  "scene": "Everything is drawn with one ruler-thin line in flat frontal or isometric projection, buildings as identical diagrammatic boxes, gridded windows, perfectly spherical shrubs, geometric paths, no vanishing point, flat olive, dusty pink and pale blue planes, eerie empty order.",
+  "hidden": true
+ },
+ {
+  "id": "manga-hybride-americain",
+  "family": {
+   "fr": "Âge moderne (1981–2000)",
+   "en": "Modern Age (1981–2000)",
+   "es": "Edad moderna (1981–2000)",
+   "it": "Età moderna (1981–2000)"
+  },
+  "name": {
+   "fr": "Hybride manga-comics",
+   "en": "Manga-Comics Hybrid",
+   "es": "Híbrido manga-cómic",
+   "it": "Ibrido manga-comics"
+  },
+  "desc": {
+   "fr": "Grands pieds et mains, yeux manga, couleur vive",
+   "en": "Big hands and feet, manga eyes, vivid color",
+   "es": "Pies y manos grandes, ojos manga, color vivo",
+   "it": "Mani e piedi grandi, occhi manga, colore vivace"
+  },
+  "refs": "Battle Chasers (Madureira), Scott Pilgrim",
+  "years": "1998–2012",
+  "clause": "American comic with Japanese influence, crisp varied outline, vivid cel-shaded digital color with soft glows, chunky exaggerated forms, speed accents, energetic video-game fantasy feel, glossy highlights",
+  "figure": "chunky exaggerated hands and feet, large angular eyes, tiny nose, spiky hair",
+  "grid": null,
+  "colors": null,
+  "scene": "Buildings become chunky exaggerated fantasy forms with oversized curved roofs, flaring bases, glowing inlays, spiky stylized foliage, floating rocks, a tilted wide-angle view, speed accents, crisp varied outlines, vivid cel shading and soft glows, a saturated dramatic sky.",
+  "hidden": true
+ },
+ {
+  "id": "cinema-numerique-large",
+  "family": {
+   "fr": "Contemporain (2000–aujourd'hui)",
+   "en": "Contemporary (2000–today)",
+   "es": "Contemporáneo (2000–hoy)",
+   "it": "Contemporaneo (2000–oggi)"
+  },
+  "name": {
+   "fr": "Cinéma grand écran numérique",
+   "en": "Widescreen Digital Cinema",
+   "es": "Cine digital en pantalla grande",
+   "it": "Cinema digitale a grande schermo"
+  },
+  "desc": {
+   "fr": "Cases panoramiques, réalisme, détails technologiques, couleur désaturée",
+   "en": "Panoramic panels, realism, tech detail, desaturated color",
+   "es": "Viñetas panorámicas, realismo, detalle tecnológico, color desaturado",
+   "it": "Vignette panoramiche, realismo, dettagli tecnologici, colore desaturato"
+  },
+  "refs": "The Authority, The Ultimates (Hitch)",
+  "years": "1999–2015",
+  "clause": "Widescreen blockbuster comic art, photo-referenced realism, fine precise ink, panoramic letterbox composition, exacting technical detail, volumetric digital coloring, desaturated teal and orange, atmospheric haze and lens depth of field",
+  "figure": "realistic photo-like features, lifelike anatomy, serious narrowed eyes, restrained cinematic pose",
+  "grid": null,
+  "colors": null,
+  "scene": "Buildings are stretched across a panoramic letterbox in exacting fine ink, towering glass and concrete in deep wide-angle perspective, every panel, cable and crack defined, haze separating planes, desaturated teal and orange grading, a heavy cinematic sky, shallow focus blur.",
+  "hidden": true
+ },
+ {
+  "id": "retro-moderne-elegant",
+  "family": {
+   "fr": "Contemporain (2000–aujourd'hui)",
+   "en": "Contemporary (2000–today)",
+   "es": "Contemporáneo (2000–hoy)",
+   "it": "Contemporaneo (2000–oggi)"
+  },
+  "name": {
+   "fr": "Rétro moderne élégant",
+   "en": "Elegant Modern Retro",
+   "es": "Retro moderno elegante",
+   "it": "Retrò moderno elegante"
+  },
+  "desc": {
+   "fr": "Formes années 50, pinceau gras, couleurs chaudes plates",
+   "en": "Fifties shapes, fat brush, warm flat colors",
+   "es": "Formas de los 50, pincel grueso, colores cálidos planos",
+   "it": "Forme anni Cinquanta, pennello grasso, colori caldi piatti"
+  },
+  "refs": "DC: The New Frontier (Cooke)",
+  "years": "2000–2020",
+  "clause": "Modern mid-century revival comic drawing, thick fluid brush outline, chunky elegant simplified shapes, atomic-age design curves, warm flat palette of tomato, cream and turquoise, bold poster composition, subtle paper grain",
+  "figure": "square jaw, friendly face, simple dark eyes, small nose, sturdy confident pose",
+  "grid": null,
+  "colors": null,
+  "scene": "Buildings become chunky simplified atomic-age shapes, swooping butterfly roofs, tapered legs, boomerang curves, outsized round windows, stylized trees as flat teardrops on thin stems, thick fluid brush outline, flat tomato, cream and turquoise planes, starburst sky accents, paper grain.",
+  "hidden": true
+ },
+ {
+  "id": "indie-aplats-contemporain",
+  "family": {
+   "fr": "Contemporain (2000–aujourd'hui)",
+   "en": "Contemporary (2000–today)",
+   "es": "Contemporáneo (2000–hoy)",
+   "it": "Contemporaneo (2000–oggi)"
+  },
+  "name": {
+   "fr": "Indépendant à aplats contemporains",
+   "en": "Contemporary Flat-Color Indie",
+   "es": "Independiente contemporáneo de colores planos",
+   "it": "Indipendente contemporaneo a campiture"
+  },
+  "desc": {
+   "fr": "Trait souple, palette choisie, ombres simples, design",
+   "en": "Supple line, curated palette, simple shadows, design",
+   "es": "Trazo flexible, paleta escogida, sombras simples, diseño",
+   "it": "Tratto morbido, tavolozza scelta, ombre semplici, design"
+  },
+  "refs": "Hawkeye (Aja), Saga (Staples)",
+  "years": "2010–aujourd'hui",
+  "clause": "Contemporary creator-owned comic drawing, economical expressive digital line, curated limited palette of dusty purple, coral and teal, flat color blocks with simple soft shadows, surroundings reduced to elegant design shapes, airy modern layout",
+  "figure": "naturalistic proportions, understated features, small eyes, casual relaxed posture",
+  "grid": null,
+  "colors": null,
+  "scene": "Buildings are reduced to elegant flat design shapes, slightly tilted slabs with a few economical lines for windows, foliage as broad simple leaf silhouettes, smooth ground bands, a plain dusty purple or coral sky, soft single shadows, airy asymmetrical layout.",
+  "hidden": true
+ },
+ {
+  "id": "jeunesse-roman-graphique",
+  "family": {
+   "fr": "Contemporain (2000–aujourd'hui)",
+   "en": "Contemporary (2000–today)",
+   "es": "Contemporáneo (2000–hoy)",
+   "it": "Contemporaneo (2000–oggi)"
+  },
+  "name": {
+   "fr": "Roman graphique jeunesse",
+   "en": "Young Readers Graphic Novel",
+   "es": "Novela gráfica juvenil",
+   "it": "Graphic novel per ragazzi"
+  },
+  "desc": {
+   "fr": "Trait rond amical, visages expressifs, couleurs douces",
+   "en": "Friendly round line, expressive faces, soft colors",
+   "es": "Trazo redondo amable, rostros expresivos, colores suaves",
+   "it": "Tratto tondo e amichevole, visi espressivi, colori tenui"
+  },
+  "refs": "Smile (Telgemeier), Bone (précurseur)",
+  "years": "2010–aujourd'hui",
+  "clause": "Friendly contemporary all-ages graphic novel drawing, smooth rounded medium outline, soft bright flat digital colors, gentle cel shadows, cozy clear composition, warm approachable readability, simple rounded shapes",
+  "figure": "simple expressive face, dot eyes, small curved nose, mitten-like hands, relaxed pose",
+  "grid": null,
+  "colors": null,
+  "scene": "Buildings become cozy rounded little volumes with soft wobbly corners, plump roofs, arched doors and circle windows, bubble-shaped trees, gently curving paths and hills, smooth medium outlines, soft bright flat colors with gentle shadows, a clear simple sky.",
+  "hidden": true
+ },
+ {
+  "id": "trame-hybride-multivers",
+  "family": {
+   "fr": "Contemporain (2000–aujourd'hui)",
+   "en": "Contemporary (2000–today)",
+   "es": "Contemporáneo (2000–hoy)",
+   "it": "Contemporaneo (2000–oggi)"
+  },
+  "name": {
+   "fr": "Hybride trame et décalage d'impression",
+   "en": "Halftone and Misprint Hybrid",
+   "es": "Híbrido de trama y desajuste de impresión",
+   "it": "Ibrido di retino e fuori registro"
+  },
+  "desc": {
+   "fr": "Points géants, décalages colorés, traits de croquis, néons",
+   "en": "Giant dots, color fringes, sketch lines, neon",
+   "es": "Puntos gigantes, desajustes de color, trazos de boceto, neones",
+   "it": "Punti giganti, sfasature di colore, segni di schizzo, neon"
+  },
+  "refs": "Adaptations animées Spider-Verse et comics dérivés",
+  "years": "2018–aujourd'hui",
+  "clause": "Contemporary pop hybrid illustration, painterly volumes overlaid with oversized halftone dots and hatch lines, offset cyan and magenta printing fringes, electric neon gradients, sketchy ink accents, kinetic graffiti shapes, tilted vertiginous perspective",
+  "figure": "lanky flexible proportions, large graphic eyes, mid-motion dynamic pose",
+  "grid": null,
+  "colors": null,
+  "scene": "Buildings plunge in vertiginous tilted perspective, painted volumes overlaid with oversized halftone dots and hatch lines, edges split by cyan and magenta print fringes, windows as neon smears, kinetic graffiti shapes bursting across walls, fragmented glitching ground, electric gradient sky.",
+  "hidden": true
+ }
+]

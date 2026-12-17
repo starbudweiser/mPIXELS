@@ -687,6 +687,7 @@ struct SettingsSheetView: View {
     @State private var tab: Int = CommandLine.arguments.contains("--settings-engines") ? 1 : 0
     @State private var iconMode: IconMode = IconMode.current
     @State private var langPref: String = UserDefaults.standard.string(forKey: "appLanguage") ?? "system"
+    @AppStorage("allowFibo") private var allowFibo = true
     @State private var geminiKey: String = ""
     @State private var openaiKey: String = ""
     @State private var falKey: String = ""
@@ -819,6 +820,16 @@ struct SettingsSheetView: View {
     private var generalTab: some View {
         VStack(spacing: 12) {
             settingGroup {
+                VStack(alignment: .leading, spacing: 10) {
+                    Text(L.t("ui.title")).font(.system(size: 12.5, weight: .semibold)).foregroundColor(p.text)
+                    HStack(spacing: 12) {
+                        ForEach(UIMode.allCases, id: \.self) { InterfaceCard(mode: $0, state: state, p: p) }
+                    }
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .padding(14)
+            }
+            settingGroup {
                 settingRow(L.t("prefs.theme"), sub: L.t("prefs.theme.sub")) {
                     HStack(spacing: 2) {
                         ForEach(AppThemeMode.allCases) { m in
@@ -928,6 +939,16 @@ struct SettingsSheetView: View {
 
     private var enginesTab: some View {
         VStack(alignment: .leading, spacing: 12) {
+            settingGroup {
+                settingRow(L.t("lic.fibo"), sub: L.t("lic.fibo.sub")) {
+                    Toggle("", isOn: $allowFibo)
+                        .labelsHidden()
+                        .toggleStyle(.switch)
+                        .tint(p.accent)
+                }
+                Divider().opacity(0.25)
+                settingRow(L.t("lic.title"), sub: L.t("lic.body")) { EmptyView() }
+            }
             // Sélecteur de mode avec explication contextuelle immédiate
             settingGroup {
                 VStack(alignment: .leading, spacing: 8) {

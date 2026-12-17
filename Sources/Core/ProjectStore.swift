@@ -68,7 +68,7 @@ public final class ProjectStore {
         projects.first { $0.id == config.activeProjectId } ?? projects[0]
     }
 
-    private static func safePathComponent(_ raw: String, fallback: String) -> String {
+    static func safePathComponent(_ raw: String, fallback: String) -> String {
         let allowed = CharacterSet.alphanumerics.union(CharacterSet(charactersIn: "-_"))
         let cleaned = raw.unicodeScalars.map { allowed.contains($0) ? Character($0) : "_" }
         let s = String(cleaned).trimmingCharacters(in: CharacterSet(charactersIn: "."))

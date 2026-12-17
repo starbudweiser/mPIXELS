@@ -1,0 +1,1500 @@
+[
+ {
+  "id": "aventure-cartoon-anguleux",
+  "family": {
+   "fr": "Point & click",
+   "en": "Point-and-click",
+   "es": "Point and click",
+   "it": "Punta e clicca"
+  },
+  "name": {
+   "fr": "Aventure cartoon anguleuse",
+   "en": "Angular Cartoon Adventure",
+   "es": "Aventura cartoon angulosa",
+   "it": "Avventura cartoon spigolosa"
+  },
+  "desc": {
+   "fr": "Perspectives tordues, angles aigus, aplats saturés, contours épais",
+   "en": "Twisted perspective, sharp angles, saturated flats, thick outlines",
+   "es": "Perspectivas torcidas, ángulos agudos, colores planos saturados",
+   "it": "Prospettive distorte, angoli acuti, campiture sature, contorni spessi"
+  },
+  "refs": "Day of the Tentacle (LucasArts)",
+  "years": "1993",
+  "clause": "flat 2D animated cartoon, bold smooth dark outlines, extreme angular warped shapes, leaning twisted perspective, wild squash and stretch distortion, flat saturated fills with one hard shadow tone, purple twilight light in wavy bands, lime green and magenta accents, frantic 1990s slapstick energy",
+  "figure": "exaggerated caricature, huge nose, skinny legs, big shoes, broad manic expression",
+  "grid": [
+   320,
+   200
+  ],
+  "colors": 256,
+  "scene": "Every building leans and twists at its own angle like rubber, walls bulge and taper, roofs are bent sharp peaks, chimneys zigzag, windows and doors are crooked trapezoids of different sizes, the ground curves like a fisheye lens, trees are pointed swirling shapes, no straight line anywhere.",
+  "object": "Warp the object into a tall crooked wedge, very narrow at the bottom and flaring into sharp bent corners, leaning hard. Fittings are skewed oversized trapezoids, bold smooth dark outline, flat fills with one jagged shadow, no straight vertical, no texture."
+ },
+ {
+  "id": "aventure-peinte-tropicale",
+  "family": {
+   "fr": "Point & click",
+   "en": "Point-and-click",
+   "es": "Point and click",
+   "it": "Punta e clicca"
+  },
+  "name": {
+   "fr": "Aventure peinte nocturne et tropicale",
+   "en": "Painted Tropical Night Adventure",
+   "es": "Aventura pintada nocturna tropical",
+   "it": "Avventura dipinta notturna tropicale"
+  },
+  "desc": {
+   "fr": "Nuits turquoise, lanternes orangées, peinture sous les pixels",
+   "en": "Teal nights, orange lanterns, paint showing through pixels",
+   "es": "Noches turquesa, faroles naranjas, pintura bajo los píxeles",
+   "it": "Notti turchesi, lanterne arancioni, pittura sotto i pixel"
+  },
+  "refs": "The Secret of Monkey Island (VGA), Monkey Island 2",
+  "years": "1990-1991",
+  "clause": "1990 VGA adventure pixel art, 320x200 chunky pixels, deep ultramarine nocturnal light, cool pale glow from above against dark silhouetted shapes, small warm yellow accents, smooth gradients broken by ordered dithering, limited blue palette, calm wide composition",
+  "figure": "small simple full body, very few pixels for the face, readable silhouette, relaxed standing pose",
+  "grid": [
+   320,
+   200
+  ],
+  "colors": 256,
+  "scene": "Buildings become squat rounded silhouettes with sagging roofs and leaning timbers, palms and foliage form huge dark curved cutouts framing the view, ground rolls in soft humps, a deep dithered blue sky, stacked flat planes, small glowing warm windows, everything blocky.",
+  "object": "Draw the object as a squat, soft, rounded lump settled on its base, seen calmly in three-quarter. Chunky pixels, no hard outline, a dark silhouette edged by cool top light, dithered gradient volume, one warm glint, hardly any fittings."
+ },
+ {
+  "id": "aventure-ega-tramee",
+  "family": {
+   "fr": "Point & click",
+   "en": "Point-and-click",
+   "es": "Point and click",
+   "it": "Punta e clicca"
+  },
+  "name": {
+   "fr": "Aventure 16 couleurs tramée",
+   "en": "Dithered 16-Color Adventure",
+   "es": "Aventura de 16 colores tramada",
+   "it": "Avventura a 16 colori retinata"
+  },
+  "desc": {
+   "fr": "Damiers de tramage, teintes franches, contours durs",
+   "en": "Checkerboard dithering, harsh pure hues, hard edges",
+   "es": "Tramas en damero, colores puros, contornos duros",
+   "it": "Retinature a scacchiera, tinte pure, contorni netti"
+  },
+  "refs": "Loom (EGA), Monkey Island (EGA), premiers Sierra SCI",
+  "years": "1988-1992",
+  "clause": "sixteen-color pixel art using a fixed harsh primary palette, dense checkerboard dithering to fake intermediate shades, vivid cyan, magenta, green and brown, black hard-edged shapes, coarse visible pixel grid, flat areas broken by regular crosshatch patterns",
+  "figure": "",
+  "grid": [
+   320,
+   200
+  ],
+  "colors": 16,
+  "scene": "Every building is flattened into hard blocky polygons with stepped pixel edges, frontal walls, roofs as plain triangles, trees as solid jagged blobs, ground as a checkerboard-dithered band, sky in striped flat color, shallow layered planes, no curves, no soft shading.",
+  "object": "Flatten the object into a blunt symmetrical polygon, strict front view, every slope a coarse stair-step. Heavy black edges, harsh flat colors, checkerboard dithering on the shaded half, parts reduced to plain rectangles a few pixels wide, no curves."
+ },
+ {
+  "id": "aventure-scan-feerique",
+  "family": {
+   "fr": "Point & click",
+   "en": "Point-and-click",
+   "es": "Point and click",
+   "it": "Punta e clicca"
+  },
+  "name": {
+   "fr": "Aventure peinture féerique scannée",
+   "en": "Scanned Fairy-Tale Painting Adventure",
+   "es": "Aventura de pintura feérica escaneada",
+   "it": "Avventura fiabesca dipinta e scansionata"
+  },
+  "desc": {
+   "fr": "Gouache de conte, lumière douce, petits personnages réalistes",
+   "en": "Storybook gouache, soft light, small realistic characters",
+   "es": "Gouache de cuento, luz suave, pequeños personajes realistas",
+   "it": "Guazzo da fiaba, luce morbida, piccoli personaggi realistici"
+  },
+  "refs": "King's Quest V, autres Sierra VGA",
+  "years": "1990-1993",
+  "clause": "digitized gouache storybook painting at very low resolution, naturalistic rendering, soft diffuse daylight, grainy scanned brush texture, muted greens and warm ochres, no outlines, visible 256-color banding, gentle fairy-tale mood",
+  "figure": "realistic proportions, small delicate facial features, natural quiet pose",
+  "grid": [
+   320,
+   200
+  ],
+  "colors": 256,
+  "scene": "Buildings become crooked storybook cottages and towers with swelling thatched roofs, bowed beams and irregular stones, gnarled trees arch over like a frame, paths wind softly, a hazy painted sky, depth in misty grainy layers, every edge brushed, soft and hand painted.",
+  "object": "Render the object with realistic, slightly swollen and irregular proportions, like a scanned gouache painting at tiny resolution. No outline at all, grainy brushed edges blurring together, soft diffuse daylight, gentle banded volume, fittings as small muted dabs."
+ },
+ {
+  "id": "aventure-conte-britannique",
+  "family": {
+   "fr": "Point & click",
+   "en": "Point-and-click",
+   "es": "Point and click",
+   "it": "Punta e clicca"
+  },
+  "name": {
+   "fr": "Conte fantasy détaillé à l'anglaise",
+   "en": "Detailed British Fantasy Tale",
+   "es": "Cuento fantástico detallado a la inglesa",
+   "it": "Fiaba fantasy dettagliata all'inglese"
+  },
+  "desc": {
+   "fr": "Forêts touffues, détails foisonnants, verts et bruns chauds",
+   "en": "Lush forests, teeming detail, warm greens and browns",
+   "es": "Bosques frondosos, mil detalles, verdes y marrones cálidos",
+   "it": "Foreste fitte, dettagli abbondanti, verdi e marroni caldi"
+  },
+  "refs": "Simon the Sorcerer (Adventure Soft)",
+  "years": "1993-1995",
+  "clause": "richly detailed hand-placed pixel art, crisp small-scale detail on every surface, warm greens and browns, gentle cel-like shading with thin dark outlines, dense layered textures, cozy humorous storybook mood, soft warm light",
+  "figure": "slightly caricatured storybook proportions, expressive friendly face, lively readable gesture",
+  "grid": [
+   320,
+   200
+  ],
+  "colors": 256,
+  "scene": "Buildings are stout and slightly leaning, roofs sag under individually placed tiles or thatch, stones are round and uneven, doors and windows small and arched, dense tufted vegetation crowds every corner, cobbled ground curves, a layered cozy depth, detail packed into every surface.",
+  "object": "Make the object stout, short and slightly lopsided, packed with tiny hand-placed detail: individual stitches, patches, studs, frayed edges and little dangling extras. Thin dark outline, gentle cel shading, warm cozy volume, crisp small pixel clusters, three-quarter view."
+ },
+ {
+  "id": "aventure-bd-sombre",
+  "family": {
+   "fr": "Point & click",
+   "en": "Point-and-click",
+   "es": "Point and click",
+   "it": "Punta e clicca"
+  },
+  "name": {
+   "fr": "Roman graphique d'anticipation",
+   "en": "Futurist Graphic Novel",
+   "es": "Novela gráfica de anticipación",
+   "it": "Graphic novel di anticipazione"
+  },
+  "desc": {
+   "fr": "Encrage BD, métal industriel, gris-bleu et rouille",
+   "en": "Comic inking, industrial metal, blue-grey and rust",
+   "es": "Entintado de cómic, metal industrial, gris azulado y óxido",
+   "it": "Inchiostrazione a fumetto, metallo industriale, grigio-blu e ruggine"
+  },
+  "refs": "Beneath a Steel Sky (Revolution, avec Dave Gibbons)",
+  "years": "1992-1994",
+  "clause": "graphic-novel pixel art, heavy inked comic-book linework, steel blue-grey palette with rust and sodium orange accents, hard directional shadows, gritty dithered textures, decayed industrial grime, tense angular composition",
+  "figure": "realistic adult proportions, angular jaw, narrow intense eyes, weary guarded stance",
+  "grid": [
+   320,
+   200
+  ],
+  "colors": 256,
+  "scene": "Buildings become towering angular slabs seen in steep converging perspective, broken concrete, riveted patched metal, sagging cables and heavy pipes, sharp wedge shadows slicing every surface, rusty cluttered ground, a heavy inked smog sky, strong black shapes framing the foreground.",
+  "object": "Draw the object as a hard angular slab in steep perspective from below, clipped corners, heavy riveted reinforcements and thick straps. Heavy uneven ink line, sharp wedge shadows cutting whole faces to black, gritty dithering, rust streaks and dents."
+ },
+ {
+  "id": "aventure-gobelins-aquarelle",
+  "family": {
+   "fr": "Point & click",
+   "en": "Point-and-click",
+   "es": "Point and click",
+   "it": "Punta e clicca"
+  },
+  "name": {
+   "fr": "Fantaisie grotesque à la française",
+   "en": "French Grotesque Fantasy",
+   "es": "Fantasía grotesca a la francesa",
+   "it": "Fantasia grottesca alla francese"
+  },
+  "desc": {
+   "fr": "Grands nez, figures minuscules, fonds pastel, objets géants",
+   "en": "Big noses, tiny figures, pastel backdrops, oversized objects",
+   "es": "Narices grandes, figuras diminutas, fondos pastel, objetos gigantes",
+   "it": "Nasi grandi, figure minuscole, sfondi pastello, oggetti giganti"
+  },
+  "refs": "Gobliiins 1-3 (Coktel Vision, Pierre Gilhodes)",
+  "years": "1991-1993",
+  "clause": "whimsical European caricature pixel art, pale watercolor-like pastel washes, wobbly organic ink outlines, rounded irregular distorted shapes, flat theatrical perspective, airy negative space, playful grotesque fantasy tone, soft grain",
+  "figure": "tiny body, bulbous nose, huge expressive face, spindly fingers, comic frozen pose",
+  "grid": [
+   320,
+   200
+  ],
+  "colors": 64,
+  "scene": "Buildings melt into wobbly lumpy shapes with crooked swollen roofs, bent spindly chimneys and lopsided round windows, trees are curly squiggles, ground is wavy, perspective flattened like a stage set, pale washes bleed outside shaky ink lines, much empty sky.",
+  "object": "Turn the object into a comically huge, wobbly, lumpy swollen shape, swollen on one side, with tiny spindly straps and one absurdly big knob. Shaky ink line, pale washes bleeding outside, flat stage view, little detail."
+ },
+ {
+  "id": "aventure-svga-dessin-anime",
+  "family": {
+   "fr": "Point & click",
+   "en": "Point-and-click",
+   "es": "Point and click",
+   "it": "Punta e clicca"
+  },
+  "name": {
+   "fr": "Dessin animé haute définition",
+   "en": "High-Resolution Cartoon",
+   "es": "Dibujo animado en alta resolución",
+   "it": "Cartone animato in alta definizione"
+  },
+  "desc": {
+   "fr": "Contours nets, aplats cel, décors peints, pixels invisibles",
+   "en": "Clean outlines, cel flats, painted backgrounds, invisible pixels",
+   "es": "Contornos limpios, colores planos, fondos pintados",
+   "it": "Contorni puliti, campiture cel, fondali dipinti"
+  },
+  "refs": "The Curse of Monkey Island, Broken Sword",
+  "years": "1996-1997",
+  "clause": "late-1990s hand-drawn animated feature look at 640x480, clean anti-aliased ink outlines, two-tone cel shading over lush digitally painted depth, theatrical staging, saturated sunset colors, subtle 256-color banding, smooth fine pixels, never chunky",
+  "figure": "fluid animated proportions, large expressive eyes, small simplified nose, elegant hands, theatrical gesture",
+  "grid": [
+   640,
+   480
+  ],
+  "colors": 256,
+  "scene": "Buildings are redrawn as cartoon backdrops with curved tapering walls, oversized sweeping roofs, slightly tilted doors and windows, plump stylized trees and clouds in rounded clumps, winding paths, clean separated depth layers, a smooth saturated gradient sky, every object soft and bouncy.",
+  "object": "Draw the object with a tapering curved silhouette, narrow waist, oversized sweeping flap and springy curled straps, slightly tilted. Smooth anti-aliased ink line, two-tone cel shading, one glossy streak, few large confident details, fine pixels, never blocky."
+ },
+ {
+  "id": "aventure-cartoon-anguleux-vga",
+  "family": {
+   "fr": "Point & click",
+   "en": "Point-and-click",
+   "es": "Point and click",
+   "it": "Punta e clicca"
+  },
+  "name": {
+   "fr": "Cartoon anguleux en VGA",
+   "en": "Angular cartoon in VGA",
+   "es": "Dibujo anguloso en VGA",
+   "it": "Cartone spigoloso in VGA"
+  },
+  "desc": {
+   "fr": "Gros pixels, contours noirs, perspective tordue",
+   "en": "Chunky pixels, black outlines, bent perspective",
+   "es": "Píxeles grandes, contornos negros, perspectiva torcida",
+   "it": "Pixel grossi, contorni neri, prospettiva storta"
+  },
+  "refs": "Day of the Tentacle (version DOS)",
+  "years": "1993",
+  "clause": "1993 VGA pixel art, 320x200 chunky pixels, zany flat cartoon with black outlines, crooked angled perspective, sharp bent shapes, saturated purple and green flat colors, light dithering, hard shadow shapes",
+  "figure": "exaggerated caricature, oversized head features, tiny legs, goofy wide expression",
+  "grid": [
+   320,
+   200
+  ],
+  "colors": 256,
+  "scene": "Every building leans at a sharp crooked angle, walls kink like folded card, roofs stab upward in bent points, windows are skewed wedges, trees are jagged spirals, floors tilt steeply toward the viewer, chunky pixel stair-steps on every edge, no straight upright line.",
+  "object": "Kink the object like folded card: a sheared rhombus body, top far wider than bottom, corners jabbing out in bent points. Chunky stair-stepped black outline, flat saturated faces, one hard shadow wedge, light dithering, only two big fittings."
+ },
+ {
+  "id": "aventure-pirate-peinte-92",
+  "family": {
+   "fr": "Point & click",
+   "en": "Point-and-click",
+   "es": "Point and click",
+   "it": "Punta e clicca"
+  },
+  "name": {
+   "fr": "Aventure pirate peinte",
+   "en": "Painted pirate adventure",
+   "es": "Aventura pirata pintada",
+   "it": "Avventura pirata dipinta"
+  },
+  "desc": {
+   "fr": "Perspective penchée, baie turquoise, lune dorée",
+   "en": "Bent perspective, teal bay, golden moon",
+   "es": "Perspectiva inclinada, bahía turquesa, luna dorada",
+   "it": "Prospettiva piegata, baia turchese, luna dorata"
+  },
+  "refs": "Monkey Island 2",
+  "years": "1991",
+  "clause": "1991 hand-painted VGA pixel art, dramatic bent perspective, wobbly curved shapes, teal and cobalt palette with golden accents, painterly dithered brush texture, chunky visible pixels, moody moonlit glow, deep layered shadows",
+  "figure": "",
+  "grid": [
+   320,
+   200
+  ],
+  "colors": 256,
+  "scene": "Buildings bend and sway like warped wood, walls belly outward, roofs droop into hooked tips, windows are lopsided arches, palms and rocks curl in swirling curves, the ground arcs sharply, a huge painted moonlit sky, deep layered silhouettes, no plumb line anywhere.",
+  "object": "Draw the object slightly lopsided like warped wood: swollen belly, narrower top, rounded corners, straps and tips curling a little, every part still clearly recognizable. Painted chunky pixels, dithered brush texture, moonlit rim highlight on one side, deep layered shadow."
+ },
+ {
+  "id": "aventure-pirate-papier-decoupe",
+  "family": {
+   "fr": "Point & click",
+   "en": "Point-and-click",
+   "es": "Point and click",
+   "it": "Punta e clicca"
+  },
+  "name": {
+   "fr": "Aventure pirate en papier découpé",
+   "en": "Cut paper pirate adventure",
+   "es": "Aventura pirata de papel recortado",
+   "it": "Avventura pirata in carta ritagliata"
+  },
+  "desc": {
+   "fr": "Formes pointues, personnages étirés, gouache granuleuse",
+   "en": "Pointed shapes, lanky figures, grainy gouache",
+   "es": "Formas puntiagudas, figuras alargadas, gouache granulado",
+   "it": "Forme appuntite, figure allungate, tempera granulosa"
+  },
+  "refs": "Return to Monkey Island",
+  "years": "2022",
+  "clause": "modern flat angular storybook illustration, cut-paper shapes, sharp tapering geometric forms, grainy gouache texture, teal shadows against rust orange warm light, no outlines, theatrical staging, strong layered depth",
+  "figure": "very elongated lanky proportions, long pointed nose, swooping hair, thin tapering hands, arched theatrical pose",
+  "grid": null,
+  "colors": null,
+  "scene": "Buildings are tall narrow flat cut-out polygons with razor pointed roofs, leaning toward the centre, triangular and trapezoid windows, trees are stacked sharp triangles, clouds are torn paper shapes, layered flat planes with deep shadow wedges, no rendered stone detail.",
+  "object": "Make the object very tall, narrow and razor-pointed, an inverted tapering polygon built from flat cut shapes. No outlines, no stitches: just a few sharp triangles, grainy gouache fill, one deep teal shadow wedge against a warm lit plane."
+ },
+ {
+  "id": "neo-geo-militaire",
+  "family": {
+   "fr": "Arcade",
+   "en": "Arcade",
+   "es": "Arcade",
+   "it": "Arcade"
+  },
+  "name": {
+   "fr": "Run and gun bouillonnant",
+   "en": "Frantic Run and Gun",
+   "es": "Run and gun desbordante",
+   "it": "Run and gun scatenato"
+  },
+  "desc": {
+   "fr": "Mécanique minutieuse, rouille, rivets, explosions en volutes",
+   "en": "Obsessive machinery, rust, rivets, billowing explosions",
+   "es": "Maquinaria minuciosa, óxido, remaches, explosiones en volutas",
+   "it": "Meccanica minuziosa, ruggine, rivetti, esplosioni a volute"
+  },
+  "refs": "Metal Slug (Nazca / SNK)",
+  "years": "1996-2003",
+  "clause": "1996 arcade cabinet pixel art, densely hand-pixelled 16-bit rendering, chunky compact volumes, crisp pixel clusters and dark outlines, warm ochre, brown and orange palette, glossy highlights, grain and wear on every surface, gritty comedic energy",
+  "figure": "short stocky muscular proportions, big expressive face, thick hands, bouncy comic stance",
+  "grid": [
+   320,
+   224
+  ],
+  "colors": 256,
+  "scene": "Chunky compact buildings with thick beams, cracked patched masonry, riveted iron, sagging cables, barrels, crates and rubble everywhere, low camera, side scrolling stage composition.",
+  "object": "Draw the object as a chunky, overloaded, compact block, bulging with extra pouches, bands, rivets and dents. Every surface carries wear, scratches and grime in dense hand-placed pixel clusters, thick dark outline, glossy glints, low side view."
+ },
+ {
+  "id": "arcade-combat-bd",
+  "family": {
+   "fr": "Arcade",
+   "en": "Arcade",
+   "es": "Arcade",
+   "it": "Arcade"
+  },
+  "name": {
+   "fr": "Versus anime-comics à gros sprites",
+   "en": "Anime-Comic Versus with Big Sprites",
+   "es": "Versus anime-cómic de sprites grandes",
+   "it": "Picchiaduro anime-comics a grandi sprite"
+  },
+  "desc": {
+   "fr": "Gros sprites, muscles exagérés, mains et pieds énormes",
+   "en": "Large sprites, exaggerated muscles, huge hands and feet",
+   "es": "Sprites grandes, músculos exagerados, manos y pies enormes",
+   "it": "Sprite grandi, muscoli esagerati, mani e piedi enormi"
+  },
+  "refs": "Darkstalkers, X-Men vs. Street Fighter (Capcom CPS2)",
+  "years": "1993-2000",
+  "clause": "large arcade pixel art with comic and anime styling, clean flat color bands for shading, thick colored outlines, vivid saturated hues, stretched smear shapes, bold readable silhouette, elastic exaggerated perspective",
+  "figure": "exaggerated muscles, oversized hands and feet, small sharp eyes, elastic dynamic combat stance",
+  "grid": [
+   384,
+   224
+  ],
+  "colors": 128,
+  "scene": "Buildings become bold side-view backdrop shapes with elastic exaggerated perspective, bowed rooflines, fat tapering posts, oversized signs without lettering, puffy clouds, ground receding in hard color bands, thick colored outlines, clean flat two-tone planes, every form pushed larger and punchier.",
+  "object": "Exaggerate the object into a bold, wide-topped, elastic shape stretched in a diagonal smear, with huge simplified fittings. Thick colored outline, two or three clean flat shading bands, glossy snap highlight, readable side view, no grain or small detail."
+ },
+ {
+  "id": "arcade-combat-peint",
+  "family": {
+   "fr": "Arcade",
+   "en": "Arcade",
+   "es": "Arcade",
+   "it": "Arcade"
+  },
+  "name": {
+   "fr": "Versus réaliste à décors peints",
+   "en": "Realistic Versus with Painted Stages",
+   "es": "Versus realista con fondos pintados",
+   "it": "Picchiaduro realistico con fondali dipinti"
+  },
+  "desc": {
+   "fr": "Anatomie finement ombrée, dégradés riches, fonds crépusculaires",
+   "en": "Fine anatomical shading, many gradients, painted dusk backdrops",
+   "es": "Sombreado anatómico fino, degradados ricos, fondos crepusculares",
+   "it": "Ombreggiatura anatomica fine, sfumature ricche, fondali crepuscolari"
+  },
+  "refs": "Street Fighter III (CPS3), Garou, The Last Blade",
+  "years": "1997-1999",
+  "clause": "refined late-arcade pixel art, many subtle shading steps, fluid soft folds and curves, gentle rim lighting, richly painted atmospheric depth, restrained elegant palette with dusk colors, fine selective anti-aliasing, flat side view",
+  "figure": "anatomically grounded proportions, small refined eyes, detailed hands, poised side-facing stance",
+  "grid": [
+   384,
+   224
+  ],
+  "colors": 256,
+  "scene": "Buildings become richly modelled flat side-view stage backdrops, gently curved tiled roofs, weathered wood and stone rendered in many subtle pixel shades, drooping willowy foliage, a receding floor band, hazy layered distance, a dusk sky with soft clouds, elegant restrained shapes.",
+  "object": "Show the object in elegant flat side view with natural slender proportions, softly draping folds and gently curving straps. Many subtle pixel shade steps, selective anti-aliasing instead of heavy outline, delicate rim light, refined stitching, restrained dusk tones."
+ },
+ {
+  "id": "shmup-bullet-hell",
+  "family": {
+   "fr": "Arcade",
+   "en": "Arcade",
+   "es": "Arcade",
+   "it": "Arcade"
+  },
+  "name": {
+   "fr": "Shoot vertical néo-métallique",
+   "en": "Neo-Metallic Vertical Shooter",
+   "es": "Shooter vertical neometálico",
+   "it": "Sparatutto verticale neo-metallico"
+  },
+  "desc": {
+   "fr": "Vue plongeante, coques métalliques, projectiles roses et bleus",
+   "en": "Top view, metallic hulls, pink and blue bullets",
+   "es": "Vista cenital, cascos metálicos, proyectiles rosas y azules",
+   "it": "Vista dall'alto, scafi metallici, proiettili rosa e blu"
+  },
+  "refs": "DonPachi, DoDonPachi, ESP Ra.De. (Cave)",
+  "years": "1995-2003",
+  "clause": "top-down vertical-scrolling pixel art, straight overhead projection, glossy bevelled metallic surfaces with sharp specular highlights, glowing pink and blue bloom accents, dense fine detail, muted dark base against luminous highlights, portrait orientation",
+  "figure": "tiny compact shape seen from above, face barely readable",
+  "grid": [
+   240,
+   320
+  ],
+  "colors": 256,
+  "scene": "Everything is seen straight from above, roofs become bevelled metallic hexagons and domed plates, walls vanish, roads are glowing channels, vegetation turns into round glossy clumps, ground is an endless vertical panel pattern, sharp highlights, luminous accents, no horizon and no sky.",
+  "object": "View the object straight from above as a symmetrical armored hexagonal form, portrait orientation. Glossy bevelled panels, fine engraved seams, sharp white specular points, glowing pink and blue insets for fittings, no side faces, no cast ground, no horizon."
+ },
+ {
+  "id": "arcade-militaire-portrait-grotesque",
+  "family": {
+   "fr": "Arcade",
+   "en": "Arcade",
+   "es": "Arcade",
+   "it": "Arcade"
+  },
+  "name": {
+   "fr": "Portrait d'arcade grotesque",
+   "en": "Grotesque arcade portrait",
+   "es": "Retrato arcade grotesco",
+   "it": "Ritratto arcade grottesco"
+  },
+  "desc": {
+   "fr": "Visage sculpté, lumière rouge, fond noir",
+   "en": "Sculpted face, red rim light, black background",
+   "es": "Rostro esculpido, luz roja, fondo negro",
+   "it": "Volto scolpito, luce rossa, sfondo nero"
+  },
+  "refs": "Metal Slug (choix du soldat)",
+  "years": "1996",
+  "clause": "1990s arcade selection-screen pixel art, grotesque caricature, deeply sculpted volumes, tight close framing, harsh red orange rim light from one side, dark umber shadows, curling strand-like linework, muted brown olive palette, plain black backdrop",
+  "figure": "heavy eyelids, large sculpted nose, thick curled hair, intense scowling expression",
+  "grid": [
+   320,
+   224
+  ],
+  "colors": 64,
+  "scene": "Buildings are deeply sculpted crooked masses crammed close to the frame, walls bulging with carved ridges, roofs curling into hooks, windows as sunken slits, twisted root-like plants, harsh side light carving every bump, a plain black sky, nothing smooth or straight.",
+  "object": "Fill the frame with a tight close view of the object, swollen, gnarled and grotesquely over-sculpted. Deep carved ridges, sunken creases, curling strand-like lines, no clean outline, harsh red-orange side light bulging from dark umber shadow, black background."
+ },
+ {
+  "id": "arcade-militaire-concept",
+  "family": {
+   "fr": "Arcade",
+   "en": "Arcade",
+   "es": "Arcade",
+   "it": "Arcade"
+  },
+  "name": {
+   "fr": "Illustration officielle d'arcade",
+   "en": "Official arcade artwork",
+   "es": "Ilustración oficial arcade",
+   "it": "Illustrazione ufficiale arcade"
+  },
+  "desc": {
+   "fr": "Encrage net, cel shading, longues jambes",
+   "en": "Crisp inks, cel shading, long legs",
+   "es": "Tinta nítida, cel shading, piernas largas",
+   "it": "Inchiostro netto, cel shading, gambe lunghe"
+  },
+  "refs": "Metal Slug (artworks)",
+  "years": "2000",
+  "clause": "2000s arcade official concept art, crisp inked anime comic linework with variable weight, hard cel shading, sharp angular folds, warm muted colors, clean finish, plain light grey studio backdrop",
+  "figure": "athletic stylized proportions, long legs, oversized footwear, sharp narrow eyes, confident relaxed stance",
+  "grid": null,
+  "colors": null,
+  "scene": "Buildings are redrawn as crisp inked shapes with sharp angular edges, slightly bowed walls, pointed exaggerated roofs and hard triangular cel shadows, stylized spiky foliage, simplified ground with few strokes, a shallow backdrop fading into plain pale grey, clean decisive lines.",
+  "object": "Present the object as a clean design drawing: long sharp proportions, clipped pointed corners, taut angular folds, crisp ink line of varying weight. Hard triangular cel shadows, warm muted flats, precise straps and buckles, plain pale grey backdrop, smooth lines."
+ },
+ {
+  "id": "rpg16-chibi",
+  "family": {
+   "fr": "Consoles 16 bits",
+   "en": "16-bit consoles",
+   "es": "Consolas de 16 bits",
+   "it": "Console a 16 bit"
+  },
+  "name": {
+   "fr": "RPG 16 bits à personnages compacts",
+   "en": "16-Bit RPG with Compact Characters",
+   "es": "RPG de 16 bits con personajes compactos",
+   "it": "RPG a 16 bit con personaggi compatti"
+  },
+  "desc": {
+   "fr": "Vue de trois quarts, héros trapus, tuiles répétées",
+   "en": "Three-quarter top view, stubby heroes, repeating tiles",
+   "es": "Vista tres cuartos, héroes pequeños, baldosas repetidas",
+   "it": "Vista di tre quarti, eroi tozzi, tasselli ripetuti"
+  },
+  "refs": "Chrono Trigger, Final Fantasy VI, Secret of Mana",
+  "years": "1992-1995",
+  "clause": "16-bit role-playing pixel art, three-quarter overhead view, modular tile-based construction, compact simplified shapes, soft harmonious colors, one-pixel dark colored outlines, gentle three-step shading, charming readable detail",
+  "figure": "compact body two to three heads tall, dot eyes, no nose, tiny rounded hands",
+  "grid": [
+   256,
+   224
+  ],
+  "colors": 128,
+  "scene": "Buildings become small modular tile blocks seen from a three-quarter overhead view, oversized steep roofs on tiny walls, square doors, round identical bushy trees, repeating grass and path tiles, cliffs as stacked ledges, no sky, everything compact, simplified and toy-like.",
+  "object": "Shrink the object into a tiny squat item seen from three-quarter overhead: large visible top, very short front, rounded square outline. One-pixel dark colored contour, three-step shading, one highlight, one or two recognizable fittings, everything else dropped."
+ },
+ {
+  "id": "plateforme-mascotte",
+  "family": {
+   "fr": "Consoles 16 bits",
+   "en": "16-bit consoles",
+   "es": "Consolas de 16 bits",
+   "it": "Console a 16 bit"
+  },
+  "name": {
+   "fr": "Plateforme saturée à tuiles géométriques",
+   "en": "Saturated Geometric-Tile Platformer",
+   "es": "Plataformas saturadas de baldosas geométricas",
+   "it": "Platform saturo a tasselli geometrici"
+  },
+  "desc": {
+   "fr": "Damiers au sol, palmiers stylisés, ciels bleu vif",
+   "en": "Checkered ground, stylized palms, vivid blue skies",
+   "es": "Suelo ajedrezado, palmeras estilizadas, cielos azul intenso",
+   "it": "Terreno a scacchi, palme stilizzate, cieli blu acceso"
+  },
+  "refs": "Sonic the Hedgehog 1-3",
+  "years": "1991-1994",
+  "clause": "bright side-scrolling platformer pixel art, checkered surface patterns, smooth rounded forms with black outlines, glossy highlights, pure sky blue and emerald green palette, parallax depth layers, crisp high-contrast shading, flat side view",
+  "figure": "rounded mascot proportions, big head, large glossy eyes, gloved rounded hands, springy pose",
+  "grid": [
+   320,
+   224
+  ],
+  "colors": 61,
+  "scene": "Buildings become smooth rounded blocks with checkered faces and black outlines, hills are perfect domes, trees are striped trunks with ball crowns, platforms float, ground shows checkerboard soil, flat side view, parallax bands, a pure blue sky with puffy clouds.",
+  "object": "Make the object a perfectly round, bouncy collectible shape, smooth and symmetrical, flat side view. Crisp black outline, hard-edged shading bands, big white gloss spot, checkered pattern on one panel, fittings as simple loops, no wear or stitching."
+ },
+ {
+  "id": "megadrive-sombre-trame",
+  "family": {
+   "fr": "Consoles 16 bits",
+   "en": "16-bit consoles",
+   "es": "Consolas de 16 bits",
+   "it": "Console a 16 bit"
+  },
+  "name": {
+   "fr": "Action 16 bits sombre et tramée",
+   "en": "Dark Dithered 16-Bit Action",
+   "es": "Acción de 16 bits oscura y tramada",
+   "it": "Azione 16 bit cupa e retinata"
+  },
+  "desc": {
+   "fr": "Noirs profonds, néons, métal, tramage en colonnes",
+   "en": "Deep blacks, neon, metal, striped dithering",
+   "es": "Negros profundos, neones, metal, trama en columnas",
+   "it": "Neri profondi, neon, metallo, retino a colonne"
+  },
+  "refs": "Streets of Rage 2, Contra: Hard Corps, Vectorman",
+  "years": "1991-1995",
+  "clause": "gritty 16-bit action pixel art with a tight 61-color limit, deep black shadows, neon glow against cold metallic tones, vertical stripe and checkerboard dithering faking transparency and gradients, hard contrast, nocturnal mood, slight analog composite softness",
+  "figure": "",
+  "grid": [
+   320,
+   224
+  ],
+  "colors": 61,
+  "scene": "Buildings become harsh black silhouettes with slanted broken roofs, jagged pipes and lattice struts, stripes of dithering across walls, spiky dead vegetation, cracked stepped ground, several flat parallax layers, a banded neon-tinted sky, angular forms swallowed by deep shadow.",
+  "object": "Draw the object as a harsh, low, broken-angled silhouette with spiky protruding struts and straps. Mostly deep black, thin cold metallic edge highlights, vertical stripe dithering across faces, one neon accent, hard contrast, side view, no soft curves."
+ },
+ {
+  "id": "amiga-cartoon",
+  "family": {
+   "fr": "Amiga, Atari ST, demoscene",
+   "en": "Amiga, Atari ST, demoscene",
+   "es": "Amiga, Atari ST, demoscene",
+   "it": "Amiga, Atari ST, demoscene"
+  },
+  "name": {
+   "fr": "Plateforme cartoon sur micro 16 bits",
+   "en": "Cartoon Platformer on 16-Bit Computers",
+   "es": "Plataformas cartoon en ordenador de 16 bits",
+   "it": "Platform cartoon su computer a 16 bit"
+  },
+  "desc": {
+   "fr": "Ciel en bandes, vert gazon, créatures rondes et brillantes",
+   "en": "Banded sky, grassy greens, shiny round creatures",
+   "es": "Cielo en franjas, verde césped, criaturas redondas brillantes",
+   "it": "Cielo a bande, verde prato, creature tonde e lucide"
+  },
+  "refs": "Superfrog, Worms (Team17 ; Rico Holmes sur Superfrog)",
+  "years": "1991-1995",
+  "clause": "1993 Amiga platform pixel art, bright cheeky cartoon drawing, glossy dithered highlights, 32 color palette, chunky low resolution pixels, strong black outlines, copper-style color gradient bands, bouncy rounded shapes",
+  "figure": "big head, large cheeky eyes, grinning mouth, oversized hands and shoes",
+  "grid": [
+   320,
+   256
+  ],
+  "colors": 32,
+  "scene": "Squat rounded toy-like houses with oversized roofs, tiled ground platforms seen from the side, bubbly round trees, big soft clouds, parallax layers, side scrolling level composition.",
+  "object": "Make the object a shiny toy-like dome, very wide rounded top over a short stubby base. Strong black outline, glossy dithered highlight, banded color shading from light to dark, two chunky round fittings, bouncy side view, no texture."
+ },
+ {
+  "id": "amiga-metal-biseaute",
+  "family": {
+   "fr": "Amiga, Atari ST, demoscene",
+   "en": "Amiga, Atari ST, demoscene",
+   "es": "Amiga, Atari ST, demoscene",
+   "it": "Amiga, Atari ST, demoscene"
+  },
+  "name": {
+   "fr": "Métal biseauté sur micro 16 bits",
+   "en": "Bevelled Metal on 16-Bit Computers",
+   "es": "Metal biselado en ordenador de 16 bits",
+   "it": "Metallo smussato su computer a 16 bit"
+  },
+  "desc": {
+   "fr": "Plaques biseautées, rivets, acier et bronze, vue plongeante",
+   "en": "Bevelled plates, rivets, steel and bronze, top view",
+   "es": "Placas biseladas, remaches, acero y bronce, vista cenital",
+   "it": "Piastre smussate, rivetti, acciaio e bronzo, vista dall'alto"
+  },
+  "refs": "The Chaos Engine, Speedball 2 (Bitmap Brothers ; Dan Malone, Mark Coleman)",
+  "years": "1989-1993",
+  "clause": "sixteen-color pixel art with heavy bevelled relief and hard engraved texture, strong top-left lighting with bright edge highlights, steel grey, bronze and muddy green, slanted overhead view, crisp dithered volumes",
+  "figure": "stocky broad proportions, small head, thick limbs",
+  "grid": [
+   320,
+   200
+  ],
+  "colors": 16,
+  "scene": "Every wall and floor becomes heavy bevelled metal blocks with bright top-left edges and dark undersides, buildings are thick slanted slabs with riveted panels, vegetation is carved and crusted, ground is embossed tiles, seen slightly from above, no smooth realistic surface.",
+  "object": "Rebuild the object as a thick octagonal block seen slanted from above, built of heavy bevelled slabs and large bolt heads. Bright top-left edge highlights, black undersides, engraved grooves, dithered relief; straps become rigid raised bands. No soft folds."
+ },
+ {
+  "id": "demoscene-illustration",
+  "family": {
+   "fr": "Amiga, Atari ST, demoscene",
+   "en": "Amiga, Atari ST, demoscene",
+   "es": "Amiga, Atari ST, demoscene",
+   "it": "Amiga, Atari ST, demoscene"
+  },
+  "name": {
+   "fr": "Illustration demoscene à l'aérographe",
+   "en": "Airbrushed Demoscene Illustration",
+   "es": "Ilustración demoscene con aerógrafo",
+   "it": "Illustrazione demoscene ad aerografo"
+  },
+  "desc": {
+   "fr": "Peau lisse, chrome, dégradés impeccables, composition de pochette",
+   "en": "Smooth skin, chrome, flawless gradients, album-cover layout",
+   "es": "Piel lisa, cromo, degradados impecables, composición de portada",
+   "it": "Pelle liscia, cromature, sfumature impeccabili, composizione da copertina"
+  },
+  "refs": "Compétitions graphiques Amiga (demos, diskmags)",
+  "years": "1990-1996",
+  "clause": "virtuoso hand-pixelled fantasy illustration with only 32 colors, airbrush-smooth gradients and chrome sheen built by manual anti-aliasing and careful dithering, dramatic album-cover composition, glowing purple-to-orange color ramps, meticulous single-pixel highlights",
+  "figure": "idealized sculpted anatomy, smooth skin, piercing detailed eyes, heroic pose",
+  "grid": [
+   320,
+   256
+  ],
+  "colors": 32,
+  "scene": "Buildings soar into impossible slender spires with swooping buttresses, curled rooftops and floating arches, trees twist in flowing art-poster curves, rocks rise in smooth organic pillars, a vast airbrushed gradient sky with spheres and luminous clouds, gleaming chrome-like surfaces, dreamlike scale.",
+  "object": "Stretch the object into a slender, soaring, ornamental shape with swooping flourishes and curled tips, floating dramatically tilted. Flawlessly smooth airbrush-like gradients, mirror chrome sheen on fittings, single-pixel star glints, no outline, no grain, limited glowing ramps."
+ },
+ {
+  "id": "amiga-arene-metal-vue-dessus",
+  "family": {
+   "fr": "Amiga, Atari ST, demoscene",
+   "en": "Amiga, Atari ST, demoscene",
+   "es": "Amiga, Atari ST, demoscene",
+   "it": "Amiga, Atari ST, demoscene"
+  },
+  "name": {
+   "fr": "Arène métal vue de dessus",
+   "en": "Top-down metal arena",
+   "es": "Arena metálica cenital",
+   "it": "Arena di metallo dall'alto"
+  },
+  "desc": {
+   "fr": "Plaques rivetées, sprites minuscules, tons rouille",
+   "en": "Riveted plates, tiny sprites, rust tones",
+   "es": "Placas remachadas, sprites diminutos, tonos óxido",
+   "it": "Lastre rivettate, sprite minuscoli, toni ruggine"
+  },
+  "refs": "Alien Breed",
+  "years": "1991",
+  "clause": "1991 Amiga top-down science fiction pixel art, straight overhead view, dark bolted metallic plate texture, limited grey, brown and rust palette, diagonal warning stripes, acid green accents, hard pixel edges, grim industrial mood",
+  "figure": "very small compact shape seen directly from above",
+  "grid": [
+   320,
+   256
+  ],
+  "colors": 32,
+  "scene": "Seen straight from above, roofs become dark bolted metal plates, walls are thick raised ledges with hazard stripes, floors are repeating square panels and grates, any greenery turns into flat acid patches, no horizon, no sky, hard pixel edges, strict grid.",
+  "object": "See the object strictly from directly above: a flat grid-aligned rectangle with cut corners, bolted panels, diagonal warning stripes on one edge. Hard aliased pixel edges, grimy grey-brown flats, one acid green indicator, no sides visible, no curves."
+ },
+ {
+  "id": "amiga-artillerie-terrain",
+  "family": {
+   "fr": "Amiga, Atari ST, demoscene",
+   "en": "Amiga, Atari ST, demoscene",
+   "es": "Amiga, Atari ST, demoscene",
+   "it": "Amiga, Atari ST, demoscene"
+  },
+  "name": {
+   "fr": "Artillerie sur terrain destructible",
+   "en": "Destructible terrain artillery",
+   "es": "Artillería en terreno destructible",
+   "it": "Artiglieria su terreno distruttibile"
+  },
+  "desc": {
+   "fr": "Petits soldats cocasses, ciel violet, relief découpé",
+   "en": "Tiny comic soldiers, purple sky, jagged land",
+   "es": "Soldaditos cómicos, cielo violeta, terreno recortado",
+   "it": "Soldatini comici, cielo viola, terreno frastagliato"
+  },
+  "refs": "Worms",
+  "years": "1995",
+  "clause": "1995 16-bit strategy game pixel art, flat side view, tiny simplified shapes, jagged cut edges with thick layered fill, deep purple gradient backdrop, chunky pixels, crisp bright interface colors, slapstick cheerful mood",
+  "figure": "tiny cute proportions, big head, oversized eyes, stubby limbs",
+  "grid": [
+   320,
+   240
+  ],
+  "colors": 256,
+  "scene": "Buildings shrink to tiny simplified side-view shapes perched on a thick jagged landmass with layered soil fill, ragged cut edges, lollipop trees, chunky rocks, bumpy exaggerated hills, a plain deep gradient sky filling most of the frame, everything miniature and cartoonish.",
+  "object": "Shrink the object to a minuscule comic side-view icon, fat at the bottom with a ragged jagged top edge. Thick layered color bands for fill, crisp bright fitting of a few pixels, no interior detail, lots of empty space around it."
+ },
+ {
+  "id": "dos-heroic-fantasy",
+  "family": {
+   "fr": "PC DOS VGA",
+   "en": "DOS VGA PC",
+   "es": "PC DOS VGA",
+   "it": "PC DOS VGA"
+  },
+  "name": {
+   "fr": "Heroic fantasy VGA",
+   "en": "VGA Heroic Fantasy",
+   "es": "Fantasía heroica VGA",
+   "it": "Heroic fantasy VGA"
+  },
+  "desc": {
+   "fr": "Portraits peints, donjons de pierre, bruns et gris",
+   "en": "Painted portraits, stone dungeons, browns and greys",
+   "es": "Retratos pintados, mazmorras de piedra, marrones y grises",
+   "it": "Ritratti dipinti, sotterranei di pietra, marroni e grigi"
+  },
+  "refs": "Eye of the Beholder, Lands of Lore (Westwood ; Rick Parks)",
+  "years": "1990-1994",
+  "clause": "early-1990s computer role-playing pixel art, painterly heroic fantasy rendering, rough weathered grain, flickering warm torch-like light, earthy browns and greys with jewel accents, dense grainy dithering, serious tone, framed first-person atmosphere",
+  "figure": "serious realistic anatomy, stern detailed face, solemn frontal pose",
+  "grid": [
+   320,
+   200
+  ],
+  "colors": 256,
+  "scene": "Buildings become massive weathered stone and timber forms with leaning turrets, sagging shingled roofs, iron bound arched doors, twisted bare trees, uneven flagstones, a framed first-person depth, flickering torch glow, brooding cloudy sky, rough grain across every surface.",
+  "object": "Paint the object as a heavy, ancient relic in first-person close view: thick irregular edges, iron reinforcement bands, arched top, deep cracks. No outline, grainy dense dithering, flickering warm light from one side, massive solid volume, serious realistic proportions."
+ },
+ {
+  "id": "cinematique-aplats",
+  "family": {
+   "fr": "PC DOS VGA",
+   "en": "DOS VGA PC",
+   "es": "PC DOS VGA",
+   "it": "PC DOS VGA"
+  },
+  "name": {
+   "fr": "Cinématique en aplats polygonaux",
+   "en": "Flat Polygonal Cutscene",
+   "es": "Cinemática de planos poligonales",
+   "it": "Filmato a campiture poligonali"
+  },
+  "desc": {
+   "fr": "Formes plates sans contour, silhouettes réalistes, peu de teintes",
+   "en": "Flat shapes without outlines, realistic silhouettes, few hues",
+   "es": "Formas planas sin contorno, siluetas realistas, pocos tonos",
+   "it": "Forme piatte senza contorni, sagome realistiche, poche tinte"
+  },
+  "refs": "Another World (Éric Chahi), Flashback (Delphine)",
+  "years": "1991-1992",
+  "clause": "cinematic flat-shape art at low resolution, hard-edged polygonal color planes without outlines or gradients, sixteen colors, alien blue and violet harmony, stark backlight, wide filmic framing, very sparse detail",
+  "figure": "realistic elongated silhouette traced from life, face reduced to a few planes, natural motion",
+  "grid": [
+   320,
+   200
+  ],
+  "colors": 16,
+  "scene": "Buildings are reduced to a few hard-edged polygon planes, tilted monoliths and slanted wedges without outlines or texture, plants as sharp shards, ground as broad flat bands, a stark two-tone sky, strong backlit silhouettes, wide emptiness, no realistic detail.",
+  "object": "Reduce the object to three or four hard-edged polygons, a tilted monolithic silhouette with slanted cuts. No outline, texture, gradient or fittings; one flat backlit edge color separates the planes. Cold blue-violet, long and lean, vast space around."
+ },
+ {
+  "id": "prerendu-sprites-3d",
+  "family": {
+   "fr": "Pré-rendu 3D et FMV",
+   "en": "Pre-rendered 3D and FMV",
+   "es": "3D prerrenderizado y FMV",
+   "it": "3D prerenderizzato e FMV"
+  },
+  "name": {
+   "fr": "Sprites 3D pré-rendus lustrés",
+   "en": "Glossy Pre-Rendered 3D Sprites",
+   "es": "Sprites 3D prerrenderizados lustrosos",
+   "it": "Sprite 3D prerenderizzati lucidi"
+  },
+  "desc": {
+   "fr": "Volumes plastiques, reflets, ombres douces, jungle dense",
+   "en": "Plastic volumes, highlights, soft shadows, dense jungle",
+   "es": "Volúmenes plásticos, brillos, sombras suaves, jungla densa",
+   "it": "Volumi plastici, riflessi, ombre morbide, giungla fitta"
+  },
+  "refs": "Donkey Kong Country (Rare)",
+  "years": "1994-1997",
+  "clause": "early pre-rendered computer graphics crushed to low resolution, glossy plastic-like volumes, soft specular highlights and ambient shading, lush layered depth, rich but banded colors, no outlines, grainy dithered edges",
+  "figure": "smooth inflated modelled proportions, glossy rounded eyes, heavy hands",
+  "grid": [
+   256,
+   224
+  ],
+  "colors": 128,
+  "scene": "Buildings become glossy inflated plastic volumes with rounded bevels, bulbous roofs and tubular posts, trees as shiny stacked spheres, ground as smooth moulded mounds, lush overlapping depth layers, soft specular highlights everywhere, banded sky, edges grainy with dithering.",
+  "object": "Turn the object into an inflated glossy plastic-looking volume, fat bulbous body, tubular straps, rounded bevelled fittings like beads. Smooth rendered shading with big soft specular spots, ambient shadow in joints, grainy dithered border, no outline, three-quarter view."
+ },
+ {
+  "id": "fmv-cdrom",
+  "family": {
+   "fr": "Pré-rendu 3D et FMV",
+   "en": "Pre-rendered 3D and FMV",
+   "es": "3D prerrenderizado y FMV",
+   "it": "3D prerenderizzato e FMV"
+  },
+  "name": {
+   "fr": "Tableau pré-rendu de CD-ROM",
+   "en": "Pre-Rendered CD-ROM Tableau",
+   "es": "Escena prerrenderizada de CD-ROM",
+   "it": "Scena prerenderizzata da CD-ROM"
+  },
+  "desc": {
+   "fr": "Vue subjective fixe, bois et laiton, lumière froide",
+   "en": "Still first-person view, wood and brass, cold light",
+   "es": "Vista subjetiva fija, madera y latón, luz fría",
+   "it": "Vista fissa in soggettiva, legno e ottone, luce fredda"
+  },
+  "refs": "Myst, The 7th Guest",
+  "years": "1993-1997",
+  "clause": "1990s multimedia disc still, static first-person pre-rendered 3D view, simple ray-traced materials, uncanny smooth geometry, eerie empty stillness, reduced to 256 colors with fine diffusion dithering, soft slightly blurry resolution",
+  "figure": "stiff mannequin-like modelled anatomy, smooth blank face, frozen pose",
+  "grid": [
+   640,
+   480
+  ],
+  "colors": 256,
+  "scene": "Buildings become eerie smooth geometric solids, perfect cylinders, cones and arches in plain marbled or metal materials, trees as simplified cones, mirror-still ground and water, a static first-person viewpoint, a flat gradient sky, empty silent space, slightly blurred dithered pixels.",
+  "object": "Render the object as an eerily perfect assembly of geometric solids: exact cylinder or cuboid body, torus handles, spherical studs. Hard symmetrical edges, plain marbled or metallic surfaces, mirror reflection below, static first-person view, soft dithered blur, no wear."
+ },
+ {
+  "id": "portable-monochrome",
+  "family": {
+   "fr": "Portables",
+   "en": "Handhelds",
+   "es": "Portátiles",
+   "it": "Portatili"
+  },
+  "name": {
+   "fr": "LCD monochrome 4 teintes",
+   "en": "Four-Shade Monochrome LCD",
+   "es": "LCD monocromo de 4 tonos",
+   "it": "LCD monocromatico a 4 toni"
+  },
+  "desc": {
+   "fr": "Vert olive, contours noirs, petites tuiles, lisibilité extrême",
+   "en": "Olive green, black outlines, tiny tiles, extreme legibility",
+   "es": "Verde oliva, contornos negros, baldosas pequeñas, máxima legibilidad",
+   "it": "Verde oliva, contorni neri, piccoli tasselli, massima leggibilità"
+  },
+  "refs": "Game Boy : Link's Awakening, Pokémon Rouge/Bleu",
+  "years": "1989-1998",
+  "clause": "four-shade monochrome handheld pixel art in olive-green tones, tiny 160x144 grid, thick blocky outlines, eight-pixel tile patterns, extremely simplified shapes, sparse checker dithering, strong readable silhouette, no other hues at all",
+  "figure": "oversized head, dot eyes, tiny stubby limbs",
+  "grid": [
+   160,
+   144
+  ],
+  "colors": 4,
+  "scene": "Buildings are crushed into thick blocky outlines on an eight pixel tile grid, roofs as simple zigzag rows, windows as tiny dark squares, trees as repeated round stamps, ground as dotted tiles, a blank pale sky, only four olive tones.",
+  "object": "Crush the object into a tiny blocky tile icon, about square, with a two-pixel thick dark outline. Four olive tones only, one checker-dithered shadow strip, one white notch highlight, flap and buckle reduced to a few squares, nothing else."
+ },
+ {
+  "id": "portable-couleur-chibi",
+  "family": {
+   "fr": "Portables",
+   "en": "Handhelds",
+   "es": "Portátiles",
+   "it": "Portatili"
+  },
+  "name": {
+   "fr": "Portable couleur miniature",
+   "en": "Tiny Color Handheld",
+   "es": "Portátil en color en miniatura",
+   "it": "Portatile a colori in miniatura"
+  },
+  "desc": {
+   "fr": "Grosses têtes, aplats vifs, trois couleurs par sprite",
+   "en": "Big heads, bright flats, three colors per sprite",
+   "es": "Cabezas grandes, colores vivos, tres colores por sprite",
+   "it": "Teste grandi, campiture vivaci, tre colori per sprite"
+  },
+  "refs": "Game Boy Color ; Neo Geo Pocket Color (SNK vs. Capcom Match of the Millennium)",
+  "years": "1998-2001",
+  "clause": "tiny color handheld pixel art, flat bright fills with three colors per element, chunky black outlines, very simple sparse composition, rounded simplified shapes, cheerful candy palette, 160-pixel-wide grid",
+  "figure": "super-deformed, huge head, dot eyes, no nose, stubby limbs",
+  "grid": [
+   160,
+   152
+  ],
+  "colors": 56,
+  "scene": "Buildings become tiny squat boxes with huge rounded roofs, one door and one window each, trees as fat cheerful blobs, fences as short bumps, checkered grass tiles, thick black outlines, candy flat fills, very few elements, lots of simple space.",
+  "object": "Make the object tiny and cute: an oversized rounded top covering a very short narrow base, a top-heavy domed outline. Chunky black contour, exactly three flat candy colors, one big button-like fitting, no shading gradient, no stitching."
+ },
+ {
+  "id": "portable-gba-lumineux",
+  "family": {
+   "fr": "Portables",
+   "en": "Handhelds",
+   "es": "Portátiles",
+   "it": "Portatili"
+  },
+  "name": {
+   "fr": "Portable 32 bits lumineux",
+   "en": "Bright 32-Bit Handheld",
+   "es": "Portátil de 32 bits luminosa",
+   "it": "Portatile a 32 bit luminoso"
+  },
+  "desc": {
+   "fr": "Couleurs très claires, contours colorés, rendu net",
+   "en": "Very bright colors, colored outlines, crisp rendering",
+   "es": "Colores muy claros, contornos de color, acabado nítido",
+   "it": "Colori molto chiari, contorni colorati, resa nitida"
+  },
+  "refs": "Golden Sun, The Minish Cap, Fire Emblem (GBA)",
+  "years": "2001-2007",
+  "clause": "early-2000s handheld pixel art, 240x160 grid, very bright lifted colors with pastel highlights, colored outlines, glossy layered shading in smooth steps, sunny adventurous mood, crisp clean pixel clusters",
+  "figure": "small compact proportions, large expressive eyes, tiny nose, lively pose",
+  "grid": [
+   240,
+   160
+  ],
+  "colors": 256,
+  "scene": "Buildings are plump and compact with steep glossy colorful roofs, rounded corners, colored outlines, fluffy tree clumps built from repeated highlights, stepped flower strewn ground, a slightly overhead view, a bright pastel sky with rounded clouds, everything cheerful and tidy.",
+  "object": "Draw the object plump and compact, seen slightly from above, with a puffed rounded top and neat rounded corners. Colored outline rather than black, smooth glossy shading steps, bright pastel highlights, crisp tidy fittings, clean clusters, no grime."
+ },
+ {
+  "id": "iso-prerendu-sombre",
+  "family": {
+   "fr": "Isométrique (RPG et stratégie)",
+   "en": "Isometric (RPG and strategy)",
+   "es": "Isométrico (RPG y estrategia)",
+   "it": "Isometrico (RPG e strategia)"
+  },
+  "name": {
+   "fr": "Isométrique pré-rendu sombre",
+   "en": "Dark Pre-Rendered Isometric",
+   "es": "Isométrico prerrenderizado sombrío",
+   "it": "Isometrico prerenderizzato cupo"
+  },
+  "desc": {
+   "fr": "Isométrie, terre et pierre, halo, petites unités détaillées",
+   "en": "Isometric earth and stone, light halo, detailed units",
+   "es": "Isometría, tierra y piedra, halo de luz, unidades detalladas",
+   "it": "Isometria, terra e pietra, alone di luce, unità dettagliate"
+  },
+  "refs": "Diablo, Fallout, Age of Empires",
+  "years": "1996-2000",
+  "clause": "gritty isometric pre-rendered pixel art, tactical overhead angle, rough weathered tiled textures, muted brown and grey 256-color palette, localized warm light falloff, grainy surfaces, somber atmosphere",
+  "figure": "small realistically modelled proportions, barely detailed face",
+  "grid": [
+   640,
+   480
+  ],
+  "colors": 256,
+  "scene": "Buildings are seen in fixed isometric overhead projection, walls cut as broken diagonal blocks, roofs sagging and patched, debris and cracked tiles on a diamond grid ground, gnarled dead trees, no sky, small warm light pools fading into grimy brown darkness.",
+  "object": "Show the object in fixed overhead isometric view, lying slumped on the ground, small, sagging and battered. No outline, rough grainy texture, torn corners and broken fittings, muted brown-grey volume, warm light on one corner fading into darkness."
+ },
+ {
+  "id": "iso-tactique-diorama",
+  "family": {
+   "fr": "Isométrique (RPG et stratégie)",
+   "en": "Isometric (RPG and strategy)",
+   "es": "Isométrico (RPG y estrategia)",
+   "it": "Isometrico (RPG e strategia)"
+  },
+  "name": {
+   "fr": "Diorama tactique sur blocs",
+   "en": "Tactical Block Diorama",
+   "es": "Diorama táctico sobre bloques",
+   "it": "Diorama tattico a blocchi"
+  },
+  "desc": {
+   "fr": "Plateau flottant en blocs, petits personnages, sépia parchemin",
+   "en": "Floating block stage, small figures, parchment sepia",
+   "es": "Tablero flotante de bloques, figuras pequeñas, sepia pergamino",
+   "it": "Plancia sospesa a blocchi, piccole figure, seppia pergamena"
+  },
+  "refs": "Tactics Ogre, Final Fantasy Tactics (design Akihiko Yoshida)",
+  "years": "1995-1998",
+  "clause": "isometric tactical role-playing game pixel art, parchment and sepia-tinted medieval palette, soft hand-textured surfaces, delicate dark outlines",
+  "figure": "small elegant storybook proportions, whole body from head to boots, minimal face, large eyes, no nose",
+  "grid": [
+   320,
+   240
+  ],
+  "colors": 256,
+  "scene": "The whole place becomes a floating square slab of stacked cubes with cut earth sides, buildings as small stepped blocks with pitched tile roofs, terraced ground in height levels, trees as small cones, isometric view, a plain dark void instead of sky.",
+  "object": "Construct the object from stepped square units on a floating tile, isometric view: terraced blocky profile, taller at the back, straight cut sides. Delicate dark outline, parchment and sepia tones, hand-textured faces, tiny miniature fittings, dark void around."
+ },
+ {
+  "id": "pc98-tramage",
+  "family": {
+   "fr": "PC japonais et consoles CD japonaises",
+   "en": "Japanese PCs and CD consoles",
+   "es": "PC y consolas CD japonesas",
+   "it": "PC e console CD giapponesi"
+  },
+  "name": {
+   "fr": "Visual novel micro japonais tramé",
+   "en": "Dithered Japanese Visual Novel",
+   "es": "Novela visual japonesa tramada",
+   "it": "Visual novel giapponese retinata"
+  },
+  "desc": {
+   "fr": "Trames fines, portraits anime, ville de nuit violette",
+   "en": "Fine dithering, anime portraits, violet night city",
+   "es": "Tramas finas, retratos anime, ciudad nocturna violeta",
+   "it": "Retini fini, ritratti anime, città notturna viola"
+  },
+  "refs": "Scène PC-98 (visual novels, ex. YU-NO)",
+  "years": "1990-1997",
+  "clause": "1990s Japanese personal-computer pixel art, 640x400 with sixteen carefully chosen colors, extremely fine ordered dithering for gradients and shadows, sharp one-pixel linework, melancholic violet, teal and peach tones",
+  "figure": "detailed retro anime features, large luminous eyes, tiny nose, pointed chin, wistful pose",
+  "grid": [
+   640,
+   400
+  ],
+  "colors": 16,
+  "scene": "Buildings are traced with sharp one-pixel lines, slender elongated windows, delicate railings and overhead wires, walls shaded by extremely fine dithering, foliage as lacy clusters, gently tilted perspective, a huge banded violet twilight sky with stylized streaked clouds, quiet empty ground.",
+  "object": "Draw the object slender and elongated with delicate realistic proportions, gently tilted. Sharp one-pixel linework, very fine thin straps and tiny precise clasps, smooth shadows from extremely fine ordered dithering, violet, teal and peach tones, quiet highlight."
+ },
+ {
+  "id": "cinematique-anime-cd",
+  "family": {
+   "fr": "PC japonais et consoles CD japonaises",
+   "en": "Japanese PCs and CD consoles",
+   "es": "PC y consolas CD japonesas",
+   "it": "PC e console CD giapponesi"
+  },
+  "name": {
+   "fr": "Cinématique anime sur CD 16 bits",
+   "en": "16-Bit CD Anime Cutscene",
+   "es": "Cinemática anime en CD de 16 bits",
+   "it": "Filmato anime su CD a 16 bit"
+  },
+  "desc": {
+   "fr": "Gros plans animés, mèches, yeux brillants, bandes noires",
+   "en": "Anime close-ups, hair strands, shiny eyes, black bars",
+   "es": "Primeros planos anime, mechones, ojos brillantes, franjas negras",
+   "it": "Primi piani anime, ciocche, occhi lucidi, bande nere"
+  },
+  "refs": "Ys I & II, Snatcher (PC Engine CD)",
+  "years": "1990-1996",
+  "clause": "retro anime cutscene pixel art, letterboxed dramatic close framing, flowing curved linework, limited 512-color hardware gamut, hard cel shadow shapes with sparse dithering, black backdrop fields, late-1980s animated film styling",
+  "figure": "large glossy eyes, small sharp nose, flowing hair strands, intense dramatic look",
+  "grid": [
+   256,
+   224
+  ],
+  "colors": 48,
+  "scene": "Buildings become dramatic cel-shaded backdrop paintings under a low tilted angle, flowing curved contours, tall tapering towers, hard shadow wedges, windblown grass in sweeping strokes, a streaked sunset sky with sculpted clouds, wide black bands above and below, limited flat hues.",
+  "object": "Frame the object in a dramatic low close-up, partly cropped by black letterbox bands, its edges flowing in long tapering curves. Thin curved linework, hard wedge-shaped cel shadows with sparse dithering, sharp star glint on a fitting, limited hues."
+ },
+ {
+  "id": "32bits-gothique",
+  "family": {
+   "fr": "2D 32 bits",
+   "en": "32-bit 2D",
+   "es": "2D de 32 bits",
+   "it": "2D a 32 bit"
+  },
+  "name": {
+   "fr": "Gothique 32 bits baroque",
+   "en": "Baroque 32-Bit Gothic",
+   "es": "Gótico barroco de 32 bits",
+   "it": "Gotico barocco a 32 bit"
+  },
+  "desc": {
+   "fr": "Architecture ornée, capes traînantes, bleu nuit et pourpre",
+   "en": "Ornate architecture, trailing capes, midnight blue and crimson",
+   "es": "Arquitectura ornamentada, capas largas, azul noche y púrpura",
+   "it": "Architettura ornata, mantelli fluenti, blu notte e porpora"
+  },
+  "refs": "Castlevania: Symphony of the Night",
+  "years": "1995-1999",
+  "clause": "baroque gothic 32-bit side-view pixel art, ornate intricate filigree detail, trailing afterimage effects, deep midnight blue, crimson and gold palette, many shading steps, layered parallax depth, moonlit glow",
+  "figure": "pale elegant elongated proportions, narrow eyes, slender hands, graceful flowing pose",
+  "grid": [
+   320,
+   240
+  ],
+  "colors": 512,
+  "scene": "Buildings stretch into tall gothic spires with pointed arches, rose windows, twisted columns and filigree railings, carved stone ornament, bare branching trees like lacework, broken cobbled ground in side view, layered parallax silhouettes, an enormous moonlit midnight sky.",
+  "object": "Elongate the object into a tall baroque form with pointed arched top, pinched waist and trailing tassels. Intricate filigree, carved relief and jewel-like clasps cover it, many shading steps, crimson and gold against midnight blue, cold moonlit rim, side view."
+ },
+ {
+  "id": "32bits-aquarelle",
+  "family": {
+   "fr": "2D 32 bits",
+   "en": "32-bit 2D",
+   "es": "2D de 32 bits",
+   "it": "2D a 32 bit"
+  },
+  "name": {
+   "fr": "Conte 2D à grands sprites aquarellés",
+   "en": "Watercolor Storybook 2D",
+   "es": "Cuento 2D de grandes sprites acuarelados",
+   "it": "Fiaba 2D a grandi sprite acquerellati"
+  },
+  "desc": {
+   "fr": "Grands sprites articulés, fonds aquarelle pastel, livre illustré",
+   "en": "Large jointed sprites, pastel watercolor backgrounds, picture book",
+   "es": "Grandes sprites articulados, fondos de acuarela pastel",
+   "it": "Grandi sprite articolati, sfondi ad acquerello pastello"
+  },
+  "refs": "Princess Crown (Saturn), Legend of Mana (PS1)",
+  "years": "1997-1999",
+  "clause": "large graceful 2D pixel art over hand-painted watercolor washes, soft pastels, curling organic shapes, warm golden light, delicate colored outlines, visible painterly texture, side-on theatrical layout, dreamy European fairy-tale mood",
+  "figure": "slender flowing proportions, large luminous eyes, small mouth, delicate hands",
+  "grid": [
+   320,
+   240
+  ],
+  "colors": 512,
+  "scene": "Buildings curl into organic storybook shapes, roofs like folded petals, towers that sway and swell, spiralling tree trunks and coiling vines, rounded rolling ground, flat theatrical side layers, translucent watercolor washes, a glowing golden sky, no rigid right angle.",
+  "object": "Draw the object as a large curling petal-like form, swelling softly, flap folded like a leaf, straps spiralling like vines. Delicate colored outline, translucent watercolor washes with visible blooms, warm golden light, graceful side view, no right angle."
+ },
+ {
+  "id": "iso-salon-web",
+  "family": {
+   "fr": "Mobile et web des années 2000",
+   "en": "2000s mobile and web",
+   "es": "Móvil y web de los 2000",
+   "it": "Mobile e web degli anni 2000"
+  },
+  "name": {
+   "fr": "Salon isométrique de chat web",
+   "en": "Isometric Web Chat Room",
+   "es": "Sala isométrica de chat web",
+   "it": "Stanza isometrica di chat web"
+  },
+  "desc": {
+   "fr": "Pièces sans plafond, contour noir fin, mobilier cubique",
+   "en": "Ceilingless rooms, thin black outline, cube furniture",
+   "es": "Salas sin techo, contorno negro fino, muebles cúbicos",
+   "it": "Stanze senza soffitto, contorno nero sottile, mobili cubici"
+  },
+  "refs": "Habbo Hotel (Sulake, 2000)",
+  "years": "2000-2008",
+  "clause": "early web virtual-world pixel art, one-pixel black outlines, three flat tones per surface, clean cheerful colors, no dithering",
+  "figure": "tiny avatar with the whole body from head to shoes, three-quarter isometric view, oversized head, short legs, pixel dot eyes, stiff standing pose",
+  "grid": [
+   400,
+   300
+  ],
+  "colors": 64,
+  "scene": "Buildings are strict isometric cubes with flat three-tone faces and black one-pixel edges, open-topped cutaway rooms, staircases as perfect pixel steps, plants as simple geometric tufts, checkered floor tiles, plain flat void around, toy-like furniture, no organic irregularity.",
+  "object": "Build the object as a rigid little cuboid in strict two-to-one isometric, open-topped where possible. Black one-pixel edges, perfect pixel steps, exactly three flat tones per face, parts as smaller neat boxes, no curves, dithering or wear."
+ },
+ {
+  "id": "iso-affiche-foisonnante",
+  "family": {
+   "fr": "Mobile et web des années 2000",
+   "en": "2000s mobile and web",
+   "es": "Móvil y web de los 2000",
+   "it": "Mobile e web degli anni 2000"
+  },
+  "name": {
+   "fr": "Ville isométrique en affiche",
+   "en": "Teeming Isometric City Poster",
+   "es": "Ciudad isométrica en póster abarrotado",
+   "it": "Città isometrica a poster brulicante"
+  },
+  "desc": {
+   "fr": "Densité extrême, micro-objets innombrables, couleurs pop franches",
+   "en": "Extreme density, countless tiny objects, bold pop colors",
+   "es": "Densidad extrema, incontables microobjetos, colores pop intensos",
+   "it": "Densità estrema, innumerevoli micro-oggetti, colori pop decisi"
+  },
+  "refs": "eBoy (Berlin, fondé en 1997)",
+  "years": "1997-2010",
+  "clause": "extremely dense isometric pixel poster style, microscopic detail packed edge to edge, pure flat pop colors, rigid 2:1 geometry, uniform lighting without atmosphere, crisp single-pixel outlines, playful visual overload",
+  "figure": "minute blocky proportions, face reduced to two pixels",
+  "grid": [
+   640,
+   640
+  ],
+  "colors": 32,
+  "scene": "Everything sits in rigid isometric projection with no vanishing point, buildings stacked into dense blocky towers with flat pop faces, repeated tiny windows, cube-like trees, signs without lettering, roads as strict diagonals, every square inch filled, uniform light, no sky.",
+  "object": "Make the object a dense isometric tower of stacked compartments, tall and rectilinear, crammed with dozens of microscopic hatches, buttons, tags, pipes and tiny add-ons. Single-pixel outlines, flat pop colors, rigid two-to-one geometry, uniform light."
+ },
+ {
+  "id": "mobile-java",
+  "family": {
+   "fr": "Mobile et web des années 2000",
+   "en": "2000s mobile and web",
+   "es": "Móvil y web de los 2000",
+   "it": "Mobile e web degli anni 2000"
+  },
+  "name": {
+   "fr": "Jeu de téléphone à clavier",
+   "en": "Keypad Phone Game",
+   "es": "Juego de móvil con teclado",
+   "it": "Gioco per telefono a tastiera"
+  },
+  "desc": {
+   "fr": "Personnages minuscules, aplats crus, fonds très économes",
+   "en": "Tiny characters, raw flat colors, very sparse backgrounds",
+   "es": "Personajes diminutos, colores crudos, fondos muy sencillos",
+   "it": "Personaggi minuscoli, colori crudi, sfondi molto essenziali"
+  },
+  "refs": "Jeux Java J2ME (formats 128×128, 176×208)",
+  "years": "2002-2008",
+  "clause": "mid-2000s keypad phone pixel art, minuscule square 128-pixel grid, flat saturated fills, simple repeated tile patterns, abrupt color banding, economical chunky shapes, minimal shading, hard aliased edges",
+  "figure": "very small proportions, face made of a few pixels",
+  "grid": [
+   128,
+   128
+  ],
+  "colors": 32,
+  "scene": "Buildings become a few chunky square tiles with flat saturated faces, triangular roofs, identical repeating windows, trees as plain circles on sticks, ground as one striped tile row, sky as two abrupt color bands, side view, extremely coarse hard edges.",
+  "object": "Reduce the object to a crude side-view shape about twenty pixels wide: a flat rectangle with a triangular top. Hard aliased edges, two or three raw saturated fills, one abrupt shadow band, a single square for any fitting."
+ },
+ {
+  "id": "inde-neon-minimal",
+  "family": {
+   "fr": "Renaissance indé, HD-2D, moderne",
+   "en": "Indie revival, HD-2D, modern",
+   "es": "Renacimiento indie, HD-2D, moderno",
+   "it": "Rinascita indie, HD-2D, moderno"
+  },
+  "name": {
+   "fr": "Néon pastel épuré",
+   "en": "Minimal Pastel Neon",
+   "es": "Neón pastel depurado",
+   "it": "Neon pastello essenziale"
+  },
+  "desc": {
+   "fr": "Grands vides, magenta et cyan, silhouettes capées, lueurs",
+   "en": "Open space, magenta and cyan, cloaked silhouettes, glows",
+   "es": "Grandes vacíos, magenta y cian, siluetas con capa",
+   "it": "Grandi vuoti, magenta e ciano, sagome incappucciate, bagliori"
+  },
+  "refs": "Hyper Light Drifter",
+  "years": "2014-2018",
+  "clause": "minimalist modern pixel art, large calm negative space, luminous magenta, cyan and deep violet palette, flat geometric shapes without outlines, soft additive glow, immense sense of scale, melancholic science fiction atmosphere",
+  "figure": "tiny hooded-silhouette treatment, faceless, only glowing points for eyes",
+  "grid": [
+   480,
+   270
+  ],
+  "colors": 48,
+  "scene": "Buildings dissolve into huge flat geometric silhouettes without outlines, slender impossible towers, floating slabs and thin bridges, plants as tiny glowing triangles, mirrored still ground, immense gradient sky with a giant pale disc, vast negative space, miniature scale.",
+  "object": "Simplify the object into a small, slender, floating geometric silhouette, a narrow inverted trapezoid with a thin arc above. No outline or detail, flat deep violet body, one luminous magenta or cyan slit with soft glow, vast emptiness."
+ },
+ {
+  "id": "inde-gothique-organique",
+  "family": {
+   "fr": "Renaissance indé, HD-2D, moderne",
+   "en": "Indie revival, HD-2D, modern",
+   "es": "Renacimiento indie, HD-2D, moderno",
+   "it": "Rinascita indie, HD-2D, moderno"
+  },
+  "name": {
+   "fr": "Gothique dévot très détaillé",
+   "en": "Highly Detailed Devout Gothic",
+   "es": "Gótico devoto muy detallado",
+   "it": "Gotico devoto molto dettagliato"
+  },
+  "desc": {
+   "fr": "Iconographie religieuse sombre, chair et fer, ors ternis",
+   "en": "Dark religious imagery, flesh and iron, tarnished gold",
+   "es": "Iconografía religiosa oscura, carne y hierro, oro apagado",
+   "it": "Iconografia religiosa cupa, carne e ferro, ori spenti"
+  },
+  "refs": "Blasphemous",
+  "years": "2019-2023",
+  "clause": "grim modern hand-drawn pixel art, penitential medieval mood, gnarled organic linework, desaturated bone, dried-blood red and tarnished gold, intricate grotesque detail, heavy shadows, oppressive flat side view",
+  "figure": "gaunt distorted anatomy, hollow hidden eyes, thin bony hands, bowed solemn pose",
+  "grid": [
+   480,
+   270
+  ],
+  "colors": 64,
+  "scene": "Buildings become crooked looming gothic masses with warped buttresses, rib-like arches and drooping broken roofs, roots and thorns knot across walls, ground heaped with cracked stone and candles of wax, flat side view, oppressive heavy sky, gnarled organic line.",
+  "object": "Twist the object into a gaunt, drooping, rib-caged shape, pointed arch top, heavy sagging belly bound by thorny knotted cords. Gnarled hand-drawn pixel contour, grotesque carved detail, cracks and wax drips, bone, dried red and tarnished gold, flat side view."
+ },
+ {
+  "id": "un-bit-trame",
+  "family": {
+   "fr": "Renaissance indé, HD-2D, moderne",
+   "en": "Indie revival, HD-2D, modern",
+   "es": "Renacimiento indie, HD-2D, moderno",
+   "it": "Rinascita indie, HD-2D, moderno"
+  },
+  "name": {
+   "fr": "1 bit à trame stable",
+   "en": "Stable-Dither 1-Bit",
+   "es": "1 bit con trama estable",
+   "it": "1 bit a retino stabile"
+  },
+  "desc": {
+   "fr": "Deux couleurs, effet gravure, volumes tramés, contours nets",
+   "en": "Two colors, engraved feel, dithered volumes, crisp lines",
+   "es": "Dos colores, aire de grabado, volúmenes tramados",
+   "it": "Due colori, effetto incisione, volumi retinati, linee nette"
+  },
+  "refs": "Return of the Obra Dinn (Lucas Pope)",
+  "years": "2018-",
+  "clause": "strictly one-bit monochrome rendering, only two tones, three-dimensional forms shaded entirely with ordered and noise dithering, crisp contour lines, engraving-like texture, early desktop-computer screen feel, deep chiaroscuro, no grey pixels",
+  "figure": "",
+  "grid": [
+   640,
+   360
+  ],
+  "colors": 2,
+  "scene": "Buildings are built purely from black and white dither patterns, crisp contour edges, cross-textured brick and roof slates, foliage as speckled clumps, ground in graded noise, deep engraved shadows, a stippled sky, strong silhouettes, no grey tone and no smoothness.",
+  "object": "Render the object with accurate three-dimensional proportions in two tones only, crisp one-pixel contours tracing every edge. Volume built entirely from ordered and noise dithering, engraved cross-textures on surfaces, solid black hollows, bare white highlights, no grey."
+ },
+ {
+  "id": "3d-vers-pixel",
+  "family": {
+   "fr": "Renaissance indé, HD-2D, moderne",
+   "en": "Indie revival, HD-2D, modern",
+   "es": "Renacimiento indie, HD-2D, moderno",
+   "it": "Rinascita indie, HD-2D, moderno"
+  },
+  "name": {
+   "fr": "3D convertie en pixel art",
+   "en": "3D Turned into Pixel Art",
+   "es": "3D convertido en pixel art",
+   "it": "3D convertito in pixel art"
+  },
+  "desc": {
+   "fr": "Volumes cohérents, éclairage précis, effets lumineux, fluidité",
+   "en": "Consistent volumes, accurate lighting, glowing effects, fluid motion",
+   "es": "Volúmenes coherentes, iluminación precisa, efectos luminosos, fluidez",
+   "it": "Volumi coerenti, luce precisa, effetti luminosi, fluidità"
+  },
+  "refs": "Dead Cells (Motion Twin ; pipeline décrit par Thomas Vasseur)",
+  "years": "2017-",
+  "clause": "modern pixel art rendered from three-dimensional models, solid consistent volumes with hard-stepped toon lighting, aliased edges without outlines, punchy arc trails and glowing particles, gloomy saturated colors, flat side view",
+  "figure": "athletic modelled proportions, small shaded face, fluid dynamic action pose",
+  "grid": [
+   480,
+   270
+  ],
+  "colors": 128,
+  "scene": "Buildings become solid blocky low-detail volumes with hard toon-stepped faces and aliased edges, chunky bevels, faceted rocks, clumped cube-like foliage, flat side view with slight depth, glowing particles drifting, gloomy saturated sky, no outlines, rigid consistent geometry.",
+  "object": "Model the object as a solid, chunky low-detail form with broad bevels and consistent geometry, side view slightly turned. Hard-stepped toon light bands, aliased edges without any outline, thick simplified fittings, one glowing particle accent, gloomy saturated color."
+ },
+ {
+  "id": "pixel-eclaire-dynamique",
+  "family": {
+   "fr": "Renaissance indé, HD-2D, moderne",
+   "en": "Indie revival, HD-2D, modern",
+   "es": "Renacimiento indie, HD-2D, moderno",
+   "it": "Rinascita indie, HD-2D, moderno"
+  },
+  "name": {
+   "fr": "16 bits à éclairage dynamique",
+   "en": "Dynamically Lit 16-Bit",
+   "es": "16 bits con iluminación dinámica",
+   "it": "16 bit con luce dinamica"
+  },
+  "desc": {
+   "fr": "Ombres portées, halos, brume, reflets, pixels nets",
+   "en": "Cast shadows, halos, mist, reflections, crisp pixels",
+   "es": "Sombras proyectadas, halos, bruma, reflejos, píxeles nítidos",
+   "it": "Ombre proiettate, aloni, foschia, riflessi, pixel nitidi"
+  },
+  "refs": "Sea of Stars, Eastward, The Last Night",
+  "years": "2017-",
+  "clause": "contemporary pixel art with real-time lighting, crisp 16-bit style clusters bathed in colored dynamic light, long cast shadows, volumetric beams, soft bloom around light sources, glossy reflections, rich sunset-to-night color contrast, cinematic framing",
+  "figure": "",
+  "grid": [
+   480,
+   270
+  ],
+  "colors": 256,
+  "scene": "Buildings become crisp stylized clusters with exaggerated peaked roofs and deep overhangs, foliage in rounded pixel tufts, puddled reflective ground, long cast shadows stretching diagonally, glowing windows and lamps, volumetric beams, layered depth, a vivid sunset to night sky.",
+  "object": "Shape the object with an exaggerated peaked top, deep overhanging flap and compact base, in crisp clean clusters. Strong colored light from one side, bright rim, long diagonal cast shadow, soft bloom on fittings, glossy reflection beneath, no outline."
+ },
+ {
+  "id": "hd-2d",
+  "family": {
+   "fr": "Renaissance indé, HD-2D, moderne",
+   "en": "Indie revival, HD-2D, modern",
+   "es": "Renacimiento indie, HD-2D, moderno",
+   "it": "Rinascita indie, HD-2D, moderno"
+  },
+  "name": {
+   "fr": "HD-2D : sprites dans un monde 3D",
+   "en": "HD-2D: Sprites in a 3D World",
+   "es": "HD-2D: sprites en un mundo 3D",
+   "it": "HD-2D: sprite in un mondo 3D"
+  },
+  "desc": {
+   "fr": "Effet maquette, particules, textures pixelisées sur volumes",
+   "en": "Miniature effect, particles, pixel textures on solids",
+   "es": "Efecto maqueta, partículas, texturas pixeladas en volúmenes",
+   "it": "Effetto modellino, particelle, texture a pixel sui volumi"
+  },
+  "refs": "Octopath Traveler, Triangle Strategy (Square Enix, Unreal)",
+  "years": "2018-",
+  "clause": "flat pixel art layered inside a three-dimensional miniature world with pixel-textured geometry, strong tilt-shift depth of field, warm bloom, volumetric light shafts, drifting motes, slightly elevated camera, rich cinematic color grading",
+  "figure": "small flat two-to-three-head proportions, simple dot eyes, minimal nose",
+  "grid": [
+   1280,
+   720
+  ],
+  "colors": null,
+  "scene": "The place becomes a miniature three-dimensional diorama of cube-edged volumes wrapped in chunky pixel textures, steep toy roofs, flat billboard trees, stepped stone terraces, a raised camera, strong tilt-shift blur near and far, warm bloom and light shafts.",
+  "object": "Make the object a miniature cube-edged three-dimensional prop wrapped in chunky pixel texture, seen from a slightly raised camera. Boxy stepped volume, fittings as tiny protruding blocks, warm bloom, drifting motes, strong tilt-shift blur on near and far edges."
+ }
+]

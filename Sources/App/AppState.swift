@@ -1,8 +1,13 @@
 import AppKit
 import SwiftUI
 
+/// Deux visages de l'appli : « Leisure » (par défaut) et l'atelier complet.
+enum UIMode: String, CaseIterable {
+    case leisure, expert
+}
+
 enum MainScreen: String {
-    case studio, audit, history, catalog
+    case studio, audit, history, catalog, lab
 }
 
 @MainActor
@@ -10,7 +15,23 @@ final class AppState: ObservableObject {
     static let shared = AppState()
 
     @Published var screen: MainScreen = .studio
+    @Published var uiMode: UIMode = UIMode(rawValue: UserDefaults.standard.string(forKey: "uiMode") ?? "") ?? .leisure {
+        didSet { UserDefaults.standard.set(uiMode.rawValue, forKey: "uiMode") }
+    }
+    /// Images de l'interface Leisure : une par sujet (personnage, objet, lieu).
+    @Published var leisureSources: [String: String] = UserDefaults.standard.dictionary(forKey: "leisureSources") as? [String: String] ?? [:]
+    private var refsOverride: [ReferenceImage]?
     @Published var showSettingsSheet: Bool = false
+    @Published var showSchoolPicker: Bool = CommandLine.arguments.contains("--schools")
+    @Published var schoolByModule: [String: String] = UserDefaults.standard.dictionary(forKey: "schools") as? [String: String] ?? [:]
+    @Published var adventureMode: Bool = UserDefaults.standard.bool(forKey: "adventureMode") {
+        didSet { UserDefaults.standard.set(adventureMode, forKey: "adventureMode") }
+    }
+    @Published var showLicenceNotice: Bool = !CommandLine.arguments.contains("--silent") && !UserDefaults.standard.bool(forKey: "licenceRead")
+    @Published var showSplash: Bool = CommandLine.arguments.contains("--splash")
+        || !(CommandLine.arguments.contains("--capture") || CommandLine.arguments.contains("--silent"))
+    @Published var showPoseSheet: Bool = CommandLine.arguments.contains("--poses")
+    @Published var showPromptGallery: Bool = CommandLine.arguments.contains("--gallery")
 
     // Apparence (Flat Round Doux par défaut, rayon 8)
     @Published var themeMode: AppThemeMode = .dark
@@ -90,7 +111,7 @@ final class AppState: ObservableObject {
             if allActiveReferences.isEmpty && hasFastDraftEngine {
                 return L.t("fast.badge.turbo")
             }
-            if HostAuditor.findFiboModelPath() != nil {
+            if HostAuditor.fiboAllowed && HostAuditor.findFiboModelPath() != nil {
                 return "FIBO 2 Turbo · 4 étapes (512 px)"
             }
             return "FLUX 3 · Rapide 512 px"
@@ -154,8 +175,28 @@ final class AppState: ObservableObject {
         }
     }
 
-    var activeModule: LoadedRenderModule {
+    var baseModule: LoadedRenderModule {
         modules.first { $0.id == activeModuleId } ?? modules[0]
+    }
+
+    /// Module actif, avec le style de l'école choisie.
+    var activeModule: LoadedRenderModule {
+        baseModule.applying(schoolByModule[activeModuleId], type: assetType)
+    }
+
+    var activeSchool: ArtSchool? {
+        SchoolCatalog.school(schoolByModule[activeModuleId], in: baseModule)
+    }
+
+    func setSchool(_ id: String?) {
+        schoolByModule[activeModuleId] = id
+        UserDefaults.standard.set(schoolByModule, forKey: "schools")
+        activeFilterId = activeModule.manifest.filters.first?.id ?? "hd"
+    }
+
+    func choose(_ choice: SchoolChoice) {
+        if choice.moduleId != activeModuleId { selectModule(choice.moduleId) }
+        setSchool(choice.schoolId)
     }
 
     var activeProject: ProjectRecord {
@@ -334,9 +375,36 @@ final class AppState: ObservableObject {
         }
     }
 
+    func leisureSource(_ type: AssetType) -> String? {
+        leisureSources[type.rawValue].flatMap { FileManager.default.fileExists(atPath: $0) ? $0 : nil }
+    }
+
+    func setLeisureSource(_ path: String?, for type: AssetType) {
+        leisureSources[type.rawValue] = path
+        UserDefaults.standard.set(leisureSources, forKey: "leisureSources")
+    }
+
+    /// Forge de l'interface Leisure : le sujet choisi (ou sa description), dans le style de la roue.
+    func leisureForge(count: Int) {
+        guard !isGenerating else { return }
+        variantCount = count
+        likeAssetPath = nil
+        let source = leisureSource(assetType)
+        refsOverride = source.map { [ReferenceImage(id: "leisure", label: "Leisure", path: $0, isPinnedToBible: false)] } ?? []
+        if source == nil && promptText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+            promptText = L.t("lei.default.\(assetType.rawValue)")
+        }
+        triggerGenerate()
+    }
+
+    /// Rouvre un lot sans quitter l'interface Leisure.
+    func openInLeisure(_ batch: BatchRecord) {
+        openBatch(batch)
+    }
+
     func triggerGenerate(likeVariant: VariantRecord? = nil) {
         let trimmed = promptText.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard (!trimmed.isEmpty || !allActiveReferences.isEmpty), !isGenerating else { return }
+        guard (!trimmed.isEmpty || !(refsOverride ?? allActiveReferences).isEmpty), !isGenerating else { return }
         if execMode == .cloud && !pendingCloudConfirm {
             pendingCloudConfirm = true
             return
@@ -352,9 +420,13 @@ final class AppState: ObservableObject {
 
     private func runGeneration(likeVariant: VariantRecord?) {
         let mod = activeModule
+        let usedSchool = activeSchool?.id
         let proj = activeProject
+        let usedProject = proj.id
         let projDir = ProjectStore.shared.projectDirectory(id: proj.id)
-        var refs = allActiveReferences.map { $0.path }
+        let chosen = refsOverride ?? allActiveReferences
+        refsOverride = nil
+        var refs = chosen.map { $0.path }
         if let lv = likeVariant {
             refs.insert(lv.masterPath, at: 0)
         }
@@ -370,7 +442,7 @@ final class AppState: ObservableObject {
             && !(mod.supportsCharacterSheet && sheetMode == .production)
             && variantCount > 1
 
-        let req = GenerationRequest(
+        var req = GenerationRequest(
             module: mod,
             assetType: assetType,
             prompt: effectivePrompt,
@@ -393,6 +465,8 @@ final class AppState: ObservableObject {
             characterTitle: characterTitle,
             useFastDraft: willUseFast
         )
+        req.redesignSubject = usedSchool != nil && likeVariant == nil && likeAssetPath == nil && !chosen.isEmpty
+        // L'image de l'utilisateur (ajoutée en dernier) est celle qu'on redessine
 
         isGenerating = true
         isFinalizingHD = false
@@ -408,7 +482,7 @@ final class AppState: ObservableObject {
 
         Task.detached(priority: .userInitiated) {
             do {
-                let batch = try GenerationEngine.generateBatch(
+                var batch = try GenerationEngine.generateBatch(
                     request: req,
                     projectDir: projDir,
                     onProgress: { cur, tot in
@@ -423,11 +497,14 @@ final class AppState: ObservableObject {
                         }
                     }
                 )
+                batch.schoolId = usedSchool
+                try? ProjectStore.shared.saveBatch(batch, projectId: usedProject)
+                let done = batch
                 await MainActor.run {
                     let s = AppState.shared
                     s.isGenerating = false
-                    s.batches.insert(batch, at: 0)
-                    s.openBatch(batch)
+                    s.batches.insert(done, at: 0)
+                    s.openBatch(done)
                     // Si l'utilisateur est en pleine partie de Casse-Pixels, ne pas lui couper sa balle brutalement : proposer le bouton "Voir les propositions"
                     if s.waitingPlayTouched {
                         s.waitingFinishedPending = true
@@ -454,7 +531,7 @@ final class AppState: ObservableObject {
         guard !isGenerating,
               var batch = currentBatch,
               let idx = batch.variants.firstIndex(where: { $0.id == selectedVariantId }),
-              let mod = modules.first(where: { $0.id == batch.moduleId }) else { return }
+              let mod = modules.first(where: { $0.id == batch.moduleId })?.applying(batch.schoolId, type: batch.assetType) else { return }
         let targetVariant = batch.variants[idx]
         let filterOps = mod.manifest.filters.first(where: { $0.id == activeFilterId })?.operations ?? []
         let mode = execMode
@@ -529,6 +606,7 @@ final class AppState: ObservableObject {
     func openBatch(_ batch: BatchRecord) {
         currentBatch = batch
         activeModuleId = batch.moduleId
+        schoolByModule[batch.moduleId] = batch.schoolId
         assetType = batch.assetType
         promptText = batch.prompt
         decorRatio = batch.decorRatio
@@ -546,7 +624,7 @@ final class AppState: ObservableObject {
     func applyLiveFilter(_ filterId: String) {
         activeFilterId = filterId
         guard var batch = currentBatch,
-              let mod = modules.first(where: { $0.id == batch.moduleId }) else { return }
+              let mod = modules.first(where: { $0.id == batch.moduleId })?.applying(batch.schoolId, type: batch.assetType) else { return }
         let ops = mod.manifest.filters.first(where: { $0.id == filterId })?.operations ?? []
         let keepBackdrop = batch.assetType == .decor || (mod.supportsCharacterSheet && background != .chromaGreen)
         let wantsTransparentForDecor = showOnDecor && !keepBackdrop
@@ -677,7 +755,7 @@ final class AppState: ObservableObject {
     func exportSelectedVariant(asSVG: Bool = false) {
         guard let batch = currentBatch,
               let v = batch.variants.first(where: { $0.id == selectedVariantId }),
-              let mod = modules.first(where: { $0.id == batch.moduleId }) else { return }
+              let mod = modules.first(where: { $0.id == batch.moduleId })?.applying(batch.schoolId, type: batch.assetType) else { return }
 
         let panel = NSSavePanel()
         panel.directoryURL = URL(fileURLWithPath: activeProject.exportFolderPath)

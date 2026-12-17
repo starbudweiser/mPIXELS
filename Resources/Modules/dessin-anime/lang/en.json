@@ -1,0 +1,10 @@
+{
+  "module.name": "Cartoon",
+  "module.short": "Cartoon",
+  "module.summary": "From 1930s cartoons to today's animation: sitcoms, TV series, anime and European films, with cel flats, bolder line, film grain and black and white.",
+  "filter.hd": "Master HD",
+  "filter.cel": "Cel Flats",
+  "filter.ink": "Bold Line",
+  "filter.film": "TV Film",
+  "filter.bw": "Black & White"
+}

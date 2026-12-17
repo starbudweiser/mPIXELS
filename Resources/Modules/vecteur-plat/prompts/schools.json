@@ -1,0 +1,785 @@
+[
+ {
+  "id": "bauhaus-geometrie-primaire",
+  "family": {
+   "fr": "Affiche et avant-gardes",
+   "en": "Posters and avant-gardes",
+   "es": "Cartel y vanguardias",
+   "it": "Manifesto e avanguardie"
+  },
+  "name": {
+   "fr": "Géométrie primaire d'école d'art allemande",
+   "en": "Art School Primary Geometry",
+   "es": "Geometría primaria de escuela de arte alemana",
+   "it": "Geometria primaria da scuola d'arte tedesca"
+  },
+  "desc": {
+   "fr": "Cercle, carré, triangle, couleurs primaires sur crème",
+   "en": "Circle, square, triangle, primary colors on cream",
+   "es": "Círculo, cuadrado, triángulo, primarios sobre crema",
+   "it": "Cerchio, quadrato, triangolo, primari su crema"
+  },
+  "refs": "Bauhaus : Herbert Bayer, Joost Schmidt",
+  "years": "1919 à 1933",
+  "clause": "Geometric poster construction from circles, squares, triangles and thick bars, primary red, yellow and blue with black on cream paper, asymmetrical balance, generous empty space, flat lithographic ink, forms reduced to assembled simple shapes, no shading",
+  "figure": "circle head, geometric block limbs, faceless",
+  "grid": null,
+  "colors": null,
+  "scene": "Buildings are rebuilt from circles, squares, triangles and thick bars, half-disc roofs, windows as dots, trees as a circle on a line, tilted asymmetrical arrangement, flat red, yellow, blue and black on cream, no perspective, no shading, no realistic outline.",
+  "object": "Decompose the object into pure geometry: one large circle or square, a triangle for the flap, thick straight bars for straps, small discs for fittings, arranged asymmetrically and tilted. Perfectly flat primaries and black, no outline, shading or realism."
+ },
+ {
+  "id": "constructivisme-diagonale-rouge",
+  "family": {
+   "fr": "Affiche et avant-gardes",
+   "en": "Posters and avant-gardes",
+   "es": "Cartel y vanguardias",
+   "it": "Manifesto e avanguardie"
+  },
+  "name": {
+   "fr": "Constructivisme en diagonale rouge et noire",
+   "en": "Red and Black Diagonal Constructivism",
+   "es": "Constructivismo en diagonal roja y negra",
+   "it": "Costruttivismo in diagonale rossa e nera"
+  },
+  "desc": {
+   "fr": "Diagonales agressives, rouge, noir, grain d'imprimerie",
+   "en": "Aggressive diagonals, red, black, print grain",
+   "es": "Diagonales agresivas, rojo, negro, grano de imprenta",
+   "it": "Diagonali aggressive, rosso, nero, grana di stampa"
+  },
+  "refs": "El Lissitzky, frères Stenberg, Rodtchenko",
+  "years": "1919 à 1934",
+  "clause": "Agitational poster composition driven by steep diagonals, wedges and radiating bars, limited to vermilion red, black and off white, dramatic scale contrasts, low viewpoint, coarse letterpress grain, hard edged silhouettes combined with flat halftone photographic tone",
+  "figure": "heroic angular proportions, resolute raised profile, outstretched hand",
+  "grid": null,
+  "colors": null,
+  "scene": "Buildings become steeply tilted wedges and slabs seen from a low viewpoint, converging diagonals, radiating bars in the sky, windows as repeated hard slots, ground as a slanted stripe, only vermilion, black and off white, flat halftone patches, letterpress grain.",
+  "hidden": true
+ },
+ {
+  "id": "neoplasticisme-grille",
+  "family": {
+   "fr": "Affiche et avant-gardes",
+   "en": "Posters and avant-gardes",
+   "es": "Cartel y vanguardias",
+   "it": "Manifesto e avanguardie"
+  },
+  "name": {
+   "fr": "Grille orthogonale en couleurs primaires",
+   "en": "Primary-Color Orthogonal Grid",
+   "es": "Retícula ortogonal en colores primarios",
+   "it": "Griglia ortogonale in colori primari"
+  },
+  "desc": {
+   "fr": "Horizontales et verticales, rectangles, traits noirs, blocs",
+   "en": "Horizontals and verticals, rectangles, black lines, blocks",
+   "es": "Horizontales y verticales, rectángulos, líneas negras, bloques",
+   "it": "Orizzontali e verticali, rettangoli, linee nere, blocchi"
+  },
+  "refs": "De Stijl : Mondrian, van Doesburg, Bart van der Leck",
+  "years": "1917 à 1931",
+  "clause": "Strictly orthogonal design built only from horizontal and vertical rectangles, thick black dividing lines, flat red, blue, yellow, white and grey blocks, no curves or diagonals, everything abstracted into interlocking rectangular planes, matte even paint",
+  "figure": "stacked rectangles, square head, no features",
+  "grid": null,
+  "colors": null,
+  "scene": "The place is flattened into a strict grid of horizontal and vertical rectangles separated by thick black lines, buildings as interlocking blocks, sky and ground as red, blue, yellow, white and grey planes, no diagonals, no curves, no depth.",
+  "hidden": true
+ },
+ {
+  "id": "affiche-objet-allemande",
+  "family": {
+   "fr": "Affiche et avant-gardes",
+   "en": "Posters and avant-gardes",
+   "es": "Cartel y vanguardias",
+   "it": "Manifesto e avanguardie"
+  },
+  "name": {
+   "fr": "Affiche-objet allemande en grands aplats",
+   "en": "German Object Poster",
+   "es": "Cartel-objeto alemán de grandes planos",
+   "it": "Manifesto-oggetto tedesco a grandi campiture"
+  },
+  "desc": {
+   "fr": "Sujet massif unique, fond sombre, ombres en blocs",
+   "en": "Single massive subject, dark ground, block shadows",
+   "es": "Un sujeto macizo, fondo oscuro, sombras en bloques",
+   "it": "Un solo soggetto massiccio, fondo scuro, ombre a blocchi"
+  },
+  "refs": "Plakatstil : Lucian Bernhard, Ludwig Hohlwein",
+  "years": "1906 à 1925",
+  "clause": "Early object-poster style, one oversized centered motif on a single deep flat ground, three to five rich opaque colors, shapes simplified into bold masses, blocky shadow planes without outlines, stone lithograph texture, calm composition",
+  "figure": "bold simplified mass, face reduced to flat planes",
+  "grid": null,
+  "colors": null,
+  "scene": "Buildings reduce to one massive simplified block shape dominating a deep flat ground color, a few huge windows as squares, hard blocky shadow planes, no outlines, greenery as a single bold mass, no sky detail, rich opaque lithograph colors.",
+  "hidden": true
+ },
+ {
+  "id": "art-deco-aerographe",
+  "family": {
+   "fr": "Affiche et avant-gardes",
+   "en": "Posters and avant-gardes",
+   "es": "Cartel y vanguardias",
+   "it": "Manifesto e avanguardie"
+  },
+  "name": {
+   "fr": "Affiche Art déco à l'aérographe",
+   "en": "Airbrushed Art Deco Poster",
+   "es": "Cartel art déco a aerógrafo",
+   "it": "Manifesto Art Déco ad aerografo"
+  },
+  "desc": {
+   "fr": "Perspective monumentale, dégradés lisses, symétrie, lignes fuyantes",
+   "en": "Monumental perspective, smooth gradients, symmetry, converging lines",
+   "es": "Perspectiva monumental, degradados lisos, simetría, líneas de fuga",
+   "it": "Prospettiva monumentale, sfumature lisce, simmetria, linee di fuga"
+  },
+  "refs": "A. M. Cassandre, affiches de paquebots et de trains",
+  "years": "1925 à 1939",
+  "clause": "Art deco travel-poster style, monumental low angle view, streamlined geometric forms, smooth airbrushed gradients against crisp flat planes, converging speed lines, elegant symmetry, deep navy, cream, rust and gold, lithographic matte surface",
+  "figure": "elongated elegant proportions, stylized profile, minimal features",
+  "grid": null,
+  "colors": null,
+  "scene": "Buildings become monumental streamlined towers seen from very low, stepped symmetrical setbacks, sunburst sky, speed lines converging, trees as smooth stylized cones or fans, airbrushed gradients against crisp flat planes, navy, cream, rust and gold, matte print.",
+  "hidden": true
+ },
+ {
+  "id": "serigraphie-parc-1930",
+  "family": {
+   "fr": "Affiche et avant-gardes",
+   "en": "Posters and avant-gardes",
+   "es": "Cartel y vanguardias",
+   "it": "Manifesto e avanguardie"
+  },
+  "name": {
+   "fr": "Sérigraphie de paysage en couches",
+   "en": "Layered Landscape Screen Print",
+   "es": "Serigrafía de paisaje en capas",
+   "it": "Serigrafia di paesaggio a strati"
+  },
+  "desc": {
+   "fr": "Plans superposés, tons terreux, ciel en bandes, grain",
+   "en": "Stacked layers, earth tones, banded sky, grain",
+   "es": "Planos superpuestos, tonos tierra, cielo en franjas, grano",
+   "it": "Piani sovrapposti, toni terrosi, cielo a bande, grana"
+  },
+  "refs": "Affiches WPA, parcs nationaux",
+  "years": "1935 à 1943",
+  "clause": "Hand-pulled screen print poster style, stacked flat silhouette layers receding in lighter tones, limited earthy palette of sage, ochre, burnt orange and dusty blue, banded gradation, slight ink grain, wide plain border",
+  "figure": "small flat silhouette, no facial features",
+  "grid": null,
+  "colors": null,
+  "scene": "The place becomes stacked flat silhouette layers, ground, vegetation, buildings and hills each one solid tone growing lighter with distance, shapes simplified and smoothed, banded sunset-like sky, sage, ochre, burnt orange and dusty blue, ink grain, wide border.",
+  "hidden": true
+ },
+ {
+  "id": "style-suisse-grille",
+  "family": {
+   "fr": "Modernisme d'après-guerre et illustration",
+   "en": "Postwar modernism and illustration",
+   "es": "Modernismo de posguerra e ilustración",
+   "it": "Modernismo del dopoguerra e illustrazione"
+  },
+  "name": {
+   "fr": "Modernisme suisse sur grille",
+   "en": "Swiss Grid Modernism",
+   "es": "Modernismo suizo sobre retícula",
+   "it": "Modernismo svizzero a griglia"
+  },
+  "desc": {
+   "fr": "Arcs concentriques, rythmes mathématiques, beaucoup de blanc",
+   "en": "Concentric arcs, mathematical rhythms, ample white space",
+   "es": "Arcos concéntricos, ritmos matemáticos, mucho blanco",
+   "it": "Archi concentrici, ritmi matematici, molto bianco"
+  },
+  "refs": "Josef Müller-Brockmann, Armin Hofmann",
+  "years": "1950 à 1970",
+  "clause": "Mathematical grid-based modernist poster design, repeated concentric arcs, bars or dots in precise rhythmic progression, one or two saturated colors with black and white, large negative space, razor sharp edges, abstract and objective, smooth offset printing",
+  "figure": "reduced to circles and bars, faceless",
+  "grid": null,
+  "colors": null,
+  "scene": "The place is translated into a mathematical grid, buildings as repeated bars in rhythmic progression, windows as evenly spaced dots, trees and sky as concentric arcs, one or two saturated colors with black and white, razor edges, huge blank areas, abstraction.",
+  "hidden": true
+ },
+ {
+  "id": "moderne-milieu-siecle",
+  "family": {
+   "fr": "Modernisme d'après-guerre et illustration",
+   "en": "Postwar modernism and illustration",
+   "es": "Modernismo de posguerra e ilustración",
+   "it": "Modernismo del dopoguerra e illustrazione"
+  },
+  "name": {
+   "fr": "Illustration moderne milieu de siècle",
+   "en": "Mid-Century Modern Illustration",
+   "es": "Ilustración moderna de mediados de siglo",
+   "it": "Illustrazione moderna di metà secolo"
+  },
+  "desc": {
+   "fr": "Formes libres, trait décalé, personnages anguleux, turquoise, moutarde",
+   "en": "Free shapes, offset line, angular figures, turquoise, mustard",
+   "es": "Formas libres, línea desplazada, figuras angulosas, turquesa, mostaza",
+   "it": "Forme libere, linea sfalsata, figure spigolose, turchese, senape"
+  },
+  "refs": "Studio d'animation UPA, albums jeunesse américains",
+  "years": "1948 à 1965",
+  "clause": "Mid-century modern illustration, playful asymmetrical shapes, spindly thin black linework deliberately offset from flat color patches, mustard, turquoise, coral and olive palette, speckled paper texture, airy sparse composition",
+  "figure": "angular stylized proportions, tiny features, stick-thin legs",
+  "grid": null,
+  "colors": null,
+  "scene": "Buildings are playful skewed shapes with butterfly roofs and spindly legs, thin black lines offset from flat color patches, starburst or lollipop trees, scattered tiny windows, mustard, turquoise, coral and olive, speckled paper, airy flat space without perspective.",
+  "object": "Skew the object into a playful asymmetrical swooping shape, flared at the top, perched on a tiny base. Flat color patches with a spindly black line deliberately shifted off them, starburst fittings, speckled paper, no perspective, no shading."
+ },
+ {
+  "id": "animalier-geometrique",
+  "family": {
+   "fr": "Modernisme d'après-guerre et illustration",
+   "en": "Postwar modernism and illustration",
+   "es": "Modernismo de posguerra e ilustración",
+   "it": "Modernismo del dopoguerra e illustrazione"
+  },
+  "name": {
+   "fr": "Réalisme géométrique minimal",
+   "en": "Minimal Geometric Realism",
+   "es": "Realismo geométrico minimalista",
+   "it": "Realismo geometrico minimale"
+  },
+  "desc": {
+   "fr": "Formes au compas, motifs répétés, couleurs franches",
+   "en": "Compass-built shapes, repeated patterns, bold colors",
+   "es": "Formas a compás, motivos repetidos, colores vivos",
+   "it": "Forme a compasso, motivi ripetuti, colori decisi"
+  },
+  "refs": "Charley Harper",
+  "years": "1955 à 1985",
+  "clause": "Minimal geometric naturalism, forms rebuilt from compass circles, ruler-straight wedges and repeated dashes, patterned textures made of identical small shapes, strict side or front view, crisp saturated screen print colors, no perspective and no outlines",
+  "figure": "circle and wedge construction, concentric ring eyes",
+  "grid": null,
+  "colors": null,
+  "scene": "Buildings are constructed with compass circles and ruler wedges in strict front or side view, roof tiles as repeated half discs, leaves as identical small shapes in patterns, ground as dashed bands, crisp saturated screen colors, no perspective, no outlines.",
+  "hidden": true
+ },
+ {
+  "id": "collage-papier-decoupe",
+  "family": {
+   "fr": "Modernisme d'après-guerre et illustration",
+   "en": "Postwar modernism and illustration",
+   "es": "Modernismo de posguerra e ilustración",
+   "it": "Modernismo del dopoguerra e illustrazione"
+  },
+  "name": {
+   "fr": "Découpage de papier expressif",
+   "en": "Expressive Paper Cut-Outs",
+   "es": "Recorte de papel expresivo",
+   "it": "Ritagli di carta espressivi"
+  },
+  "desc": {
+   "fr": "Bords irréguliers aux ciseaux, silhouettes, peu de couleurs",
+   "en": "Ragged scissor edges, silhouettes, few colors",
+   "es": "Bordes irregulares a tijera, siluetas, pocos colores",
+   "it": "Bordi irregolari a forbice, sagome, pochi colori"
+  },
+  "refs": "Gouaches découpées de Matisse, génériques de Saul Bass",
+  "years": "1945 à 1965",
+  "clause": "Cut paper collage, irregular scissor-cut silhouettes with slightly jagged edges, a few bold opaque gouache colors, overlapping pieces casting no shadow, very reduced detail, visible matte pigment texture on warm white",
+  "figure": "expressive dancing gesture, faceless head, splayed simple hands",
+  "grid": null,
+  "colors": null,
+  "scene": "Buildings are irregular scissor-cut shapes, crooked and lopsided with jagged edges, windows as rough snipped squares, plants as large lobed fronds, ground and sky as overlapping opaque color sheets, very little detail, matte gouache texture, warm white gaps.",
+  "hidden": true
+ },
+ {
+  "id": "affiche-metaphorique-polonaise",
+  "family": {
+   "fr": "Modernisme d'après-guerre et illustration",
+   "en": "Postwar modernism and illustration",
+   "es": "Modernismo de posguerra e ilustración",
+   "it": "Modernismo del dopoguerra e illustrazione"
+  },
+  "name": {
+   "fr": "Affiche métaphorique peinte",
+   "en": "Painted Metaphor Poster",
+   "es": "Cartel metafórico pintado",
+   "it": "Manifesto metaforico dipinto"
+  },
+  "desc": {
+   "fr": "Métaphore visuelle, coups de pinceau, figure hybride, fond uni",
+   "en": "Visual metaphor, brushstrokes, hybrid figure, plain ground",
+   "es": "Metáfora visual, pinceladas, figura híbrida, fondo liso",
+   "it": "Metafora visiva, pennellate, figura ibrida, fondo unito"
+  },
+  "refs": "École polonaise de l'affiche",
+  "years": "1955 à 1980",
+  "clause": "Metaphorical poster art, surreal symbolic fusion into a single image, loose gouache brushwork and rough hand drawn edges over flat color fields, intense unexpected colors, expressive distortion, poetic and witty mood, matte paper",
+  "figure": "distorted simplified proportions, one staring eye motif",
+  "grid": null,
+  "colors": null,
+  "scene": "Buildings metamorphose into surreal warped forms, walls folding like fabric, windows as strange floating openings, trees growing into roofs, loose gouache brushwork, rough hand-drawn edges, intense unexpected flat colors, a symbolic dreamlike sky, matte paper.",
+  "hidden": true
+ },
+ {
+  "id": "eclectisme-pop-contour",
+  "family": {
+   "fr": "Modernisme d'après-guerre et illustration",
+   "en": "Postwar modernism and illustration",
+   "es": "Modernismo de posguerra e ilustración",
+   "it": "Modernismo del dopoguerra e illustrazione"
+  },
+  "name": {
+   "fr": "Illustration éclectique pop à contours",
+   "en": "Eclectic Outlined Pop Illustration",
+   "es": "Ilustración pop ecléctica con contornos",
+   "it": "Illustrazione pop eclettica a contorni"
+  },
+  "desc": {
+   "fr": "Contour noir souple, volutes dans les silhouettes, couleurs vives",
+   "en": "Supple black outline, swirl-filled silhouettes, vivid colors",
+   "es": "Contorno negro flexible, volutas en siluetas, colores vivos",
+   "it": "Contorno nero morbido, volute nelle sagome, colori vivaci"
+  },
+  "refs": "Push Pin Studios (Glaser, Chwast), psychédélisme",
+  "years": "1960 à 1975",
+  "clause": "Eclectic late sixties illustration, fluid rounded black contour lines, flat vivid fills, swirling ribbon patterns inside shapes, art nouveau curves, concentric rainbow bands, warm saturated orange, magenta, violet and lime",
+  "figure": "profile silhouette, flowing swirled hair, heavy-lidded eyes",
+  "grid": null,
+  "colors": null,
+  "scene": "Buildings bend into art nouveau curves with fluid rounded black contours, bulbous domes, swirling ribbon patterns filling walls, flower-shaped trees, wavy striped ground, concentric rainbow bands in the sky, flat warm orange, magenta, violet and lime.",
+  "hidden": true
+ },
+ {
+  "id": "pictogramme-statistique",
+  "family": {
+   "fr": "Signes, pictogrammes et pixels",
+   "en": "Signs, pictograms and pixels",
+   "es": "Signos, pictogramas y píxeles",
+   "it": "Segni, pittogrammi e pixel"
+  },
+  "name": {
+   "fr": "Pictogramme statistique en silhouette",
+   "en": "Statistical Silhouette Pictogram",
+   "es": "Pictograma estadístico en silueta",
+   "it": "Pittogramma statistico a sagoma"
+  },
+  "desc": {
+   "fr": "Silhouettes pleines de profil, unités répétées, peu de couleurs",
+   "en": "Solid profile silhouettes, repeated units, few colors",
+   "es": "Siluetas macizas de perfil, unidades repetidas, pocos colores",
+   "it": "Sagome piene di profilo, unità ripetute, pochi colori"
+  },
+  "refs": "Isotype : Neurath, Arntz",
+  "years": "1925 à 1945",
+  "clause": "Pictorial statistics style in solid flat silhouette, strict profile or front view, linocut-like simplified contours, small white cut-ins separating parts, restrained red, black, blue and ochre on ivory, identical repeated units in orderly rows",
+  "figure": "round head, no face, separated simple limbs",
+  "grid": null,
+  "colors": null,
+  "scene": "Buildings become solid flat silhouettes in strict front view, identical windows cut as small white slots, identical repeated trees in orderly rows, a single ground bar, no perspective or detail, only red, black, blue and ochre on ivory.",
+  "hidden": true
+ },
+ {
+  "id": "pictogramme-grille-45",
+  "family": {
+   "fr": "Signes, pictogrammes et pixels",
+   "en": "Signs, pictograms and pixels",
+   "es": "Signos, pictogramas y píxeles",
+   "it": "Segni, pittogrammi e pixel"
+  },
+  "name": {
+   "fr": "Pictogramme signalétique sur grille à 45 degrés",
+   "en": "45-Degree Grid Wayfinding Pictogram",
+   "es": "Pictograma señalético en rejilla de 45 grados",
+   "it": "Pittogramma segnaletico su griglia a 45 gradi"
+  },
+  "desc": {
+   "fr": "Barres constantes, angles à 45 degrés, tête détachée",
+   "en": "Even bars, 45-degree angles, detached head",
+   "es": "Barras uniformes, ángulos de 45 grados, cabeza separada",
+   "it": "Barre uniformi, angoli a 45 gradi, testa staccata"
+  },
+  "refs": "Otl Aicher (Munich 1972), signalétique AIGA et DOT",
+  "years": "1964 à aujourd'hui",
+  "clause": "Wayfinding pictogram system on a square grid, uniform rounded bars set only at zero, forty five and ninety degrees, a single bright ground color with one white symbol, extreme simplification, instantly readable",
+  "figure": "detached circular head, bar limbs, no hands or face",
+  "grid": null,
+  "colors": null,
+  "scene": "Buildings reduce to uniform rounded bars set only horizontal, vertical or at forty five degrees, roofs as simple chevrons, windows as squares, trees as a circle on a bar, one white symbol layer on a single bright color, nothing else.",
+  "hidden": true
+ },
+ {
+  "id": "icone-bitmap-1bit",
+  "family": {
+   "fr": "Signes, pictogrammes et pixels",
+   "en": "Signs, pictograms and pixels",
+   "es": "Signos, pictogramas y píxeles",
+   "it": "Segni, pittogrammi e pixel"
+  },
+  "name": {
+   "fr": "Icône bitmap noir et blanc",
+   "en": "Black and White Bitmap Icon",
+   "es": "Icono bitmap en blanco y negro",
+   "it": "Icona bitmap in bianco e nero"
+  },
+  "desc": {
+   "fr": "Petite grille, noir et blanc, trames, humour",
+   "en": "Tiny grid, black and white, dithering, humor",
+   "es": "Rejilla pequeña, blanco y negro, tramas, humor",
+   "it": "Piccola griglia, bianco e nero, retini, umorismo"
+  },
+  "refs": "Susan Kare, premiers ordinateurs à interface graphique",
+  "years": "1983 à 1990",
+  "clause": "One-bit bitmap icon on a tiny thirty two pixel grid, pure black pixels on white, hard aliased stair-step edges, checkerboard dither for grey, thick one-pixel outline, friendly witty simplification, enlarged so every square pixel stays visible",
+  "figure": "tiny proportions, dot eyes, one-pixel mouth",
+  "grid": null,
+  "colors": null,
+  "scene": "The place becomes a tiny thirty two pixel black and white icon, buildings as stair-stepped outlined boxes with one-pixel windows, trees as round blobs, checkerboard dither for grey ground, white sky, extreme simplification, enlarged visible square pixels.",
+  "hidden": true
+ },
+ {
+  "id": "icone-trait-fin",
+  "family": {
+   "fr": "Signes, pictogrammes et pixels",
+   "en": "Signs, pictograms and pixels",
+   "es": "Signos, pictogramas y píxeles",
+   "it": "Segni, pittogrammi e pixel"
+  },
+  "name": {
+   "fr": "Icône au trait monochrome",
+   "en": "Monochrome Outline Icon",
+   "es": "Icono de línea monocromo",
+   "it": "Icona a linea monocromatica"
+  },
+  "desc": {
+   "fr": "Trait constant, extrémités rondes, aucun aplat, fond blanc",
+   "en": "Even stroke, round caps, no fills, white ground",
+   "es": "Trazo constante, extremos redondos, sin rellenos, fondo blanco",
+   "it": "Tratto costante, estremità tonde, nessun riempimento, fondo bianco"
+  },
+  "refs": "Jeux d'icônes au trait pour interfaces",
+  "years": "2013 à aujourd'hui",
+  "clause": "Outline icon design, one consistent medium stroke weight, rounded caps and joints, no fills or shading, single dark color on white, built on a small square grid with optical padding, open airy shapes, only essential details",
+  "figure": "circle head, simple arc shoulders, no face",
+  "grid": null,
+  "colors": null,
+  "scene": "Buildings are open line icons of one consistent medium stroke, rounded caps and joints, simple gables, a few square windows, trees as outlined circles with a stem, ground as one line, no fills, dark on white, generous space.",
+  "hidden": true
+ },
+ {
+  "id": "icone-brillante-aero",
+  "family": {
+   "fr": "Interfaces numériques",
+   "en": "Digital interfaces",
+   "es": "Interfaces digitales",
+   "it": "Interfacce digitali"
+  },
+  "name": {
+   "fr": "Icône brillante façon bulle d'eau",
+   "en": "Glossy Water-Bubble Icon",
+   "es": "Icono brillante tipo burbuja de agua",
+   "it": "Icona lucida a bolla d'acqua"
+  },
+  "desc": {
+   "fr": "Reflet blanc supérieur, dégradés, verre, ombre portée",
+   "en": "White top highlight, gradients, glass, drop shadow",
+   "es": "Reflejo blanco superior, degradados, cristal, sombra proyectada",
+   "it": "Riflesso bianco in alto, sfumature, vetro, ombra portata"
+  },
+  "refs": "Thèmes Luna et Aero, courant Frutiger Aero",
+  "years": "2001 à 2012",
+  "clause": "Glossy early two thousands interface icon style, plump rounded volume with a bright curved highlight across the top half, rich gradients, wet glass and aqua reflections, saturated sky blue and fresh green, soft drop shadow, optimistic clean finish",
+  "figure": "plump simplified proportions, smooth featureless face",
+  "grid": null,
+  "colors": null,
+  "scene": "Buildings become plump rounded glossy volumes like water droplets, curved white highlights across bulging roofs, bubble trees, smooth swelling hills, saturated sky blue and fresh green gradients, aqua reflections, soft drop shadows, no sharp corners anywhere.",
+  "hidden": true
+ },
+ {
+  "id": "skeuomorphe-matiere",
+  "family": {
+   "fr": "Interfaces numériques",
+   "en": "Digital interfaces",
+   "es": "Interfaces digitales",
+   "it": "Interfacce digitali"
+  },
+  "name": {
+   "fr": "Icône skeuomorphe en matières",
+   "en": "Skeuomorphic Material Icon",
+   "es": "Icono esqueuomórfico de materiales",
+   "it": "Icona scheuomorfa materica"
+  },
+  "desc": {
+   "fr": "Cuir, bois, métal, coutures, tuile arrondie",
+   "en": "Leather, wood, metal, stitching, rounded tile",
+   "es": "Cuero, madera, metal, costuras, baldosa redondeada",
+   "it": "Cuoio, legno, metallo, cuciture, riquadro arrotondato"
+  },
+  "refs": "Interfaces mobiles d'avant le flat design",
+  "years": "2007 à 2013",
+  "clause": "Skeuomorphic app icon on a rounded square tile, lifelike tactile materials with stitched, brushed and grained finishes, top down studio lighting, fine bevels, inner shadows, rich detail, photorealistic finish at small scale",
+  "figure": "",
+  "grid": null,
+  "colors": null,
+  "scene": "The place becomes a rounded square tile holding a chunky tactile miniature, stitched leather ground, brushed metal and wood-grain buildings, bevelled roofs, felt greenery, glass windows, top studio light, inner shadows, rich material detail at small scale.",
+  "hidden": true
+ },
+ {
+  "id": "flat-ombre-longue",
+  "family": {
+   "fr": "Interfaces numériques",
+   "en": "Digital interfaces",
+   "es": "Interfaces digitales",
+   "it": "Interfacce digitali"
+  },
+  "name": {
+   "fr": "Flat design à ombre longue",
+   "en": "Long Shadow Flat Design",
+   "es": "Diseño plano con sombra larga",
+   "it": "Flat design con ombra lunga"
+  },
+  "desc": {
+   "fr": "Aplats vifs, longue ombre diagonale nette, pastille ronde",
+   "en": "Bright flats, long hard diagonal shadow, round badge",
+   "es": "Colores vivos planos, sombra diagonal larga, insignia redonda",
+   "it": "Campiture vivaci, lunga ombra diagonale, bollino tondo"
+  },
+  "refs": "Interfaces plates, tendance ombre longue de 2013",
+  "years": "2012 à 2016",
+  "clause": "Flat interface icon with a long shadow, simple solid shapes on a circular or square badge, a hard unblurred shadow stretching diagonally at forty five degrees to the badge edge, cheerful limited palette, no gradients, bevels or textures",
+  "figure": "round simple head, minimal flat features",
+  "grid": null,
+  "colors": null,
+  "scene": "Buildings are simple solid flat shapes, plain triangles and rectangles on a circular or square badge, round trees, each casting one long hard shadow diagonally at forty five degrees to the edge, limited cheerful colors, no gradients or texture.",
+  "object": "Reduce the object to a symmetrical, compact front-view icon made of rounded rectangles, centered on a round badge. No outline, seams or texture, only three flat colors, one hard diagonal shadow stretching at forty five degrees to the badge edge."
+ },
+ {
+  "id": "materiau-papier-empile",
+  "family": {
+   "fr": "Interfaces numériques",
+   "en": "Digital interfaces",
+   "es": "Interfaces digitales",
+   "it": "Interfacce digitali"
+  },
+  "name": {
+   "fr": "Feuilles de papier empilées à ombres douces",
+   "en": "Stacked Paper Sheets with Soft Shadows",
+   "es": "Hojas de papel apiladas con sombras suaves",
+   "it": "Fogli di carta impilati con ombre morbide"
+  },
+  "desc": {
+   "fr": "Couches empilées, ombres d'élévation, couleurs franches",
+   "en": "Stacked layers, elevation shadows, bold colors",
+   "es": "Capas apiladas, sombras de elevación, colores intensos",
+   "it": "Strati impilati, ombre di elevazione, colori decisi"
+  },
+  "refs": "Material Design",
+  "years": "2014 à 2020",
+  "clause": "Layered paper interface illustration, flat colored sheets stacked at distinct heights, soft realistic drop shadows showing elevation, keyline grid geometry, bold primary tone with one bright accent, subtle edge tint, crisp and systematic, no texture",
+  "figure": "simple geometric proportions, minimal features",
+  "grid": null,
+  "colors": null,
+  "scene": "Buildings, trees, ground and sky are separate flat paper sheets stacked at distinct heights, rectangles and circles aligned on a keyline grid, soft realistic drop shadows showing elevation, bold primary tone with one accent, subtle edge tint, no texture.",
+  "hidden": true
+ },
+ {
+  "id": "neumorphisme-relief",
+  "family": {
+   "fr": "Interfaces numériques",
+   "en": "Digital interfaces",
+   "es": "Interfaces digitales",
+   "it": "Interfacce digitali"
+  },
+  "name": {
+   "fr": "Relief doux monochrome",
+   "en": "Soft Monochrome Relief",
+   "es": "Relieve suave monocromo",
+   "it": "Rilievo morbido monocromatico"
+  },
+  "desc": {
+   "fr": "Teinte unique, ombres claire et foncée, forme extrudée",
+   "en": "Single tint, light and dark shadows, extruded shape",
+   "es": "Un solo tono, sombras clara y oscura, forma extruida",
+   "it": "Tinta unica, ombre chiara e scura, forma estrusa"
+  },
+  "refs": "Neumorphisme",
+  "years": "2019 à 2021",
+  "clause": "Soft extruded monochrome interface style, shapes rising from a ground of the same pale grey, paired light highlight on the upper left and dark blurred shadow lower right, pill and rounded square forms, very low contrast, minimal single accent",
+  "figure": "smooth pill-shaped proportions, faceless",
+  "grid": null,
+  "colors": null,
+  "scene": "Buildings are soft pill and rounded square reliefs pushed out of one pale grey surface, trees as raised discs, windows as pressed-in dimples, paired upper-left highlight and lower-right blurred shadow, very low contrast, one accent, no outlines.",
+  "hidden": true
+ },
+ {
+  "id": "verre-depoli-translucide",
+  "family": {
+   "fr": "Interfaces numériques",
+   "en": "Digital interfaces",
+   "es": "Interfaces digitales",
+   "it": "Interfacce digitali"
+  },
+  "name": {
+   "fr": "Verre translucide superposé",
+   "en": "Layered Translucent Glass",
+   "es": "Cristal translúcido superpuesto",
+   "it": "Vetro traslucido sovrapposto"
+  },
+  "desc": {
+   "fr": "Panneaux flous, liseré lumineux, réfraction, fond coloré",
+   "en": "Blurred panels, glowing edge, refraction, colorful backdrop",
+   "es": "Paneles difusos, borde luminoso, refracción, fondo de color",
+   "it": "Pannelli sfocati, bordo luminoso, rifrazione, fondo colorato"
+  },
+  "refs": "Glassmorphisme, Liquid Glass (2025)",
+  "years": "2020 à aujourd'hui",
+  "clause": "Translucent glass layers, frosted rounded panels blurring vivid color blobs behind them, thin luminous edge highlights, gentle refraction and specular glints at the borders, depth from overlapping transparency, luminous cool palette, clean modern lighting",
+  "figure": "",
+  "grid": null,
+  "colors": null,
+  "scene": "Buildings are overlapping frosted glass panels with rounded corners, blurring vivid color blobs behind them, trees as translucent circles, thin glowing edges, specular glints, ground as a layered pane, a luminous cool gradient sky, depth through transparency.",
+  "hidden": true
+ },
+ {
+  "id": "argile-3d-pastel",
+  "family": {
+   "fr": "Interfaces numériques",
+   "en": "Digital interfaces",
+   "es": "Interfaces digitales",
+   "it": "Interfacce digitali"
+  },
+  "name": {
+   "fr": "Icône gonflée en pâte pastel",
+   "en": "Puffy Pastel Clay Icon",
+   "es": "Icono inflado de pasta pastel",
+   "it": "Icona gonfia in pasta pastello"
+  },
+  "desc": {
+   "fr": "Volumes boudinés, mat, pastel, ombres internes",
+   "en": "Inflated volumes, matte, pastel, inner shadows",
+   "es": "Volúmenes inflados, mate, pastel, sombras interiores",
+   "it": "Volumi gonfi, opaco, pastello, ombre interne"
+  },
+  "refs": "Claymorphisme",
+  "years": "2021 à aujourd'hui",
+  "clause": "Puffy clay-like three-dimensional icon style, inflated rounded volumes with a soft matte surface, pastel colors, gentle inner shadows and broad diffuse studio light, floating above a plain tinted backdrop with a soft contact shadow",
+  "figure": "toy-like proportions, big head, dot eyes, mitten hands",
+  "grid": null,
+  "colors": null,
+  "scene": "Buildings are inflated clay shapes, puffy bulging walls, fat rounded roofs, pillowy windows, trees as soft balls on stubby stems, matte pastel colors, gentle inner shadows, broad studio light, the whole cluster floating above a plain tinted backdrop.",
+  "object": "Inflate the object into a puffy swollen shape, short and very fat, every edge heavily rounded, straps as thick soft rolls, fittings as round candy buttons. Smooth matte pastel volume, inner shadows, soft studio light, floating, no seams or outline."
+ },
+ {
+  "id": "corporate-membres-longs",
+  "family": {
+   "fr": "Vecteur contemporain",
+   "en": "Contemporary vector",
+   "es": "Vector contemporáneo",
+   "it": "Vettoriale contemporaneo"
+  },
+  "name": {
+   "fr": "Personnages à grands membres et aplats vifs",
+   "en": "Long-Limbed Flat Characters",
+   "es": "Personajes de miembros largos y colores vivos",
+   "it": "Personaggi dagli arti lunghi a campiture vivaci"
+  },
+  "desc": {
+   "fr": "Petites têtes, membres démesurés et souples, peaux bleues",
+   "en": "Small heads, huge bendy limbs, blue skin",
+   "es": "Cabezas pequeñas, miembros desmesurados y flexibles, piel azul",
+   "it": "Teste piccole, arti smisurati e flessuosi, pelle blu"
+  },
+  "refs": "Style dit Alegria ou Corporate Memphis (agence Buck)",
+  "years": "2017 à 2022",
+  "clause": "Contemporary tech-company flat illustration, cheerful flat fills without outlines, unnatural blue and purple hues, sweeping bendy curves, floating organic abstract blobs, white backdrop, airy optimistic composition",
+  "figure": "tiny head, oversized bendy limbs, huge hands, nearly featureless face",
+  "grid": null,
+  "colors": null,
+  "scene": "Buildings are sweeping bendy flat shapes, tall leaning towers with curved sides, unnatural blue and purple hues, giant floating leaves and organic blobs for vegetation, wavy ground ribbons, no outlines, white backdrop, airy elongated optimistic proportions.",
+  "hidden": true
+ },
+ {
+  "id": "degrade-grain-contemporain",
+  "family": {
+   "fr": "Vecteur contemporain",
+   "en": "Contemporary vector",
+   "es": "Vector contemporáneo",
+   "it": "Vettoriale contemporaneo"
+  },
+  "name": {
+   "fr": "Aplats à dégradés granuleux",
+   "en": "Grainy Gradient Flats",
+   "es": "Colores planos con degradados granulados",
+   "it": "Campiture a sfumature granulose"
+  },
+  "desc": {
+   "fr": "Formes simples, grain stippé, violets et pêches",
+   "en": "Simple shapes, stippled grain, violets and peaches",
+   "es": "Formas simples, grano punteado, violetas y melocotón",
+   "it": "Forme semplici, grana puntinata, viola e pesca"
+  },
+  "refs": "Illustration éditoriale vectorielle à grain",
+  "years": "2018 à aujourd'hui",
+  "clause": "Grainy gradient vector illustration, smooth simple shapes shaded by dense stippled noise fading from saturated edges into light, dreamy violet, peach and teal palette, no outlines, soft volume on flat forms, calm editorial composition",
+  "figure": "smooth simplified proportions, minimal facial features",
+  "grid": null,
+  "colors": null,
+  "scene": "Buildings are smooth simplified soft volumes with rounded roofs and arched openings, shaded by dense stippled noise fading from saturated edges into light, dome-shaped trees, rolling gradient hills, dreamy violet, peach and teal sky, no outlines, calm space.",
+  "hidden": true
+ },
+ {
+  "id": "low-poly-facettes",
+  "family": {
+   "fr": "Vecteur contemporain",
+   "en": "Contemporary vector",
+   "es": "Vector contemporáneo",
+   "it": "Vettoriale contemporaneo"
+  },
+  "name": {
+   "fr": "Mosaïque de facettes triangulaires",
+   "en": "Triangular Facet Mosaic",
+   "es": "Mosaico de facetas triangulares",
+   "it": "Mosaico di sfaccettature triangolari"
+  },
+  "desc": {
+   "fr": "Triangles plats, teintes voisines, aucun contour",
+   "en": "Flat triangles, neighboring shades, no outlines",
+   "es": "Triángulos planos, tonos vecinos, sin contorno",
+   "it": "Triangoli piatti, tinte vicine, nessun contorno"
+  },
+  "refs": "Courant low poly",
+  "years": "2012 à 2018",
+  "clause": "Low polygon vector art, the whole image tessellated into flat triangular facets of varying size, each filled with one solid shade, volume suggested only by neighboring tone changes, sharp edges, smaller facets around important details, no outlines",
+  "figure": "",
+  "grid": null,
+  "colors": null,
+  "scene": "The whole place is tessellated into flat triangular facets, buildings tilted into angular shards, roofs as sharp planes, foliage and sky broken into large triangles, smaller facets near key details, one solid shade each, no outlines, no curves.",
+  "hidden": true
+ },
+ {
+  "id": "risographie-deux-tons",
+  "family": {
+   "fr": "Vecteur contemporain",
+   "en": "Contemporary vector",
+   "es": "Vector contemporáneo",
+   "it": "Vettoriale contemporaneo"
+  },
+  "name": {
+   "fr": "Surimpression risographique",
+   "en": "Risograph Overprint",
+   "es": "Sobreimpresión risográfica",
+   "it": "Sovrastampa risografica"
+  },
+  "desc": {
+   "fr": "Encres fluo, décalage de calage, grain",
+   "en": "Fluorescent inks, misregistration, grain",
+   "es": "Tintas flúor, desajuste de registro, grano",
+   "it": "Inchiostri fluo, fuori registro, grana"
+  },
+  "refs": "Micro-édition à la risographie",
+  "years": "2012 à aujourd'hui",
+  "clause": "Risograph print, two or three spot inks such as fluorescent pink and deep blue overprinting into a third color, visible misregistration, grainy uneven coverage, halftone dots, flat simple shapes, uncoated off white paper",
+  "figure": "",
+  "grid": null,
+  "colors": null,
+  "scene": "Buildings are flat simple shapes in two or three spot inks, fluorescent pink and deep blue overprinting into a third tone, edges visibly misregistered, blob-like trees, halftone dot sky, grainy uneven ink coverage, uncoated off-white paper showing through.",
+  "object": "Print the object as a bold flat cut shape in two spot inks, slightly tall and uneven, details knocked out as blank paper gaps. Shadow made of overprinted ink and coarse halftone dots, visibly misregistered edges, grainy patchy coverage, no linework."
+ }
+]

@@ -17,7 +17,8 @@ public final class ModuleRegistry {
             "vecteur-plat",
             "isometrique-25d",
             "peinture-matte-90s",
-            "comics-moderne"
+            "comics-moderne",
+            "dessin-anime"
         ]
 
         func scan(_ root: URL, isUser: Bool) {
