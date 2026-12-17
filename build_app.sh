@@ -40,6 +40,7 @@ cp docs/KIT_PROMPTING_PLUGIN.md "$APP/Contents/Resources/KIT_PROMPTING_PLUGIN.md
 chmod +x "$APP/Contents/Resources/worker/pixel_worker.py"
 chmod +x "$APP/Contents/Resources/worker/fast_batch_worker.py"
 chmod +x "$APP/Contents/Resources/worker/fibo_batch_worker.py"
+chmod +x "$APP/Contents/Resources/worker/flux_batch_worker.py"
 
 cp Resources/Info.plist "$APP/Contents/Info.plist"
 /usr/libexec/PlistBuddy \

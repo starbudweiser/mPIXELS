@@ -1,4 +1,5 @@
 import Foundation
+import CryptoKit
 
 public struct GenerationRequest {
     public var module: LoadedRenderModule
@@ -215,9 +216,11 @@ public enum GenerationEngine {
         }
 
         struct HFItem: Decodable {
+            struct LFS: Decodable { let oid: String? }
             let type: String
             let path: String
             let size: Int64?
+            let lfs: LFS?
         }
         let allItems = try JSONDecoder().decode([HFItem].self, from: treeData)
         let files: [HFItem]
@@ -291,6 +294,14 @@ public enum GenerationEngine {
             let fileDone = ((try? FileManager.default.attributesOfItem(atPath: downloaded.path)[.size]) as? Int64) ?? 0
             guard expectedSize == 0 || fileDone == expectedSize else {
                 throw NSError(domain: "mPIXELS", code: 63, userInfo: [NSLocalizedDescriptionKey: "\(labelName) incomplet (\(fileDone) / \(expectedSize) octets). Relancez le téléchargement."])
+            }
+            // Poids (fichiers LFS) : empreinte SHA-256 publiée par Hugging Face, contrôlée avant installation.
+            if let expected = file.lfs?.oid?.lowercased(), expected.count == 64 {
+                onProgress(min(0.99, Double(fileStartBytes + fileDone) / Double(totalBytes)), "\(labelName) — vérification de l'empreinte…")
+                let actual = try sha256Hex(of: downloaded)
+                guard actual == expected else {
+                    throw NSError(domain: "mPIXELS", code: 64, userInfo: [NSLocalizedDescriptionKey: "\(labelName) : empreinte SHA-256 différente de celle publiée. Fichier refusé."])
+                }
             }
             if FileManager.default.fileExists(atPath: targetURL.path) {
                 try FileManager.default.removeItem(at: targetURL)
@@ -446,6 +457,9 @@ public enum GenerationEngine {
         return String(format: "%.0f Mo", mb)
     }
 
+    /// Version de mflux validée avec fast_batch_worker.py (API ZImageTurbo) : figée pour ne pas casser à la prochaine sortie.
+    static let mfluxPinned = "mflux==0.24.0"
+
     /// Installe mflux dans un venv isolé ~/Library/Application Support/mPIXELS/Runtime/mflux-venv.
     private static func installMfluxRuntime() throws {
         let venvDir = Paths.mfluxRuntimeDir
@@ -464,7 +478,7 @@ public enum GenerationEngine {
             }
             let p2 = Process()
             p2.executableURL = URL(fileURLWithPath: uv)
-            p2.arguments = ["pip", "install", "--python", pyBin, "mflux"]
+            p2.arguments = ["pip", "install", "--python", pyBin, mfluxPinned]
             let (rc2, err) = try ProcRunner.run(p2)
             guard rc2 == 0 else {
                 throw NSError(domain: "mPIXELS", code: 66, userInfo: [NSLocalizedDescriptionKey: "Installation de mflux échouée : \(err.prefix(180))"])
@@ -483,7 +497,7 @@ public enum GenerationEngine {
         let pipBin = venvDir.appendingPathComponent("bin/pip").path
         let p2 = Process()
         p2.executableURL = URL(fileURLWithPath: pipBin)
-        p2.arguments = ["install", "--upgrade", "mflux"]
+        p2.arguments = ["install", mfluxPinned]
         let (rc2, err) = try ProcRunner.run(p2)
         guard rc2 == 0 else {
             throw NSError(domain: "mPIXELS", code: 68, userInfo: [NSLocalizedDescriptionKey: "pip install mflux échoué : \(err.prefix(180))"])
@@ -633,38 +647,56 @@ public enum GenerationEngine {
             let draftH = max(256, (Int(round(Double(targetH) * ratioScale)) / 16) * 16)
             AppLog.write("FAST_FLUX start: size=\(draftW)x\(draftH) steps=6 refs=\(allRefs.count) variants=\(request.variantCount)")
 
-            for idx in 0..<request.variantCount {
-                onProgress?(idx + 1, request.variantCount)
-                let letter = letters[idx]
-                let seed = request.baseSeed + idx
-                let masterURL = batchDir.appendingPathComponent("v\(letter)_master.png")
-                let alphaURL = batchDir.appendingPathComponent("v\(letter)_alpha.png")
-                let previewURL = batchDir.appendingPathComponent("v\(letter)_preview.png")
-
-                try runLocalFlux(
-                    prompt: variantPrompts[idx],
-                    references: allRefs,
-                    width: draftW,
-                    height: draftH,
-                    seed: seed,
-                    outputURL: masterURL,
-                    steps: redesigned ? nil : 6
-                )
-
-                let variant = try postProcessVariant(
+            let makeVariant: (String, Int, URL) throws -> VariantRecord = { letter, seed, masterURL in
+                try postProcessVariant(
                     letter: letter,
                     seed: seed,
                     masterURL: masterURL,
-                    alphaURL: alphaURL,
-                    previewURL: previewURL,
+                    alphaURL: batchDir.appendingPathComponent("v\(letter)_alpha.png"),
+                    previewURL: batchDir.appendingPathComponent("v\(letter)_preview.png"),
                     targetW: draftW,
                     targetH: draftH,
                     request: request,
                     isFastDraft: true,
                     engineLabel: "FLUX 3 · Rapide 512"
                 )
-                variants.append(variant)
-                onVariantReady?(variant)
+            }
+            if let runtime = HostAuditor.findFluxBatchRuntime(),
+               FileManager.default.fileExists(atPath: Paths.fluxBatchWorkerScript.path) {
+                // Un seul chargement du modèle pour tout le lot (au lieu d'un flux-image par variante).
+                let letterList = Array(letters.prefix(request.variantCount))
+                variants = try runFluxBatch(
+                    runtime: runtime,
+                    promptsJSONPath: promptsJSONURL.path,
+                    references: allRefs,
+                    width: draftW, height: draftH,
+                    steps: redesigned ? nil : 6,
+                    seeds: (0..<request.variantCount).map { request.baseSeed + $0 },
+                    letters: letterList,
+                    batchDir: batchDir,
+                    onProgress: onProgress,
+                    makeVariant: makeVariant,
+                    onVariantReady: onVariantReady
+                )
+            } else {
+                for idx in 0..<request.variantCount {
+                    onProgress?(idx + 1, request.variantCount)
+                    let letter = letters[idx]
+                    let seed = request.baseSeed + idx
+                    let masterURL = batchDir.appendingPathComponent("v\(letter)_master.png")
+                    try runLocalFlux(
+                        prompt: variantPrompts[idx],
+                        references: allRefs,
+                        width: draftW,
+                        height: draftH,
+                        seed: seed,
+                        outputURL: masterURL,
+                        steps: redesigned ? nil : 6
+                    )
+                    let variant = try makeVariant(letter, seed, masterURL)
+                    variants.append(variant)
+                    onVariantReady?(variant)
+                }
             }
             AppLog.write("FAST_FLUX OK: \(variants.count) variantes générées")
         } else {
@@ -887,6 +919,82 @@ public enum GenerationEngine {
             isFastDraft: isFastDraft,
             engineLabel: engineLabel
         )
+    }
+
+    /// Lot FLUX 3 Klein en un seul chargement (flux_batch_worker.py dans le venv de flux-image), sous calcul-lourd.
+    private static func runFluxBatch(
+        runtime: (python: String, model: String),
+        promptsJSONPath: String,
+        references: [String],
+        width: Int, height: Int,
+        steps: Int?,
+        seeds: [Int],
+        letters: [String],
+        batchDir: URL,
+        onProgress: ((Int, Int) -> Void)?,
+        makeVariant: (String, Int, URL) throws -> VariantRecord,
+        onVariantReady: ((VariantRecord) -> Void)?
+    ) throws -> [VariantRecord] {
+        var args = [Paths.fluxBatchWorkerScript.path,
+                    "--model", runtime.model,
+                    "--prompts-json", promptsJSONPath,
+                    "--seeds", seeds.map(String.init).joined(separator: ","),
+                    "--letters", letters.joined(separator: ","),
+                    "--width", String(width), "--height", String(height),
+                    "--out-dir", batchDir.path]
+        if let steps { args += ["--steps", String(steps)] }
+        for ref in references.prefix(4) { args += ["--image", ref] }
+        let p = Process()
+        if let queue = HostAuditor.which("calcul-lourd") {
+            p.executableURL = URL(fileURLWithPath: queue)
+            p.arguments = [runtime.python] + args
+        } else {
+            p.executableURL = URL(fileURLWithPath: runtime.python)
+            p.arguments = args
+        }
+        let outPipe = Pipe()
+        p.standardOutput = outPipe
+        p.standardInput = FileHandle.nullDevice
+        let errURL = ProcRunner.redirectStderr(p)
+        onProgress?(1, letters.count)
+        try p.run()
+        ProcRunner.register(p)
+        defer { ProcRunner.unregister(p) }
+
+        var variants: [VariantRecord] = []
+        var postErrors: [String] = []
+        var buffer = Data()
+        let handle = outPipe.fileHandleForReading
+        while true {
+            let chunk = handle.availableData
+            if chunk.isEmpty { break }
+            buffer.append(chunk)
+            while let nl = buffer.firstIndex(of: 0x0A) {
+                let line = buffer.subdata(in: 0..<nl)
+                buffer.removeSubrange(0...nl)
+                guard let obj = try? JSONSerialization.jsonObject(with: line) as? [String: Any],
+                      let idx = obj["ready"] as? Int, let letter = obj["letter"] as? String,
+                      let seed = obj["seed"] as? Int, let path = obj["path"] as? String else { continue }
+                do {
+                    let v = try makeVariant(letter, seed, URL(fileURLWithPath: path))
+                    variants.append(v)
+                    onVariantReady?(v)
+                } catch {
+                    postErrors.append("\(letter) : \(error.localizedDescription)")
+                }
+                if idx + 2 <= letters.count { onProgress?(idx + 2, letters.count) }
+            }
+        }
+        p.waitUntilExit()
+        let stderrText = ProcRunner.consumeStderr(errURL)
+        if Task.isCancelled { throw CancellationError() }
+        guard p.terminationStatus == 0, !variants.isEmpty else {
+            let err = postErrors.isEmpty ? stderrText : postErrors.joined(separator: " ; ")
+            AppLog.write("FLUX_BATCH FAILED (rc=\(p.terminationStatus)): \(err)")
+            throw NSError(domain: "mPIXELS", code: 36, userInfo: [NSLocalizedDescriptionKey: "Lot FLUX échoué : \(err.suffix(240))"])
+        }
+        AppLog.write("FLUX_BATCH OK: \(variants.count) variantes en un chargement")
+        return variants
     }
 
     /// Exécute fast_batch_worker.py (Z-Image-Turbo MLX 4-bit) en un seul chargement mémoire, sous calcul-lourd.
@@ -1473,4 +1581,18 @@ final class DownloadProgressDelegate: NSObject, URLSessionDownloadDelegate, @unc
         onWrite(totalBytesWritten)
     }
     func urlSession(_ session: URLSession, downloadTask: URLSessionDownloadTask, didFinishDownloadingTo location: URL) {}
+}
+
+/// SHA-256 d'un fichier lu par blocs de 8 Mo (pas de chargement complet en mémoire).
+func sha256Hex(of url: URL) throws -> String {
+    let fh = try FileHandle(forReadingFrom: url)
+    defer { try? fh.close() }
+    var hasher = SHA256()
+    while true {
+        try Task.checkCancellation()
+        let chunk = try autoreleasepool { try fh.read(upToCount: 8 << 20) } ?? Data()
+        if chunk.isEmpty { break }
+        hasher.update(data: chunk)
+    }
+    return hasher.finalize().map { String(format: "%02x", $0) }.joined()
 }

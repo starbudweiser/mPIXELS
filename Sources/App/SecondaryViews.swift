@@ -693,9 +693,9 @@ struct SettingsSheetView: View {
     @State private var falKey: String = ""
     @State private var savedBanner: String? = nil
     @State private var bannerIsError: Bool = false
-    @State private var downloadingModelId: String? = nil
-    @State private var downloadProgress: Double = 0.0
-    @State private var downloadTask: Task<Void, Never>? = nil
+    @ObservedObject private var downloader = ModelDownloader.shared
+    private var downloadingModelId: String? { downloader.modelId }
+    private var downloadProgress: Double { downloader.progress }
     @State private var pendingUninstall: ManagedLocalModelRecord? = nil
 
     var body: some View {
@@ -741,12 +741,7 @@ struct SettingsSheetView: View {
                             ProgressView(value: downloadProgress, total: 1.0)
                                 .tint(p.accent)
                             Button {
-                                downloadTask?.cancel()
-                                downloadTask = nil
-                                downloadingModelId = nil
-                                downloadProgress = 0
-                                bannerIsError = false
-                                savedBanner = L.t("cloud.confirm.cancel")
+                                downloader.cancel()
                             } label: {
                                 Text(L.t("cloud.confirm.cancel"))
                                     .font(.system(size: 11, weight: .medium))
@@ -774,7 +769,16 @@ struct SettingsSheetView: View {
         }
         .frame(width: 700, height: 560)
         .background(p.bg)
-        .onAppear { state.refreshAudit() }
+        .onAppear {
+            state.refreshAudit()
+            // Téléchargement lancé avant la fermeture de la feuille : on retrouve son état.
+            if let st = downloader.status { savedBanner = st; bannerIsError = downloader.isError }
+        }
+        .onReceive(downloader.$status) { st in
+            guard let st else { return }
+            savedBanner = st
+            bannerIsError = downloader.isError
+        }
         .alert(
             L.t("models.uninstall.confirm_title", pendingUninstall?.name ?? ""),
             isPresented: Binding(
@@ -1438,46 +1442,7 @@ struct SettingsSheetView: View {
     }
 
     private func startLocalModelDownload(_ model: GenerationEngine.CuratedLocalModel) {
-        downloadTask?.cancel()
-        downloadingModelId = model.id
-        downloadProgress = 0.02
-        bannerIsError = false
-        savedBanner = "\(L.t("eng.local.downloading")) \(model.name)"
-
-        let installRoot = state.auditReport.resolvedModelsInstallRoot
-        downloadTask = Task {
-            do {
-                try await GenerationEngine.downloadLocalModel(model, installRoot: installRoot) { pct, status in
-                    Task { @MainActor in
-                        downloadProgress = pct
-                        bannerIsError = false
-                        savedBanner = status
-                    }
-                }
-                await MainActor.run {
-                    downloadingModelId = nil
-                    downloadProgress = 1.0
-                    bannerIsError = false
-                    state.refreshAudit()
-                    savedBanner = "\(model.name) — \(L.t("eng.local.installed"))"
-                }
-            } catch is CancellationError {
-                await MainActor.run {
-                    downloadingModelId = nil
-                    downloadProgress = 0
-                    bannerIsError = false
-                    state.refreshAudit()
-                }
-            } catch {
-                await MainActor.run {
-                    downloadingModelId = nil
-                    downloadProgress = 0
-                    bannerIsError = true
-                    state.refreshAudit()
-                    savedBanner = error.localizedDescription
-                }
-            }
-        }
+        downloader.start(model, installRoot: state.auditReport.resolvedModelsInstallRoot)
     }
 
     private var mcpTab: some View {

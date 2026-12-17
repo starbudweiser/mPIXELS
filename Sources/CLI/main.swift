@@ -17,6 +17,7 @@ Machine et modules
   audit                                   Matériel, modèles locaux, Cloud et agents (JSON)
   modules list                            Modules de rendu, filtres et formats d'export
   modules validate <chemin>               Valide un paquet .mpixelsmod
+  modules import <chemin>                 Installe un module (.mpixelsmod ou dossier)
   presets [projet]                        Recettes du projet actif
 
 Styles et idées
@@ -178,6 +179,14 @@ func runCLI() {
             let errs = ModuleRegistry.shared.validate(at: URL(fileURLWithPath: target))
             printJSON(["valid": errs.isEmpty, "errors": errs])
             exit(errs.isEmpty ? 0 : 1)
+        } else if sub == "import", let target = args.dropFirst(2).first {
+            do {
+                let m = try ModuleRegistry.shared.importModule(from: URL(fileURLWithPath: target))
+                printJSON(["ok": true, "id": m.id, "name": m.name])
+            } catch {
+                printJSON(["ok": false, "error": error.localizedDescription])
+                exit(1)
+            }
         } else {
             let list = ModuleRegistry.shared.modules.map { m -> [String: Any] in
                 [

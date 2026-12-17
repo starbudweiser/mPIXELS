@@ -5,6 +5,18 @@ public enum HostAuditor {
     private static let workerPythonLock = NSLock()
     nonisolated(unsafe) private static var mlxProbe: [String: Bool] = [:]
 
+    /// Venv et modèle FLUX 3 Klein installés par flux-image ($FLUX_DIR, sinon ~/Modèles IA/FLUX3-Klein) :
+    /// permettent de générer tout un lot en un seul chargement du modèle.
+    public static func findFluxBatchRuntime() -> (python: String, model: String)? {
+        let dir = ProcessInfo.processInfo.environment["FLUX_DIR"]
+            ?? (NSHomeDirectory() + "/Modèles IA/FLUX3-Klein")
+        let py = dir + "/.venv/bin/python"
+        let model = dir + "/FLUX-3-Image-Klein-MLX-8bit"
+        guard FileManager.default.isExecutableFile(atPath: py),
+              FileManager.default.fileExists(atPath: model + "/transformer") else { return nil }
+        return (py, model)
+    }
+
     /// L'interpréteur choisi pour le worker sait-il charger MLX ? Sinon la branche FIBO est sautée
     /// et la génération passe au moteur suivant au lieu d'échouer. Résultat mis en cache.
     public static func pythonHasMLX(_ py: String) -> Bool {

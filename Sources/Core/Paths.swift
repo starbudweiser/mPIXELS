@@ -76,6 +76,7 @@ public enum Paths {
     public static var workerScript: URL { resourcesDir.appendingPathComponent("worker/pixel_worker.py") }
     public static var fastBatchWorkerScript: URL { resourcesDir.appendingPathComponent("worker/fast_batch_worker.py") }
     public static var fiboBatchWorkerScript: URL { resourcesDir.appendingPathComponent("worker/fibo_batch_worker.py") }
+    public static var fluxBatchWorkerScript: URL { resourcesDir.appendingPathComponent("worker/flux_batch_worker.py") }
 
     public static var cliBinaryURL: URL {
         let exeDir = URL(fileURLWithPath: CommandLine.arguments[0]).resolvingSymlinksInPath().deletingLastPathComponent()
