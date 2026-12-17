@@ -19,19 +19,20 @@ Modular macOS studio for creating graphic assets locally, in the cloud, or via M
 6. **Peinture matte 90s** (`peinture-matte-90s`): Classic PC adventure hand-painted look with gouache, canvas grain, and 90s film filters.
 7. **Comics US moderne** (`comics-moderne`): Dynamic ink linework with bold shadows, Ben-Day halftone, and high-contrast B&W ink filters.
 
-8. **Dessin animé** (`dessin-anime`): animation styles from rubber hose to modern TV series.
+8. **Dessin animé** (`dessin-anime`): animation styles from 1930s rubber hose to modern TV series.
 
 ## Key Capabilities
 
 - **Two interfaces:** *Leisure* (default) puts one image, a wheel of art styles and a hold-to-forge button on screen; *Expert* keeps every studio setting. Switch from the title bar or the preferences.
-- **Art styles per plugin**, with a redraw mode that reads your image and draws the subject again in the chosen style.
+- **More than 90 art schools across the plugins**, with a redraw mode that reads your image and draws the subject again in the chosen style.
 - **Pose sheets:** validate a character, get it in several poses cut out on a transparent background, and export a sprite sheet with its JSON layout.
-- **Prompt library:** 336 ready-made prompts in four languages (12 per style and asset type, with or without your own image), as a gallery of thumbnails or a short list under the prompt field.
+- **Prompt library:** 384 ready-made prompts in four languages (12 per style and asset type, with or without your own image), as a gallery of thumbnails or a short list under the prompt field.
 - **Style lab:** drop 1 to 4 examples, have the style read on your Mac (or by Claude Code), try it on your own image and save it as a new render module.
 - **4-step guided workflow** shared by every plugin (`512`, `1024`, `2048` resolutions, expandable prompt, project style Bible, named presets, visual Master HD history, 2×2 comparison grid and full-frame single view).
 - **Host Audit** on first launch: detects Apple Silicon hardware, local tools (`flux-image`, `calcul-lourd`, Python/Pillow), cached AI models, and compatible MCP agents (Claude Code, Antigravity).
 - **Separated Local / Cloud / Agent engine settings**: run locally for free with Apple Silicon models, connect Cloud providers (Gemini, OpenAI, Fal.ai) with macOS Keychain storage and upfront cost estimates, or wire a custom CLI / MCP agent.
-- **MCP Server & CLI (`mpixels-cli`)** for direct agent and script automation, synchronized live with the app history.
+- **MCP Server & CLI (`mpixels-cli`)** for direct agent and script automation, synchronized live with the app history. MCP tools only write image files, inside your home folder or on an external drive.
+- **Reliable local runs:** one FLUX model load per batch, verified model downloads (SHA-256) that keep going when Settings is closed, a Cancel button that really stops the job, and signed, Gatekeeper-checked automatic updates.
 - **Flat Round Soft UI**: adjustable corner radius (`0–24 px`), amber accent (`#e8a257`), Dark and Sand Light themes, color menu bar icon / Dock / Both, four languages (French, English, Spanish, Italian).
 
 ## Documentation

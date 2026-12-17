@@ -41,7 +41,7 @@ Le cœur de mPIXELS est conçu comme un hôte neutre autour duquel viennent se g
 
 *Le catalogue `+ Style` présente les plugins inclus, leur compatibilité matérielle et permet d'importer de nouveaux paquets `.mpixelsmod`.*
 
-### Les 7 plugins inclus
+### Les 8 plugins inclus
 
 | Plugin (`id`) | Usage principal | Filtres temps réel non destructifs | Formats d'export |
 |---|---|---|---|
@@ -52,6 +52,9 @@ Le cœur de mPIXELS est conçu comme un hôte neutre autour duquel viennent se g
 | **Isométrique 2.5D** (`isometrique-25d`) | Bâtiments, tuiles, accessoires, cartes tactiques en projection 2:1 | `Master HD`, `Rétro iso`, `Aplat tactique`, grille isométrique 2:1 superposable | PNG RGBA transparent, PNG fond vert |
 | **Peinture matte 90s** (`peinture-matte-90s`) | Décors peints à la main, plans cinématiques, illustrations riches | `Master HD`, `Gouache`, `Grain toile`, `Pellicule 90s` | PNG 16/9 et 4/3, PNG RGBA |
 | **Comics US moderne** (`comics-moderne`) | Personnages, portraits, scènes dynamiques et couvertures style comics américain actuel | `Master HD`, `Encrage fort`, `Trame Ben-Day`, `Noir & Blanc` | PNG RGBA transparent, PNG fond vert, 4/3 & 16/9 |
+| **Dessin animé** (`dessin-anime`) | Personnages et décors façon dessin animé, du caoutchouc des années 30 aux séries télé | `Master HD`, `Aplats cel` (24 coul.), `Trait renforcé`, `Pellicule TV`, `Noir & Blanc` | PNG RGBA transparent, PNG fond vert |
+
+Chaque plugin propose aussi ses **écoles graphiques** (plus de 90 au total), chacune avec sa vignette : voir la section 10.
 
 Pour créer ou personnaliser un plugin `.mpixelsmod`, consultez le document dédié : [GUIDE_PLUGINS.md](GUIDE_PLUGINS.md).
 
@@ -84,7 +87,7 @@ Pour les **Décors**, cette ligne laisse automatiquement sa place au choix de pr
 
 ## 4. Bibliothèque de prompts
 
-Chaque plugin fournit 12 idées prêtes à l'emploi par type d'asset (décor, personnage, objet, portrait), soit 336 en tout, dans les quatre langues. Six s'appuient sur une image fournie (un visage, un lieu, un objet à vous) et six se suffisent à elles-mêmes.
+Chaque plugin fournit 12 idées prêtes à l'emploi par type d'asset (décor, personnage, objet, portrait), soit 384 en tout, dans les quatre langues. Six s'appuient sur une image fournie (un visage, un lieu, un objet à vous) et six se suffisent à elles-mêmes.
 
 - **Dans la colonne** : sous la consigne, trois idées, un bouton `Au hasard` et `Voir d'autres idées`. Un clic remplit la consigne, qui reste modifiable.
 - **Galerie** : des vignettes filtrées par style, type d'asset et avec ou sans image. Un clic affiche le prompt, un double-clic l'utilise.
@@ -96,7 +99,7 @@ Le Laboratoire s'ouvre depuis le menu des styles.
 1. Déposez 1 à 4 exemples d'un style, et si vous voulez votre propre image.
 2. `Lire les exemples` écrit une description du style, que vous pouvez corriger. La lecture se fait sur le Mac, avec le modèle de vision fourni avec FLUX 3 Klein, ou avec Claude Code (les exemples partent alors chez Anthropic).
 3. `Essayer` applique la description à votre image avec FLUX.
-4. `Enregistrer comme style` crée un module de rendu à côté des sept autres, avec sa propre bibliothèque de prompts.
+4. `Enregistrer comme style` crée un module de rendu à côté des huit autres, avec sa propre bibliothèque de prompts.
 
 ## 6. Audit du Mac, exécution locale et services Cloud
 
@@ -106,9 +109,11 @@ Au premier lancement, mPIXELS inspecte l'environnement sans modifier aucun fichi
 
 *L'audit détecte le matériel Apple Silicon, les outils locaux déjà présents, les modèles en cache et les agents compatibles.*
 
-- **Mode local autonome** : si `flux-image`, Python/Pillow et des modèles en cache (comme FLUX 3 Klein) sont déjà présents sur le Mac, mPIXELS les réutilise directement sans doublon. Si aucun outil local n'est installé, l'application propose une sélection de modèles à télécharger et exécute la génération par elle-même. Tous les calculs lourds locaux passent par la file `calcul-lourd` (un seul calcul lourd à la fois sur le Mac).
+- **Mode local autonome** : si `flux-image`, Python/Pillow et des modèles en cache (comme FLUX 3 Klein) sont déjà présents sur le Mac, mPIXELS les réutilise directement sans doublon. Si aucun outil local n'est installé, l'application propose une sélection de modèles à télécharger et exécute la génération par elle-même. Tous les calculs lourds locaux passent par la file `calcul-lourd` (un seul calcul lourd à la fois sur le Mac), et `Annuler` arrête vraiment le processus en cours.
+- **Téléchargement des modèles** : depuis les Réglages, un seul à la fois. Il continue si l'on ferme la fenêtre et sa progression se retrouve en la rouvrant. Chaque fichier est comparé à l'empreinte SHA-256 publiée par Hugging Face avant d'être gardé. `mflux` est installé en version figée (0.24.0).
+- **Lots FLUX** : un lot de variantes charge FLUX 3 Klein une seule fois (worker `flux_batch_worker.py`), environ 23 % plus vite que quatre appels séparés.
 - **Mode Cloud** : connecteurs optionnels pour Google Gemini (Nano Banana), OpenAI GPT-Image et Fal.ai. Les clés API sont stockées exclusivement dans le Trousseau macOS. Avant toute dépense, l'estimation de coût par lot s'affiche et demande confirmation.
-- **Mode Agent / CLI externe** : permet de raccorder une passerelle CLI personnalisée ou un agent tiers.
+- **Mode Agent / CLI externe** : permet de raccorder une passerelle CLI personnalisée ou un agent tiers. Le modèle de commande est découpé en arguments sans passer par le shell : un prompt ne peut pas exécuter de commande. Il reçoit aussi `MPIXELS_PROMPT` et `MPIXELS_OUT` en variables d'environnement.
 
 ---
 
@@ -153,7 +158,7 @@ mPIXELS embarque un binaire compagnon `mpixels-cli` (distinct de `mPIXELS` afin 
 | Commande | Rôle |
 |---|---|
 | `audit` | Audit du Mac, en JSON. |
-| `modules list`, `modules validate <chemin>` | Modules installés, contrôle d'un paquet. |
+| `modules list`, `modules validate <chemin>`, `modules import <chemin>` | Modules installés, contrôle et import d'un dossier ou d'un `.mpixelsmod` (un identifiant qui sort du dossier des modules est refusé). |
 | `presets [projet]` | Recettes. |
 | `schools [--module]` | Styles proposés. |
 | `prompts --module [--type]` | Idées de prompts. |
@@ -166,6 +171,8 @@ mPIXELS embarque un binaire compagnon `mpixels-cli` (distinct de `mPIXELS` afin 
 | `export --batch --variant [--filter] [--format] [--out]` | Export. |
 | `mcp` | Serveur MCP sur stdio. |
 | `help` | Liste complète des options. |
+
+Les outils MCP n'écrivent que des images (`png`, `svg`, `jpg`, `webp`, `pdf`), dans le dossier personnel ou sur un disque externe, et refusent d'écraser un fichier qui n'est pas une image. Les références passées à un outil doivent être de vraies images.
 
 ### Exemples
 
@@ -189,7 +196,7 @@ mpixels-cli export --batch lot_012 --variant B --filter era --out assets/portrai
 - **Thème et arrondis** : choix entre **Sombre**, **Clair sable** et **Auto**, plus réglage en direct du **rayon des arrondis** (`Carré 0`, `Doux 8` par défaut, `Rond 16`, `Très rond 24` ou curseur libre).
 - **Présence sur le Mac** : choix entre **Barre de menus** (icône couleur ambre, menu ouvert sur l'écran actif par `socleShow`), **Dock** ou **Les deux**.
 - **Quatre langues** : français, anglais, espagnol et italien (langue du système par défaut).
-- **Mises à jour automatiques** : vérification quotidienne sur GitHub Releases avec contrôle de la signature Developer ID avant remplacement.
+- **Mises à jour automatiques** : vérification chaque heure sur GitHub Releases. La nouvelle version ne s'installe que si sa signature Developer ID (équipe `35KLMK53PN`) et Gatekeeper la valident, jamais pendant une génération. L'échange se fait par copie puis renommage : si une étape échoue, l'ancienne version reste en place.
 
 ---
 

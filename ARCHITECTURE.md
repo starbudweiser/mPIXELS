@@ -70,13 +70,17 @@ Chaque module est un bundle autonome chargé depuis `Resources/Modules/<id>/` ou
 }
 ```
 
-### Les 7 plugins livrés dès la version 1.0 (`.mpixelsmod`)
+### Les 8 plugins livrés (`.mpixelsmod`)
 1. **`pixel-art-90s` — Pixel Art 90–2000** : Master HD fin + filtres rétro temps réel (`Master HD` · `SVGA 98` · `VGA 92` · `8-bit`), détourage alpha natif + *despill* / fond vert chroma, décors `4/3` & `16/9`, export PNG RGBA / indexé / fond vert.
-2. **`ligne-claire` — Ligne claire & BD** : encrage noir régulier, aplats mats, filtres temps réel (`Original HD` · `Encrage fin` · `Trame BD` · `Papier journal`).
-3. **`vecteur-plat` — Vecteur plat & Icônes** : aplats géométriques nets, filtres (`Original HD` · `Aplats 12c` · `Aplats 6c` · `Monochrome`) et export **SVG vectoriel natif** + PNG RGBA.
-4. **`isometrique-25d` — Isométrique 2.5D** : projection 2:1 constante, grille isométrique 2:1 superposable, filtres (`Master HD` · `Rétro iso` · `Aplat tactique`).
-5. **`peinture-matte-90s` — Peinture matte 90s** : décors et scènes peints façon aventure PC classique, filtres (`Master HD` · `Gouache` · `Grain toile` · `Pellicule 90s`).
-6. **`comics-moderne` — Comics US moderne** : encrage dynamique à noirs profonds, éclairages tranchés, filtres (`Master HD` · `Encrage fort` · `Trame Ben-Day` · `Noir & Blanc`).
+2. **`fiche-personnage` — Fiche personnage** : planches de référence (vues, expressions, tenues), rendus photo, 3D, concept ou BD, export PNG et PDF.
+3. **`ligne-claire` — Ligne claire & BD** : encrage noir régulier, aplats mats, filtres temps réel (`Original HD` · `Encrage fin` · `Trame BD` · `Papier journal`).
+4. **`vecteur-plat` — Vecteur plat & Icônes** : aplats géométriques nets, filtres (`Original HD` · `Aplats 12c` · `Aplats 6c` · `Monochrome`) et export **SVG vectoriel natif** + PNG RGBA.
+5. **`isometrique-25d` — Isométrique 2.5D** : projection 2:1 constante, grille isométrique 2:1 superposable, filtres (`Master HD` · `Rétro iso` · `Aplat tactique`).
+6. **`peinture-matte-90s` — Peinture matte 90s** : décors et scènes peints façon aventure PC classique, filtres (`Master HD` · `Gouache` · `Grain toile` · `Pellicule 90s`).
+7. **`comics-moderne` — Comics US moderne** : encrage dynamique à noirs profonds, éclairages tranchés, filtres (`Master HD` · `Encrage fort` · `Trame Ben-Day` · `Noir & Blanc`).
+8. **`dessin-anime` — Dessin animé** : du caoutchouc des années 30 aux séries télé, filtres (`Master HD` · `Aplats cel` · `Trait renforcé` · `Pellicule TV` · `Noir & Blanc`).
+
+Chaque module déclare aussi ses écoles graphiques (`prompts/schools.json`, vignettes dans `prompts/schools/`), lues par `Sources/Core/Schools.swift`.
 
 Pour chaque plugin, la génération produit **toujours** un Master HD très fin comme qualité minimale, puis la chaîne déclarative de filtres non destructifs s'applique en temps réel sans recalcul IA.
 
@@ -144,32 +148,34 @@ mPIXELS/
 mPIXELS/
   Package.swift            # 2 produits SPM : mPIXELS (app) + mpixels-cli (CLI/MCP)
   Sources/
-    mPIXELS/
-      App.swift            # NSApplicationDelegate, fenêtre centrée, barre 44 px
-      Presence.swift       # Barre de menus couleur (socleShow) / Dock / Les deux
-      Theme.swift          # Flat Round Doux (rayon dynamique 0–24, ambre, sombre/sable)
-      AboutWindow.swift    # Fenêtre À propos conforme Socle (Starbudweiser & Gemini)
-      Updater.swift        # Mise à jour auto GitHub Releases + vérif Developer ID
-      Views/               # StudioView, AuditView, HistoryBibleView, CatalogView, SettingsView
-    mPIXELSCore/           # Bibliothèque partagée par l'app et mpixels-cli
-      HostAuditor.swift
-      ProjectStore.swift
-      ModuleRegistry.swift
-      PixelArt90sModule.swift
-      GenerationQueue.swift
-      Backends/            # LocalFluxBackend, LocalDownloadManager, CloudGeminiBackend, ...
-      PostProcess.swift    # Filtres temps réel + despill + détourage alpha
-    mpixels-cli/
-      Main.swift           # Commandes CLI + serveur MCP JSON-RPC stdio
+    App/                   # Interface SwiftUI
+      App.swift            # Délégué, fenêtre, menus, options de capture (--screen, --ui, --capture…)
+      AppState.swift       # État partagé, lancement et annulation des générations
+      LeisureView.swift, TroupeView.swift, PoseViews.swift      # Interface Leisure, troupe, planche de poses
+      StudioView.swift, SchoolViews.swift, LibraryViews.swift   # Interface Experte, écoles, galerie de prompts
+      LabView.swift, SecondaryViews.swift                       # Laboratoire, Réglages, historique, catalogue
+      WaitingArcadeView.swift, SplashView.swift                 # Écran d'attente (particules, casse-briques), splash
+      ModelDownloader.swift # Téléchargement de modèle suivi hors des Réglages
+      ImageCache.swift     # Cache d'images plafonné
+      Updater.swift        # Mise à jour GitHub Releases : signature + Gatekeeper, échange sûr
+      Presence.swift, Theme.swift, AboutWindow.swift, ModeSwitch.swift
+    Core/                  # Bibliothèque partagée par l'app et mpixels-cli
+      Backends.swift       # Moteurs local (FLUX, Z-Image, FIBO), Cloud, CLI externe, téléchargements vérifiés (SHA-256)
+      ProcRunner.swift     # Processus enfants : stderr en fichier, registre, arrêt global
+      HostAuditor.swift, ProjectStore.swift, ModuleRegistry.swift, PostProcess.swift
+      PromptLibrary.swift, Schools.swift, StyleLab.swift, PoseSheet.swift, L10n.swift, Keychain.swift, Paths.swift, Models.swift
+    CLI/
+      main.swift           # Commandes CLI + serveur MCP JSON-RPC stdio (garde-fous sur les chemins)
   Resources/
     Lang/{fr,en,es,it}.json
-    Modules/pixel-art-90s/module.json
-    worker/pixel_worker.py
-  assets/                  # AppIcon.icns (plat), icône dossier bleu nuit, icône barre couleur
-  maquettes/               # maquettes.html + maquettes-detaillees.html
+    Modules/<8 modules>/   # module.json, prompts/, lang/
+    worker/                # pixel_worker.py (post-traitement), flux_batch_worker.py (lot FLUX en un chargement),
+                           # fast_batch_worker.py, fibo_batch_worker.py, style_reader.py
+    splash/                # troupe.png, logo.png, logo-cubes.png
+  docs/                    # Documentation, guides PDF (pdf-src → pdf, modèle Socle)
   build_app.sh             # Compile + signe Developer ID (mPIXELS.app et mPIXELS Dev.app)
   release.sh               # Notarisation + archive GitHub Release
-  tests/                   # Tests unitaires i18n (4 langues), post-process, contrat module, MCP
+  tests/run_tests.sh       # i18n (4 langues), post-process, contrat module, MCP, worker Python
 ```
 
 ---

@@ -7,17 +7,18 @@ d.toc()
 
 d.opener("1", ("Les modules", "Modules"), ("Un même atelier, des styles interchangeables.", "One studio, swappable styles."), "start.jpg", ("Principe", "Basics"))
 d.add(title(("Principe", "Basics"), ("Ce que l'appli fait, ce que le module apporte", "What the app does, what the module adds")) +
-      text("L'appli gère les quatre étapes, les références, l'historique, la file des calculs et les exports. Un module apporte le texte de style, ses filtres en temps réel, ses formats d'export et sa bibliothèque de prompts. Sept modules sont livrés.",
-           "The app handles the four steps, references, history, the compute queue and exports. A module brings the style text, its live filters, its export formats and its prompt library. Seven modules ship with the app."),
+      text("L'appli gère les quatre étapes, les références, l'historique, la file des calculs et les exports. Un module apporte le texte de style, ses filtres en temps réel, ses formats d'export et sa bibliothèque de prompts. Huit modules sont livrés, chacun avec ses écoles graphiques.",
+           "The app handles the four steps, references, history, the compute queue and exports. A module brings the style text, its live filters, its export formats and its prompt library. Eight modules ship with the app, each with its own art schools."),
       ("Principe", "Basics"))
 d.add(title(("Dossier", "Folder"), ("Les fichiers d'un module", "The files in a module")) +
       table((["Fichier", "Rôle"], ["File", "Role"]),
             [(["module.json", "Types, tailles, filtres, exports"], ["module.json", "Types, sizes, filters, exports"]),
              (["prompts/default.txt", "Texte du style"], ["prompts/default.txt", "Style text"]),
              (["prompts/library.json", "Idées prêtes, 4 langues"], ["prompts/library.json", "Ready ideas, 4 languages"]),
+             (["prompts/schools.json", "Écoles graphiques et vignettes"], ["prompts/schools.json", "Art schools and thumbnails"]),
              (["lang/*.json", "Noms et libellés"], ["lang/*.json", "Names and labels"])]) +
-      text("Placez le dossier dans ~/Library/Application Support/mPIXELS/Modules, ou importez-le depuis le catalogue.",
-           "Put the folder in ~/Library/Application Support/mPIXELS/Modules, or import it from the catalogue."),
+      text("Importez le dossier ou l'archive .mpixelsmod depuis le catalogue, ou avec mpixels-cli modules import. L'identifiant du module doit rester un nom simple : un module qui tente d'écrire ailleurs est refusé.",
+           "Import the folder or the .mpixelsmod archive from the catalogue, or with mpixels-cli modules import. The module id must stay a plain name: a module that tries to write elsewhere is refused."),
       ("Principe", "Basics"))
 
 d.opener("2", ("Trois façons", "Three ways"), ("Au choix selon votre envie de régler.", "Depending on how much you want to tune."), "lab.jpg", ("Créer", "Making"))
