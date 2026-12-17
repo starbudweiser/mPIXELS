@@ -128,6 +128,7 @@ struct TopBarView: View {
                 }
                 .buttonStyle(.plain)
                 .help(L.t("bar.settings"))
+                .accessibilityLabel(L.t("bar.settings"))
             }
         }
         .padding(.horizontal, 16)
@@ -166,7 +167,7 @@ struct StudioView: View {
         .padding(.horizontal, 14)
         .padding(.bottom, 14)
         .alert(L.t("adv.save_recipe"), isPresented: $showSaveRecipeAlert) {
-            TextField("Nom de la recette", text: $newRecipeName)
+            TextField(L.t("ui.recipe_name"), text: $newRecipeName)
             Button("OK") {
                 state.saveCurrentAsPreset(name: newRecipeName)
                 newRecipeName = ""
@@ -728,6 +729,7 @@ struct StudioView: View {
                     }
                     .buttonStyle(.plain)
                     .help(L.t("board.view.grid"))
+                    .accessibilityLabel(L.t("board.view.grid"))
 
                     Button {
                         state.singleViewMode = true
@@ -740,6 +742,7 @@ struct StudioView: View {
                     }
                     .buttonStyle(.plain)
                     .help(L.t("board.view.single"))
+                    .accessibilityLabel(L.t("board.view.single"))
                 }
                 .padding(3)
                 .background(Capsule().fill(p.control))
@@ -1259,6 +1262,7 @@ struct StudioView: View {
                 }
                 .buttonStyle(.plain)
                 .help(L.t("sheet.pin_bible"))
+                .accessibilityLabel(L.t("sheet.pin_bible"))
                 .disabled(actionsDisabled)
                 .opacity(actionsDisabled ? 0.42 : 1)
             }
@@ -1483,7 +1487,7 @@ struct StudioView: View {
         .padding(4)
         .background(RoundedRectangle(cornerRadius: p.rControl, style: .continuous).fill(p.control))
         .contextMenu {
-            Button("Retirer") { state.removeReference(ref) }
+            Button(L.t("ui.remove")) { state.removeReference(ref) }
         }
     }
 

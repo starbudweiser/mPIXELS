@@ -51,22 +51,29 @@ def chroma_key_despill(im: Image.Image, threshold: float = 34.0, despill: float 
     seed_mask[:, 0] = is_green[:, 0]
     seed_mask[:, -1] = is_green[:, -1]
 
-    from collections import deque
-    ys, xs = np.nonzero(seed_mask)
-    q = deque(zip(ys.tolist(), xs.tolist()))
-    for y, x in zip(ys.tolist(), xs.tolist()):
-        bg[y, x] = True
-
-    while q:
-        cy, cx = q.popleft()
-        if cy > 0 and not bg[cy - 1, cx] and is_green[cy - 1, cx]:
-            bg[cy - 1, cx] = True; q.append((cy - 1, cx))
-        if cy + 1 < h and not bg[cy + 1, cx] and is_green[cy + 1, cx]:
-            bg[cy + 1, cx] = True; q.append((cy + 1, cx))
-        if cx > 0 and not bg[cy, cx - 1] and is_green[cy, cx - 1]:
-            bg[cy, cx - 1] = True; q.append((cy, cx - 1))
-        if cx + 1 < w and not bg[cy, cx + 1] and is_green[cy, cx + 1]:
-            bg[cy, cx + 1] = True; q.append((cy, cx + 1))
+    try:
+        # Composantes connexes vertes qui touchent un bord : vectorisé (scipy), sans boucle Python.
+        from scipy import ndimage
+        labels, _ = ndimage.label(is_green)
+        edge = np.unique(labels[seed_mask])
+        edge = edge[edge != 0]
+        bg = np.isin(labels, edge)
+    except Exception:
+        from collections import deque
+        ys, xs = np.nonzero(seed_mask)
+        q = deque(zip(ys.tolist(), xs.tolist()))
+        for y, x in zip(ys.tolist(), xs.tolist()):
+            bg[y, x] = True
+        while q:
+            cy, cx = q.popleft()
+            if cy > 0 and not bg[cy - 1, cx] and is_green[cy - 1, cx]:
+                bg[cy - 1, cx] = True; q.append((cy - 1, cx))
+            if cy + 1 < h and not bg[cy + 1, cx] and is_green[cy + 1, cx]:
+                bg[cy + 1, cx] = True; q.append((cy + 1, cx))
+            if cx > 0 and not bg[cy, cx - 1] and is_green[cy, cx - 1]:
+                bg[cy, cx - 1] = True; q.append((cy, cx - 1))
+            if cx + 1 < w and not bg[cy, cx + 1] and is_green[cy, cx + 1]:
+                bg[cy, cx + 1] = True; q.append((cy, cx + 1))
 
     # Adoucit 1 px de halo vert contigu au fond détouré sans toucher l'intérieur du sujet
     mask = np.where(bg, 0, 255).astype(np.uint8)
@@ -519,7 +526,9 @@ def birefnet_alpha(im: Image.Image, model_path: str) -> Image.Image:
 def apply_pipeline(src_path: str, out_path: str, ops: list, width: int = 0, height: int = 0, bg: str = "transparent", fmt: str = "png-rgba", birefnet_path: str = ""):
     im = Image.open(src_path).convert("RGBA")
 
-    if bg == "transparent":
+    # Image déjà détourée (alpha réel) : on ne relance ni chroma ni BiRefNet.
+    already_cut = (np.array(im.getchannel("A")) < 250).mean() > 0.05
+    if bg == "transparent" and not already_cut:
         # Si l'image a un fond vert chroma, utiliser chroma_key_despill (flood-fill bord) ; sinon BiRefNet ONNX.
         arr = np.array(im).astype(np.float32)
         greenness = arr[..., 1] - np.maximum(arr[..., 0], arr[..., 2])

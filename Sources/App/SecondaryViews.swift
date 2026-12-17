@@ -371,7 +371,7 @@ struct HistoryBibleView: View {
                         .padding(4)
                         .background(RoundedRectangle(cornerRadius: p.rControl).fill(p.control))
                         .contextMenu {
-                            Button("Retirer") { state.removeReference(ref) }
+                            Button(L.t("ui.remove")) { state.removeReference(ref) }
                         }
                     }
                     Button {
@@ -483,7 +483,7 @@ struct HistoryBibleView: View {
         .padding(.horizontal, 14)
         .padding(.bottom, 14)
         .alert(L.t("hist.new_project"), isPresented: $showNewProjectAlert) {
-            TextField("Nom du projet", text: $newProjectName)
+            TextField(L.t("ui.project_name"), text: $newProjectName)
             Button("OK") {
                 if !newProjectName.trimmingCharacters(in: .whitespaces).isEmpty {
                     _ = try? ProjectStore.shared.createProject(name: newProjectName, exportPath: state.activeProject.exportFolderPath)
@@ -714,6 +714,9 @@ struct SettingsSheetView: View {
                         .frame(width: 26, height: 26)
                         .background(Circle().fill(p.control))
                 }
+                .accessibilityLabel(L.t("ui.close"))
+                .help(L.t("ui.close"))
+                .keyboardShortcut(.cancelAction)
                 .buttonStyle(.plain)
             }
             .padding(.horizontal, 18)
@@ -798,7 +801,7 @@ struct SettingsSheetView: View {
         } message: {
             if let rec = pendingUninstall {
                 let shortPath = rec.path.replacingOccurrences(of: NSHomeDirectory(), with: "~")
-                let sz = GenerationEngine.formattedDirectorySize(at: rec.path)
+                let sz = state.modelSizes[rec.path] ?? "…"
                 Text(L.t("models.uninstall.confirm_msg", shortPath, sz))
             }
         }
@@ -1167,7 +1170,7 @@ struct SettingsSheetView: View {
                 } else {
                     ForEach(state.managedModels) { rec in
                         let shortPath = rec.path.replacingOccurrences(of: NSHomeDirectory(), with: "~")
-                        let diskSize = GenerationEngine.formattedDirectorySize(at: rec.path)
+                        let diskSize = state.modelSizes[rec.path] ?? "…"
                         let complete = rec.isComplete ?? true
                         let curated = GenerationEngine.curatedLocalModels.first(where: { $0.id == rec.id })
                         HStack(spacing: 10) {
@@ -1217,6 +1220,7 @@ struct SettingsSheetView: View {
                                 }
                                 .buttonStyle(.plain)
                                 .help(L.t("models.root.open"))
+                                .accessibilityLabel(L.t("models.root.open"))
 
                                 Button {
                                     pendingUninstall = rec

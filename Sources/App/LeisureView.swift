@@ -5,20 +5,20 @@ import UniformTypeIdentifiers
 /// Images réduites gardées en mémoire, avec leur teinte dominante (elle colore l'interface).
 @MainActor
 enum Art {
-    private static var images: [String: NSImage] = [:]
     private static var tints: [String: Color] = [:]
 
+    /// Passe par le cache borné (clé chemin + date de modification) : une image réécrite au même
+    /// chemin (filtre, finalisation HD, pose refaite) est bien relue, et la mémoire reste plafonnée.
     static func image(_ path: String?) -> NSImage? {
         guard let path else { return nil }
-        if let i = images[path] { return i }
-        guard let i = NSImage(contentsOfFile: path) else { return nil }
-        images[path] = i
-        return i
+        return ImageCache.shared.image(at: path, maxPixelSize: 1400)
     }
 
     static func tint(_ path: String?, fallback: Color) -> Color {
         guard let path else { return fallback }
-        if let c = tints[path] { return c }
+        let mtime = ((try? FileManager.default.attributesOfItem(atPath: path))?[.modificationDate] as? Date)?.timeIntervalSince1970 ?? 0
+        let key = "\(path)|\(Int(mtime))"
+        if let c = tints[key] { return c }
         guard let cg = image(path)?.cgImage(forProposedRect: nil, context: nil, hints: nil) else { return fallback }
         var px = [UInt8](repeating: 0, count: 32 * 32 * 4)
         let ok = px.withUnsafeMutableBytes { buf -> Bool in
@@ -35,7 +35,7 @@ enum Art {
         }
         let best = bins.indices.max { bins[$0] < bins[$1] } ?? 0
         let color = Color(hue: (Double(best) + 0.5) / 12, saturation: 0.42, brightness: 0.93)
-        tints[path] = color
+        tints[key] = color
         return color
     }
 }
@@ -370,7 +370,10 @@ struct PrismView: View {
         .gesture(DragGesture(minimumDistance: 0).onChanged { cut = min(max($0.location.x / width, 0), 1) })
         .onDrop(of: [.fileURL], isTargeted: nil) { providers in
             _ = providers.first?.loadObject(ofClass: URL.self) { url, _ in
-                if let url { Task { @MainActor in use(url) } }
+                // Seules les images sont acceptées (un PDF ou un dossier laisserait un sujet vide).
+                if let url, UTType(filenameExtension: url.pathExtension)?.conforms(to: .image) == true {
+                    Task { @MainActor in use(url) }
+                }
             }
             return true
         }

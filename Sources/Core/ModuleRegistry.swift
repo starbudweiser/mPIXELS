@@ -101,9 +101,8 @@ public final class ModuleRegistry {
             let p = Process()
             p.executableURL = URL(fileURLWithPath: "/usr/bin/ditto")
             p.arguments = ["-x", "-k", sourceURL.path, tmp.path]
-            try p.run()
-            p.waitUntilExit()
-            guard p.terminationStatus == 0 else {
+            guard (try? ProcRunner.run(p))?.status == 0 else {
+                try? FileManager.default.removeItem(at: tmp)
                 throw NSError(domain: "mPIXELS", code: 1, userInfo: [NSLocalizedDescriptionKey: "Archive .mpixelsmod invalide"])
             }
             if FileManager.default.fileExists(atPath: tmp.appendingPathComponent("module.json").path) {
@@ -122,7 +121,16 @@ public final class ModuleRegistry {
 
         let data = try Data(contentsOf: folderToCopy.appendingPathComponent("module.json"))
         let manifest = try JSONDecoder().decode(RenderModuleManifest.self, from: data)
-        let dest = Paths.userModulesDir.appendingPathComponent(manifest.id, isDirectory: true)
+        // L'id vient d'un fichier tiers : il ne doit jamais sortir du dossier des modules.
+        let safeId = ProjectStore.safePathComponent(manifest.id, fallback: "")
+        guard !safeId.isEmpty, safeId == manifest.id, safeId.count <= 64 else {
+            throw NSError(domain: "mPIXELS", code: 2, userInfo: [NSLocalizedDescriptionKey: "Identifiant de module invalide : \(manifest.id)"])
+        }
+        let root = Paths.userModulesDir.standardizedFileURL
+        let dest = root.appendingPathComponent(safeId, isDirectory: true).standardizedFileURL
+        guard dest.deletingLastPathComponent().path == root.path else {
+            throw NSError(domain: "mPIXELS", code: 2, userInfo: [NSLocalizedDescriptionKey: "Identifiant de module invalide"])
+        }
         if FileManager.default.fileExists(atPath: dest.path) {
             try FileManager.default.removeItem(at: dest)
         }

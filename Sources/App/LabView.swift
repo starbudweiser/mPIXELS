@@ -145,6 +145,8 @@ struct LabView: View {
                 Spacer()
                 if let clear, !paths.isEmpty {
                     Button(action: clear) { Image(systemName: "xmark.circle.fill").foregroundColor(p.textMuted) }.buttonStyle(.plain)
+                        .accessibilityLabel(L.t("ui.remove"))
+                        .help(L.t("ui.remove"))
                 }
             }
             .frame(height: 18)
@@ -171,7 +173,9 @@ struct LabView: View {
             }
             .dropDestination(for: URL.self) { urls, _ in
                 guard let add else { return false }
-                add(urls)
+                let images = urls.filter { UTType(filenameExtension: $0.pathExtension)?.conforms(to: .image) == true }
+                guard !images.isEmpty else { return false }
+                add(images)
                 return true
             }
         }

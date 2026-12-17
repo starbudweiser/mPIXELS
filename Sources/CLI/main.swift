@@ -1,4 +1,5 @@
 import Foundation
+import ImageIO
 
 // mpixels-cli : outil en ligne de commande ET serveur MCP JSON-RPC (stdio) partageant le cœur mPIXELSCore.
 
@@ -147,7 +148,7 @@ func applyFilter(opts: [String: [String]]) throws -> String {
     var o = opts
     if o["out"] == nil {
         let store = ProjectStore.shared
-        let variant = opts["variant"]?.first ?? "A"
+        let variant = ProjectStore.safePathComponent(opts["variant"]?.first ?? "A", fallback: "A")
         o["out"] = [store.projectDirectory(id: store.activeProject.id)
             .appendingPathComponent("batches/\(ProjectStore.safePathComponent(batch, fallback: "lot"))/\(variant)_\(ProjectStore.safePathComponent(filter, fallback: "filtre")).png").path]
         o["variant"] = [variant]
@@ -364,16 +365,64 @@ func executeExport(opts: [String: [String]]) throws -> String {
     let outPath = opts["out"]?.first ?? URL(fileURLWithPath: proj.exportFolderPath).appendingPathComponent("\(batch.id)_\(vid).png").path
     let fmt = opts["format"]?.first ?? (outPath.hasSuffix(".svg") ? "svg" : (batch.background == .chromaGreen ? "png-chroma-green" : "png-rgba"))
     let src = (batch.background == .transparent && batch.assetType != .decor) ? variant.alphaPath : variant.masterPath
+    // Brouillon rapide non finalisé : taille réelle du master (pas d'agrandissement flou en 2048).
+    var outW = batch.width, outH = batch.height
+    if variant.isFastDraft == true,
+       let s = CGImageSourceCreateWithURL(URL(fileURLWithPath: variant.masterPath) as CFURL, nil),
+       let props = CGImageSourceCopyPropertiesAtIndex(s, 0, nil) as? [CFString: Any],
+       let pw = props[kCGImagePropertyPixelWidth] as? Int, let ph = props[kCGImagePropertyPixelHeight] as? Int {
+        outW = pw; outH = ph
+    }
     try PostProcess.apply(
         sourcePath: src,
         outputPath: outPath,
         operations: ops,
-        width: batch.width,
-        height: batch.height,
+        width: outW,
+        height: outH,
         background: batch.background,
         format: fmt
     )
     return outPath
+}
+
+// MARK: - Garde-fous des chemins reçus d'un agent MCP
+
+/// Un agent (éventuellement manipulé par injection de prompt) ne doit pas pouvoir écraser un
+/// fichier quelconque ni envoyer un fichier local qui n'est pas une image.
+func mcpCheckOutput(_ path: String?) throws {
+    guard let path else { return }
+    let url = URL(fileURLWithPath: (path as NSString).expandingTildeInPath).standardizedFileURL
+    let ext = url.pathExtension.lowercased()
+    guard ["png", "svg", "jpg", "jpeg", "webp", "pdf"].contains(ext) else {
+        throw cliError("Sortie refusée : extension .\(ext) non autorisée (png, svg, jpg, webp, pdf)")
+    }
+    if FileManager.default.fileExists(atPath: url.path), !mcpIsImage(url.path), ext != "pdf", ext != "svg" {
+        throw cliError("Sortie refusée : \(url.lastPathComponent) existe et n'est pas une image")
+    }
+}
+
+func mcpCheckDirectory(_ path: String?) throws {
+    guard let path else { return }
+    let url = URL(fileURLWithPath: (path as NSString).expandingTildeInPath).standardizedFileURL
+    var isDir: ObjCBool = false
+    if FileManager.default.fileExists(atPath: url.path, isDirectory: &isDir), !isDir.boolValue {
+        throw cliError("Dossier de sortie refusé : \(url.lastPathComponent) est un fichier")
+    }
+    guard url.path.hasPrefix(NSHomeDirectory() + "/") || url.path.hasPrefix("/Volumes/") else {
+        throw cliError("Dossier de sortie refusé hors du dossier utilisateur")
+    }
+}
+
+func mcpIsImage(_ path: String) -> Bool {
+    guard let src = CGImageSourceCreateWithURL(URL(fileURLWithPath: path) as CFURL, nil) else { return false }
+    return CGImageSourceGetCount(src) > 0 && CGImageSourceGetType(src) != nil
+}
+
+func mcpCheckImages(_ paths: [String]) throws {
+    for p in paths {
+        let full = (p as NSString).expandingTildeInPath
+        guard mcpIsImage(full) else { throw cliError("Référence refusée (pas une image) : \((full as NSString).lastPathComponent)") }
+    }
 }
 
 // MARK: - Serveur MCP JSON-RPC 2.0 sur stdio
@@ -551,6 +600,7 @@ func handleMCPTool(name: String, args: [String: Any]) -> [String: Any] {
         if let v = args["school"] as? String { opts["school"] = [v] }
         if let v = args["idea"] as? String { opts["idea"] = [v] }
         do {
+            try mcpCheckImages((opts["ref"] ?? []) + (opts["like"] ?? []))
             let batch = try executeGenerate(opts: opts, source: "mcp")
             return textResult([
                 "batchId": batch.id,
@@ -569,6 +619,7 @@ func handleMCPTool(name: String, args: [String: Any]) -> [String: Any] {
         if let v = args["format"] as? String { opts["format"] = [v] }
         if let v = args["out"] as? String { opts["out"] = [v] }
         do {
+            try mcpCheckOutput(opts["out"]?.first)
             let out = try executeExport(opts: opts)
             return textResult(["exported": out])
         } catch {
@@ -582,6 +633,9 @@ func handleMCPTool(name: String, args: [String: Any]) -> [String: Any] {
         let str = { (key: String) -> String? in args[key] as? String }
         let refs = args["references"] as? [String] ?? []
         do {
+            try mcpCheckImages(refs + [str("image")].compactMap { $0 })
+            if name == "mpixels_apply_filter" { try mcpCheckOutput(str("out")) }
+            if name == "mpixels_pose_sheet" { try mcpCheckDirectory(str("out")) }
             switch name {
             case "mpixels_list_schools": return textResult(try listSchools(str("module")))
             case "mpixels_list_prompts": return textResult(try listPrompts(str("module"), type: str("type")))

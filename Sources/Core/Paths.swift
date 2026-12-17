@@ -95,7 +95,7 @@ public enum AppLog {
     private static let queue = DispatchQueue(label: "fr.stephan.mpixels.log")
 
     public static func write(_ message: String) {
-        let ts = ISO8601DateFormatter().string(from: Date())
+        let ts = Date().ISO8601Format()
         let line = "[\(ts)] \(message)\n"
         queue.async {
             let url = Paths.logFileURL

@@ -52,6 +52,7 @@ public enum PoseSheet {
 
     public static func split(_ sheet: URL, lot: [Pose], into dir: URL) throws -> [URL] {
         let fail = NSError(domain: "mPIXELS", code: 60, userInfo: [NSLocalizedDescriptionKey: "Découpage de la planche impossible."])
+        guard !lot.isEmpty else { throw fail }
         guard let src = CGImageSourceCreateWithURL(sheet as CFURL, nil),
               let image = CGImageSourceCreateImageAtIndex(src, 0, nil) else { throw fail }
         let w = image.width, h = image.height

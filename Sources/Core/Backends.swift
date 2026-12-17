@@ -276,46 +276,26 @@ public enum GenerationEngine {
             let totMB = Double(totalBytes) / 1_048_576.0
             onProgress(min(0.99, Double(fileStartBytes) / Double(totalBytes)), String(format: "%@ (%.0f / %.0f Mo)", labelName, dlMB, totMB))
 
-            let (asyncBytes, resp) = try await URLSession.shared.bytes(for: req)
+            // Téléchargement natif sur disque (pas de boucle octet par octet), progression par délégué.
+            let progressDelegate = DownloadProgressDelegate { written in
+                let cur = fileStartBytes + written
+                let pct = min(0.99, Double(cur) / Double(totalBytes))
+                onProgress(pct, String(format: "%@ — %.0f / %.0f Mo (%.0f%%)", labelName, Double(cur) / 1_048_576.0, totMB, pct * 100.0))
+            }
+            let (downloaded, resp) = try await URLSession.shared.download(for: req, delegate: progressDelegate)
+            defer { try? FileManager.default.removeItem(at: downloaded) }
             if let http = resp as? HTTPURLResponse, http.statusCode >= 400 {
                 throw NSError(domain: "mPIXELS", code: http.statusCode, userInfo: [NSLocalizedDescriptionKey: "Échec sur \(labelName) (HTTP \(http.statusCode))"])
             }
-
-            let tmpURL = targetURL.appendingPathExtension("part")
-            FileManager.default.createFile(atPath: tmpURL.path, contents: nil)
-            let fh = try FileHandle(forWritingTo: tmpURL)
-            defer { try? fh.close() }
-
-            var buffer = Data()
-            buffer.reserveCapacity(256 * 1024)
-            var fileDone: Int64 = 0
-            var lastTick = Date()
-
-            for try await byte in asyncBytes {
-                buffer.append(byte)
-                if buffer.count >= 256 * 1024 {
-                    try Task.checkCancellation()
-                    try fh.write(contentsOf: buffer)
-                    fileDone += Int64(buffer.count)
-                    buffer.removeAll(keepingCapacity: true)
-                    let now = Date()
-                    if now.timeIntervalSince(lastTick) >= 0.25 {
-                        lastTick = now
-                        let cur = fileStartBytes + fileDone
-                        let pct = min(0.99, Double(cur) / Double(totalBytes))
-                        onProgress(pct, String(format: "%@ — %.0f / %.0f Mo (%.0f%%)", labelName, Double(cur) / 1_048_576.0, totMB, pct * 100.0))
-                    }
-                }
+            try Task.checkCancellation()
+            let fileDone = ((try? FileManager.default.attributesOfItem(atPath: downloaded.path)[.size]) as? Int64) ?? 0
+            guard expectedSize == 0 || fileDone == expectedSize else {
+                throw NSError(domain: "mPIXELS", code: 63, userInfo: [NSLocalizedDescriptionKey: "\(labelName) incomplet (\(fileDone) / \(expectedSize) octets). Relancez le téléchargement."])
             }
-            if !buffer.isEmpty {
-                try fh.write(contentsOf: buffer)
-                fileDone += Int64(buffer.count)
-            }
-            try fh.close()
             if FileManager.default.fileExists(atPath: targetURL.path) {
                 try FileManager.default.removeItem(at: targetURL)
             }
-            try FileManager.default.moveItem(at: tmpURL, to: targetURL)
+            try FileManager.default.moveItem(at: downloaded, to: targetURL)
             doneBytes = fileStartBytes + max(expectedSize, fileDone)
         }
 
@@ -328,8 +308,7 @@ public enum GenerationEngine {
             let vp = Process()
             vp.executableURL = URL(fileURLWithPath: verif)
             vp.arguments = [destDir.path]
-            vp.standardOutput = Pipe(); vp.standardError = Pipe()
-            try? vp.run(); vp.waitUntilExit()
+            _ = try? ProcRunner.run(vp)
         }
 
         // Si c'est Z-Image-Turbo MLX, s'assurer que le moteur Python mflux est prêt (venv isolé partagé)
@@ -477,23 +456,17 @@ public enum GenerationEngine {
             let p1 = Process()
             p1.executableURL = URL(fileURLWithPath: uv)
             p1.arguments = ["venv", "--python", "3.12", venvDir.path]
-            p1.standardOutput = Pipe(); p1.standardError = Pipe()
-            try p1.run(); p1.waitUntilExit()
-            if p1.terminationStatus != 0 {
+            if try ProcRunner.run(p1).status != 0 {
                 let p1b = Process()
                 p1b.executableURL = URL(fileURLWithPath: uv)
                 p1b.arguments = ["venv", venvDir.path]
-                p1b.standardOutput = Pipe(); p1b.standardError = Pipe()
-                try p1b.run(); p1b.waitUntilExit()
+                try ProcRunner.run(p1b)
             }
             let p2 = Process()
             p2.executableURL = URL(fileURLWithPath: uv)
             p2.arguments = ["pip", "install", "--python", pyBin, "mflux"]
-            let errPipe = Pipe()
-            p2.standardOutput = Pipe(); p2.standardError = errPipe
-            try p2.run(); p2.waitUntilExit()
-            guard p2.terminationStatus == 0 else {
-                let err = String(data: errPipe.fileHandleForReading.readDataToEndOfFile(), encoding: .utf8) ?? ""
+            let (rc2, err) = try ProcRunner.run(p2)
+            guard rc2 == 0 else {
                 throw NSError(domain: "mPIXELS", code: 66, userInfo: [NSLocalizedDescriptionKey: "Installation de mflux échouée : \(err.prefix(180))"])
             }
             return
@@ -505,18 +478,14 @@ public enum GenerationEngine {
         let p1 = Process()
         p1.executableURL = URL(fileURLWithPath: py3)
         p1.arguments = ["-m", "venv", venvDir.path]
-        p1.standardOutput = Pipe(); p1.standardError = Pipe()
-        try p1.run(); p1.waitUntilExit()
+        try ProcRunner.run(p1)
 
         let pipBin = venvDir.appendingPathComponent("bin/pip").path
         let p2 = Process()
         p2.executableURL = URL(fileURLWithPath: pipBin)
         p2.arguments = ["install", "--upgrade", "mflux"]
-        let errPipe = Pipe()
-        p2.standardOutput = Pipe(); p2.standardError = errPipe
-        try p2.run(); p2.waitUntilExit()
-        guard p2.terminationStatus == 0 else {
-            let err = String(data: errPipe.fileHandleForReading.readDataToEndOfFile(), encoding: .utf8) ?? ""
+        let (rc2, err) = try ProcRunner.run(p2)
+        guard rc2 == 0 else {
             throw NSError(domain: "mPIXELS", code: 68, userInfo: [NSLocalizedDescriptionKey: "pip install mflux échoué : \(err.prefix(180))"])
         }
     }
@@ -638,6 +607,7 @@ public enum GenerationEngine {
                   !redesigned,
                   let fiboDir = HostAuditor.fiboAllowed ? HostAuditor.findFiboModelPath() : nil,
                   let fiboPy = HostAuditor.bestWorkerPython().path,
+                  HostAuditor.pythonHasMLX(fiboPy),
                   FileManager.default.fileExists(atPath: Paths.fiboBatchWorkerScript.path) {
             variants = try runFastBatchFibo(
                 pythonBin: fiboPy,
@@ -969,14 +939,17 @@ public enum GenerationEngine {
             p.arguments = workerArgs
         }
         let outPipe = Pipe()
-        let errPipe = Pipe()
         p.standardOutput = outPipe
-        p.standardError = errPipe
+        p.standardInput = FileHandle.nullDevice
+        let errURL = ProcRunner.redirectStderr(p)
 
         onProgress?(1, letters.count)
         try p.run()
+        ProcRunner.register(p)
+        defer { ProcRunner.unregister(p) }
 
         var variants: [VariantRecord] = []
+        var postErrors: [String] = []
         var lineBuffer = Data()
         let outHandle = outPipe.fileHandleForReading
 
@@ -996,7 +969,8 @@ public enum GenerationEngine {
                 let masterURL = URL(fileURLWithPath: path)
                 let alphaURL = batchDir.appendingPathComponent("v\(letter)_alpha.png")
                 let previewURL = batchDir.appendingPathComponent("v\(letter)_preview.png")
-                if let variant = try? postProcessVariant(
+                do {
+                    let variant = try postProcessVariant(
                     letter: letter,
                     seed: seed,
                     masterURL: masterURL,
@@ -1007,19 +981,24 @@ public enum GenerationEngine {
                     request: request,
                     isFastDraft: true,
                     engineLabel: "Z-Image Turbo"
-                ) {
+                    )
                     variants.append(variant)
                     onVariantReady?(variant)
                     if idx + 2 <= letters.count {
                         onProgress?(idx + 2, letters.count)
                     }
+                } catch {
+                    postErrors.append("\(letter) : \(error.localizedDescription)")
+                    AppLog.write("POST_PROCESS \(letter) FAILED: \(error.localizedDescription)")
                 }
             }
         }
 
         p.waitUntilExit()
-        guard p.terminationStatus == 0, variants.count == letters.count else {
-            let err = String(data: errPipe.fileHandleForReading.readDataToEndOfFile(), encoding: .utf8) ?? ""
+        let stderrText = ProcRunner.consumeStderr(errURL)
+        if Task.isCancelled { throw CancellationError() }
+        guard p.terminationStatus == 0, !variants.isEmpty else {
+            let err = postErrors.isEmpty ? stderrText : postErrors.joined(separator: " ; ")
             AppLog.write("FAST_BATCH FAILED (rc=\(p.terminationStatus)): \(err)")
             throw NSError(domain: "mPIXELS", code: 35, userInfo: [NSLocalizedDescriptionKey: "Moteur rapide Z-Image Turbo échoué : \(err.prefix(240))"])
         }
@@ -1074,14 +1053,17 @@ public enum GenerationEngine {
             p.arguments = workerArgs
         }
         let outPipe = Pipe()
-        let errPipe = Pipe()
         p.standardOutput = outPipe
-        p.standardError = errPipe
+        p.standardInput = FileHandle.nullDevice
+        let errURL = ProcRunner.redirectStderr(p)
 
         onProgress?(1, letters.count)
         try p.run()
+        ProcRunner.register(p)
+        defer { ProcRunner.unregister(p) }
 
         var variants: [VariantRecord] = []
+        var postErrors: [String] = []
         var lineBuffer = Data()
         let outHandle = outPipe.fileHandleForReading
 
@@ -1101,7 +1083,8 @@ public enum GenerationEngine {
                 let masterURL = URL(fileURLWithPath: path)
                 let alphaURL = batchDir.appendingPathComponent("v\(letter)_alpha.png")
                 let previewURL = batchDir.appendingPathComponent("v\(letter)_preview.png")
-                if let variant = try? postProcessVariant(
+                do {
+                    let variant = try postProcessVariant(
                     letter: letter,
                     seed: seed,
                     masterURL: masterURL,
@@ -1112,19 +1095,24 @@ public enum GenerationEngine {
                     request: request,
                     isFastDraft: true,
                     engineLabel: "FIBO 2 Turbo"
-                ) {
+                    )
                     variants.append(variant)
                     onVariantReady?(variant)
                     if idx + 2 <= letters.count {
                         onProgress?(idx + 2, letters.count)
                     }
+                } catch {
+                    postErrors.append("\(letter) : \(error.localizedDescription)")
+                    AppLog.write("POST_PROCESS \(letter) FAILED: \(error.localizedDescription)")
                 }
             }
         }
 
         p.waitUntilExit()
-        guard p.terminationStatus == 0, variants.count == letters.count else {
-            let err = String(data: errPipe.fileHandleForReading.readDataToEndOfFile(), encoding: .utf8) ?? ""
+        let stderrText = ProcRunner.consumeStderr(errURL)
+        if Task.isCancelled { throw CancellationError() }
+        guard p.terminationStatus == 0, !variants.isEmpty else {
+            let err = postErrors.isEmpty ? stderrText : postErrors.joined(separator: " ; ")
             AppLog.write("FAST_FIBO FAILED (rc=\(p.terminationStatus)): \(err)")
             throw NSError(domain: "mPIXELS", code: 36, userInfo: [NSLocalizedDescriptionKey: "Moteur rapide FIBO 2 Turbo échoué : \(err.prefix(240))"])
         }
@@ -1310,13 +1298,8 @@ public enum GenerationEngine {
             p.executableURL = URL(fileURLWithPath: flux)
             p.arguments = fluxArgs
         }
-        let errPipe = Pipe()
-        p.standardOutput = Pipe()
-        p.standardError = errPipe
-        try p.run()
-        p.waitUntilExit()
-        guard p.terminationStatus == 0, FileManager.default.fileExists(atPath: outputURL.path) else {
-            let err = String(data: errPipe.fileHandleForReading.readDataToEndOfFile(), encoding: .utf8) ?? ""
+        let (rc, err) = try ProcRunner.run(p)
+        guard rc == 0, FileManager.default.fileExists(atPath: outputURL.path) else {
             AppLog.write("LOCAL_FLUX FAILED (rc=\(p.terminationStatus)): \(err)")
             throw NSError(domain: "mPIXELS", code: 31, userInfo: [NSLocalizedDescriptionKey: "Génération locale échouée : \(err)"])
         }
@@ -1332,7 +1315,9 @@ public enum GenerationEngine {
             var parts: [[String: Any]] = [["text": prompt]]
             for ref in references.prefix(3) {
                 if let d = try? Data(contentsOf: URL(fileURLWithPath: ref)) {
-                    parts.append(["inline_data": ["mime_type": "image/png", "data": d.base64EncodedString()]])
+                    let ext = URL(fileURLWithPath: ref).pathExtension.lowercased()
+                    let mime = ["jpg": "image/jpeg", "jpeg": "image/jpeg", "webp": "image/webp", "heic": "image/heic"][ext] ?? "image/png"
+                    parts.append(["inline_data": ["mime_type": mime, "data": d.base64EncodedString()]])
                 }
             }
             let body: [String: Any] = [
@@ -1379,36 +1364,74 @@ public enum GenerationEngine {
         }
     }
 
-    /// Échappe une valeur pour une inclusion sûre dans un argument shell (bloque toute injection $(...), backticks, $VAR).
-    private static func shellSingleQuoted(_ s: String) -> String {
-        "'" + s.replacingOccurrences(of: "'", with: "'\\''") + "'"
-    }
-
     private static func runExternalCLI(command: String, prompt: String, references: [String], width: Int, height: Int, seed: Int, outputURL: URL) throws {
         let cmd = command.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !cmd.isEmpty else {
             try runLocalFlux(prompt: prompt, references: references, width: width, height: height, seed: seed, outputURL: outputURL)
             return
         }
-        let safePrompt = shellSingleQuoted(prompt)
-        let safeOut = shellSingleQuoted(outputURL.path)
-        let expanded = cmd
-            .replacingOccurrences(of: "\"{prompt}\"", with: safePrompt)
-            .replacingOccurrences(of: "'{prompt}'", with: safePrompt)
-            .replacingOccurrences(of: "{prompt}", with: safePrompt)
-            .replacingOccurrences(of: "\"{out}\"", with: safeOut)
-            .replacingOccurrences(of: "'{out}'", with: safeOut)
-            .replacingOccurrences(of: "{out}", with: safeOut)
-            .replacingOccurrences(of: "{width}", with: String(width))
-            .replacingOccurrences(of: "{height}", with: String(height))
-            .replacingOccurrences(of: "{seed}", with: String(seed))
-        let p = Process()
-        p.executableURL = URL(fileURLWithPath: "/bin/zsh")
-        p.arguments = ["-lc", expanded]
-        try p.run(); p.waitUntilExit()
-        guard p.terminationStatus == 0, FileManager.default.fileExists(atPath: outputURL.path) else {
-            throw NSError(domain: "mPIXELS", code: 50, userInfo: [NSLocalizedDescriptionKey: "Commande CLI externe échouée."])
+        // Pas de shell : le gabarit est découpé en arguments, puis chaque marqueur est remplacé en une
+        // seule passe. Le prompt ne peut donc ni injecter de commande ni casser les guillemets.
+        var argv = splitCommandTemplate(cmd)
+        guard !argv.isEmpty else {
+            throw NSError(domain: "mPIXELS", code: 50, userInfo: [NSLocalizedDescriptionKey: "Commande CLI externe vide."])
         }
+        let values = ["prompt": prompt, "out": outputURL.path, "width": String(width),
+                      "height": String(height), "seed": String(seed)]
+        argv = argv.map { fillPlaceholders($0, values) }
+        let exe = argv.removeFirst()
+        let p = Process()
+        if exe.contains("/") {
+            p.executableURL = URL(fileURLWithPath: (exe as NSString).expandingTildeInPath)
+        } else if let found = HostAuditor.which(exe) {
+            p.executableURL = URL(fileURLWithPath: found)
+        } else {
+            throw NSError(domain: "mPIXELS", code: 50, userInfo: [NSLocalizedDescriptionKey: "Commande introuvable : \(exe)"])
+        }
+        p.arguments = argv
+        var env = ProcessInfo.processInfo.environment
+        env["MPIXELS_PROMPT"] = prompt
+        env["MPIXELS_OUT"] = outputURL.path
+        p.environment = env
+        let (rc, err) = try ProcRunner.run(p)
+        guard rc == 0, FileManager.default.fileExists(atPath: outputURL.path) else {
+            throw NSError(domain: "mPIXELS", code: 50, userInfo: [NSLocalizedDescriptionKey: "Commande CLI externe échouée (code \(rc)) : \(err.suffix(240))"])
+        }
+    }
+
+    /// Découpe un gabarit de commande en arguments (guillemets simples et doubles, antislash).
+    static func splitCommandTemplate(_ s: String) -> [String] {
+        var out: [String] = []; var cur = ""; var has = false
+        var quote: Character? = nil; var escape = false
+        for ch in s {
+            if escape { cur.append(ch); escape = false; continue }
+            if ch == "\\" && quote != "'" { escape = true; has = true; continue }
+            if let q = quote {
+                if ch == q { quote = nil } else { cur.append(ch) }
+                continue
+            }
+            if ch == "'" || ch == "\"" { quote = ch; has = true; continue }
+            if ch == " " || ch == "\t" || ch == "\n" {
+                if has || !cur.isEmpty { out.append(cur); cur = ""; has = false }
+                continue
+            }
+            cur.append(ch)
+        }
+        if has || !cur.isEmpty { out.append(cur) }
+        return out
+    }
+
+    /// Remplace {prompt}, {out}, {width}, {height}, {seed} en une passe (le texte inséré n'est pas relu).
+    static func fillPlaceholders(_ arg: String, _ values: [String: String]) -> String {
+        var result = ""; var i = arg.startIndex
+        while i < arg.endIndex {
+            if arg[i] == "{", let close = arg[i...].firstIndex(of: "}") {
+                let key = String(arg[arg.index(after: i)..<close])
+                if let v = values[key] { result += v; i = arg.index(after: close); continue }
+            }
+            result.append(arg[i]); i = arg.index(after: i)
+        }
+        return result
     }
 
     private static func httpPostJSON(url: URL, headers: [String: String], body: [String: Any]) throws -> Data {
@@ -1436,4 +1459,18 @@ public enum GenerationEngine {
         if let e = outErr { throw e }
         return outData ?? Data()
     }
+}
+
+/// Relaie la progression d'un téléchargement `URLSession.download(for:delegate:)`.
+final class DownloadProgressDelegate: NSObject, URLSessionDownloadDelegate, @unchecked Sendable {
+    private let onWrite: (Int64) -> Void
+    private var lastTick = Date.distantPast
+    init(onWrite: @escaping (Int64) -> Void) { self.onWrite = onWrite }
+    func urlSession(_ session: URLSession, downloadTask: URLSessionDownloadTask, didWriteData bytesWritten: Int64, totalBytesWritten: Int64, totalBytesExpectedToWrite: Int64) {
+        let now = Date()
+        guard now.timeIntervalSince(lastTick) >= 0.25 else { return }
+        lastTick = now
+        onWrite(totalBytesWritten)
+    }
+    func urlSession(_ session: URLSession, downloadTask: URLSessionDownloadTask, didFinishDownloadingTo location: URL) {}
 }

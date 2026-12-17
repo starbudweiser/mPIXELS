@@ -14,9 +14,15 @@ enum MainScreen: String {
 final class AppState: ObservableObject {
     static let shared = AppState()
 
-    @Published var screen: MainScreen = .studio
+    @Published var screen: MainScreen = .studio {
+        didSet { if screen != oldValue { waitingFinishedPending = false } }
+    }
     @Published var uiMode: UIMode = UIMode(rawValue: UserDefaults.standard.string(forKey: "uiMode") ?? "") ?? .leisure {
-        didSet { UserDefaults.standard.set(uiMode.rawValue, forKey: "uiMode") }
+        didSet {
+            UserDefaults.standard.set(uiMode.rawValue, forKey: "uiMode")
+            // Quitter le Studio pendant une partie : l'écran d'attente ne doit pas y rester bloqué au retour.
+            if uiMode != oldValue { waitingFinishedPending = false }
+        }
     }
     /// Images de l'interface Leisure : une par sujet (personnage, objet, lieu).
     @Published var leisureSources: [String: String] = UserDefaults.standard.dictionary(forKey: "leisureSources") as? [String: String] ?? [:]
@@ -25,7 +31,10 @@ final class AppState: ObservableObject {
     @Published var showSchoolPicker: Bool = CommandLine.arguments.contains("--schools")
     @Published var schoolByModule: [String: String] = UserDefaults.standard.dictionary(forKey: "schools") as? [String: String] ?? [:]
     @Published var adventureMode: Bool = UserDefaults.standard.bool(forKey: "adventureMode") {
-        didSet { UserDefaults.standard.set(adventureMode, forKey: "adventureMode") }
+        didSet {
+            UserDefaults.standard.set(adventureMode, forKey: "adventureMode")
+            if adventureMode != oldValue { waitingFinishedPending = false }
+        }
     }
     @Published var showLicenceNotice: Bool = !CommandLine.arguments.contains("--silent") && !UserDefaults.standard.bool(forKey: "licenceRead")
     @Published var showSplash: Bool = CommandLine.arguments.contains("--splash")
@@ -98,6 +107,11 @@ final class AppState: ObservableObject {
     @Published var statusBanner: String? = nil
     @Published var statusIsError: Bool = false
     @Published var pendingCloudConfirm: Bool = false
+    /// Variante « plus comme ça » en attente de la confirmation cloud.
+    private var pendingLikeVariant: VariantRecord? = nil
+    private var filterTask: Task<Void, Never>? = nil
+    private var generationTask: Task<Void, Never>? = nil
+    private var auditTask: Task<Void, Never>? = nil
 
     var hasFastDraftEngine: Bool {
         auditReport.fastDraftModelPath != nil && auditReport.mfluxPythonPath != nil
@@ -111,7 +125,7 @@ final class AppState: ObservableObject {
             if allActiveReferences.isEmpty && hasFastDraftEngine {
                 return L.t("fast.badge.turbo")
             }
-            if HostAuditor.fiboAllowed && HostAuditor.findFiboModelPath() != nil {
+            if HostAuditor.fiboAllowed && Self.hasFiboModel {
                 return "FIBO 2 Turbo · 4 étapes (512 px)"
             }
             return "FLUX 3 · Rapide 512 px"
@@ -124,6 +138,18 @@ final class AppState: ObservableObject {
     }
 
     private var syncObserver: NSObjectProtocol?
+
+    /// Présence du modèle FIBO, relue au plus toutes les 30 s (le badge est réévalué deux fois par seconde).
+    private static var fiboCheck: (date: Date, found: Bool) = (.distantPast, false)
+    private static var hasFiboModel: Bool {
+        if Date().timeIntervalSince(fiboCheck.date) > 30 {
+            fiboCheck = (Date(), HostAuditor.findFiboModelPath() != nil)
+        }
+        return fiboCheck.found
+    }
+
+    /// Taille sur disque des modèles gérés, calculée en tâche de fond avec l'audit.
+    @Published var modelSizes: [String: String] = [:]
 
     init() {
         let store = ProjectStore.shared
@@ -170,8 +196,10 @@ final class AppState: ObservableObject {
             forName: ProjectStore.syncNotification,
             object: Paths.appFolderName,
             queue: .main
-        ) { [weak self] _ in
-            Task { @MainActor in self?.reloadFromDisk() }
+        ) { [weak self] note in
+            // Nos propres sauvegardes sont déjà à l'écran : on ne recharge que pour un autre processus (CLI, MCP).
+            if let pid = note.userInfo?["pid"] as? Int, pid == Int(ProcessInfo.processInfo.processIdentifier) { return }
+            Task { @MainActor in self?.scheduleReloadFromDisk() }
         }
     }
 
@@ -251,9 +279,23 @@ final class AppState: ObservableObject {
         screen = .studio
     }
 
+    /// Audit du Mac (lance des interpréteurs Python, parcourt les dossiers de modèles) : hors du thread principal.
     func refreshAudit() {
-        auditReport = HostAuditor.runAudit(customModelsDir: customModelsDir)
-        managedModels = GenerationEngine.managedInstalledModels()
+        let dir = customModelsDir
+        auditTask?.cancel()
+        auditTask = Task.detached(priority: .utility) {
+            let report = HostAuditor.runAudit(customModelsDir: dir)
+            let managed = GenerationEngine.managedInstalledModels()
+            var sizes: [String: String] = [:]
+            for rec in managed { sizes[rec.path] = GenerationEngine.formattedDirectorySize(at: rec.path) }
+            if Task.isCancelled { return }
+            let finalSizes = sizes
+            await MainActor.run {
+                AppState.shared.auditReport = report
+                AppState.shared.managedModels = managed
+                AppState.shared.modelSizes = finalSizes
+            }
+        }
     }
 
     func setCustomModelsDir(_ path: String?) {
@@ -266,6 +308,17 @@ final class AppState: ObservableObject {
     func uninstallManagedModel(_ record: ManagedLocalModelRecord) throws {
         try GenerationEngine.uninstallManagedModel(record)
         refreshAudit()
+    }
+
+    private var reloadPending = false
+    /// Regroupe les notifications rapprochées (un agent qui enchaîne plusieurs lots).
+    func scheduleReloadFromDisk() {
+        guard !reloadPending else { return }
+        reloadPending = true
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) { [weak self] in
+            self?.reloadPending = false
+            self?.reloadFromDisk()
+        }
     }
 
     func reloadFromDisk() {
@@ -339,7 +392,7 @@ final class AppState: ObservableObject {
         try? ProjectStore.shared.saveProject(proj)
         projects = ProjectStore.shared.projects
         activeRecipeName = trimmed
-        flashStatus("Recette « \(trimmed) » enregistrée")
+        flashStatus(L.t("st.recipe_saved", trimmed))
     }
 
     func addReferenceFiles(_ urls: [URL], pinToBible: Bool) {
@@ -397,6 +450,19 @@ final class AppState: ObservableObject {
         triggerGenerate()
     }
 
+    /// L'utilisateur a refusé la génération cloud : on oublie les réglages ponctuels.
+    func cancelCloudConfirm() {
+        pendingCloudConfirm = false
+        pendingLikeVariant = nil
+        refsOverride = nil
+    }
+
+    /// Arrête la génération en cours (et les processus qu'elle a lancés).
+    func cancelGeneration() {
+        generationTask?.cancel()
+        ProcRunner.terminateAll()
+    }
+
     /// Rouvre un lot sans quitter l'interface Leisure.
     func openInLeisure(_ batch: BatchRecord) {
         openBatch(batch)
@@ -406,6 +472,7 @@ final class AppState: ObservableObject {
         let trimmed = promptText.trimmingCharacters(in: .whitespacesAndNewlines)
         guard (!trimmed.isEmpty || !(refsOverride ?? allActiveReferences).isEmpty), !isGenerating else { return }
         if execMode == .cloud && !pendingCloudConfirm {
+            pendingLikeVariant = likeVariant
             pendingCloudConfirm = true
             return
         }
@@ -415,7 +482,9 @@ final class AppState: ObservableObject {
 
     func confirmCloudAndGenerate() {
         pendingCloudConfirm = false
-        runGeneration(likeVariant: nil)
+        let like = pendingLikeVariant
+        pendingLikeVariant = nil
+        runGeneration(likeVariant: like)
     }
 
     private func runGeneration(likeVariant: VariantRecord?) {
@@ -480,7 +549,7 @@ final class AppState: ObservableObject {
         waitingFinishedPending = false
         statusBanner = nil
 
-        Task.detached(priority: .userInitiated) {
+        generationTask = Task.detached(priority: .userInitiated) {
             do {
                 var batch = try GenerationEngine.generateBatch(
                     request: req,
@@ -520,7 +589,11 @@ final class AppState: ObservableObject {
                     s.isFinalizingHD = false
                     s.finalizingSourcePath = nil
                     s.waitingFinishedPending = false
-                    s.flashStatus(error.localizedDescription, isError: true)
+                    if error is CancellationError || Task.isCancelled {
+                        s.flashStatus(L.t("gen.cancelled"))
+                    } else {
+                        s.flashStatus(error.localizedDescription, isError: true)
+                    }
                 }
             }
         }
@@ -555,7 +628,7 @@ final class AppState: ObservableObject {
         waitingFinishedPending = false
         statusBanner = nil
 
-        Task.detached(priority: .userInitiated) {
+        generationTask = Task.detached(priority: .userInitiated) {
             do {
                 let upgraded = try GenerationEngine.finalizeVariantHD(
                     batch: batch,
@@ -579,7 +652,8 @@ final class AppState: ObservableObject {
                     s.isGenerating = false
                     s.isFinalizingHD = false
                     s.finalizingSourcePath = nil
-                    s.currentBatch = batch
+                    // L'utilisateur a pu ouvrir un autre lot pendant la finalisation : on ne l'y arrache pas.
+                    if s.currentBatch?.id == batch.id { s.currentBatch = batch }
                     if let bi = s.batches.firstIndex(where: { $0.id == batch.id }) {
                         s.batches[bi] = batch
                     }
@@ -597,7 +671,11 @@ final class AppState: ObservableObject {
                     s.isFinalizingHD = false
                     s.finalizingSourcePath = nil
                     s.waitingFinishedPending = false
-                    s.flashStatus(error.localizedDescription, isError: true)
+                    if error is CancellationError || Task.isCancelled {
+                        s.flashStatus(L.t("gen.cancelled"))
+                    } else {
+                        s.flashStatus(error.localizedDescription, isError: true)
+                    }
                 }
             }
         }
@@ -638,10 +716,13 @@ final class AppState: ObservableObject {
         let pw = max(1, Int(round(Double(batch.width) * scale)))
         let ph = max(1, Int(round(Double(batch.height) * scale)))
 
-        Task.detached(priority: .userInitiated) {
+        let projId = activeProjectId
+        filterTask?.cancel()
+        filterTask = Task.detached(priority: .userInitiated) {
             await withTaskGroup(of: Void.self) { group in
                 for v in batch.variants {
                     group.addTask {
+                        if Task.isCancelled { return }
                         let src = (!keepBackdrop && effectivePreviewBG == .transparent) ? v.alphaPath : v.masterPath
                         try? PostProcess.apply(
                             sourcePath: src,
@@ -656,11 +737,15 @@ final class AppState: ObservableObject {
                     }
                 }
             }
+            if Task.isCancelled { return }
             await MainActor.run {
+                let s = AppState.shared
+                // Un clic plus récent ou un autre lot ouvert entre-temps : ce résultat est périmé.
+                guard s.currentBatch?.id == batch.id, s.activeFilterId == filterId else { return }
                 ImageCache.shared.invalidateAll()
-                AppState.shared.currentBatch = batch
-                try? ProjectStore.shared.saveBatch(batch, projectId: AppState.shared.activeProjectId)
-                AppState.shared.previewTick += 1
+                s.currentBatch = batch
+                try? ProjectStore.shared.saveBatch(batch, projectId: projId)
+                s.previewTick += 1
             }
         }
     }
@@ -672,7 +757,7 @@ final class AppState: ObservableObject {
         let ref = ReferenceImage(id: UUID().uuidString, label: "Ref \(v.id)", path: v.masterPath, isPinnedToBible: false)
         sessionReferences.insert(ref, at: 0)
         selectModule(targetModuleId)
-        flashStatus("Proposition \(v.id) envoyée vers \(activeModule.shortName)")
+        flashStatus(L.t("st.sent_to", v.id, activeModule.shortName))
     }
 
     /// Déclinaison directe dans Fiche Personnage : verrouille la fiche actuelle comme référence et applique le rendu d'un autre module installé.
@@ -712,7 +797,7 @@ final class AppState: ObservableObject {
                     try FileManager.default.copyItem(atPath: existing, toPath: dest.path)
                 } else {
                     let extras = v.subViewPaths?.values.sorted() ?? []
-                    try PostProcess.exportSheetPDF(sourcePath: v.previewPath, outputPath: dest.path, extraPaths: extras, title: characterTitle.isEmpty ? "CHARACTER SHEET" : characterTitle)
+                    try PostProcess.exportSheetPDF(sourcePath: v.previewPath, outputPath: dest.path, extraPaths: extras, title: characterTitle.isEmpty ? L.t("sheet.default_title") : characterTitle)
                 }
                 flashStatus(L.t("action.exported", dest.lastPathComponent))
             } catch {
@@ -767,20 +852,29 @@ final class AppState: ObservableObject {
             let bg = keepBackdrop ? OutputBackground.chromaGreen : background
             let fmt = asSVG ? "svg" : ((!keepBackdrop && bg == .chromaGreen) ? "png-chroma-green" : "png-rgba")
             let src = (!keepBackdrop && bg == .transparent) ? v.alphaPath : v.masterPath
-            do {
-                try PostProcess.apply(
-                    sourcePath: src,
-                    outputPath: dest.path,
-                    operations: ops,
-                    width: batch.width,
-                    height: batch.height,
-                    background: bg,
-                    format: fmt,
-                    keepOpaqueBackdrop: keepBackdrop
-                )
-                flashStatus(L.t("action.exported", dest.lastPathComponent))
-            } catch {
-                flashStatus(error.localizedDescription, isError: true)
+            // Brouillon rapide non finalisé : on exporte à sa taille réelle au lieu de l'agrandir en flou.
+            var outW = batch.width, outH = batch.height
+            if v.isFastDraft == true, let rep = NSImageRep(contentsOfFile: v.masterPath) {
+                outW = rep.pixelsWide; outH = rep.pixelsHigh
+            }
+            let (w, h) = (outW, outH)
+            // Python + détourage peuvent prendre plusieurs secondes : hors du thread principal.
+            Task.detached(priority: .userInitiated) {
+                do {
+                    try PostProcess.apply(
+                        sourcePath: src,
+                        outputPath: dest.path,
+                        operations: ops,
+                        width: w,
+                        height: h,
+                        background: bg,
+                        format: fmt,
+                        keepOpaqueBackdrop: keepBackdrop
+                    )
+                    await MainActor.run { AppState.shared.flashStatus(L.t("action.exported", dest.lastPathComponent)) }
+                } catch {
+                    await MainActor.run { AppState.shared.flashStatus(error.localizedDescription, isError: true) }
+                }
             }
         }
     }
@@ -795,7 +889,7 @@ final class AppState: ObservableObject {
                 let loaded = try ModuleRegistry.shared.importModule(from: url)
                 modules = ModuleRegistry.shared.modules
                 selectModule(loaded.id)
-                flashStatus("Plugin « \(loaded.name) » importé")
+                flashStatus(L.t("st.plugin_imported", loaded.name))
             } catch {
                 flashStatus(error.localizedDescription)
             }

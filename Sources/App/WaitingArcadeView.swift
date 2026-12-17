@@ -60,8 +60,12 @@ struct WaitingArcadeView: View {
                 .fill(p.card)
                 .overlay(RoundedRectangle(cornerRadius: p.rCard, style: .continuous).strokeBorder(p.sep, lineWidth: 0.5))
         )
-        .onReceive(Timer.publish(every: 8.0, on: .main, in: .common).autoconnect()) { _ in
-            tipIndex = (tipIndex + 1) % 4
+        .task {
+            // Tâche liée à la vue (et non recréée à chaque rafraîchissement) : l'astuce change bien toutes les 8 s.
+            while !Task.isCancelled {
+                try? await Task.sleep(nanoseconds: 8_000_000_000)
+                tipIndex = (tipIndex + 1) % 4
+            }
         }
     }
 
@@ -81,6 +85,9 @@ struct WaitingArcadeView: View {
                         .font(.system(size: 11.5, weight: .medium).monospacedDigit())
                         .foregroundColor(p.textMuted)
                 }
+                Button(L.t("gen.cancel")) { state.cancelGeneration() }
+                    .controlSize(.small)
+                    .help(L.t("gen.cancel.help"))
             } else {
                 HStack(spacing: 5) {
                     Image(systemName: "checkmark.circle.fill")
@@ -315,7 +322,6 @@ private struct PixelBreakerCanvas: View {
     @State private var wave: Int = 1
     @State private var bestScore: Int = UserDefaults.standard.integer(forKey: "mpixels.arcade.best")
 
-    private let timer = Timer.publish(every: 1.0 / 60.0, on: .main, in: .common).autoconnect()
 
     private var rowColors: [Color] {
         [
@@ -439,8 +445,15 @@ private struct PixelBreakerCanvas: View {
             .onAppear {
                 if bricks.isEmpty { resetBricks() }
             }
-            .onReceive(timer) { _ in
-                stepPhysics(aspect: Double(w / h))
+            .task(id: Int(w / max(h, 1) * 100)) {
+                // Boucle de jeu liée à la vue : s'arrête quand l'écran d'attente disparaît,
+                // et ralentit au repos (balle posée, plus d'étincelles).
+                let aspect = Double(w / max(h, 1))
+                while !Task.isCancelled {
+                    let idle = !launched && sparks.isEmpty
+                    try? await Task.sleep(nanoseconds: idle ? 100_000_000 : 16_666_667)
+                    stepPhysics(aspect: aspect)
+                }
             }
         }
     }
@@ -592,7 +605,7 @@ private struct ParticleSculptureCanvas: View {
     let p: ThemePalette
     let tipText: String
 
-    @State private var particles: [Particle3D] = ParticleSculptureCanvas.initialCloud()
+    @State private var particles: [Particle3D] = []
     @State private var isSubjectCloud: Bool = false
     @State private var isLogoCloud: Bool = false
     @State private var loadedKey: String = ""
@@ -600,22 +613,8 @@ private struct ParticleSculptureCanvas: View {
     @State private var isHovering: Bool = false
     @State private var appearDate: Date = Date()
 
-    private static func initialCloud() -> [Particle3D] {
-        if let cliRefIdx = CommandLine.arguments.firstIndex(of: "--waiting-ref"),
-           cliRefIdx + 1 < CommandLine.arguments.count {
-            let path = CommandLine.arguments[cliRefIdx + 1]
-            if let sampled = sampleSubjectHoloCloud(path: path), sampled.count > 600 {
-                return sampled
-            }
-        }
-        if let logo = defaultLogoPath, let sampled = sampleLogoCloud(path: logo), sampled.count > 600 {
-            return sampled
-        }
-        return proceduralSculptureCloud(for: .portrait)
-    }
-
     /// Image locale facultative affichée en hologramme sans référence (jamais embarquée dans l'appli).
-    private static var defaultLogoPath: String? {
+    nonisolated private static var defaultLogoPath: String? {
         let path = Paths.dataRoot.appendingPathComponent("holo_default.png").path
         return FileManager.default.fileExists(atPath: path) ? path : nil
     }
@@ -773,24 +772,33 @@ private struct ParticleSculptureCanvas: View {
         guard key != loadedKey || particles.isEmpty else { return }
         loadedKey = key
         appearDate = Date()
-        if let path = sourceImagePath, let sampled = Self.sampleSubjectHoloCloud(path: path), sampled.count > 600 {
-            particles = sampled
-            isSubjectCloud = true
-            isLogoCloud = false
-        } else {
-            if let logo = Self.defaultLogoPath, let sampled = Self.sampleLogoCloud(path: logo), sampled.count > 600 {
-                particles = sampled
-                isLogoCloud = true
+        let source = sourceImagePath
+        let type = state.assetType
+        if particles.isEmpty { particles = Self.proceduralSculptureCloud(for: type) }
+        // Masque Vision + échantillonnage : hors du thread principal (sinon l'écran d'attente gèle à son apparition).
+        Task.detached(priority: .userInitiated) {
+            var cloud: [Particle3D] = []
+            var subject = false, logo = false
+            if let path = source, let sampled = Self.sampleSubjectHoloCloud(path: path), sampled.count > 600 {
+                cloud = sampled; subject = true
+            } else if let path = Self.defaultLogoPath, let sampled = Self.sampleLogoCloud(path: path), sampled.count > 600 {
+                cloud = sampled; logo = true
             } else {
-                particles = Self.proceduralSculptureCloud(for: state.assetType)
-                isLogoCloud = false
+                cloud = Self.proceduralSculptureCloud(for: type)
             }
-            isSubjectCloud = false
+            let result = cloud, isSubject = subject, isLogo = logo
+            await MainActor.run {
+                guard loadedKey == key else { return }
+                particles = result
+                isSubjectCloud = isSubject
+                isLogoCloud = isLogo
+                appearDate = Date()
+            }
         }
     }
 
     /// Logo plat : remplissage régulier des parties opaques, les vides (lettres, ajours) restent nets.
-    private static func sampleLogoCloud(path: String) -> [Particle3D]? {
+    nonisolated private static func sampleLogoCloud(path: String) -> [Particle3D]? {
         guard let nsImg = ImageCache.shared.image(at: path, maxPixelSize: 600),
               let cg = nsImg.cgImage(forProposedRect: nil, context: nil, hints: nil) else { return nil }
         let side = 300
@@ -826,7 +834,7 @@ private struct ParticleSculptureCanvas: View {
 
     // MARK: - Scan holographique 3D du sujet de l'image de référence (détourage Apple Vision Neural Engine + relief Sobel)
 
-    private static func sampleSubjectHoloCloud(path: String) -> [Particle3D]? {
+    nonisolated private static func sampleSubjectHoloCloud(path: String) -> [Particle3D]? {
         guard let nsImg = ImageCache.shared.image(at: path, maxPixelSize: 512),
               let cg = nsImg.cgImage(forProposedRect: nil, context: nil, hints: nil) else { return nil }
 
@@ -1065,7 +1073,7 @@ private struct ParticleSculptureCanvas: View {
     }
 
     /// Sculpture 3D volumétrique dense (~8 600 micro-grains argentés) avec coque Fresnel + brume flottante périphérique.
-    private static func proceduralSculptureCloud(for assetType: AssetType) -> [Particle3D] {
+    nonisolated private static func proceduralSculptureCloud(for assetType: AssetType) -> [Particle3D] {
         var pts: [Particle3D] = []
         let total = 10200
         pts.reserveCapacity(total)
@@ -1207,14 +1215,15 @@ private struct ParticleFieldLayer: View {
     let isHovering: Bool
     let appearDate: Date
 
-    @State private var animTime: Float = 0.45
-    private let animTimer = Timer.publish(every: 1.0 / 60.0, on: .main, in: .common).autoconnect()
+    @State private var startDate = Date()
 
     private static let bucketAlphas: [Double] = [0.14, 0.26, 0.42, 0.60, 0.80, 0.96]
 
     var body: some View {
+        // TimelineView(.animation) se met en pause quand la fenêtre est masquée ou réduite, contrairement à un Timer.
+        TimelineView(.animation(minimumInterval: 1.0 / 60.0)) { tl in
         Canvas { gc, size in
-            let t = animTime
+            let t = Float(0.45 + tl.date.timeIntervalSince(startDate))
             let cx = Float(size.width * 0.5)
             let cy = Float(size.height * (isLogoMode ? 0.39 : isSubjectMode ? 0.45 : 0.44))
             let scaleBase = Float(min(size.width, size.height) * (isLogoMode ? 0.37 : isSubjectMode ? 0.39 : 0.44))
@@ -1359,8 +1368,6 @@ private struct ParticleFieldLayer: View {
             }
             gc.fill(accentPath, with: .color(Color(hex: 0xF9CF87).opacity(0.90 * Double(holoFlicker))))
         }
-        .onReceive(animTimer) { _ in
-            animTime += 1.0 / 60.0
         }
     }
 }

@@ -60,7 +60,7 @@ struct PoseSheetView: View {
                 RoundedRectangle(cornerRadius: p.rControl, style: .continuous).fill(p.control)
                 if working.contains(pose.id) {
                     ProgressView().controlSize(.small)
-                } else if let url = results[pose.id], let img = NSImage(contentsOf: url) {
+                } else if let url = results[pose.id], let img = ImageCache.shared.image(at: url.path, maxPixelSize: 360) {
                     Image(nsImage: img).resizable().scaledToFit().padding(6)
                         .id("\(pose.id)-\(round)")
                 } else {
@@ -82,6 +82,7 @@ struct PoseSheetView: View {
                     } label: { Image(systemName: "arrow.clockwise") }
                     .buttonStyle(.plain)
                     .help(L.t("pose.redo"))
+                    .accessibilityLabel(L.t("pose.redo"))
                     .disabled(!working.isEmpty)
                 }
             }

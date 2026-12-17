@@ -55,7 +55,9 @@ struct SplashView: View {
     @State private var start = Date()
     @State private var logoSmooth: NSImage?
     @State private var logoCubes: NSImage?
-    private let troupe = NSImage(contentsOf: Paths.resourcesDir.appendingPathComponent("splash/troupe.png"))
+    // Chargée une seule fois (la vue est recréée à chaque rafraîchissement de la fenêtre).
+    private static let troupeImage = NSImage(contentsOf: Paths.resourcesDir.appendingPathComponent("splash/troupe.png"))
+    private var troupe: NSImage? { Self.troupeImage }
 
     var body: some View {
         GeometryReader { geo in

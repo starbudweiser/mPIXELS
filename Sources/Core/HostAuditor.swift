@@ -2,10 +2,30 @@ import Foundation
 
 public enum HostAuditor {
     private static var cachedWorkerPython: (path: String?, hasPil: Bool, hasORT: Bool)? = nil
+    private static let workerPythonLock = NSLock()
+    nonisolated(unsafe) private static var mlxProbe: [String: Bool] = [:]
+
+    /// L'interpréteur choisi pour le worker sait-il charger MLX ? Sinon la branche FIBO est sautée
+    /// et la génération passe au moteur suivant au lieu d'échouer. Résultat mis en cache.
+    public static func pythonHasMLX(_ py: String) -> Bool {
+        workerPythonLock.lock(); defer { workerPythonLock.unlock() }
+        if let hit = mlxProbe[py] { return hit }
+        let p = Process()
+        p.executableURL = URL(fileURLWithPath: py)
+        p.arguments = ["-c", "import mlx.core"]
+        p.standardOutput = FileHandle.nullDevice
+        p.standardError = FileHandle.nullDevice
+        p.standardInput = FileHandle.nullDevice
+        var ok = false
+        if (try? p.run()) != nil { p.waitUntilExit(); ok = p.terminationStatus == 0 }
+        mlxProbe[py] = ok
+        return ok
+    }
 
     /// Sélectionne le meilleur interpréteur Python 3 du Mac (privilégie celui ayant PIL + numpy + onnxruntime pour BiRefNet).
     /// Résultat mis en cache pour la durée du processus afin d'éviter de relancer python3 à chaque ouverture des Réglages.
     public static func bestWorkerPython() -> (path: String?, hasPil: Bool, hasORT: Bool) {
+        workerPythonLock.lock(); defer { workerPythonLock.unlock() }
         if let hit = cachedWorkerPython { return hit }
         let candidates = [
             "/Library/Frameworks/Python.framework/Versions/3.12/bin/python3",
@@ -152,9 +172,17 @@ public enum HostAuditor {
         }
 
         var root: [String: Any] = [:]
-        if let data = try? Data(contentsOf: configURL),
-           let existing = try? JSONSerialization.jsonObject(with: data) as? [String: Any] {
+        if FileManager.default.fileExists(atPath: configURL.path) {
+            // Fichier présent mais illisible (écriture en cours, JSON à commentaires) : on refuse
+            // d'écrire plutôt que d'écraser toute la configuration de l'hôte.
+            guard let data = try? Data(contentsOf: configURL),
+                  let existing = try? JSONSerialization.jsonObject(with: data) as? [String: Any] else {
+                throw NSError(domain: "mPIXELS", code: 90, userInfo: [NSLocalizedDescriptionKey: "Configuration illisible, rien n'a été modifié : \(configURL.path)"])
+            }
             root = existing
+            let backup = configURL.appendingPathExtension("mpixels-bak")
+            try? FileManager.default.removeItem(at: backup)
+            try? FileManager.default.copyItem(at: configURL, to: backup)
         }
         var servers = root["mcpServers"] as? [String: Any] ?? [:]
         servers["mpixels"] = [
@@ -395,7 +423,8 @@ public enum HostAuditor {
         p.arguments = ["-c", "import PIL, numpy; print('PIL');\ntry:\n import onnxruntime; print('ORT')\nexcept Exception:\n pass"]
         let outPipe = Pipe()
         p.standardOutput = outPipe
-        p.standardError = Pipe()
+        p.standardError = FileHandle.nullDevice
+        p.standardInput = FileHandle.nullDevice
         do {
             try p.run(); p.waitUntilExit()
             let txt = String(data: outPipe.fileHandleForReading.readDataToEndOfFile(), encoding: .utf8) ?? ""

@@ -61,7 +61,7 @@ struct RootContentView: View {
         }
         .alert(L.t("cloud.confirm.title"), isPresented: $state.pendingCloudConfirm) {
             Button(L.t("cloud.confirm.ok")) { state.confirmCloudAndGenerate() }
-            Button(L.t("cloud.confirm.cancel"), role: .cancel) {}
+            Button(L.t("cloud.confirm.cancel"), role: .cancel) { state.cancelCloudConfirm() }
         } message: {
             let cost = Double(state.variantCount) * state.cloudProvider.estimatedUnitCostEUR
             Text(L.t("cloud.confirm.msg", state.variantCount, state.cloudProvider.displayName, cost))
@@ -107,7 +107,16 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
             }
         } else {
             Updater.shared.tick(busy: false)
+            // L'appli reste souvent ouverte plusieurs jours (barre de menus) : on revérifie chaque heure.
+            Timer.scheduledTimer(withTimeInterval: 3600, repeats: true) { _ in
+                Task { @MainActor in Updater.shared.tick(busy: AppState.shared.isGenerating) }
+            }
         }
+    }
+
+    func applicationWillTerminate(_ notification: Notification) {
+        // Aucun moteur orphelin ne doit garder la mémoire ni le verrou calcul-lourd après ⌘Q.
+        ProcRunner.terminateAll()
     }
 
     func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool {
@@ -219,12 +228,15 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         // Menu Édition standard pour Copier/Coller/Tout sélectionner dans les TextEditor
         let editItem = NSMenuItem()
         mainMenu.addItem(editItem)
-        let editMenu = NSMenu(title: "Edit")
-        editMenu.addItem(withTitle: "Undo", action: Selector(("undo:")), keyEquivalent: "z")
-        editMenu.addItem(withTitle: "Cut", action: #selector(NSText.cut(_:)), keyEquivalent: "x")
-        editMenu.addItem(withTitle: "Copy", action: #selector(NSText.copy(_:)), keyEquivalent: "c")
-        editMenu.addItem(withTitle: "Paste", action: #selector(NSText.paste(_:)), keyEquivalent: "v")
-        editMenu.addItem(withTitle: "Select All", action: #selector(NSText.selectAll(_:)), keyEquivalent: "a")
+        let editMenu = NSMenu(title: L.t("edit.menu"))
+        editMenu.addItem(withTitle: L.t("edit.undo"), action: Selector(("undo:")), keyEquivalent: "z")
+        let redo = editMenu.addItem(withTitle: L.t("edit.redo"), action: Selector(("redo:")), keyEquivalent: "z")
+        redo.keyEquivalentModifierMask = [.command, .shift]
+        editMenu.addItem(.separator())
+        editMenu.addItem(withTitle: L.t("edit.cut"), action: #selector(NSText.cut(_:)), keyEquivalent: "x")
+        editMenu.addItem(withTitle: L.t("edit.copy"), action: #selector(NSText.copy(_:)), keyEquivalent: "c")
+        editMenu.addItem(withTitle: L.t("edit.paste"), action: #selector(NSText.paste(_:)), keyEquivalent: "v")
+        editMenu.addItem(withTitle: L.t("edit.select_all"), action: #selector(NSText.selectAll(_:)), keyEquivalent: "a")
         editItem.submenu = editMenu
 
         NSApp.mainMenu = mainMenu

@@ -70,6 +70,10 @@ final class Updater: ObservableObject {
             }
             assetURL = url
             state = .available(version: clean)
+            // Mise à jour automatique : on installe dès que la version est connue, si rien ne tourne.
+            if autoUpdate, !AppState.shared.isGenerating {
+                Task { await install() }
+            }
         } catch {
             state = .failed(error.localizedDescription)
         }
@@ -109,9 +113,15 @@ final class Updater: ObservableObject {
     }
 
     private func verify(_ app: URL) async throws {
-        _ = try await run("/usr/bin/codesign", ["--verify", "--deep", "--strict", app.path])
-        let info = try await run("/usr/bin/codesign", ["-dv", "--verbose=2", app.path])
-        guard info.contains("TeamIdentifier=\(Self.teamID)") else { throw UpdateError.badSignature }
+        // Exigence formelle : chaîne Apple + certificat Developer ID de notre équipe (pas une simple recherche de texte).
+        let requirement = "=anchor apple generic and certificate leaf[subject.OU] = \"\(Self.teamID)\""
+        do {
+            _ = try await run("/usr/bin/codesign", ["--verify", "--deep", "--strict", "-R", requirement, app.path])
+            // Gatekeeper : l'archive doit être notarisée.
+            _ = try await run("/usr/sbin/spctl", ["-a", "-t", "exec", app.path])
+        } catch {
+            throw UpdateError.badSignature
+        }
         guard let plist = NSDictionary(contentsOf: app.appendingPathComponent("Contents/Info.plist")),
               plist["CFBundleIdentifier"] as? String == Bundle.main.bundleIdentifier,
               let v = plist["CFBundleShortVersionString"] as? String,
@@ -121,11 +131,22 @@ final class Updater: ObservableObject {
     private func swapAndRelaunch(new: URL, work: URL) throws {
         let target = Bundle.main.bundlePath
         let script = work.appendingPathComponent("swap.sh")
+        func q(_ s: String) -> String { "'" + s.replacingOccurrences(of: "'", with: "'\\''") + "'" }
+        // Échange sans perte : la nouvelle version est copiée à côté, l'ancienne n'est retirée
+        // qu'une fois la nouvelle en place ; en cas d'échec, l'ancienne est remise.
         let body = """
         #!/bin/sh
         while kill -0 \(ProcessInfo.processInfo.processIdentifier) 2>/dev/null; do sleep 0.3; done
-        rm -rf "\(target)" && /usr/bin/ditto "\(new.path)" "\(target)" && /usr/bin/open -g "\(target)"
-        rm -rf "\(work.path)"
+        T=\(q(target)); N=\(q(new.path)); W=\(q(work.path))
+        rm -rf "$T.new" "$T.old"
+        if /usr/bin/ditto "$N" "$T.new" && mv "$T" "$T.old" && mv "$T.new" "$T"; then
+          rm -rf "$T.old"
+        else
+          [ -d "$T.old" ] && [ ! -d "$T" ] && mv "$T.old" "$T"
+          rm -rf "$T.new"
+        fi
+        /usr/bin/open -g "$T"
+        rm -rf "$W"
         """
         try body.write(to: script, atomically: true, encoding: .utf8)
         try FileManager.default.setAttributes([.posixPermissions: 0o755], ofItemAtPath: script.path)

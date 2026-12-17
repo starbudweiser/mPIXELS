@@ -141,6 +141,8 @@ public final class ProjectStore {
     }
 
     public func notifyChange() {
-        DistributedNotificationCenter.default().post(name: Self.syncNotification, object: Paths.appFolderName)
+        DistributedNotificationCenter.default().postNotificationName(
+            Self.syncNotification, object: Paths.appFolderName,
+            userInfo: ["pid": Int(ProcessInfo.processInfo.processIdentifier)], deliverImmediately: false)
     }
 }

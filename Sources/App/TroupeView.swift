@@ -47,7 +47,10 @@ final class TroupeModel: ObservableObject {
                         for f in files { m.poses[f.deletingPathExtension().lastPathComponent] = f }
                     }
                 } catch {
-                    await MainActor.run { TroupeModel.shared.error = error.localizedDescription }
+                    await MainActor.run {
+                        // Erreur d'un ancien personnage : ne pas l'afficher sur le nouveau.
+                        if TroupeModel.shared.reference == path { TroupeModel.shared.error = error.localizedDescription }
+                    }
                 }
             }
             await MainActor.run { TroupeModel.shared.working = false }

@@ -290,6 +290,7 @@ struct AdventureView: View {
             }
             .buttonStyle(.plain)
             .help(L.t("av.add_image"))
+            .accessibilityLabel(L.t("av.add_image"))
         }
     }
 

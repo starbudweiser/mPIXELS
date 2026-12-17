@@ -40,13 +40,8 @@ public enum PostProcess {
             args.append(contentsOf: ["--birefnet", biref])
         }
         p.arguments = args
-        let errPipe = Pipe()
-        p.standardOutput = Pipe()
-        p.standardError = errPipe
-        try p.run()
-        p.waitUntilExit()
-        guard p.terminationStatus == 0 else {
-            let errText = String(data: errPipe.fileHandleForReading.readDataToEndOfFile(), encoding: .utf8) ?? ""
+        let (rc, errText) = try ProcRunner.run(p)
+        guard rc == 0 else {
             throw NSError(domain: "mPIXELS", code: 21, userInfo: [NSLocalizedDescriptionKey: "Post-traitement échoué : \(errText)"])
         }
     }
@@ -78,13 +73,8 @@ public enum PostProcess {
             "--width", String(width),
             "--height", String(height)
         ]
-        let errPipe = Pipe()
-        p.standardOutput = Pipe()
-        p.standardError = errPipe
-        try p.run()
-        p.waitUntilExit()
-        guard p.terminationStatus == 0 else {
-            let errText = String(data: errPipe.fileHandleForReading.readDataToEndOfFile(), encoding: .utf8) ?? ""
+        let (rc, errText) = try ProcRunner.run(p)
+        guard rc == 0 else {
             throw NSError(domain: "mPIXELS", code: 22, userInfo: [NSLocalizedDescriptionKey: "Assemblage fiche échoué : \(errText)"])
         }
     }
@@ -109,13 +99,8 @@ public enum PostProcess {
             "--extras", exStr,
             "--title", title
         ]
-        let errPipe = Pipe()
-        p.standardOutput = Pipe()
-        p.standardError = errPipe
-        try p.run()
-        p.waitUntilExit()
-        guard p.terminationStatus == 0 else {
-            let errText = String(data: errPipe.fileHandleForReading.readDataToEndOfFile(), encoding: .utf8) ?? ""
+        let (rc, errText) = try ProcRunner.run(p)
+        guard rc == 0 else {
             throw NSError(domain: "mPIXELS", code: 23, userInfo: [NSLocalizedDescriptionKey: "Export PDF échoué : \(errText)"])
         }
     }
@@ -125,12 +110,13 @@ public enum PostProcess {
         let p = Process()
         p.executableURL = URL(fileURLWithPath: py)
         p.arguments = [Paths.workerScript.path, "palette", "--in", sourcePath, "--count", String(count)]
-        let outPipe = Pipe()
-        p.standardOutput = outPipe
-        p.standardError = Pipe()
+        let outURL = FileManager.default.temporaryDirectory.appendingPathComponent("mpixels-pal-\(UUID().uuidString).json")
+        FileManager.default.createFile(atPath: outURL.path, contents: nil)
+        defer { try? FileManager.default.removeItem(at: outURL) }
         do {
-            try p.run(); p.waitUntilExit()
-            let data = outPipe.fileHandleForReading.readDataToEndOfFile()
+            p.standardOutput = try FileHandle(forWritingTo: outURL)
+            try ProcRunner.run(p)
+            let data = (try? Data(contentsOf: outURL)) ?? Data()
             if let obj = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
                let pal = obj["palette"] as? [String] {
                 return pal
