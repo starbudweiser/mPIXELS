@@ -240,7 +240,7 @@ struct PrismView: View {
                     }
                     .padding(.top, 6)
                     title
-                    wheel(width: geo.size.width)
+                    wheel(width: geo.size.width).padding(.top, 14)
                 }
             }
             .overlay(alignment: .topTrailing) { tray.padding(.top, 6).padding(.trailing, 18) }
@@ -328,7 +328,9 @@ struct PrismView: View {
             if let img = Art.image(source) {
                 Image(nsImage: img).resizable().scaledToFill().frame(width: width, height: height).clipped()
                     .mask(alignment: .leading) { Rectangle().frame(width: width * cut) }
-                Rectangle().fill(Color.white).frame(width: 2.5).shadow(color: tint, radius: 9).offset(x: width * cut - 1)
+                if cut > 0.012 {
+                    Rectangle().fill(Color.white).frame(width: 2.5).shadow(color: tint, radius: 9).offset(x: width * cut - 1)
+                }
                 Capsule().fill(Color.white).frame(width: 46, height: 26)
                     .overlay(Text("‹ ›").font(.system(size: 13, weight: .bold)).foregroundColor(.black))
                     .offset(x: min(max(width * cut - 23, 6), width - 52), y: height / 2 - 34)
@@ -431,7 +433,7 @@ struct PrismView: View {
                         .rotationEffect(.radians(a * 0.45))
                         .shadow(color: .black.opacity(0.35), radius: 8, y: 6)
                         .position(x: geo.size.width / 2 + CGFloat(sin(a)) * radius + CGFloat(max(-1, min(1, d))) * 22,
-                                  y: size * 0.68 + CGFloat(1 - cos(a)) * radius * 0.55)
+                                  y: size * 0.68 + 10 + CGFloat(1 - cos(a)) * radius * 0.55)
                         .zIndex(100 - abs(d))
                     }
                 }

@@ -101,7 +101,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         // Capture automatique de contrôle visuel (--capture /chemin.png), sans prendre le focus
         if let idx = CommandLine.arguments.firstIndex(of: "--capture"), idx + 1 < CommandLine.arguments.count {
             let outPath = CommandLine.arguments[idx + 1]
-            DispatchQueue.main.asyncAfter(deadline: .now() + (CommandLine.arguments.contains("--splash") ? 2.4 : 0.9)) { [weak self] in
+            DispatchQueue.main.asyncAfter(deadline: .now() + (Double(ProcessInfo.processInfo.environment["MPX_CAPTURE_DELAY"] ?? "") ?? (CommandLine.arguments.contains("--splash") ? 2.4 : 0.9))) { [weak self] in
                 self?.captureWindow(to: outPath)
                 exit(0)
             }

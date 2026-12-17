@@ -108,12 +108,22 @@ struct BrandTitleView: View {
     let palette: ThemePalette
     var size: CGFloat = 14
 
+    /// Le logo dessiné (celui du splash, avant sa bascule en cubes), chargé une seule fois.
+    private static let logo = NSImage(contentsOf: Paths.resourcesDir.appendingPathComponent("splash/logo.png"))
+
     var body: some View {
-        HStack(spacing: 0) {
-            Text("m").foregroundColor(palette.brandM)
-            Text("PIXELS").foregroundColor(palette.text)
+        if let logo = Self.logo {
+            Image(nsImage: logo).resizable().interpolation(.high).scaledToFit()
+                .frame(height: size * 2.1)
+                .shadow(color: .black.opacity(0.18), radius: 1.5, y: 1)
+                .accessibilityLabel("mPIXELS")
+        } else {
+            HStack(spacing: 0) {
+                Text("m").foregroundColor(palette.brandM)
+                Text("PIXELS").foregroundColor(palette.text)
+            }
+            .font(.system(size: size, weight: .bold))
+            .tracking(0.3)
         }
-        .font(.system(size: size, weight: .bold))
-        .tracking(0.3)
     }
 }
