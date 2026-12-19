@@ -2,7 +2,7 @@ import AppKit
 import SwiftUI
 import UniformTypeIdentifiers
 
-// MARK: - Barre supérieure alignée 44 px (une seule ligne avec boutons de fenêtre)
+// MARK: - Barre supérieure 52 px, centrée sur les boutons de fenêtre (barre unifiée) (une seule ligne avec boutons de fenêtre)
 
 struct TopBarView: View {
     @ObservedObject var state: AppState
@@ -132,7 +132,7 @@ struct TopBarView: View {
             }
         }
         .padding(.horizontal, 16)
-        .frame(height: 44)
+        .frame(height: 52)
         .background(p.bg)
     }
 

@@ -108,13 +108,14 @@ struct BrandTitleView: View {
     let palette: ThemePalette
     var size: CGFloat = 14
 
-    /// Le logo dessiné (celui du splash, avant sa bascule en cubes), chargé une seule fois.
-    private static let logo = NSImage(contentsOf: Paths.resourcesDir.appendingPathComponent("splash/logo.png"))
+    /// Le logo dessiné (jamais la version en cubes), réduit à l'avance pour rester lisse à petite taille.
+    private static let logo = NSImage(contentsOf: Paths.resourcesDir.appendingPathComponent("splash/logo-barre.png"))
+        ?? NSImage(contentsOf: Paths.resourcesDir.appendingPathComponent("splash/logo.png"))
 
     var body: some View {
         if let logo = Self.logo {
             Image(nsImage: logo).resizable().interpolation(.high).scaledToFit()
-                .frame(height: size * 2.1)
+                .frame(height: size * 2.2)
                 .shadow(color: .black.opacity(0.18), radius: 1.5, y: 1)
                 .accessibilityLabel("mPIXELS")
         } else {
