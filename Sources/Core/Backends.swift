@@ -556,9 +556,12 @@ public enum GenerationEngine {
         var userPrompt = request.prompt
         var redesigned = false
         if request.redesignSubject, let subject = allRefs.last, StyleLab.isAvailable(.local) {
-            let traits = try StyleLab.describeSubject(image: subject, assetType: request.assetType)
+            let traits = try StyleLab.describeSubject(image: subject, assetType: request.assetType, brief: request.prompt.hasPrefix("Faithfully transform") ? "" : request.prompt)
             let wanted = request.prompt.hasPrefix("Faithfully transform") ? "" : " \(request.prompt)"
-            userPrompt = "an original game \(request.assetType == .object ? "object" : request.assetType == .decor ? "location" : "character") \(request.assetType == .decor ? "with this layout" : "designed from this description"): \(traits) Full redesign in this art style, not a photograph. \(request.assetType == .decor ? "Colors, materials and shapes come only from this art style, not from reality. No people." : request.assetType == .object ? "The shape, proportions and surface detail come only from this art style, not from reality. The object alone on a plain background." : "")\(wanted)"
+            // La description de l'image de référence ne doit jamais l'emporter sur la demande écrite :
+            // sans cette consigne, la barbe, le visage ou les couleurs lus sur la référence revenaient malgré « pas de barbe, tout en noir ».
+            let priority = wanted.isEmpty ? "" : "PRIORITY INSTRUCTIONS, they override the description below and the art style palette whenever they conflict (covered or hidden features stay hidden, stated colours stay as stated):\(wanted)\n"
+            userPrompt = "\(priority)an original game \(request.assetType == .object ? "object" : request.assetType == .decor ? "location" : "character") \(request.assetType == .decor ? "with this layout" : "designed from this description"): \(traits) Full redesign in this art style, not a photograph. \(request.assetType == .decor ? "Colors, materials and shapes come only from this art style, not from reality. No people." : request.assetType == .object ? "The shape, proportions and surface detail come only from this art style, not from reality. The object alone on a plain background." : "")\(wanted)"
             allRefs = []
             redesigned = true
         }

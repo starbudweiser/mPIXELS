@@ -83,8 +83,8 @@ public enum StyleLab {
     }
 
     /// Traits distinctifs du sujet d'une image, pour le redessiner dans une école au lieu de repeindre la photo.
-    public static func describeSubject(image: String, assetType: AssetType) throws -> String {
-        let ask: String
+    public static func describeSubject(image: String, assetType: AssetType, brief: String = "") throws -> String {
+        var ask: String
         switch assetType {
         case .portrait, .sprite:
             ask = "List only the distinctive physical features of this person or character for a character designer, one sentence of at most 45 words: apparent age, face shape, hairline and hairstyle, hair colour, eyebrows, eyes, nose, beard, glasses, clothing. No background, no name."
@@ -92,6 +92,11 @@ public enum StyleLab {
             ask = "Name only the main object of this image, its parts and their main colours, one sentence of at most 25 words. Never mention its shape, size, proportions, wear, scratches, texture, lighting or background."
         case .decor:
             ask = "Give only the layout of the place in this image, one sentence of at most 40 words: which buildings and elements there are and where they stand, from left to right. Never mention any colour, material, texture, light, weather or time of day."
+        }
+        // Le descriptif ne doit pas citer ce que la demande écrite cache ou change (barbe, visage, couleurs).
+        let wish = brief.trimmingCharacters(in: .whitespacesAndNewlines)
+        if !wish.isEmpty && (assetType == .portrait || assetType == .sprite) {
+            ask += " The designer's brief is: \"\(wish.prefix(600))\". Leave out of your list every feature that this brief hides, covers or changes (for example a beard under a balaclava, a skin or hair colour, a costume colour)."
         }
         var args = [visionPython, Paths.resourcesDir.appendingPathComponent("worker/style_reader.py").path, "--model", visionModel, "--image", image, "--ask", ask]
         let out: String
