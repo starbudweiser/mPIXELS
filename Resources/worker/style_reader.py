@@ -7,7 +7,9 @@ from mlx_vlm.prompt_utils import apply_chat_template
 
 ASK = ("Describe only the art style shared by these images, as one paragraph of 40 to 70 words usable in an "
        "image generation prompt: medium, linework, brush or pixel technique, colour palette, shading, texture, "
-       "background treatment, era. Never mention the subject, people, objects, clothing, composition, text or artist names.")
+       "era. Never mention the subject, people, objects, clothing, composition, text or artist names. Never mention "
+       "lighting set-ups, time of day, night, weather, sky, clouds, stars, atmosphere, haze, glow or backgrounds, "
+       "and never write instructions about what to include or exclude.")
 
 
 def main():

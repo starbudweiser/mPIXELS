@@ -39,7 +39,10 @@ public enum ProcRunner {
     /// Lève CancellationError si la tâche courante a été annulée pendant l'exécution.
     @discardableResult
     public static func run(_ p: Process) throws -> (status: Int32, stderr: String) {
-        if p.standardOutput == nil { p.standardOutput = FileHandle.nullDevice }
+        // Sortie non redirigée par l'appelant : on la jette (sinon, en CLI, elle se mêle au JSON de la commande).
+        if p.standardOutput == nil || (p.standardOutput as? FileHandle) === FileHandle.standardOutput {
+            p.standardOutput = FileHandle.nullDevice
+        }
         p.standardInput = FileHandle.nullDevice
         let errURL = redirectStderr(p)
         try Task.checkCancellation()

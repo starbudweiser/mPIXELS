@@ -812,7 +812,7 @@ public enum GenerationEngine {
             variantIndex: nil,
             variantCount: 1
         )
-        let hdPrompt = "Master HD high-resolution refinement strictly faithful to the exact pose, camera angle, framing, expression and style of the first reference image (<image_1>). \(basePrompt)"
+        let hdPrompt = "Master HD high-resolution refinement strictly faithful to the exact pose, camera angle, framing, expression and style of the first reference image (<image_1>). Keep the same face, age, gender, mood and outfit: add no glasses, beard, stubble, scar, jewellery or accessory that the first reference does not show. \(basePrompt)"
 
         try runSingleImage(
             prompt: hdPrompt,

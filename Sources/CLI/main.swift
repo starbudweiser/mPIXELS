@@ -40,6 +40,8 @@ Laboratoire
 
 Lots et export
   history [--limit 20]                    Derniers lots du projet actif
+  finalize --batch <id> [--variant <A..H>] [--size <bord>] [--again]
+                                          Redessine un brouillon rapide en Master HD
   filter --batch <id> --variant <A..H> --filter <id>
   export --batch <id> --variant <A..H> [--filter <id>] [--format png-rgba|png-chroma-green|png-indexed|svg] [--out <chemin>]
 
@@ -219,8 +221,20 @@ func runCLI() {
                 "module": batch.moduleId,
                 "width": batch.width,
                 "height": batch.height,
-                "variants": batch.variants.map { ["id": $0.id, "seed": $0.seed, "master": $0.masterPath, "preview": $0.previewPath] }
+                "variants": batch.variants.map { ["id": $0.id, "seed": $0.seed, "master": $0.masterPath, "preview": $0.previewPath,
+                                                  "draft": $0.isFastDraft == true] },
+                "next": batch.variants.contains { $0.isFastDraft == true }
+                    ? "Brouillons rapides : mpixels-cli finalize --batch \(batch.id) --variant <A..H> avant l'export" : ""
             ])
+        } catch {
+            printJSON(["ok": false, "error": error.localizedDescription])
+            exit(1)
+        }
+
+    case "finalize":
+        let opts = parseFlags(Array(args.dropFirst()))
+        do {
+            printJSON(try executeFinalize(opts: opts))
         } catch {
             printJSON(["ok": false, "error": error.localizedDescription])
             exit(1)
@@ -373,7 +387,9 @@ func executeExport(opts: [String: [String]]) throws -> String {
     let ops = mod.applying(batch.schoolId, type: batch.assetType).manifest.filters.first(where: { $0.id == filterId })?.operations ?? []
     let outPath = opts["out"]?.first ?? URL(fileURLWithPath: proj.exportFolderPath).appendingPathComponent("\(batch.id)_\(vid).png").path
     let fmt = opts["format"]?.first ?? (outPath.hasSuffix(".svg") ? "svg" : (batch.background == .chromaGreen ? "png-chroma-green" : "png-rgba"))
-    let src = (batch.background == .transparent && batch.assetType != .decor) ? variant.alphaPath : variant.masterPath
+    // Demande de PNG transparent pour un sujet fait sur fond vert : on part de la version détourée.
+    let wantsAlpha = batch.assetType != .decor && (batch.background == .transparent || fmt == "png-rgba")
+    let src = wantsAlpha ? variant.alphaPath : variant.masterPath
     // Brouillon rapide non finalisé : taille réelle du master (pas d'agrandissement flou en 2048).
     var outW = batch.width, outH = batch.height
     if variant.isFastDraft == true,
@@ -388,10 +404,53 @@ func executeExport(opts: [String: [String]]) throws -> String {
         operations: ops,
         width: outW,
         height: outH,
-        background: batch.background,
+        background: wantsAlpha && fmt == "png-rgba" ? .transparent : batch.background,
         format: fmt
     )
     return outPath
+}
+
+/// Finalise en Master HD une proposition faite en mode rapide (même moteur que le bouton de l'atelier).
+/// --size fixe le grand côté ; sinon la taille demandée à la génération.
+func executeFinalize(opts: [String: [String]]) throws -> [String: Any] {
+    let store = ProjectStore.shared
+    let proj = store.activeProject
+    guard let batchId = opts["batch"]?.first,
+          var batch = store.loadBatches(for: proj.id).first(where: { $0.id == batchId }) else {
+        throw cliError("Lot introuvable")
+    }
+    let vid = opts["variant"]?.first ?? batch.selectedVariantId
+    guard let idx = batch.variants.firstIndex(where: { $0.id == vid }) else { throw cliError("Variante introuvable") }
+    // --again : repart du brouillon conservé lors de la finalisation précédente.
+    if opts["again"] != nil {
+        let master = URL(fileURLWithPath: batch.variants[idx].masterPath)
+        let guide = master.deletingLastPathComponent().appendingPathComponent("v\(vid)_draft_guide.png")
+        guard FileManager.default.fileExists(atPath: guide.path) else { throw cliError("Pas de brouillon conservé pour \(vid)") }
+        try? FileManager.default.removeItem(at: master)
+        try FileManager.default.copyItem(at: guide, to: master)
+        batch.variants[idx].isFastDraft = true
+    }
+    guard batch.variants[idx].isFastDraft == true else {
+        return ["ok": true, "already": true, "master": batch.variants[idx].masterPath, "width": batch.width, "height": batch.height]
+    }
+    guard let base = ModuleRegistry.shared.module(id: batch.moduleId) else { throw cliError("Module introuvable") }
+    let mod = base.applying(batch.schoolId, type: batch.assetType)
+    var w = batch.width, h = batch.height
+    if let edge = opts["size"]?.first.flatMap({ Int($0) }) {
+        let k = Double(edge) / Double(max(w, h))
+        w = Int((Double(w) * k).rounded()); h = Int((Double(h) * k).rounded())
+    }
+    w = min(max(w, 256), GenerationEngine.maxOutputEdge); h = min(max(h, 256), GenerationEngine.maxOutputEdge)
+    let ops = mod.manifest.filters.first(where: { $0.id == batch.activeFilterId })?.operations ?? []
+    let upgraded = try GenerationEngine.finalizeVariantHD(
+        batch: batch, variant: batch.variants[idx], module: mod, activeFilterOps: ops,
+        execMode: store.config.execMode, cloudProvider: store.config.cloudProvider,
+        externalCLI: store.config.externalCLICommand, targetWidth: w, targetHeight: h)
+    batch.width = w; batch.height = h
+    batch.variants[idx] = upgraded
+    try store.saveBatch(batch, projectId: proj.id)
+    store.notifyChange()
+    return ["ok": true, "batch": batch.id, "variant": vid, "master": upgraded.masterPath, "width": w, "height": h]
 }
 
 // MARK: - Garde-fous des chemins reçus d'un agent MCP
@@ -464,6 +523,8 @@ func mcpToolList() -> [[String: Any]] {
         mcpTool("mpixels_save_style", "Save a style description as a new user render plugin.",
                 ["name": text, "style": text, "references": images], required: ["name", "style"]),
         mcpTool("mpixels_list_history", "List the latest generated batches of the active project.", ["limit": ["type": "integer"]]),
+        mcpTool("mpixels_finalize_hd", "Redraw a fast draft variant as a full-resolution Master HD, faithful to its pose and framing. Run it before exporting a variant for production.",
+                ["batch": text, "variant": text, "size": ["type": "integer"]], required: ["batch"]),
         mcpTool("mpixels_apply_filter", "Apply a plugin filter to a variant and write the result, leaving the master untouched.",
                 ["batch": text, "variant": text, "filter": text, "out": text], required: ["batch", "filter"]),
         [
@@ -614,11 +675,24 @@ func handleMCPTool(name: String, args: [String: Any]) -> [String: Any] {
             return textResult([
                 "batchId": batch.id,
                 "module": batch.moduleId,
-                "variants": batch.variants.map { ["id": $0.id, "master": $0.masterPath, "preview": $0.previewPath] }
+                "variants": batch.variants.map { ["id": $0.id, "master": $0.masterPath, "preview": $0.previewPath,
+                                                  "draft": $0.isFastDraft == true] },
+                "next": batch.variants.contains { $0.isFastDraft == true }
+                    ? "Fast drafts: call mpixels_finalize_hd on the chosen variant before exporting it." : ""
             ])
         } catch {
             return textResult(error.localizedDescription, isError: true)
         }
+
+    case "mpixels_finalize_hd":
+        ModuleRegistry.shared.reload()
+        ProjectStore.shared.reloadProjects()
+        var opts: [String: [String]] = [:]
+        if let v = args["batch"] as? String { opts["batch"] = [v] }
+        if let v = args["variant"] as? String { opts["variant"] = [v] }
+        if let v = args["size"] as? Int { opts["size"] = [String(v)] }
+        do { return textResult(try executeFinalize(opts: opts)) }
+        catch { return textResult(error.localizedDescription, isError: true) }
 
     case "mpixels_export_asset":
         var opts: [String: [String]] = [:]

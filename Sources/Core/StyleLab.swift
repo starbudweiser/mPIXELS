@@ -74,12 +74,44 @@ public enum StyleLab {
                 try FileManager.default.copyItem(atPath: p, toPath: dir.appendingPathComponent(name).path)
                 names.append(name)
             }
-            let ask = "Read the image files \(names.joined(separator: ", ")) in the current folder. Reply with only one paragraph of 40 to 70 words describing the art style they share, usable in an image generation prompt: medium, linework, technique, colour palette, shading, texture, background treatment, era. Never mention the subject, people, objects, clothing, composition, text or artist names."
+            let ask = "Read the image files \(names.joined(separator: ", ")) in the current folder. Reply with only one paragraph of 40 to 70 words describing the art style they share, usable in an image generation prompt: medium, linework, technique, colour palette, shading, texture, era. Never mention the subject, people, objects, clothing, composition, text or artist names. Never mention lighting set-ups, time of day, night, weather, sky, clouds, stars, atmosphere, haze, glow or backgrounds, and never write instructions about what to include or exclude."
             text = try run(claude, ["-p", ask, "--allowedTools", "Read", "--strict-mcp-config"], cwd: dir)
         }
-        let clean = text.trimmingCharacters(in: .whitespacesAndNewlines)
+        let clean = sanitizeStyle(text)
         guard !clean.isEmpty else { throw fail("—") }
         return clean
+    }
+
+    /// Le style d'un module sert pour tous les types de sujet. On retire donc les phrases qui
+    /// décrivent une scène (nuit, ciel, brume, fonds) ou qui donnent des consignes de contenu
+    /// (« Do not include any people… ») : sinon un personnage sur fond vert reçoit un halo,
+    /// des nuages, ou la consigne de ne montrer personne.
+    public static func sanitizeStyle(_ text: String) -> String {
+        let meta = ["do not include", "don't include", "exclud", "omit", "never ", "no people", "subjects", "reference",
+                    "these images", "the images", "paragraph"]
+        let scene = try? NSRegularExpression(pattern: "\\b(backgrounds?|night|nocturnal|dusk|dawn|sky|skies|clouds?|stars?|starry|storm|stormy|weather|atmospher\\w*|haze|hazy|fog|foggy|mist|misty|smoke|glow\\w*|lamplight|illuminat\\w*|moonlight|sunlight)\\b", options: [.caseInsensitive])
+        let hasScene = { (t: String) -> Bool in scene?.firstMatch(in: t, range: NSRange(t.startIndex..., in: t)) != nil }
+        let flat = text.replacingOccurrences(of: "\n", with: " ").replacingOccurrences(of: "\"", with: "")
+        var sentences: [String] = []
+        flat.enumerateSubstrings(in: flat.startIndex..., options: .bySentences) { sub, _, _, _ in
+            guard let s = sub?.trimmingCharacters(in: .whitespacesAndNewlines), !s.isEmpty else { return }
+            let low = " " + s.lowercased()
+            if meta.contains(where: { low.contains($0) }) { return }
+            guard hasScene(s) else { sentences.append(s); return }
+            // Phrase mêlée (« une palette ocre, avec une lumière dorée contre des nuits… ») : on garde ses
+            // morceaux sans décor, s'il en reste une vraie phrase.
+            let body = s.hasSuffix(".") ? String(s.dropLast()) : s
+            let parts = body.replacingOccurrences(of: " with ", with: ", ").replacingOccurrences(of: " against ", with: ", ")
+                .replacingOccurrences(of: " contrasting ", with: ", ").components(separatedBy: ", ")
+                .map { $0.trimmingCharacters(in: CharacterSet(charactersIn: " ,")) }.filter { !$0.isEmpty }
+            var kept = parts.filter { !hasScene($0) }
+            guard kept.count < parts.count, kept.joined(separator: " ").split(separator: " ").count >= 4 else { return }
+            if let last = kept.last, last.lowercased().hasPrefix("and ") { kept[kept.count - 1] = String(last.dropFirst(4)) }
+            var out = kept.joined(separator: ", ") + "."
+            out = out.prefix(1).uppercased() + out.dropFirst()
+            sentences.append(out)
+        }
+        return sentences.joined(separator: " ").trimmingCharacters(in: .whitespacesAndNewlines)
     }
 
     /// Traits distinctifs du sujet d'une image, pour le redessiner dans une école au lieu de repeindre la photo.
@@ -152,7 +184,8 @@ public enum StyleLab {
             try JSONEncoder().encode(t).write(to: u, options: .atomic)
         }
         try JSONSerialization.data(withJSONObject: manifest, options: [.prettyPrinted]).write(to: dir.appendingPathComponent("module.json"))
-        let cleanStyle = style.replacingOccurrences(of: "{", with: "(").replacingOccurrences(of: "}", with: ")")
+        let kept = sanitizeStyle(style)
+        let cleanStyle = (kept.isEmpty ? style : kept).replacingOccurrences(of: "{", with: "(").replacingOccurrences(of: "}", with: ")")
         try "\(cleanStyle) {asset_context} {background_clause} Subject: {prompt}"
             .write(to: dir.appendingPathComponent("prompts/default.txt"), atomically: true, encoding: .utf8)
         let library = base.appendingPathComponent("prompts/library.json")

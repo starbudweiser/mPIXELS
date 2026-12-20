@@ -151,6 +151,7 @@ mPIXELS embarque un binaire compagnon `mpixels-cli` (distinct de `mPIXELS` afin 
 | `mpixels_save_style` | Enregistre un style comme module utilisateur. |
 | `mpixels_list_history` | Derniers lots du projet actif. |
 | `mpixels_apply_filter` | Applique un filtre à une variante sans toucher au Master. |
+| `mpixels_finalize_hd` | Redessine en Master HD un brouillon rapide, fidèle à sa pose et à son cadrage. À appeler avant l'export. |
 | `mpixels_export_asset` | Exporte une variante en PNG (RGBA, indexé, fond vert) ou SVG. |
 
 ### Commandes en ligne
@@ -184,8 +185,12 @@ mpixels-cli generate --module pixel-art-90s --school aventure-cartoon-anguleux \
 
 mpixels-cli poses personnage.png --out poses/ --poses walk,run,sit
 
+mpixels-cli finalize --batch lot_012 --variant B
+
 mpixels-cli export --batch lot_012 --variant B --filter era --out assets/portrait.png
 ```
+
+`generate` rend des brouillons rapides (le champ `draft` le signale) : `finalize` les redessine en HD, `--again` repart du brouillon si le résultat ne convient pas.
 
 ---
 

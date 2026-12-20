@@ -75,6 +75,26 @@ def chroma_key_despill(im: Image.Image, threshold: float = 34.0, despill: float 
             if cx + 1 < w and not bg[cy, cx + 1] and is_green[cy, cx + 1]:
                 bg[cy, cx + 1] = True; q.append((cy, cx + 1))
 
+    # Fond vert enfermé par le sujet (creux d'un bras sur la hanche, entre les jambes) : une poche verte
+    # assez grande et de la même couleur que le fond est du fond. Les reflets de lunettes ou d'yeux,
+    # petits et d'une autre teinte, restent.
+    try:
+        from scipy import ndimage
+        if bg.any():
+            ref = np.median(arr[..., :3][bg], axis=0)
+            lab2, n2 = ndimage.label(is_green & ~bg)
+            if n2:
+                idx = np.arange(1, n2 + 1)
+                area = ndimage.sum(np.ones_like(lab2), lab2, index=idx)
+                mean = np.stack([ndimage.mean(arr[..., c], lab2, index=idx) for c in range(3)], axis=1)
+                close = np.linalg.norm(mean - ref, axis=1) < 45.0
+                big = area >= max(64, h * w * 0.0004)
+                pocket = np.zeros(n2 + 1, dtype=bool)
+                pocket[1:] = close & big
+                bg = bg | pocket[lab2]
+    except Exception:
+        pass
+
     # Adoucit 1 px de halo vert contigu au fond détouré sans toucher l'intérieur du sujet
     mask = np.where(bg, 0, 255).astype(np.uint8)
     eroded = np.array(Image.fromarray(mask).filter(ImageFilter.MinFilter(3)))
@@ -87,6 +107,19 @@ def chroma_key_despill(im: Image.Image, threshold: float = 34.0, despill: float 
     lens_spill = (final_a > 0) & (greenness > 26.0)
     edge = near_edge | lens_spill
     g_out = np.where(edge, g * (1.0 - despill) + g_despill * despill, g)
+
+    # Îlots opaques détachés du sujet (paillettes, poussière, bout de halo) : on ne garde que les
+    # morceaux d'au moins 0,5 % du plus grand, pour ne jamais retirer un objet tenu à part.
+    try:
+        from scipy import ndimage
+        lab, n = ndimage.label(final_a > 0)
+        if n > 1:
+            sizes = ndimage.sum(np.ones_like(lab), lab, index=np.arange(1, n + 1))
+            keep = np.zeros(n + 1, dtype=bool)
+            keep[1:] = sizes >= max(sizes.max() * 0.005, 24)
+            final_a = np.where(keep[lab], final_a, 0)
+    except Exception:
+        pass
 
     out = np.dstack([r, g_out, b, final_a]).astype(np.uint8)
     return Image.fromarray(out, mode="RGBA")

@@ -13,7 +13,7 @@ public enum PoseSheet {
     }
 
     public static let poses: [Pose] = [
-        Pose(id: "walk", prompt: "walking, seen from the side in profile", bust: false),
+        Pose(id: "walk", prompt: "walking in mid-stride, seen exactly from the side in full profile, one leg far forward and the other far back, both feet apart, arms swinging", bust: false),
         Pose(id: "run", prompt: "running fast, seen from the side", bust: false),
         Pose(id: "back", prompt: "seen from behind, standing", bust: false),
         Pose(id: "sit", prompt: "sitting on a wooden crate, hands on knees", bust: false),
@@ -26,6 +26,26 @@ public enum PoseSheet {
         Pose(id: "happy", prompt: "winking with a broad smile", bust: true),
         Pose(id: "think", prompt: "thinking, one hand on the chin, eyes looking up", bust: true)
     ]
+
+    /// Vrai si la description du personnage indique un bas du visage caché.
+    static func hasCoveredFace(_ traits: String) -> Bool {
+        let t = traits.lowercased()
+        let keys = ["balaclava", "hood", "mask", "masked", "veil", "visor", "helmet", "bandana", "scarf over", "faceless", "covered face", "cagoule", "masque", "casque", "voile"]
+        return keys.contains { t.contains($0) }
+    }
+
+    /// Même pose, sans bouche visible : l'expression passe par les yeux, les sourcils et le corps.
+    static func eyesOnly(_ pose: Pose) -> String {
+        switch pose.id {
+        case "surprise": return "jumping back in surprise, both arms raised, eyes wide open, eyebrows high, no mouth visible"
+        case "angry": return "furious, fists raised, eyes narrowed, eyebrows slanted low, no mouth visible"
+        case "sad": return "very sad, eyes looking down, eyebrows tilted up, shoulders slumped, no mouth visible"
+        case "happy": return "delighted, one eye winking and the other eye shaped like a happy crescent, eyebrows raised, thumbs up, the lower face is plain smooth black fabric with no mouth line, no smile, no teeth"
+        case "think": return "thinking, one hand on the chin, eyes looking up, one eyebrow raised, no mouth visible"
+        case "point": return "pointing forward with a determined narrowed gaze, no mouth visible"
+        default: return pose.prompt
+        }
+    }
 
     /// Lots de trois au plus (au-delà, les personnages se touchent), dans l'ordre de la liste.
     public static func lots(_ selection: [Pose]) -> [[Pose]] {
@@ -40,10 +60,13 @@ public enum PoseSheet {
     /// Dessine un lot et le découpe. Renvoie un fichier par pose.
     public static func draw(_ lot: [Pose], reference: String, style: String, traits: String, seed: Int, into dir: URL) throws -> [URL] {
         try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
-        let listing = lot.enumerated().map { "\($0.offset + 1)) \($0.element.prompt)" }.joined(separator: "; ")
+        // Visage couvert (cagoule, masque, casque) : les expressions passent par les yeux et les sourcils, la bouche ne réapparaît jamais
+        let covered = hasCoveredFace(traits)
+        let listing = lot.enumerated().map { "\($0.offset + 1)) \(covered ? eyesOnly($0.element) : $0.element.prompt)" }.joined(separator: "; ")
+        let coverClause = covered ? " The lower face stays fully covered by smooth fabric or mask in every drawing: no mouth, no teeth, no nose, no tongue, no skin and no beard is ever visible, whatever the emotion. Emotions show only through the eyes, eyebrows and body language." : ""
         let who = traits.isEmpty ? "" : " The character: \(traits)"
         let art = style.isEmpty ? "Same drawing style as the reference image." : "\(style). Same drawing style as the reference image."
-        let prompt = "\(art) Character model sheet: \(lot.count) full-body drawings side by side with a very wide empty gap between them, nothing touching, of one single character, the exact same one as in the reference image.\(who) From left to right: \(listing). Each drawing has its own body pose, clearly different from the pose of the reference image, arms and legs as described. Identical face, clothes, colors and accessories everywhere. Completely flat uniform bright green screen background (#22B562), no floor, no shadow, no text."
+        let prompt = "\(art) Character model sheet: \(lot.count) full-body drawings side by side with a very wide empty gap between them, nothing touching, of one single character, the exact same one as in the reference image.\(who) From left to right: \(listing). Each drawing has its own body pose, clearly different from the pose of the reference image, arms and legs as described. Identical face, clothes, colors and accessories everywhere.\(coverClause) Completely flat uniform bright green screen background (#22B562), no floor, no shadow, no text."
         let sheet = dir.appendingPathComponent("planche-\(lot.map(\.id).joined(separator: "-")).png")
         try? FileManager.default.removeItem(at: sheet)
         try GenerationEngine.renderLocal(prompt: prompt, references: [reference], width: 1792, height: 1024, seed: seed, outputURL: sheet)
@@ -102,6 +125,26 @@ public enum PoseSheet {
                 if abs(Int(px[i]) - bg.0) + abs(Int(px[i + 1]) - bg.1) + abs(Int(px[i + 2]) - bg.2) < 70 {
                     outside[p] = true; px[i] = 0; px[i + 1] = 0; px[i + 2] = 0; px[i + 3] = 0
                 }
+            }
+        }
+
+        // Bords : les pixels du sujet à 2 px du fond gardent un mélange de vert (liseré). Les plus verts
+        // partent, les autres perdent leur excès de vert (même règle que le détourage des lots).
+        if bg.1 > bg.0 + 40 && bg.1 > bg.2 + 20 {
+            var near = [Bool](repeating: false, count: w * h)
+            for p in 0..<(w * h) where outside[p] {
+                let x = p % w, y = p / w
+                for dy in -2...2 { for dx in -2...2 {
+                    let nx = x + dx, ny = y + dy
+                    if nx >= 0, nx < w, ny >= 0, ny < h { near[ny * w + nx] = true }
+                } }
+            }
+            for p in 0..<(w * h) where near[p] && !outside[p] {
+                let i = p * 4
+                let r = Int(px[i]), g = Int(px[i + 1]), b = Int(px[i + 2])
+                let excess = g - max(r, b)
+                if excess > 45 { outside[p] = true; px[i] = 0; px[i + 1] = 0; px[i + 2] = 0; px[i + 3] = 0 }
+                else if excess > 6 { px[i + 1] = UInt8(max(r, b) + 6) }
             }
         }
 

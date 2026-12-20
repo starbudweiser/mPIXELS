@@ -310,7 +310,11 @@ public final class ModuleRegistry {
             return "\(module.promptTemplate) \(sheetContext) \(styleClause) \(bgClause) Character: \(cleanUserPrompt)\(refClause)\(varClause)"
         }
 
-        let poseInfo = Self.extractCameraPoseDirective(from: cleanUserPrompt)
+        // Les consignes de pose (tête et épaules tournées, expression) ne concernent que les personnages :
+        // « vue de trois-quarts » pour un objet ou un décor ne doit pas y faire apparaître un buste.
+        let poseInfo = (assetType == .portrait || assetType == .sprite)
+            ? Self.extractCameraPoseDirective(from: cleanUserPrompt)
+            : (directive: nil, isThreeQuarter: false, isExplicitAngle: false)
         let varDir: String? = (variantIndex != nil && variantCount > 1)
             ? Self.variantArtisticDirection(index: variantIndex!, assetType: assetType, isThreeQuarter: poseInfo.isThreeQuarter, isExplicitAngle: poseInfo.isExplicitAngle)
             : nil
@@ -335,7 +339,7 @@ public final class ModuleRegistry {
         if assetType == .decor {
             bgClause = "Complete painted background edge to edge."
         } else {
-            bgClause = "Isolated on a completely flat uniform bright green screen background (#22B562) for clean keying, no green spill on subject."
+            bgClause = "Isolated on a completely flat uniform bright green screen background (#22B562) for clean keying, no green spill on subject. Hard clean silhouette: no glow, no light rays, no sparkles, no particles, no haze, smoke or aura around the subject."
         }
 
         // Directives d'action en TÊTE de prompt lorsqu'il y a une image de référence :
