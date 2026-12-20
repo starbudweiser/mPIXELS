@@ -45,5 +45,6 @@ Suivi étape par étape de la réalisation de **mPIXELS** (macOS SwiftUI/AppKit,
 - [x] **10. Version 1.3.3 (19/12/2026)** : barre du haut à 52 px centrée sur les boutons de fenêtre, logo dessiné net.
 - [x] **11. Version 1.3.4 (20/12/2026)** : test de production sur le Seau de Rivebois ; finalisation HD en CLI et MCP, style du Laboratoire sans consignes de scène, objets sans buste, détourage des poches et franges, export RGBA détouré.
 - [x] **12. Version 1.3.5 (20/12/2026)** : planche de poses fiable pour un personnage au visage couvert (cagoule, masque, casque) : aucune bouche, dent ni peau redessinée, les émotions passent par les yeux et le corps ; deux bras exactement et bras non croisés malgré la référence ; la demande écrite passe avant la palette du style.
+- [x] **13. Version 1.3.6 (20/12/2026)** : le Laboratoire lit jusqu'à 12 images d'exemple (regroupées en 4 planches pour le lecteur local), et prévient au-delà au lieu d'en ignorer sans le dire.
 - [ ] Guides PDF à regénérer (ils décrivent l'ancienne interface)
 - [x] Nouvelle icône « tourbillon »
