@@ -96,7 +96,7 @@ Chaque plugin fournit 12 idées prêtes à l'emploi par type d'asset (décor, pe
 
 Le Laboratoire s'ouvre depuis le menu des styles.
 
-1. Déposez 1 à 4 exemples d'un style, et si vous voulez votre propre image.
+1. Déposez 1 à 12 exemples d'un style, et si vous voulez votre propre image.
 2. `Lire les exemples` écrit une description du style, que vous pouvez corriger. La lecture se fait sur le Mac, avec le modèle de vision fourni avec FLUX 3 Klein, ou avec Claude Code (les exemples partent alors chez Anthropic).
 3. `Essayer` applique la description à votre image avec FLUX.
 4. `Enregistrer comme style` crée un module de rendu à côté des huit autres, avec sa propre bibliothèque de prompts.

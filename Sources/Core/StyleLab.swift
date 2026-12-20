@@ -48,9 +48,14 @@ public enum StyleLab {
         return String(data: data, encoding: .utf8) ?? ""
     }
 
+    /// Nombre d'images d'exemple lues pour un style. Le lecteur local en voit 4 à la fois :
+    /// au-delà, style_reader.py les regroupe en 4 planches, sans en laisser de côté.
+    public static let maxExamples = 12
+
     /// Description anglaise du style commun aux images (sans le sujet).
     public static func readStyle(images: [String], reader: Reader) throws -> String {
-        let paths = Array(images.prefix(4))
+        guard images.count <= maxExamples else { throw fail("\(maxExamples) images au plus (\(images.count) données)") }
+        let paths = images
         let text: String
         switch reader {
         case .local:
@@ -88,7 +93,7 @@ public enum StyleLab {
     /// des nuages, ou la consigne de ne montrer personne.
     public static func sanitizeStyle(_ text: String) -> String {
         let meta = ["do not include", "don't include", "exclud", "omit", "never ", "no people", "subjects", "reference",
-                    "these images", "the images", "paragraph"]
+                    "these images", "the images", "paragraph", "margin", "panel", "grid", "collage", "contact sheet", "tiles"]
         let scene = try? NSRegularExpression(pattern: "\\b(backgrounds?|night|nocturnal|dusk|dawn|sky|skies|clouds?|stars?|starry|storm|stormy|weather|atmospher\\w*|haze|hazy|fog|foggy|mist|misty|smoke|glow\\w*|lamplight|illuminat\\w*|moonlight|sunlight)\\b", options: [.caseInsensitive])
         let hasScene = { (t: String) -> Bool in scene?.firstMatch(in: t, range: NSRange(t.startIndex..., in: t)) != nil }
         let flat = text.replacingOccurrences(of: "\n", with: " ").replacingOccurrences(of: "\"", with: "")
@@ -192,7 +197,7 @@ public enum StyleLab {
         if fm.fileExists(atPath: library.path) {
             try fm.copyItem(at: library, to: dir.appendingPathComponent("prompts/library.json"))
         }
-        for (i, p) in examples.prefix(4).enumerated() {
+        for (i, p) in examples.prefix(maxExamples).enumerated() {
             try? fm.copyItem(atPath: p, toPath: dir.appendingPathComponent("examples/\(i + 1).\((p as NSString).pathExtension)").path)
         }
         ModuleRegistry.shared.reload()

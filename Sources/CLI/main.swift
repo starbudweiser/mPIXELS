@@ -128,7 +128,7 @@ func readStyle(refs: [String], reader: String?) throws -> [String: Any] {
     guard !images.isEmpty else { throw cliError("Au moins une image --ref est nécessaire") }
     let chosen = reader.flatMap { StyleLab.Reader(rawValue: $0) } ?? .local
     guard StyleLab.isAvailable(chosen) else { throw cliError("Lecteur indisponible : \(chosen.rawValue)") }
-    return ["reader": chosen.rawValue, "style": try StyleLab.readStyle(images: images, reader: chosen)]
+    return ["reader": chosen.rawValue, "images": images.count, "style": try StyleLab.readStyle(images: images, reader: chosen)]
 }
 
 func saveStyle(name: String?, style: String?, refs: [String]) throws -> [String: Any] {

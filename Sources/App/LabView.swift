@@ -72,7 +72,9 @@ struct LabView: View {
                     lab.result = nil
                 } clear: { lab.subject = nil }
                 zone(L.t("lab.examples"), paths: lab.examples, placeholder: L.t("lab.examples.empty")) { urls in
-                    lab.examples = Array((lab.examples + urls.map(\.path)).suffix(4))
+                    let all = lab.examples + urls.map(\.path).filter { !lab.examples.contains($0) }
+                    lab.examples = Array(all.prefix(StyleLab.maxExamples))
+                    lab.message = all.count > StyleLab.maxExamples ? L.t("lab.examples.max") : ""
                 } clear: { lab.examples = [] }
                 zone(L.t("lab.result"), paths: lab.result.map { [$0] } ?? [], placeholder: L.t("lab.result.empty"), add: nil, clear: nil)
             }
@@ -155,11 +157,11 @@ struct LabView: View {
                 if paths.isEmpty {
                     Text(placeholder).font(.system(size: 12)).foregroundColor(p.textMuted).multilineTextAlignment(.center).padding(12)
                 } else {
-                    LazyVGrid(columns: Array(repeating: GridItem(.flexible()), count: paths.count > 1 ? 2 : 1)) {
+                    LazyVGrid(columns: Array(repeating: GridItem(.flexible()), count: paths.count > 4 ? 3 : (paths.count > 1 ? 2 : 1))) {
                         ForEach(paths, id: \.self) { path in
                             if let img = ImageCache.shared.image(at: path, maxPixelSize: 768) {
                                 Image(nsImage: img).resizable().aspectRatio(contentMode: .fit)
-                                    .frame(maxHeight: paths.count > 2 ? 110 : 240)
+                                    .frame(maxHeight: paths.count > 6 ? 60 : (paths.count > 2 ? 110 : 240))
                             }
                         }
                     }

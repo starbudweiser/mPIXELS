@@ -27,7 +27,7 @@ Modular macOS studio for creating graphic assets locally, in the cloud, or via M
 - **More than 90 art schools across the plugins**, with a redraw mode that reads your image and draws the subject again in the chosen style.
 - **Pose sheets:** validate a character, get it in several poses cut out on a transparent background, and export a sprite sheet with its JSON layout.
 - **Prompt library:** 384 ready-made prompts in four languages (12 per style and asset type, with or without your own image), as a gallery of thumbnails or a short list under the prompt field.
-- **Style lab:** drop 1 to 4 examples, have the style read on your Mac (or by Claude Code), try it on your own image and save it as a new render module.
+- **Style lab:** drop 1 to 12 examples, have the style read on your Mac (or by Claude Code), try it on your own image and save it as a new render module.
 - **4-step guided workflow** shared by every plugin (`512`, `1024`, `2048` resolutions, expandable prompt, project style Bible, named presets, visual Master HD history, 2×2 comparison grid and full-frame single view).
 - **Host Audit** on first launch: detects Apple Silicon hardware, local tools (`flux-image`, `calcul-lourd`, Python/Pillow), cached AI models, and compatible MCP agents (Claude Code, Antigravity).
 - **Separated Local / Cloud / Agent engine settings**: run locally for free with Apple Silicon models, connect Cloud providers (Gemini, OpenAI, Fal.ai) with macOS Keychain storage and upfront cost estimates, or wire a custom CLI / MCP agent.

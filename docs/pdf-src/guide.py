@@ -47,7 +47,7 @@ d.add(title(("Bibliothèque", "Library"), ("La galerie de prompts", "The prompt 
 d.opener("4", ("Laboratoire", "Lab"), ("Apprendre un style à partir d'exemples.", "Learn a style from examples."), "lab.jpg", ("Laboratoire", "Lab"), right=True)
 d.add(title(("Laboratoire", "Lab"), ("Votre propre style", "Your own style")) +
       shot("labo", ("Votre image, les exemples, l'essai et la description du style.", "Your image, the examples, the test and the style description.")) +
-      steps([("Déposez 1 à 4 exemples, puis faites-les lire.", "Drop 1 to 4 examples, then have them read."),
+      steps([("Déposez 1 à 12 exemples, puis faites-les lire.", "Drop 1 to 12 examples, then have them read."),
              ("Corrigez la description et essayez-la sur votre image.", "Edit the description and try it on your image."),
              ("Enregistrez : le style rejoint la liste des modules.", "Save it: the style joins the module list.")]),
       ("Laboratoire", "Lab"))
