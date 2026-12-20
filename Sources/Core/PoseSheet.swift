@@ -19,12 +19,12 @@ public enum PoseSheet {
         Pose(id: "sit", prompt: "sitting on a wooden crate, hands on knees", bust: false),
         Pose(id: "pickup", prompt: "crouching to pick up a small key from the floor", bust: false),
         Pose(id: "push", prompt: "pushing a heavy door with both hands", bust: false),
-        Pose(id: "point", prompt: "pointing forward with a determined frown", bust: false),
+        Pose(id: "point", prompt: "one arm stretched straight forward with the index finger pointing, the other arm hanging down at the side, arms not crossed, determined frown", bust: false),
         Pose(id: "surprise", prompt: "jumping back in surprise, both arms raised, mouth open", bust: false),
         Pose(id: "angry", prompt: "furious, teeth clenched, fists raised", bust: true),
         Pose(id: "sad", prompt: "very sad, tears, eyes looking down", bust: true),
-        Pose(id: "happy", prompt: "winking with a broad smile", bust: true),
-        Pose(id: "think", prompt: "thinking, one hand on the chin, eyes looking up", bust: true)
+        Pose(id: "happy", prompt: "winking with a broad smile, one arm raised with the thumb up, the other arm on the hip, arms not crossed", bust: true),
+        Pose(id: "think", prompt: "thinking, exactly two arms: one arm bent with the hand on the chin, the other arm hanging down at the side, arms not crossed, eyes looking up", bust: true)
     ]
 
     /// Vrai si la description du personnage indique un bas du visage caché.
@@ -40,9 +40,9 @@ public enum PoseSheet {
         case "surprise": return "jumping back in surprise, both arms raised, eyes wide open, eyebrows high, no mouth visible"
         case "angry": return "furious, fists raised, eyes narrowed, eyebrows slanted low, no mouth visible"
         case "sad": return "very sad, eyes looking down, eyebrows tilted up, shoulders slumped, no mouth visible"
-        case "happy": return "delighted, one eye winking and the other eye shaped like a happy crescent, eyebrows raised, thumbs up, the lower face is plain smooth black fabric with no mouth line, no smile, no teeth"
-        case "think": return "thinking, one hand on the chin, eyes looking up, one eyebrow raised, no mouth visible"
-        case "point": return "pointing forward with a determined narrowed gaze, no mouth visible"
+        case "happy": return "delighted, one eye winking and the other eye shaped like a happy crescent, eyebrows raised, one arm raised with the thumb up and the other arm on the hip, arms not crossed, the lower face is plain smooth black fabric with no mouth line, no smile, no teeth"
+        case "think": return "thinking, exactly two arms: one arm bent with the hand on the chin, the other arm hanging down at the side, arms not crossed, eyes looking up, one eyebrow raised, no mouth visible"
+        case "point": return "one arm stretched straight forward with the index finger pointing, the other arm hanging down at the side, arms not crossed, determined narrowed gaze, no mouth visible"
         default: return pose.prompt
         }
     }
@@ -66,7 +66,7 @@ public enum PoseSheet {
         let coverClause = covered ? " The lower face stays fully covered by smooth fabric or mask in every drawing: no mouth, no teeth, no nose, no tongue, no skin and no beard is ever visible, whatever the emotion. Emotions show only through the eyes, eyebrows and body language." : ""
         let who = traits.isEmpty ? "" : " The character: \(traits)"
         let art = style.isEmpty ? "Same drawing style as the reference image." : "\(style). Same drawing style as the reference image."
-        let prompt = "\(art) Character model sheet: \(lot.count) full-body drawings side by side with a very wide empty gap between them, nothing touching, of one single character, the exact same one as in the reference image.\(who) From left to right: \(listing). Each drawing has its own body pose, clearly different from the pose of the reference image, arms and legs as described. Identical face, clothes, colors and accessories everywhere.\(coverClause) Completely flat uniform bright green screen background (#22B562), no floor, no shadow, no text."
+        let prompt = "\(art) Character model sheet: \(lot.count) full-body drawings side by side with a very wide empty gap between them, nothing touching, of one single character, the exact same one as in the reference image.\(who) From left to right: \(listing). Each drawing has its own body pose, clearly different from the pose of the reference image, arms and legs as described. Identical face, clothes, colors and accessories everywhere. Correct anatomy in every drawing: exactly two arms and two legs, never a third arm; the arms are NOT crossed unless the pose says so, whatever the reference image shows.\(coverClause) Completely flat uniform bright green screen background (#22B562), no floor, no shadow, no text."
         let sheet = dir.appendingPathComponent("planche-\(lot.map(\.id).joined(separator: "-")).png")
         try? FileManager.default.removeItem(at: sheet)
         try GenerationEngine.renderLocal(prompt: prompt, references: [reference], width: 1792, height: 1024, seed: seed, outputURL: sheet)
