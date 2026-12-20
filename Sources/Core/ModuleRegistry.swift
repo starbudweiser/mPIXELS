@@ -307,7 +307,7 @@ public final class ModuleRegistry {
                 ]
                 varClause = " " + sheetVars[vi % sheetVars.count]
             }
-            return "\(module.promptTemplate) \(sheetContext) \(styleClause) \(bgClause) Character: \(cleanUserPrompt)\(refClause)\(varClause)"
+            return Self.colorPriorityClause(cleanUserPrompt) + "\(module.promptTemplate) \(sheetContext) \(styleClause) \(bgClause) Character: \(cleanUserPrompt)\(refClause)\(varClause)"
         }
 
         // Les consignes de pose (tête et épaules tournées, expression) ne concernent que les personnages :
@@ -375,7 +375,37 @@ public final class ModuleRegistry {
             .replacingOccurrences(of: "{background_clause}", with: bgClause)
             .replacingOccurrences(of: "{prompt}", with: cleanUserPrompt + refClause)
 
-        return leadAction + body
+        return Self.colorPriorityClause(cleanUserPrompt) + leadAction + body
+    }
+
+    /// Les couleurs écrites dans la demande (« robe verte », « green wool dress ») passent avant la palette
+    /// du module : sans cela, un style à palette marquée (ardoise, ocre) repeint tout le sujet à ses couleurs.
+    /// On recopie en tête de prompt les morceaux de la demande qui nomment une couleur.
+    public static func colorPriorityClause(_ userPrompt: String) -> String {
+        let colors = ["red", "crimson", "scarlet", "orange", "yellow", "golden", "gold", "green", "emerald", "olive", "teal",
+                      "turquoise", "cyan", "blue", "navy", "azure", "purple", "violet", "lilac", "pink", "magenta", "brown",
+                      "beige", "tan", "white", "black", "grey", "gray", "silver", "copper", "bronze", "ginger", "auburn", "blond", "blonde",
+                      "rouge", "orangé", "jaune", "doré", "dorée", "vert", "verte", "verts", "vertes", "bleu", "bleue", "bleus", "bleues",
+                      "violet", "violette", "rose", "marron", "brun", "brune", "blanc", "blanche", "noir", "noire", "gris", "grise",
+                      "argenté", "argentée", "roux", "rousse", "blonds"]
+        let low = userPrompt.lowercased()
+        var chunks = [low]
+        for sep in [",", ";", ":", " and ", " with ", " holding ", " et ", " avec ", " tenant "] {
+            chunks = chunks.flatMap { $0.components(separatedBy: sep) }
+        }
+        var found: [String] = []
+        for c in chunks {
+            let words = c.split(whereSeparator: { !$0.isLetter && $0 != "-" && $0 != "'" }).map(String.init)
+            guard let i = words.firstIndex(where: { colors.contains($0) }) else { continue }
+            // La couleur et le nom qu'elle qualifie : quelques mots autour, sans articles en tête.
+            let lo = max(0, i - 2), hi = min(words.count, i + 4)
+            var phrase = Array(words[lo..<hi])
+            while let f = phrase.first, ["a", "an", "the", "of", "in", "un", "une", "le", "la", "les", "de", "du", "des", "over", "on", "sur"].contains(f) { phrase.removeFirst() }
+            let p = phrase.joined(separator: " ")
+            if !p.isEmpty && !found.contains(p) { found.append(p) }
+        }
+        guard !found.isEmpty else { return "" }
+        return "Exact colors required, they override the style palette: \(found.prefix(6).joined(separator: "; ")). The style palette applies only to everything else. "
     }
 
     public static func dimensions(baseResolution: Int, assetType: AssetType, decorRatio: DecorRatio, isCharacterSheet: Bool = false) -> (Int, Int) {
